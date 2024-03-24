@@ -96,10 +96,15 @@ void free_cache(uint8_t level) {
 		for (size_t w = 0; w < cache->lv[level].way_num; w++) {
 			free(cache->lv[level].line[s][w].data);
 			cache->lv[level].line[s][w].data = NULL;
-			free(cache->lv[level].line);
-			cache->lv[level].line = NULL;
 		}
 	}
+	for (size_t s = 0; s < cache->lv[level].set_num; s++) {
+		free(cache->lv[level].line[s]);
+		cache->lv[level].line[s] = NULL;
+	}
+
+	free(cache->lv[level].line);
+	cache->lv[level].line = NULL;
 
 	free(cache);
 	cache = NULL;
