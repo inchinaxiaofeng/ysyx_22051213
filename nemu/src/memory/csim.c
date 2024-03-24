@@ -122,10 +122,8 @@ void free_cache(uint8_t level) {
 */
 paddr_t check_cache_hit(uint8_t level, paddr_t index, paddr_t tag, bool *hit) {
 	for (size_t w = 0; w < cache->lv[level].way_num; w++) {
-		Log("Way:%lx index %x tag %x", w, index, tag);
 		if (tag == cache->lv[level].line[index][w].tag &&
 			true == cache->lv[level].line[index][w].valid) {
-			Log("???");
 			cache->lv[level].hit_count++;
 			*hit = true;
 			IFDEF(CONFIG_CACHE_TRACE, printf(ANSI_BG_GREEN"Hit"ANSI_NONE"\n"));
@@ -542,19 +540,16 @@ Return access_margin, which is cls-offset-access_len
 		case OPERATION_READ:
 			for (i = 0; i < full_access_count; i++) {
 				Assert(i < cache->lv[0].set_num, "Cache has no space.");
-				// Fixme 给出了错误的index，使用“空line数量”参数判断？使用set内最多line数量判断
 				hit_way_l1 = check_cache_hit(0, index+i, tag, &hit_l1);
 				if (!hit_l1) { // Miss
 					hit_way_l1 = get_cache_free_line(0, index+i, &hit_l1_wb);
 					do_cache_update_line(0, index+i, hit_way_l1, tag, hit_l1_wb);
 				}
 
-				Assert(0 <= do_cache_read_line(0, i?0:offset, index+i, hit_way_l1, line, i?cls:cls-offset), 
-					"access_margin: i %lx offset %x byte_len %x cls %x", i, i?0:offset, byte_len, cls);
+				Assert(0 <= do_cache_read_line(0, i?0:offset, index+i, hit_way_l1, line, i?cls:cls-offset), "access_margin: i %lx offset %x byte_len %x cls %x", i, i?0:offset, byte_len, cls);
 				IFDEF(CONFIG_CACHE_TRACE, print_line_info(line, cls, "The data after read cacheline:"));
 				tmp_val = 0;
-				Assert(0 >= byteArr2word_t(line, i?cls:cls-offset, &tmp_val),
-					"part_trans: byte_len %x word_t %lx", i?cls:cls-offset, sizeof(word_t));
+				Assert(0 >= byteArr2word_t(line, i?cls:cls-offset, &tmp_val), "part_trans: byte_len %x word_t %lx", i?cls:cls-offset, sizeof(word_t));
 				ret_val |= tmp_val << (i*cls*8);
 			}
 
@@ -565,10 +560,9 @@ Return access_margin, which is cls-offset-access_len
 					hit_way_l1 = get_cache_free_line(0, index+i, &hit_l1_wb);
 					do_cache_update_line(0, index+i, hit_way_l1, tag, hit_l1_wb);
 				}
-				Assert(0 <= do_cache_read_line(0, i?0:offset, index+i, hit_way_l1, line, last_access_len),
-					"access_margin: i %lx offset %x byte_len %x cls %x", i, 0, byte_len, cls);
-				Assert(0 >= byteArr2word_t(line, last_access_len, &tmp_val),
-					"part_trans: byte_len %x word_t %lx", last_access_len, sizeof(word_t));
+				Assert(0 <= do_cache_read_line(0, i?0:offset, index+i, hit_way_l1, line, last_access_len), "access_margin: i %lx offset %x byte_len %x cls %x", i, 0, byte_len, cls);
+				IFDEF(CONFIG_CACHE_TRACE, print_line_info(line, cls, "The data after read cacheline:"));
+				Assert(0 >= byteArr2word_t(line, last_access_len, &tmp_val), "part_trans: byte_len %x word_t %lx", last_access_len, sizeof(word_t));
 				ret_val |= tmp_val << (i*cls);
 			}
 			break;
