@@ -62,7 +62,7 @@ bool init_cache (
 	cache->lv[level].hit_count = 0;
 	cache->lv[level].miss_count = 0;
 	// Set init val
-	cache->lv[level].cache_free_num = cache->lv[level].set_num; // Fixme Maybe cache->read_count = 0; cache->write_count = 0;
+	cache->lv[level].cache_free_num = cache->lv[level].set_num;
 	cache->read_count = 0;
 	cache->write_count = 0;
 	cache->write_mem_count = 0;
@@ -76,7 +76,7 @@ bool init_cache (
 
 	for (size_t s = 0; s < cache->lv[level].set_num; s++) {
 		for (size_t w = 0; w < cache->lv[level].way_num; w++) {
-			cache->lv[level].line[s][w].valid = false; // FIXME: 这里报READ错误
+			cache->lv[level].line[s][w].valid = false;
 			cache->lv[level].line[s][w].data = (uint8_t *)malloc(sizeof(uint8_t)*cache->lv[level].cache_line_size);
 		}
 	}
@@ -541,6 +541,7 @@ Return access_margin, which is cls-offset-access_len
 		{
 		case OPERATION_READ:
 			for (i = 0; i < full_access_count; i++) {
+				Assert(i < cache->lv[0].set_num, "Cache has no space.");
 				// Fixme 给出了错误的index，使用“空line数量”参数判断？使用set内最多line数量判断
 				hit_way_l1 = check_cache_hit(0, index+i, tag, &hit_l1);
 				if (!hit_l1) { // Miss
@@ -558,6 +559,7 @@ Return access_margin, which is cls-offset-access_len
 			}
 
 			if (0 != last_access_len) {
+				Assert(i < cache->lv[0].set_num, "Cache has no space.");
 				hit_way_l1 = check_cache_hit(0, index+i, tag, &hit_l1);
 				if (!hit_l1) {
 					hit_way_l1 = get_cache_free_line(0, index+i, &hit_l1_wb);
@@ -572,6 +574,7 @@ Return access_margin, which is cls-offset-access_len
 			break;
 		case OPERATION_WRITE:
 			for (i = 0; i < full_access_count; i++) {
+				Assert(i < cache->lv[0].set_num, "Cache has no space.");
 				hit_way_l1 = check_cache_hit(0, index+i, tag, &hit_l1);
 				if (!hit_l1) { // Miss
 					hit_way_l1 = get_cache_free_line(0, index+i, &hit_l1_wb);
@@ -583,6 +586,7 @@ Return access_margin, which is cls-offset-access_len
 			}
 
 			if (0 != last_access_len) {
+				Assert(i < cache->lv[0].set_num, "Cache has no space.");
 				hit_way_l1  = check_cache_hit(0, index+i, tag, &hit_l1);
 				if (!hit_l1) {
 					hit_way_l1 = get_cache_free_line(0, index+i, &hit_l1_wb);
