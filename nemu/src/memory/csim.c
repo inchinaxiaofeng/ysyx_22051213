@@ -518,6 +518,8 @@ Return access_margin, which is cls-offset-access_len
 			printf(ANSI_FG_YELLOW"Addr 0x"FMT_PADDR" full_count %d last_len %d isWrite %d"ANSI_NONE"\n",
 			addr, full_access_count, last_access_len, oper_style));
 
+		int trans_discount = 0;
+
 		switch (oper_style)
 		{
 		case OPERATION_READ:
@@ -557,7 +559,10 @@ Return access_margin, which is cls-offset-access_len
 					hit_way_l1 = get_cache_free_line(0, index+i, &hit_l1_wb);
 					do_cache_update_line(0, index+i, hit_way_l1, tag, hit_l1_wb);
 				}
-				Assert(0 >= word_t2byteArr(line, i?cls:cls-offset, write_data),
+				trans_discount = word_t2byteArr(line, i?cls:cls-offset, write_data);
+				Assert((cls==sizeof(word_t) && 0==trans_discount) ||
+					(cls>sizeof(word_t) && 0>trans_discount) ||
+					(cls<sizeof(word_t) && 0<trans_discount),
 					"part_trans: byte_len %x word_t %lx", i?cls:cls-offset, sizeof(word_t));
 				assert(0 <= do_cache_write_line(0, i?0:offset, index+i, hit_way_l1, line, i?cls:cls-offset));
 				cache->lv[0].line[index][hit_way_l1].dirty = true;
