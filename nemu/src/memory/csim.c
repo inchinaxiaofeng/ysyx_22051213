@@ -538,7 +538,7 @@ Return access_margin, which is cls-offset-access_len
 				Assert(0 >= byteArr2word_t(line, i?cls:cls-offset, &tmp_val),
 					"part_trans: byte_len %x word_t %lx", i?cls:cls-offset, sizeof(word_t));
 				ret_val |= tmp_val << (i*cls*8);
-				Log("Ret val check "FMT_WORD" tmp_val", ret_val);
+				Log("Ret val check "FMT_WORD" tmp_val"FMT_WORD, ret_val, tmp_val);
 			}
 
 			if (0 != last_access_len) {
