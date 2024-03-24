@@ -621,16 +621,17 @@ Return access_margin, which is cls-offset-access_len
 void do_cache_scan(uint8_t level) {
 	printf(ANSI_FG_BLUE);
 	for (size_t s = 0; s < cache->lv[level].set_num; s++) {
-		printf("SET%ld\n", s);
+		printf("SET:%ld\n", s);
 		for (size_t w = 0; w < cache->lv[level].way_num; w++) {
-			printf("way%ld valid%d"" tag"FMT_PADDR" dirty%d"" data0x",
+			printf("Way%ld valid%d"" tag"FMT_PADDR" dirty%d"" data:",
 				w,
 				cache->lv[level].line[s][w].valid, cache->lv[level].line[s][w].tag,
 				cache->lv[level].line[s][w].dirty);
 			for (size_t d = 0; d < cache->lv[level].cache_line_size; d++) {
-				printf("%x ", cache->lv[level].line[s][w].data[d]);
+				printf("%02x ", cache->lv[level].line[s][w].data[d]);
 			}
-			printf("\n");
+			if (0==w%2) printf("\n");
+			else printf("\t");
 		}
 	}
 	printf(ANSI_NONE);
