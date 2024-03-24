@@ -38,6 +38,7 @@ bool init_cache (
 	uint32_t cache_size, uint32_t cache_line_size, uint32_t way_num
 ) {
 	Log("Initing cache...");
+	Log("word_t %lx", sizeof(word_t));
 	Assert(cache_line_size >= sizeof(word_t), "The Cacheline size is too short!");
 	Assert(level+1 <= CONFIG_CACHE_LEVEL && level+1 > 0, "Cache level does not exist.");
 	Assert(cache_size && cache_line_size && way_num, "Wrong args to set.");
