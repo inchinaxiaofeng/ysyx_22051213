@@ -80,6 +80,11 @@ bool init_cache (
 		}
 	}
 
+	Log("Dont! cs %d cls %d ws %d wn %d sn %x tiolen %d %d %d",
+		cache_size, cache_line_size, cache->lv[level].way_size,
+		cache->lv[level].way_num, cache->lv[level].set_num,
+		cache->lv[level].tlen, cache->lv[level].ilen, cache->lv[level].olen);
+
 	success = true;
 	return success;
 }
