@@ -14,6 +14,7 @@
 ***************************************************************************************/
 
 #include <common.h>
+#include <memory/csim.h>
 
 void init_monitor(int, char *[]);
 void am_init_monitor();
@@ -30,6 +31,8 @@ int main(int argc, char *argv[]) {
 
   /* Start engine. */
   engine_start();
+
+IFDEF(CONFIG_CACHE_ENABLE, free_cache(0));
 
   return is_exit_status_bad();
 }
