@@ -591,6 +591,7 @@ Return access_margin, which is cls-offset-access_len
 				}
 				word_t2byteArr(line, i?cls:cls-offset, write_data);
 				assert(0 <= do_cache_write_line(0, i?0:offset, index+i, hit_way_l1, line, i?cls:cls-offset));
+				IFDEF(CONFIG_CACHE_TRACE, print_line_info(line, cls, "The data write to cacheline:"));
 				cache->lv[0].line[index][hit_way_l1].dirty = true;
 			}
 
