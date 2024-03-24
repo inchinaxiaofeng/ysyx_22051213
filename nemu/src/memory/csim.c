@@ -536,7 +536,7 @@ Return access_margin, which is cls-offset-access_len
 				printf("Check arg byte_len %x\n", i?cls:cls-offset);
 				Assert(0 >= byteArr2word_t(line, i?cls:cls-offset, &tmp_val),
 					"part_trans: byte_len %x word_t %lx", i?cls:cls-offset, sizeof(word_t));
-				ret_val |= tmp_val << (i*cls);
+				ret_val |= tmp_val << (i*cls*8);
 				Log("Ret val check "FMT_WORD, ret_val);
 			}
 
