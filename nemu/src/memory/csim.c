@@ -436,6 +436,7 @@ last_trans_offset = cls
 	if (isWriteBack) {
 		assert(0 <= do_cache_read_line(level, 0, index, way, line, cls)); // which is inline_access.
 		for (i = 0; i < full_trans_count; i++) { // cls >= pmem
+			*tmp_val = 0;
 			printf("before word_t data %lx\n", *tmp_val);
 			assert(!byteArr2word_t(line + i*sizeof(word_t), sizeof(word_t), tmp_val)); // FIXME tmp_val传入后就是错的？
 			print_line_info(line, cls, "inline line:");
