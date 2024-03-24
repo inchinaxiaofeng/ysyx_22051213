@@ -622,7 +622,7 @@ void do_cache_scan(uint8_t level) {
 	for (size_t s = 0; s < cache->lv[level].set_num; s++) {
 		printf(ANSI_BG_BLUE"SET:%ld"ANSI_NONE"\n", s);
 		for (size_t w = 0; w < cache->lv[level].way_num; w++) {
-			printf(ANSI_BG_YELLOW"Way%ld"ANSI_NONE" valid%d"" tag"FMT_PADDR" dirty%d"" data:",
+			printf(ANSI_BG_YELLOW"Way%ld"ANSI_NONE" v%d"" tag "FMT_PADDR" d%d"" data:",
 				w,
 				cache->lv[level].line[s][w].valid, cache->lv[level].line[s][w].tag,
 				cache->lv[level].line[s][w].dirty);
