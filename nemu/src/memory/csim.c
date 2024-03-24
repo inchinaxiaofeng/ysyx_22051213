@@ -38,6 +38,7 @@ bool init_cache (
 	uint32_t cache_size, uint32_t cache_line_size, uint32_t way_num
 ) {
 	Log("Initing cache...");
+	Assert(cache_line_size >= sizeof(word_t), "The Cacheline size is too short!");
 	Assert(level+1 <= CONFIG_CACHE_LEVEL && level+1 > 0, "Cache level does not exist.");
 	Assert(cache_size && cache_line_size && way_num, "Wrong args to set.");
 	Assert(0 == cache_size%way_num, "way_size should not be a float val.");
@@ -523,14 +524,18 @@ Return access_margin, which is cls-offset-access_len
 不论如何访问cacheline，一定会从第一个cacheline的内部出发
 	所以无论何时，我们都可以进行一次访问Cacheline的尝试，参数为offset、len，通过返回值判断是否完成读取
 如果返回值小于0,则说明访问越界线，再次访问，以offset = 0、len为-access_margin，直到返回的访存余量>=0
+
+|		cls		|		cls		|		cls		|
+{		instr	}
+				{		instr	}
+
+{			data				}
 */
 		int full_access_count = (offset+byte_len)/cls;
 		paddr_t last_access_len = full_access_count ? (offset+byte_len)%cls : (byte_len+offset)%cls-offset;
 		IFDEF(CONFIG_CACHE_TRACE,
 			printf(ANSI_FG_YELLOW"Addr 0x"FMT_PADDR" byte_len %d full_count %d last_len %d isWrite %d"ANSI_NONE"\n",
 			addr, byte_len, full_access_count, last_access_len, oper_style));
-
-//		int trans_discount = 0;
 
 		switch (oper_style)
 		{
@@ -546,12 +551,10 @@ Return access_margin, which is cls-offset-access_len
 				Assert(0 <= do_cache_read_line(0, i?0:offset, index+i, hit_way_l1, line, i?cls:cls-offset), 
 					"access_margin: i %lx offset %x byte_len %x cls %x", i, i?0:offset, byte_len, cls);
 				IFDEF(CONFIG_CACHE_TRACE, print_line_info(line, cls, "The data after read cacheline:"));
-//				printf("Check arg byte_len %x\n", i?cls:cls-offset);
 				tmp_val = 0;
 				Assert(0 >= byteArr2word_t(line, i?cls:cls-offset, &tmp_val),
 					"part_trans: byte_len %x word_t %lx", i?cls:cls-offset, sizeof(word_t));
 				ret_val |= tmp_val << (i*cls*8);
-//				Log("Ret val check "FMT_WORD" tmp_val"FMT_WORD, ret_val, tmp_val);
 			}
 
 			if (0 != last_access_len) {
