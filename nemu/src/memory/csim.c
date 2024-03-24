@@ -628,7 +628,7 @@ void do_cache_scan(uint8_t level) {
 			printf("v%d"" addr(tag) "FMT_PADDR" ",
 				cache->lv[level].line[s][w].valid,
 				cache->lv[level].line[s][w].tag << (cache->lv[level].olen + cache->lv[level].ilen));
-			if (cache->lv[level].line[s][w].dirty && !cache->lv[level].line[s][w].valid) printf("\033[4m");
+			if (cache->lv[level].line[s][w].dirty && !cache->lv[level].line[s][w].valid) printf(ANSI_NONE"\033[4m");
 			printf("d%d"" data:", cache->lv[level].line[s][w].dirty);
 			for (size_t d = 0; d < cache->lv[level].cache_line_size; d++) {
 				printf("%02x ", cache->lv[level].line[s][w].data[d]);
