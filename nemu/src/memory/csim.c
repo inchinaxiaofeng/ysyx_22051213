@@ -116,7 +116,7 @@ void free_cache(uint8_t level) {
 */
 paddr_t check_cache_hit(uint8_t level, paddr_t index, paddr_t tag, bool *hit) {
 	for (size_t w = 0; w < cache->lv[level].way_num; w++) {
-		Log("Way:%lx", w);
+		Log("Way:%lx index %x tag %x", w, index, tag);
 		if (tag == cache->lv[level].line[index][w].tag &&
 			true == cache->lv[level].line[index][w].valid) {
 			Log("???");
