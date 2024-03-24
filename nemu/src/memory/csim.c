@@ -263,8 +263,10 @@ static inline int byteArr2word_t(
 	uint8_t *byte, int byte_len, word_t *word
 ) {
 	int trans_discount = byte_len - sizeof(word_t);
-	for (size_t i = 0; i < (trans_discount>0?sizeof(word_t):byte_len); i++)
+	for (size_t i = 0; i < (trans_discount>0?sizeof(word_t):byte_len); i++) {
 		*word |= byte[i] << i*8;
+		Log("word %lx", *word);
+	}
 	return trans_discount;
 }
 
