@@ -533,12 +533,12 @@ Return access_margin, which is cls-offset-access_len
 				Assert(0 <= do_cache_read_line(0, i?0:offset, index+i, hit_way_l1, line, i?cls:cls-offset), 
 					"access_margin: i %lx offset %x byte_len %x cls %x", i, i?0:offset, byte_len, cls);
 				IFDEF(CONFIG_CACHE_TRACE, print_line_info(line, cls, "The data after read cacheline:"));
-				printf("Check arg byte_len %x\n", i?cls:cls-offset);
+//				printf("Check arg byte_len %x\n", i?cls:cls-offset);
 				tmp_val = 0;
 				Assert(0 >= byteArr2word_t(line, i?cls:cls-offset, &tmp_val),
 					"part_trans: byte_len %x word_t %lx", i?cls:cls-offset, sizeof(word_t));
 				ret_val |= tmp_val << (i*cls*8);
-				Log("Ret val check "FMT_WORD" tmp_val"FMT_WORD, ret_val, tmp_val);
+//				Log("Ret val check "FMT_WORD" tmp_val"FMT_WORD, ret_val, tmp_val);
 			}
 
 			if (0 != last_access_len) {
