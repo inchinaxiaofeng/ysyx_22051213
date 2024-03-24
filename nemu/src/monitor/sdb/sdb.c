@@ -282,11 +282,6 @@ static int cmd_b(char *args) {
 }
 
 static int cmd_xc(char *args) {
-  if (NULL == args) {
-    printf("\033[0;31mNo arg is given\n\033[0m");
-    return 0;
-  }
-
   /* extract the first argument */
   char *arg = strtok(NULL, " ");
   /* no argument given, print all data. */
