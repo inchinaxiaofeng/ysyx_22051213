@@ -155,10 +155,10 @@ static void statistic() {
 }
 
 void assert_fail_msg() { // TODO: CONFIG_IRINGBUF 依赖于CONFIG_ITRACE。需要降低耦合度
-  isa_reg_display();
-#ifdef CONFIG_IRINGBUF
-  iringbuf_display();
-#endif
+//  isa_reg_display();
+//#ifdef CONFIG_IRINGBUF
+//  iringbuf_display();
+//#endif
   statistic();
 }
 
