@@ -108,6 +108,7 @@ void free_cache(uint8_t level) {
 
 	free(cache);
 	cache = NULL;
+	Log("Free Cache space");
 	return;
 }
 
