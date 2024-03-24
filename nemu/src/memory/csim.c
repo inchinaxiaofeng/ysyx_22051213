@@ -268,6 +268,7 @@ Behavior
 	全信息转换时，将信息写入word_t格式的低位，word_t高位保持不变
 	半信息转换时，将信息全部写入word_t格式，并将byte_len高位信息丢弃
 */
+// FIXME:转化出错
 static inline int byteArr2word_t(
 	uint8_t *byte, int byte_len, word_t *word
 ) {
@@ -400,7 +401,9 @@ void do_cache_update_line(
 		));
 
 	uint8_t *line = malloc(sizeof(uint8_t)*cls);
+	memset(line, 0, sizeof(uint8_t)*cls);
 	word_t *tmp_val = malloc(sizeof(word_t));
+	memset(line, 0, sizeof(word_t));
 
 /*
 写会导致连续传输，但是读不会导致连续传输
@@ -433,7 +436,7 @@ last_trans_offset = cls
 	if (isWriteBack) {
 		assert(0 <= do_cache_read_line(level, 0, index, way, line, cls)); // which is inline_access.
 		for (i = 0; i < full_trans_count; i++) { // cls >= pmem
-			assert(!byteArr2word_t(line + i*sizeof(word_t), sizeof(word_t), tmp_val));
+			assert(!byteArr2word_t(line + i*sizeof(word_t), sizeof(word_t), tmp_val)); // FIXME
 			print_line_info(line, cls, "inline line:");
 			printf("word_t data %lx\n", *tmp_val);
 			if (likely(in_pmem(old_mapping_addr + i*sizeof(word_t)))) {
