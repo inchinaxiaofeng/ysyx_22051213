@@ -621,7 +621,7 @@ Return access_margin, which is cls-offset-access_len
 
 void do_cache_scan(uint8_t level) {
 	for (size_t s = 0; s < cache->lv[level].set_num; s++) {
-		printf(ANSI_BG_BLUE"SET:%ld"ANSI_NONE"\n", s);
+		printf(ANSI_BG_BLUE"SET:%ld"ANSI_NONE"\n", s << cache->lv[level].olen);
 		for (size_t w = 0; w < cache->lv[level].way_num; w++) {
 			printf(ANSI_BG_YELLOW"Way%ld"ANSI_NONE" ", w);
 			if (cache->lv[level].line[s][w].valid) printf("\033[1m"); else printf("\033[2m");
