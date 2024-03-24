@@ -624,7 +624,7 @@ void do_cache_scan(uint8_t level) {
 		for (size_t w = 0; w < cache->lv[level].way_num; w++) {
 			printf(ANSI_BG_YELLOW"Way%ld"ANSI_NONE"\t", w);
 			if (cache->lv[level].line[s][w].valid) printf("\033[1m");
-			else printf("\033[3m");
+			else printf("\033[2m");
 
 			printf("v%d"" tag "FMT_PADDR" d%d"" data:",
 				cache->lv[level].line[s][w].valid, cache->lv[level].line[s][w].tag,
