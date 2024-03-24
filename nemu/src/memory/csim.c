@@ -439,7 +439,7 @@ last_trans_offset = cls
 			*tmp_val = 0;
 			printf("before word_t data %lx\n", *tmp_val);
 			assert(!byteArr2word_t(line + i*sizeof(word_t), sizeof(word_t), tmp_val)); // FIXME tmp_val传入后就是错的？
-			print_line_info(line, cls, "inline line:");
+			IFDEF(CONFIG_CACHE_TRACE, print_line_info(line, cls, "inline line:"));
 			printf("after word_t data %lx\n", *tmp_val);
 			if (likely(in_pmem(old_mapping_addr + i*sizeof(word_t)))) {
 				proxy_pmem_write(old_mapping_addr + i*sizeof(word_t), sizeof(word_t), *tmp_val);
@@ -449,7 +449,7 @@ last_trans_offset = cls
 		if (last_trans_offset != 0) { // cls offset or cls < pmem
 			*tmp_val = 0;
 			assert(!byteArr2word_t(line + i*sizeof(word_t), last_trans_offset, tmp_val));
-			print_line_info(line, cls, "outline line:");
+			IFDEF(CONFIG_CACHE_TRACE, print_line_info(line, cls, "outline line:"));
 			printf("word_t data %lx\n", *tmp_val);
 			if (likely(in_pmem(old_mapping_addr + i*sizeof(word_t)))) {
 				proxy_pmem_write(old_mapping_addr + i*sizeof(word_t), last_trans_offset, *tmp_val);
@@ -585,10 +585,10 @@ Return access_margin, which is cls-offset-access_len
 				}
 				Assert(0 <= do_cache_read_line(0, i?0:offset, index+i, hit_way_l1, line, last_access_len), "access_margin: i %lx offset %x byte_len %x cls %x", i, 0, byte_len, cls);
 				IFDEF(CONFIG_CACHE_TRACE, print_line_info(line, cls, "The data after read cacheline:"));
-				Log("CEHCK:before %lx", tmp_val);
+//				Log("CEHCK:before %lx", tmp_val);
 				tmp_val = 0;
 				Assert(0 >= byteArr2word_t(line, last_access_len, &tmp_val), "part_trans: byte_len %x word_t %lx", last_access_len, sizeof(word_t));
-				Log("CEHCK:after %lx", tmp_val);
+//				Log("CEHCK:after %lx", tmp_val);
 				ret_val |= tmp_val << (i*cls*8);
 			}
 			break;
