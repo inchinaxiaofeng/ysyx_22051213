@@ -436,6 +436,7 @@ last_trans_offset = cls
 				cache->write_mem_count++;
 			}
 		}
+		IFDEF(CONFIG_CACHE_TRACE, printf(ANSI_FG_MAGENTA"Evict"ANSI_NONE));
 	}
 
 	// write data from main memory to cache
