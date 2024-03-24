@@ -550,6 +550,7 @@ Return access_margin, which is cls-offset-access_len
 				IFDEF(CONFIG_CACHE_TRACE, print_line_info(line, cls, "The data after read cacheline:"));
 				tmp_val = 0;
 				Assert(0 >= byteArr2word_t(line, i?cls:cls-offset, &tmp_val), "part_trans: byte_len %x word_t %lx", i?cls:cls-offset, sizeof(word_t));
+				Log("CEHCK: %lx", tmp_val);
 				ret_val |= tmp_val << (i*cls*8);
 			}
 
