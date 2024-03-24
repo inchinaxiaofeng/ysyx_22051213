@@ -420,13 +420,17 @@ last_trans_offset = cls
 		assert(0 <= do_cache_read_line(level, 0, index, way, line, cls)); // which is inline_access.
 		for (i = 0; i < full_trans_count; i++) { // cls >= pmem
 			assert(!byteArr2word_t(line + i*sizeof(word_t), sizeof(word_t), tmp_val));
-			if (likely(in_pmem(old_mapping_addr + i*sizeof(word_t))))
+			if (likely(in_pmem(old_mapping_addr + i*sizeof(word_t)))) {
 				proxy_pmem_write(old_mapping_addr + i*sizeof(word_t), sizeof(word_t), *tmp_val);
+				cache->write_mem_count++;
+			}
 		}
 		if (last_trans_offset != 0) { // cls offset or cls < pmem
 			assert(!byteArr2word_t(line + i*sizeof(word_t), last_trans_offset, tmp_val));
-			if (likely(in_pmem(old_mapping_addr + i*sizeof(word_t))))
+			if (likely(in_pmem(old_mapping_addr + i*sizeof(word_t)))) {
 				proxy_pmem_write(old_mapping_addr + i*sizeof(word_t), last_trans_offset, *tmp_val);
+				cache->write_mem_count++;
+			}
 		}
 	}
 
