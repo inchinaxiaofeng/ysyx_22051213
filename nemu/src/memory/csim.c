@@ -62,6 +62,8 @@ bool init_cache (
 	cache->lv[level].miss_count = 0;
 	// Set init val
 	cache->lv[level].cache_free_num = cache->lv[level].set_num; // Fixme Maybe cache->read_count = 0; cache->write_count = 0;
+	cache->read_count = 0;
+	cache->write_count = 0;
 	cache->write_mem_count = 0;
 	cache->tick_count = 0;
 	Assert(0 == cache->lv[level].way_size%cache_line_size, "set_num should not be a float val.");
