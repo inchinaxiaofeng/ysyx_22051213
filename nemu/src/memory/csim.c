@@ -274,8 +274,8 @@ static inline int byteArr2word_t(
 ) {
 	int trans_discount = byte_len - sizeof(word_t);
 	for (size_t i = 0; i < (trans_discount>0?sizeof(word_t):byte_len); i++) {
-		*word |= (word_t)byte[i] << i*8;
 		Log("word %016lx byte %016lx", *word, (word_t)byte[i]);		
+		*word |= (word_t)byte[i] << i*8;
 	}
 	return trans_discount;
 }
