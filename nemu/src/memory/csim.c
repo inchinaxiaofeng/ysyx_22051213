@@ -630,7 +630,7 @@ void do_cache_scan(uint8_t level) {
 			for (size_t d = 0; d < cache->lv[level].cache_line_size; d++) {
 				printf("%02x ", cache->lv[level].line[s][w].data[d]);
 			}
-			if (0==w%2) printf("\n");
+			if (0!=w%2) printf("\n");
 			else printf("\t");
 		}
 	}
