@@ -39,7 +39,7 @@ bool init_cache (
 ) {
 	Log("Initing cache...");
 	Log("cls %d word_t %lx", cache_line_size, sizeof(word_t));
-	Assert(cache_line_size >= sizeof(word_t), "The Cacheline size is too short!");
+	Assert(cache_size >= sizeof(word_t), "The Cacheline size is too short!");
 	Assert(level+1 <= CONFIG_CACHE_LEVEL && level+1 > 0, "Cache level does not exist.");
 	Assert(cache_size && cache_line_size && way_num, "Wrong args to set.");
 	Assert(0 == cache_size%way_num, "way_size should not be a float val.");
