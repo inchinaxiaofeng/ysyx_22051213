@@ -214,6 +214,7 @@ paddr_t get_cache_free_line(uint8_t level, paddr_t index, bool *isWriteBack) {
 	}
 
 	*isWriteBack = cache->lv[level].line[index][free_line].dirty;
+	printf("Dirty: %d", cache->lv[level].line[index][free_line].dirty);
 	return free_line;
 }
 
