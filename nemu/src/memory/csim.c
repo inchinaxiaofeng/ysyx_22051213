@@ -536,6 +536,7 @@ Return access_margin, which is cls-offset-access_len
 		{
 		case OPERATION_READ:
 			for (i = 0; i < full_access_count; i++) {
+				// Fixme 给出了错误的index，使用“空line数量”参数判断？使用set内最多line数量判断
 				hit_way_l1 = check_cache_hit(0, index+i, tag, &hit_l1);
 				if (!hit_l1) { // Miss
 					hit_way_l1 = get_cache_free_line(0, index+i, &hit_l1_wb);
