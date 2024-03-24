@@ -447,6 +447,7 @@ last_trans_offset = cls
 			}
 		}
 		if (last_trans_offset != 0) { // cls offset or cls < pmem
+			*tmp_val = 0;
 			assert(!byteArr2word_t(line + i*sizeof(word_t), last_trans_offset, tmp_val));
 			print_line_info(line, cls, "outline line:");
 			printf("word_t data %lx\n", *tmp_val);
@@ -463,13 +464,14 @@ last_trans_offset = cls
 		if (likely(in_pmem(new_mapping_addr + i*sizeof(word_t))))
 			*tmp_val = proxy_pmem_read(new_mapping_addr + i*sizeof(word_t), sizeof(word_t));
 		assert(!word_t2byteArr(line, sizeof(word_t), *tmp_val));
+		*tmp_val = 0;
 		assert(0 <= do_cache_write_line(level, i*sizeof(word_t), index, way, line, sizeof(word_t)));
 	}
 	if (last_trans_offset != 0) { // cls offset or cls < pmem
 		if (likely(in_pmem(new_mapping_addr + i*sizeof(word_t))))
 			*tmp_val = proxy_pmem_read(new_mapping_addr + i*sizeof(word_t), last_trans_offset);
 		word_t2byteArr(line, last_trans_offset, *tmp_val);
-
+		*tmp_val = 0;
 		assert(0 <= do_cache_write_line(level, i*sizeof(word_t), index, way, line, last_trans_offset));
 	}
 
