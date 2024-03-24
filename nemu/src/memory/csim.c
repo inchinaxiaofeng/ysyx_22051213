@@ -274,7 +274,7 @@ static inline int byteArr2word_t(
 ) {
 	int trans_discount = byte_len - sizeof(word_t);
 	for (size_t i = 0; i < (trans_discount>0?sizeof(word_t):byte_len); i++) {
-		Log("word %016lx byte %016lx", *word, (word_t)byte[i]);		
+		IFDEF(CONFIG_CACHE_TRACE, Log("word %016lx byte %016lx", *word, (word_t)byte[i]));
 		*word |= (word_t)byte[i] << i*8;
 	}
 	return trans_discount;
@@ -570,9 +570,9 @@ Return access_margin, which is cls-offset-access_len
 				Assert(0 <= do_cache_read_line(0, i?0:offset, index+i, hit_way_l1, line, i?cls:cls-offset), "access_margin: i %lx offset %x byte_len %x cls %x", i, i?0:offset, byte_len, cls);
 				IFDEF(CONFIG_CACHE_TRACE, print_line_info(line, cls, "The data after read cacheline:"));
 				tmp_val = 0;
-				Log("CEHCK:before %lx, offset %x", tmp_val, i?cls:cls-offset);
+//				Log("CEHCK:before %lx, offset %x", tmp_val, i?cls:cls-offset);
 				Assert(0 >= byteArr2word_t(line, i?cls:cls-offset, &tmp_val), "part_trans: byte_len %x word_t %lx", i?cls:cls-offset, sizeof(word_t));
-				Log("CEHCK:after %lx", tmp_val);
+//				Log("CEHCK:after %lx", tmp_val);
 				ret_val |= tmp_val << (i*cls*8);
 			}
 
@@ -624,7 +624,7 @@ Return access_margin, which is cls-offset-access_len
 		}
 		free(line);
 		line = 0;
-		Log("RET "FMT_WORD, ret_val);
+		IFDEF(CONFIG_CACHE_TRACE, Log("RET "FMT_WORD, ret_val));
 		return ret_val;
 	case 2: Assert(true, "Do not support L2 yet.");
 	case 3: Assert(true, "Do not support L3 yet.");
