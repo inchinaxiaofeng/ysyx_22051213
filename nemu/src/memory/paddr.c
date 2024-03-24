@@ -87,7 +87,6 @@ void static mtrace_display(paddr_t addr, int len, word_t data, bool is_write) {
 }
 #endif
 word_t paddr_read(paddr_t addr, int len) {
-  Log("Read");
   if (likely(in_pmem(addr))) {
     return MUXDEF(CONFIG_CACHE_ENABLE,
       do_cache_op(addr, OPERATION_READ, len, 0),

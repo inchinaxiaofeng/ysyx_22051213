@@ -598,7 +598,7 @@ Return access_margin, which is cls-offset-access_len
 				hit_way_l1 = check_cache_hit(0, index+i, tag, &hit_l1);
 				if (!hit_l1) { // Miss
 					hit_way_l1 = get_cache_free_line(0, index+i, &hit_l1_wb);
-					printf("write back %d index%lx addr(tag)%x\n", hit_l1_wb, index+i, cache->lv[0].line[index+i][hit_way_l1].tag << (cache->lv[0].ilen+cache->lv[0].olen));
+//					printf("write back %d index%lx addr(tag)%x\n", hit_l1_wb, index+i, cache->lv[0].line[index+i][hit_way_l1].tag << (cache->lv[0].ilen+cache->lv[0].olen));
 					do_cache_update_line(0, index+i, hit_way_l1, tag, hit_l1_wb);
 				}
 				word_t2byteArr(line, i?cls:cls-offset, write_data);
@@ -612,7 +612,7 @@ Return access_margin, which is cls-offset-access_len
 				hit_way_l1  = check_cache_hit(0, index+i, tag, &hit_l1);
 				if (!hit_l1) {
 					hit_way_l1 = get_cache_free_line(0, index+i, &hit_l1_wb);
-					printf("last: write back %d\n", hit_l1_wb);
+//					printf("last: write back %d\n", hit_l1_wb);
 					do_cache_update_line(0, index+i, hit_way_l1, tag, hit_l1_wb);
 				}
 				word_t2byteArr(line, last_access_len, write_data);
