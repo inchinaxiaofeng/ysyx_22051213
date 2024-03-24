@@ -155,10 +155,10 @@ static void statistic() {
 }
 
 void assert_fail_msg() { // TODO: CONFIG_IRINGBUF 依赖于CONFIG_ITRACE。需要降低耦合度
-//  isa_reg_display();
-//#ifdef CONFIG_IRINGBUF
-//  iringbuf_display();
-//#endif
+  isa_reg_display();
+#ifdef CONFIG_IRINGBUF
+  iringbuf_display();
+#endif
   statistic();
 }
 
@@ -183,7 +183,7 @@ void cpu_exec(uint64_t n) {
     case NEMU_RUNNING: nemu_state.state = NEMU_STOP; break;
     case NEMU_ABORT:
       printf("ABORT:\n");
-      isa_reg_display();
+//      isa_reg_display();
     case NEMU_END:
       Log("nemu: %s at pc = " FMT_WORD,
           (nemu_state.state == NEMU_ABORT ? ANSI_FMT("ABORT", ANSI_FG_RED) :
