@@ -587,6 +587,7 @@ Return access_margin, which is cls-offset-access_len
 		}
 		free(line);
 		line = 0;
+		Log("RET");
 		return ret_val;
 	case 2: Assert(true, "Do not support L2 yet.");
 	case 3: Assert(true, "Do not support L3 yet.");
