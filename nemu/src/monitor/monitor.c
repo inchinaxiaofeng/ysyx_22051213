@@ -129,7 +129,7 @@ void init_monitor(int argc, char *argv[]) {
   init_mem();
 
   /* Initalize cache. */
-  IFDEF(CONFIG_CACHE_ENABLE, init_cache(0, CACHE_SWAP_FIFO, 256, 128, 1));
+  IFDEF(CONFIG_CACHE_ENABLE, init_cache(0, CACHE_SWAP_FIFO, 256, 16, 2));
 
   /* Initialize devices. */
   IFDEF(CONFIG_DEVICE, init_device());
