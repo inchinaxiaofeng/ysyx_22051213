@@ -510,6 +510,7 @@ word_t do_cache_op(paddr_t addr, char oper_style, int byte_len, word_t write_dat
 		paddr_t index = (addr&cache->lv[0].set_index_mask) >> cache->lv[0].olen;
 		paddr_t tag = (addr&cache->lv[0].set_tag_mask) >> (cache->lv[0].olen + cache->lv[0].ilen);
 		paddr_t cls = cache->lv[0].cache_line_size;
+		Log("tag %d index %d offset %d", tag, index, offset);
 /*
 line cls = 8
 |			cls					|				cls				|				cls				|
