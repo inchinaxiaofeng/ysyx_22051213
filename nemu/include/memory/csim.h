@@ -72,8 +72,8 @@ void do_cache_scan(cache_t *cache, uint8_t level);
 void cache_statistic();
 
 #ifdef CONFIG_CACHE_ENABLE
-cache_t *icache;
-cache_t *dcache;
+extern cache_t *icache;
+extern cache_t *dcache;
 #endif
 
 #endif
