@@ -515,7 +515,6 @@ last_trans_offset = cls
 	如果oper_style为write的话，则返回值无意义
 */
 word_t do_cache_op(cache_t *cache, paddr_t addr, char oper_style, int byte_len, word_t write_data) {
-	Log("%p", cache);
 	word_t ret_val = 0;
 	cache->tick_count++;
 
