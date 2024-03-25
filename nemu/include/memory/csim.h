@@ -37,7 +37,7 @@ typedef struct cachelv {
 	uint8_t swap_policy;
 	paddr_t set_offset_mask, set_index_mask, set_tag_mask;
 
-	uint64_t hit_count, miss_count;
+	uint128_t hit_count, miss_count;
 	uint128_t cache_free_num;
 } cachelv_t;
 typedef struct cache {
