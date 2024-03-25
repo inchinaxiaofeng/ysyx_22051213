@@ -46,6 +46,11 @@ typedef struct cache {
 	uint64_t read_count, write_count, write_mem_count;
 } cache_t;
 
+enum cache_access {
+	CACHE_ACCESS_DATA,
+	CACHE_ACCESS_INSTR
+};
+
 enum cache_swap_policy {
 	CACHE_SWAP_RAND,
 	CACHE_SWAP_FIFO,
@@ -58,11 +63,17 @@ enum cache_oper {
 };
 
 bool init_cache(
-	uint8_t level, uint8_t policy,
+	cache_t *cache, uint8_t level, uint8_t policy,
 	uint32_t cache_size, uint32_t cache_line_size, uint32_t way_num
 );
-void free_cache(uint8_t level);
-word_t do_cache_op(paddr_t addr, char oper_style, int byte_len, word_t write_data);
-void do_cache_scan(uint8_t level);
+void free_cache(cache_t *cache, uint8_t level);
+word_t do_cache_op(cache_t *cache, paddr_t addr, char oper_style, int byte_len, word_t write_data);
+void do_cache_scan(cache_t *cache, uint8_t level);
 void cache_statistic();
+
+#ifdef CONFIG_CACHE_ENABLE
+cache_t *icache;
+cache_t *dcache;
+#endif
+
 #endif

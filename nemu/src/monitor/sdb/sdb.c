@@ -286,7 +286,8 @@ static int cmd_xc(char *args) {
   char *arg = strtok(NULL, " ");
   /* no argument given, print all data. */
   if (NULL == arg) {
-    do_cache_scan(0);
+    do_cache_scan(icache, 0);
+    do_cache_scan(dcache, 0);
     return 0;
   } else if(!isalpha(arg[0])) {  // 合法性判断
     Log("The parameter is inllegal and requires the first character of [SUBCMD] is alphabet.");

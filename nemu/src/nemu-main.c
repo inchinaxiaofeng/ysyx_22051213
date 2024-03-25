@@ -35,7 +35,8 @@ int main(int argc, char *argv[]) {
   /* Start engine. */
   engine_start();
 
-IFDEF(CONFIG_CACHE_ENABLE, free_cache(0));
+IFDEF(CONFIG_CACHE_ENABLE, free_cache(icache, 0));
+IFDEF(CONFIG_CACHE_ENABLE, free_cache(dcache, 0));
 IFDEF(CONFIG_DEVICE, free_map());
 
   return is_exit_status_bad();

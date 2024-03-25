@@ -86,10 +86,10 @@ void static mtrace_display(paddr_t addr, int len, word_t data, bool is_write) {
   return;
 }
 #endif
-word_t paddr_read(paddr_t addr, int len) {
+word_t paddr_read(paddr_t addr, int len, int cache_access) {
   if (likely(in_pmem(addr))) {
     return MUXDEF(CONFIG_CACHE_ENABLE,
-      do_cache_op(addr, OPERATION_READ, len, 0),
+      do_cache_op(CACHE_ACCESS_INSTR == cache_access?icache:dcache, addr, OPERATION_READ, len, 0),
       pmem_read(addr, len)
     );
   }
@@ -99,10 +99,10 @@ word_t paddr_read(paddr_t addr, int len) {
   return 0;
 }
 
-void paddr_write(paddr_t addr, int len, word_t data) {
+void paddr_write(paddr_t addr, int len, word_t data, int cache_access) {
   if (likely(in_pmem(addr))) { 
     MUXDEF(CONFIG_CACHE_ENABLE,
-      do_cache_op(addr, OPERATION_WRITE, len, data),
+      do_cache_op(CACHE_ACCESS_INSTR == cache_access?icache:dcache, addr, OPERATION_WRITE, len, data),
       pmem_write(addr, len, data)
     );
     return;
