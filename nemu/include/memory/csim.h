@@ -71,9 +71,7 @@ word_t do_cache_op(cache_t *cache, paddr_t addr, char oper_style, int byte_len, 
 void do_cache_scan(cache_t *cache, uint8_t level);
 void cache_statistic();
 
-#ifdef CONFIG_CACHE_ENABLE
 extern cache_t *icache;
 extern cache_t *dcache;
-#endif
 
 #endif
