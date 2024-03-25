@@ -30,10 +30,10 @@ Please use this function to print the numberof hits, misses and eviction.
 #include <memory/csim.h>
 
 ///* The cache we are simulating. */
-//#ifdef CONFIG_CACHE_ENABLE
-//cache_t *icache;
-//cache_t *dcache;
-//#endif
+#ifdef CONFIG_CACHE_ENABLE
+cache_t *icache;
+cache_t *dcache;
+#endif
 
 /* init_cache - Allocate memory, write 0's for valid. */
 bool init_cache (
