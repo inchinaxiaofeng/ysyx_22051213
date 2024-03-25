@@ -134,7 +134,7 @@ paddr_t check_cache_hit(cache_t *cache, uint8_t level, paddr_t index, paddr_t ta
 			true == cache->lv[level].line[index][w].valid) {
 			cache->lv[level].hit_count++;
 			*hit = true;
-			printf(ANSI_BG_GREEN"Hit"ANSI_NONE);
+//			printf(ANSI_BG_GREEN"Hit"ANSI_NONE);
 			IFDEF(CONFIG_CACHE_TRACE, printf(ANSI_BG_GREEN"Hit"ANSI_NONE"\n"));
 
 			switch (cache->lv[level].swap_policy)
@@ -149,7 +149,7 @@ paddr_t check_cache_hit(cache_t *cache, uint8_t level, paddr_t index, paddr_t ta
 	}
 	cache->lv[level].miss_count++;
 	*hit = false;
-	printf(ANSI_BG_RED"Miss"ANSI_NONE);
+//	printf(ANSI_BG_RED"Miss"ANSI_NONE);
 	IFDEF(CONFIG_CACHE_TRACE, printf(ANSI_BG_RED"Miss"ANSI_NONE"\n"));
 	return 0;
 }
