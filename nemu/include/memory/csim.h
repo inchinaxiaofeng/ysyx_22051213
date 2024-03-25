@@ -62,8 +62,8 @@ enum cache_oper {
 	OPERATION_WRITE
 };
 
-bool init_cache(
-	cache_t *cache, uint8_t level, uint8_t policy,
+cache_t *init_cache(
+	uint8_t level, uint8_t policy,
 	uint32_t cache_size, uint32_t cache_line_size, uint32_t way_num
 );
 void free_cache(cache_t *cache, uint8_t level);

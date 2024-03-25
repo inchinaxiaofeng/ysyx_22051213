@@ -34,8 +34,8 @@ cache_t *icache;
 cache_t *dcache;
 
 /* init_cache - Allocate memory, write 0's for valid. */
-bool init_cache (
-	cache_t *cache, uint8_t level, uint8_t policy,
+cache_t *init_cache (
+	uint8_t level, uint8_t policy,
 	uint32_t cache_size, uint32_t cache_line_size, uint32_t way_num
 ) {
 	Log("Initing cache...");
@@ -43,7 +43,8 @@ bool init_cache (
 	Assert(level+1 <= CONFIG_CACHE_LEVEL && level+1 > 0, "Cache level does not exist.");
 	Assert(cache_size && cache_line_size && way_num, "Wrong args to set.");
 	Assert(0 == cache_size%way_num, "way_size should not be a float val.");
-	bool success = false;
+
+	cache_t *cache;
 
 	cache = (cache_t *)malloc(sizeof(cache_t));
 	assert(cache);
@@ -88,8 +89,7 @@ bool init_cache (
 		cache->lv[level].way_num, cache->lv[level].set_num,
 		cache->lv[level].tlen, cache->lv[level].ilen, cache->lv[level].olen);
 
-	success = true;
-	return success;
+	return cache;
 }
 
 /* free_cache - free allocated memory */
