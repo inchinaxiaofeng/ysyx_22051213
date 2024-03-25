@@ -69,7 +69,7 @@ cache_t *init_cache(
 void free_cache(cache_t *cache, uint8_t level);
 word_t do_cache_op(cache_t *cache, paddr_t addr, char oper_style, int byte_len, word_t write_data);
 void do_cache_scan(cache_t *cache, uint8_t level);
-void cache_statistic();
+void cache_statistic(cache_t *cache);
 
 extern cache_t *icache;
 extern cache_t *dcache;

@@ -151,7 +151,10 @@ static void statistic() {
   Log("total guest instructions = " NUMBERIC_FMT, g_nr_guest_inst);
   if (g_timer > 0) Log("simulation frequency = " NUMBERIC_FMT " inst/s", g_nr_guest_inst * 1000000 / g_timer);
   else Log("Finish running in less than 1 us and can not calculate the simulation frequency");
-  cache_statistic();
+  Log("Instr Cache");
+  cache_statistic(icache);
+  Log("Data Cache");
+  cache_statistic(dcache);
 }
 
 void assert_fail_msg() { // TODO: CONFIG_IRINGBUF 依赖于CONFIG_ITRACE。需要降低耦合度
@@ -185,7 +188,7 @@ void cpu_exec(uint64_t n) {
       printf("ABORT:\n");
 //      isa_reg_display();
     case NEMU_END:
-      Log("nemu: %s at pc = " FMT_WORD,
+    Log("nemu: %s at pc = " FMT_WORD,
           (nemu_state.state == NEMU_ABORT ? ANSI_FMT("ABORT", ANSI_FG_RED) :
            (nemu_state.halt_ret == 0 ? ANSI_FMT("HIT GOOD TRAP", ANSI_FG_GREEN) :
             ANSI_FMT("HIT BAD TRAP", ANSI_FG_RED))),
