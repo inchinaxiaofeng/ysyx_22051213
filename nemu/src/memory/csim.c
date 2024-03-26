@@ -234,7 +234,7 @@ paddr_t get_cache_free_line(cache_t *cache, uint8_t level, paddr_t index, bool *
 		break;
 	case CACHE_SWAP_SRRIP: /* 查找age bits为2^m-i的数据，并对其进行LRU的替换算法 */
 		bool isGetted = false;
-		size_t m = log2(cache->lv[level].age_bits)-1;
+		size_t m = log2(cache->lv[level].age_bits) - 1;
 		while (true) {
 			count = cache->tick_count;
 			for (size_t w = 0; w < cache->lv[level].way_num; w++) {
@@ -250,7 +250,7 @@ paddr_t get_cache_free_line(cache_t *cache, uint8_t level, paddr_t index, bool *
 				for (size_t w = 0; w < cache->lv[level].way_num; w++) {
 					cache->lv[level].line[index][w].srrip.rrpv++;
 				}
-			} else break;
+			} else assert(0);
 			Log("CEHCK");
 		}
 		break;
