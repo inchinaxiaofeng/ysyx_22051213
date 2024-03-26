@@ -94,6 +94,7 @@ cache_t *init_cache (
 			case CACHE_SWAP_SRRIP:
 				cache->lv[level].line[s][w].srrip.rrip_count = 0;
 				cache->lv[level].line[s][w].srrip.rrpv = log2(cache->lv[level].age_bits) - 1;
+				break;
 			default: break;
 			}
 		}
@@ -232,15 +233,23 @@ paddr_t get_cache_free_line(cache_t *cache, uint8_t level, paddr_t index, bool *
 		}
 		break;
 	case CACHE_SWAP_SRRIP: /* 查找age bits为2^m-i的数据，并对其进行LRU的替换算法 */
-		for (size_t m = log2(cache->lv[level].age_bits)-1; m >= 0; m++) {
+		bool isGetted = false;
+		size_t m = log2(cache->lv[level].age_bits)-1;
+		while (true) {
 			count = cache->tick_count;
 			for (size_t w = 0; w < cache->lv[level].way_num; w++) {
 				if (m == cache->lv[level].line[index][w].srrip.rrpv &&
 				cache->lv[level].line[index][w].srrip.rrip_count < count) {
 					count = cache->lv[level].line[index][w].srrip.rrip_count;
 					free_line = w;
+					isGetted = true;
 				}
 			}
+			if (!isGetted) {
+				for (size_t w = 0; w < cache->lv[level].way_num; w++) {
+					cache->lv[level].line[index][w].srrip.rrpv++;
+				}
+			} else break;
 		}
 		break;
 	default: Assert(true, "Should not reach here."); break;
@@ -522,6 +531,10 @@ last_trans_offset = cls
 		break;
 	case CACHE_SWAP_LRU:
 		cache->lv[level].line[index][way].lru_count = cache->tick_count;
+		break;
+	case CACHE_SWAP_SRRIP:
+		cache->lv[level].line[index][way].srrip.rrip_count = cache->tick_count;
+		cache->lv[level].line[index][way].srrip.rrpv = log2(cache->lv[level].age_bits) - 2;
 		break;
 	default: break;
 	}
