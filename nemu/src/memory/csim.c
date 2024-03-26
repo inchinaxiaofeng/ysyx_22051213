@@ -249,7 +249,7 @@ paddr_t get_cache_free_line(cache_t *cache, uint8_t level, paddr_t index, bool *
 				for (size_t w = 0; w < cache->lv[level].way_num; w++) {
 					cache->lv[level].line[index][w].srrip.rrpv++;
 				}
-			} else assert(0);
+			} else break;
 		}
 		break;
 	default: Assert(true, "Should not reach here."); break;
