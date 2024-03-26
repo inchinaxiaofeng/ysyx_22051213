@@ -194,7 +194,7 @@ paddr_t check_cache_hit(cache_t *cache, uint8_t level, paddr_t index, paddr_t ta
 */
 paddr_t get_cache_free_line(cache_t *cache, uint8_t level, paddr_t index, bool *isWriteBack) {
 	// 如果能够在当前line中，找到空闲的，则将free_line设置为
-	paddr_t free_line; // 用来决定当前set中，哪个line应当被替换
+	paddr_t free_line = 0; // 用来决定当前set中，哪个line应当被替换
 	uint64_t count;
 
 	/* 从当前的Set中到找空闲的way(line)
@@ -239,7 +239,7 @@ paddr_t get_cache_free_line(cache_t *cache, uint8_t level, paddr_t index, bool *
 			count = cache->tick_count;
 			for (size_t w = 0; w < cache->lv[level].way_num; w++) {
 				if (m == cache->lv[level].line[index][w].srrip.rrpv &&
-				cache->lv[level].line[index][w].srrip.rrip_count < count) {
+				cache->lv[level].line[index][w].srrip.rrip_count <= count) {
 					count = cache->lv[level].line[index][w].srrip.rrip_count;
 					free_line = w;
 					isGetted = true;
