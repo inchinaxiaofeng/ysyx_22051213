@@ -74,7 +74,7 @@ cache_t *init_cache (
 	cache->lv[level].line = (cache_line_t **)malloc(sizeof(cache_line_t*)*cache->lv[level].set_num);
 
 	switch (cache->lv[level].swap_policy) {
-	case CACHE_SWAP_SRRIP: assert(set_info); cache->lv[level].age_bits = set_info; printf("%d\n", (int)pow(2, cache->lv[level].age_bits)); break;
+	case CACHE_SWAP_SRRIP: assert(set_info); cache->lv[level].age_bits = set_info; break;
 	default: break;
 	}
 
@@ -93,7 +93,7 @@ cache_t *init_cache (
 			case CACHE_SWAP_LRU: cache->lv[level].line[s][w].lru_count = 0; break;
 			case CACHE_SWAP_SRRIP:
 				cache->lv[level].line[s][w].srrip.rrip_count = 0;
-				cache->lv[level].line[s][w].srrip.rrpv = log2(cache->lv[level].age_bits) - 1;
+				cache->lv[level].line[s][w].srrip.rrpv = (SET_INFO_T)pow(2, cache->lv[level].age_bits) - 1;
 				break;
 			default: break;
 			}
@@ -234,12 +234,10 @@ paddr_t get_cache_free_line(cache_t *cache, uint8_t level, paddr_t index, bool *
 		break;
 	case CACHE_SWAP_SRRIP: /* 查找age bits为2^m-i的数据，并对其进行LRU的替换算法 */
 		bool isGetted = false;
-		size_t m = log2(cache->lv[level].age_bits) - 1;
+		SET_INFO_T m = (SET_INFO_T)pow(2, cache->lv[level].age_bits) - 1;
 		while (true) {
 			count = cache->tick_count;
 			for (size_t w = 0; w < cache->lv[level].way_num; w++) {
-				Log("age %d w %ld", cache->lv[level].line[index][w].srrip.rrpv, m);
-				assert(0);
 				if (m == cache->lv[level].line[index][w].srrip.rrpv &&
 				cache->lv[level].line[index][w].srrip.rrip_count < count) {
 					assert(0);
@@ -247,14 +245,12 @@ paddr_t get_cache_free_line(cache_t *cache, uint8_t level, paddr_t index, bool *
 					free_line = w;
 					isGetted = true;
 				}
-				Log("CEHCK");
 			}
 			if (!isGetted) {
 				for (size_t w = 0; w < cache->lv[level].way_num; w++) {
 					cache->lv[level].line[index][w].srrip.rrpv++;
 				}
 			} else assert(0);
-			Log("CEHCK");
 		}
 		break;
 	default: Assert(true, "Should not reach here."); break;
@@ -539,7 +535,7 @@ last_trans_offset = cls
 		break;
 	case CACHE_SWAP_SRRIP:
 		cache->lv[level].line[index][way].srrip.rrip_count = cache->tick_count;
-		cache->lv[level].line[index][way].srrip.rrpv = log2(cache->lv[level].age_bits) - 2;
+		cache->lv[level].line[index][way].srrip.rrpv = (SET_INFO_T)pow(2, cache->lv[level].age_bits) - 2;
 		break;
 	default: break;
 	}
