@@ -280,7 +280,7 @@ static int cmd_b(char *args) {
   printf("Please use [w] to replace this.\n");
   return 0;
 }
-
+#ifdef CONFIG_CACHE_ENABLE
 static int cmd_xc(char *args) {
   /* extract the first argument */
   char *arg = strtok(NULL, " ");
@@ -309,7 +309,7 @@ static int cmd_xc(char *args) {
   
   return 0;
 }
-
+#endif
 #endif
 
 void sdb_set_batch_mode() {
