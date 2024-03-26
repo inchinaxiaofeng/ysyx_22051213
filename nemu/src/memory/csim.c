@@ -238,8 +238,10 @@ paddr_t get_cache_free_line(cache_t *cache, uint8_t level, paddr_t index, bool *
 		while (true) {
 			count = cache->tick_count;
 			for (size_t w = 0; w < cache->lv[level].way_num; w++) {
+				Log("age %d w %ld", cache->lv[level].line[index][w].srrip.rrpv, m);
+				assert(0);
 				if (m == cache->lv[level].line[index][w].srrip.rrpv &&
-				cache->lv[level].line[index][w].srrip.rrip_count <= count) {
+				cache->lv[level].line[index][w].srrip.rrip_count < count) {
 					assert(0);
 					count = cache->lv[level].line[index][w].srrip.rrip_count;
 					free_line = w;
