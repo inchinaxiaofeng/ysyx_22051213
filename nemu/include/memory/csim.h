@@ -11,7 +11,10 @@
 		printf("%02x ", *(line+i)); \
 	} \
 	printf("\n");
+
 #define BYTE_MASK 0x00000000000000ff
+#define TIME_COUNT_T uint64_t
+#define SET_INFO_T uint16_t
 
 typedef __uint128_t uint128_t;
 
@@ -20,15 +23,22 @@ typedef struct cache_line {
 	uint8_t *data; bool dirty;
 	paddr_t tag; bool valid; // TagAddr bits wouldn't bigger than paddr.
 	union {
-		uint64_t count;
-		uint64_t fifo_count; // 记录最一开始的访问时间
-		uint64_t lru_count; // 记录上一次访问的时间
+		TIME_COUNT_T fifo_count; // 记录最一开始的访问时间
+		TIME_COUNT_T lru_count; // 记录上一次访问的时间
+		struct {
+			TIME_COUNT_T rrip_count;
+			SET_INFO_T rrpv;
+		}srrip;
 	};
 } cache_line_t;
 
 /* Cache update policy: write back */
 typedef struct cachelv {
 	cache_line_t** line; // == line[SET_NUM][WAY_NUM]
+	union {
+		SET_INFO_T age_bits;
+	};
+	
 // 单位：Byte
 	uint32_t cache_size, cache_line_size;
 	uint32_t way_num, way_size;
@@ -37,12 +47,13 @@ typedef struct cachelv {
 	uint8_t swap_policy;
 	paddr_t set_offset_mask, set_index_mask, set_tag_mask;
 
-	uint128_t hit_count, miss_count;
-	uint128_t cache_free_num;
+	uint64_t hit_count, miss_count;
+	uint64_t cache_free_num;
 } cachelv_t;
 typedef struct cache {
 	cachelv_t lv[CONFIG_CACHE_LEVEL];
-	uint64_t tick_count;
+
+	TIME_COUNT_T tick_count;
 	uint64_t read_count, write_count, write_mem_count;
 } cache_t;
 
@@ -54,7 +65,9 @@ enum cache_access {
 enum cache_swap_policy {
 	CACHE_SWAP_RAND,
 	CACHE_SWAP_FIFO,
-	CACHE_SWAP_LRU
+	CACHE_SWAP_LRU,
+	CACHE_SWAP_SRRIP,
+	CACHE_SWAP_DRRIP
 };
 
 enum cache_oper {
@@ -63,7 +76,7 @@ enum cache_oper {
 };
 
 cache_t *init_cache(
-	uint8_t level, uint8_t policy,
+	uint8_t level, SET_INFO_T set_info, uint8_t policy,
 	uint32_t cache_size, uint32_t cache_line_size, uint32_t way_num
 );
 void free_cache(cache_t *cache, uint8_t level);
