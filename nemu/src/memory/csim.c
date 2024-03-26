@@ -81,6 +81,17 @@ cache_t *init_cache (
 			cache->lv[level].line[s][w].valid = false;
 			cache->lv[level].line[s][w].dirty = false;
 			cache->lv[level].line[s][w].data = (uint8_t *)malloc(sizeof(uint8_t)*cache->lv[level].cache_line_size);
+			switch (cache->lv[level].swap_policy)
+			{
+			case CACHE_SWAP_FIFO:
+				cache->lv[level].line[s][w].fifo_count = 0;
+				break;
+			case CACHE_SWAP_LRU:
+				cache->lv[level].line[s][w].lru_count = 0;
+				break;
+			default:
+				break;
+			}
 		}
 	}
 
@@ -205,9 +216,9 @@ paddr_t get_cache_free_line(cache_t *cache, uint8_t level, paddr_t index, bool *
 		}
 		break;
 	case CACHE_SWAP_LRU: /* 依据时间戳，将最近最少访问的line进行替换 */
-		count = 0;
+		count = cache->tick_count;
 		for (size_t w = 0; w < cache->lv[level].way_num; w++) {
-			if (cache->lv[level].line[index][w].lru_count > count) {
+			if (cache->lv[level].line[index][w].lru_count < count) {
 				count = cache->lv[level].line[index][w].lru_count;
 				free_line = w;
 			}
