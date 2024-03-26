@@ -74,7 +74,7 @@ cache_t *init_cache (
 	cache->lv[level].line = (cache_line_t **)malloc(sizeof(cache_line_t*)*cache->lv[level].set_num);
 
 	switch (cache->lv[level].swap_policy) {
-	case CACHE_SWAP_SRRIP: cache->lv[level].age_bits = set_info; break;
+	case CACHE_SWAP_SRRIP: assert(set_info); cache->lv[level].age_bits = set_info; break;
 	default: break;
 	}
 
