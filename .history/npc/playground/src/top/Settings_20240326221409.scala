@@ -12,14 +12,14 @@ object DefaultSettings {
 		"FPGAPlatform"				-> false,
 		"EnableDebug"				-> true,
 		"EnableTrace"				-> true,
-		"EnableRVC"					-> false
-	)
-}
+		"EnableRVC"					-> false,
 
-object OOOSettings {
-	def apply() = Map(
-		"EnableMultiIssue"			-> true,
-		"EnableOutOfOrderExec"		-> true
+		// Simualtion Settings
+		"IsChiselTest"				-> false, // If not set true when Elaborating, firtool will fail and exit with code 134.
+		"DiffTestGPR"				-> true,
+		"DiffTestCSR"				-> true,
+		"TraceLoadStore"			-> false,
+		"TraceInstrCommit"			-> false
 	)
 }
 
