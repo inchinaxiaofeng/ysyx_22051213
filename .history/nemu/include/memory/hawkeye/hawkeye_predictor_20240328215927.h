@@ -1,0 +1,45 @@
+#ifndef __HAWKEYE_PREDICTOR_H__
+#define __HAWKEYE_PREDICTOR_H__
+
+#include <common.h>
+#include <memory/hawkeye/helper_function.h>
+
+// Use as default val
+#define MAX_PCMAP 31
+#define PCMAP_SIZE 2048
+
+typedef struct hawkeye_predictor {
+	paddr_t *key;
+	int *rrip;
+	int size;
+} predictor_t;
+
+int map_find(predictor_t *pc_map, paddr_t key) {
+	int current = 0;
+	for (int i = 0; i < pc_map->size; i++)
+	{
+		if (pc_map->key[i] == key) return pc_map->rrip[i];
+	}
+	return -1;
+}
+
+/// @brief Return prediction for PC Address
+/// @param PC 
+/// @return Return true if cache-friendly, return false if cache-averse
+bool get_prediction(paddr_t PC) {
+    paddr_t result = CRC(PC) % PCMAP_SIZE;
+}
+
+void increase(paddr_t pc) {
+	paddr_t result = CRC(pc())
+}
+
+void decrease(predictor_t *pc_map, paddr_t pc) {
+	paddr_t result = CRC(pc) % pc_map->size;
+	if (map_find(pc_map, result) == pc_map->rrip[pc_map->size-1]) {
+		pc_map->rrip[result] = (ma)
+	}
+}
+
+
+#endif

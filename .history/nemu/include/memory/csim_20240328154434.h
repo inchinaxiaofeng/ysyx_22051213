@@ -1,0 +1,100 @@
+#ifndef __CSIM_H__
+#define __CSIM_H__
+
+// TODO 重构架构，以支持对Hawkeye算法更好的支持
+
+#include <common.h>
+#include <math.h>
+
+#define print_line_info(line, byte_len, info) \
+	Log("Print: %s", info); \
+	for (size_t i = 0; i < byte_len; i++) \
+	{ \
+		printf("%02x ", *(line+i)); \
+	} \
+	printf("\n");
+
+#define BYTE_MASK 0x00000000000000ff
+#define TIME_COUNT_T uint64_t
+#define SET_INFO_T uint16_t
+
+typedef __uint128_t uint128_t;
+
+typedef struct cache_line {
+	// == data[CACHE_LINE_SIZE]
+	uint8_t *data; bool dirty;
+	paddr_t tag; bool valid; // TagAddr bits wouldn't bigger than paddr.
+	union {
+		TIME_COUNT_T fifo_count; // 记录最一开始的访问时间
+		TIME_COUNT_T lru_count; // 记录上一次访问的时间
+		struct {
+			TIME_COUNT_T rrip_count;
+			SET_INFO_T rrpv;
+		} srrip;
+	};
+} cache_line_t;
+
+/* Cache update policy: write back */
+typedef struct cachelv {
+	cache_line_t** line; // == line[SET_NUM][WAY_NUM]
+	union {
+		SET_INFO_T age_bits; // For Static RRIP
+		struct {
+			/* Each ways should have a occupancy vector,
+			each occupancy vector should have entries 8 times of ways number
+			uint8_t *occupancy_vector;
+		} hawkeye;
+		
+		void *occupancy_vector; // For Hawkeye. Every Set has a occupy_vector.
+	};
+	
+// 单位：Byte
+	uint32_t cache_size, cache_line_size;
+	uint32_t way_num, way_size;
+	uint32_t set_num;
+	uint32_t olen, ilen, tlen;
+	uint8_t swap_policy;
+	paddr_t set_offset_mask, set_index_mask, set_tag_mask;
+
+	uint64_t hit_count, miss_count;
+	uint64_t cache_free_num;
+} cachelv_t;
+
+typedef struct cache {
+	cachelv_t lv[CONFIG_CACHE_LEVEL];
+
+	TIME_COUNT_T tick_count;
+	uint64_t read_count, write_count, write_mem_count;
+} cache_t;
+
+enum cache_access {
+	CACHE_ACCESS_DATA,
+	CACHE_ACCESS_INSTR
+};
+
+enum cache_swap_policy {
+	CACHE_SWAP_RAND,
+	CACHE_SWAP_FIFO,
+	CACHE_SWAP_LRU,
+	CACHE_SWAP_SRRIP,
+	CACHE_SWAP_DRRIP
+};
+
+enum cache_oper {
+	OPERATION_READ,
+	OPERATION_WRITE
+};
+
+cache_t *init_cache(
+	uint8_t level, SET_INFO_T set_info, uint8_t policy,
+	uint32_t cache_size, uint32_t cache_line_size, uint32_t way_num
+);
+void free_cache(cache_t *cache, uint8_t level);
+word_t do_cache_op(cache_t *cache, paddr_t addr, char oper_style, int byte_len, word_t write_data);
+void do_cache_scan(cache_t *cache, uint8_t level);
+void cache_statistic(cache_t *cache);
+
+extern cache_t *icache;
+extern cache_t *dcache;
+
+#endif

@@ -1,8 +1,23 @@
 #ifndef __CSIM_H__
 #define __CSIM_H__
 
+// TODO 重构架构，以支持对Hawkeye算法更好的支持
+
 #include <common.h>
 #include <math.h>
+#include <memory/hawkeye/helper_function.h>
+#include <memory/hawkeye/optgen.h>
+
+/* Based on paper, I set the hawkeye's config info as DEFINE. Details as following. */
+// 3-bit RRIP counter
+#define HAWKEYE_MAX_RRIP 7
+// Sampler components tracking cache history
+#define HAWKEYE_SAMPLER_ENTRIES 2800
+#define HAWKEYE_SAMPLER_HIST 8
+#define HAWKEYE_SAMPLER_SETS HAWKEYE_SAMPLER_ENTRIES/HAWKEYE_SAMPLER_HIST
+#define HAWKEYE_TIMER_SIZE 1024
+// History time
+#define TIMER_SIZE 1024
 
 #define print_line_info(line, byte_len, info) \
 	Log("Print: %s", info); \
@@ -28,7 +43,12 @@ typedef struct cache_line {
 		struct {
 			TIME_COUNT_T rrip_count;
 			SET_INFO_T rrpv;
-		}srrip;
+		} srrip; // SRRIP
+		struct {
+			SET_INFO_T rrip; // 3-bits RRIP counter.
+			uint64_t sample_signature; // ???
+			bool prefetching;
+		} hawkeye;		
 	};
 } cache_line_t;
 
@@ -36,7 +56,22 @@ typedef struct cache_line {
 typedef struct cachelv {
 	cache_line_t** line; // == line[SET_NUM][WAY_NUM]
 	union {
-		SET_INFO_T age_bits;
+		SET_INFO_T age_bits; // For Static RRIP
+		struct {
+			/* Each set should have a occupancy vector,
+			each occupancy vector should have entries 8 times of ways number,
+			each entry should have bits that euqal with log2(ways number). */
+
+			// Hawkeye predictors for demand and prefetch requests.
+			predictor_t *predictor_demand; // 2K entries, 5-bit counter per each entry
+			predictor_t *predictor_prefetch; // 2K entries, 5-bit counter per each entry
+			uint8_t **occupancy_vector; // == [SET][ENTRY]
+???			history_t *cache_history_sampler; // 2800 entries, 4-bytes per each entry
+			uint64_t *set_timer; // ???
+			optgen_t *optgen_occup_vector; // 64 vectors, 128 entries each; [SET]
+			// Config info
+			int occupancy_size;
+		} hawkeye;
 	};
 	
 // 单位：Byte
@@ -50,6 +85,7 @@ typedef struct cachelv {
 	uint64_t hit_count, miss_count;
 	uint64_t cache_free_num;
 } cachelv_t;
+
 typedef struct cache {
 	cachelv_t lv[CONFIG_CACHE_LEVEL];
 
@@ -67,7 +103,8 @@ enum cache_swap_policy {
 	CACHE_SWAP_FIFO,
 	CACHE_SWAP_LRU,
 	CACHE_SWAP_SRRIP,
-	CACHE_SWAP_DRRIP
+	CACHE_SWAP_DRRIP,
+	CACHE_SWAP_HAWKEYE
 };
 
 enum cache_oper {
