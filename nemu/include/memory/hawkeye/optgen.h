@@ -7,7 +7,7 @@
 // 这里的Cache做动词或状词，不做名词。表明的是当前数据有没有被缓存
 
 // Based on paper
-#define OPTGEN_SIZE 128
+#define HAWKEYE_OPTGEN_SIZE 128
 
 typedef struct optgen {
 	uint64_t access; // For statistics.
@@ -18,10 +18,10 @@ typedef struct optgen {
 }optgen_t;
 
 /// @brief Initialize values
-void init(optgen_t *optgen, uint64_t cache_capcity) {
+void optgen_init(optgen_t *optgen, uint64_t cache_capcity) {
 	optgen->cache_capcity = cache_capcity;
-	optgen->liveness_intervals = (unsigned int *)malloc(sizeof(unsigned int) * OPTGEN_SIZE);
-	memset(optgen->liveness_intervals, 0, sizeof(unsigned int) * OPTGEN_SIZE);
+	optgen->liveness_intervals = (unsigned int *)malloc(sizeof(unsigned int) * HAWKEYE_OPTGEN_SIZE);
+	memset(optgen->liveness_intervals, 0, sizeof(unsigned int) * HAWKEYE_OPTGEN_SIZE);
 }
 
 void optgen_set_access(optgen_t *optgen, uint64_t val) {
@@ -34,7 +34,7 @@ void optgen_set_prefetch(optgen_t *optgen, uint64_t val) {
 }
 
 // Return if hit or miss
-bool optgen_is_cached(cache_t *cache, uint8_t level, optgen_t *optgen, uint64_t val, uint64_t endVal) {
+bool optgen_is_cached(optgen_t *optgen, uint64_t val, uint64_t endVal) {
 	bool cached = true;
 	uint64_t crtVal = endVal;
 	while (crtVal != val) {
@@ -56,6 +56,5 @@ bool optgen_is_cached(cache_t *cache, uint8_t level, optgen_t *optgen, uint64_t 
 	}
 	return cached;
 }
-
 
 #endif

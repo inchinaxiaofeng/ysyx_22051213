@@ -6,13 +6,13 @@
 typedef struct history {
 	paddr_t address;
 	paddr_t pcVal;
-	paddr_t previousVal;
+	paddr_t prvVal;
 	uint32_t lru;
 	bool prefetching;
 }history_t;
 
 // Hashed algorithm for PC: Cyclic Redundancy Check (CRC)
-paddr_t CRC(paddr_t addr) {
+uint64_t CRC(uint64_t addr) {
 	unsigned long long int crcPolynomail = 3988292384ULL; // Decimal value for 0xEDB88320 hex value.
 	unsigned long long int result = addr;
 	for (unsigned int i = 0; i < 32; i++) {
@@ -30,13 +30,32 @@ void init_history(history_t *history) {
 	history->prefetching = false;
 }
 
-void update(history_t *history, unsigned int currentVal, paddr_t pc) {
-	history->previousVal = currentVal;
-	history->pcVal = pc;
+/**
+ * @brief Update history
+ * @param _this
+ * @param crtVal
+ * @param pc
+*/
+void history_update(history_t *_this, unsigned int crtVal, paddr_t pc) {
+	_this->prvVal = crtVal;
+	_this->pcVal = pc;
 }
 
 void set_prefetch(history_t *history) {
 	history->prefetching = true;
+}
+
+typedef struct cache_history_sampler {
+	uint64_t k;
+	history_t v;	
+} history_map_entry_t;
+
+/// @brief Helper function for "UpdateReplacementState" to update cache history
+void update_cache_history(history_map_entry_t *sampler_cache, unsigned int sample_set, unsigned int crtVal) {
+	for () {
+		if (sampler_cache[sample_set].v.lru < crtVal) sampler_cache[sample_set].v.lru++;
+	}
+	return;
 }
 
 #endif

@@ -5,39 +5,41 @@
 #include <memory/hawkeye/helper_function.h>
 
 // The Hawkeye Predictor has 8K entries, it uses 3-bits counters for training, and ti is indexed by a 13-bits hashed PC.
-#define PCMAP_SIZE 2048
-#define MAX_PCMAP 31
+#define HAWKEYE_PREDICTOR_PCMAP_SIZE 2048
+#define HAWKEYE_PREDICTOR_MAX_PCMAP 31
 
-// FIXME！！！！！！！！！！！！！！
-作为一个Predictor，这里不需要维护RRIP值，这个RRIP值应当在LLC中维护
+struct pc_map { paddr_t hashed_pc; int val; };
 typedef struct hawkeye_predictor {
-	bool *valid;
-	paddr_t hashed_pc;
-	int *rrip;
+	struct pc_map *pc_map;
+	int crt_map_size;
 } predictor_t;
 
-/// @brief Return rrip val from predictor
-/// @param pc_map 
-/// @param hashed_pc
-/// @return Return rrip val if the PC in predictor, return a negtive val if the PC not in there.
-int map_find(predictor_t *pc_map, paddr_t hashed_pc) {
-	for (int i = 0; i < pc_map->size; i++) {
-		if (pc_map->valid[hashed_pc]) return pc_map->rrip[hashed_pc];
+/**
+ * @brief Return val from map
+ * @param _this
+ * @param hashed_pc key
+ * @return Return val if the key in map, return a negtive val if the key not in map.
+*/
+int predictor_map_find(predictor_t *_this, paddr_t hashed_pc) {
+	for (int i = 0; i < _this->crt_map_size; i++) {
+		if (_this->pc_map[i].hashed_pc == hashed_pc) return _this->pc_map[i].val;
 	}
 	return -1;
 }
 
-/// @brief Return prediction for PC Address
-/// @param pc_map The pointer of predictor
-/// @param pc
-/// @return Return true if cache-friendly, return false if cache-averse
-bool get_prediction(predictor_t *pc_map, paddr_t pc) {
-    paddr_t hashed_pc = CRC(pc) % pc_map->size;
-	int rrip = map_find(pc_map, hashed_pc);
-	if (rrip >= 0 && pc_map->rrip[rrip] <= pc_map->friendly_line) { // Finded & cache friendly
-		return true; // Cache-friendly
-	}
-	return false; // Cache-averse
+/**
+ * @brief Return prediction for PC address
+ * @param _this 父对象
+ * @param pc 查找的PC值
+ * @return
+ * @note 使用这个函数前，请务必确保Cache已经Hit
+*/
+bool predictor_get_prediction(predictor_t *_this, paddr_t pc) {
+	paddr_t hashed_pc = CRC(pc) % HAWKEYE_PREDICTOR_PCMAP_SIZE;
+	int map_index = predictor_map_find(_this, hashed_pc);
+	if (map_index >= 0 && _this->pc_map[map_index].val < ((HAWKEYE_PREDICTOR_MAX_PCMAP+1)/2))
+		return false;
+	return true;
 }
 
 /// @brief Increase RRIP val
@@ -61,8 +63,7 @@ void predictor_increase(predictor_t *pc_map, paddr_t pc) {
 /// @param pc_map
 /// @param pc
 void predictor_decrease(predictor_t *pc_map, paddr_t pc) {
-	paddr_t hashed_pc = CRC(pc) % pc_map->size;
-	int rrip = map_find(pc_map, hashed_pc);
+	paddr_t hashed_pc = CRC(pc) % pc_map->size; int rrip = map_find(pc_map, hashed_pc);
 	if (rrip < 0) { // can't find
 		pc_map->valid[hashed_pc] = true;
 		pc_map->rrip[hashed_pc] = pc_map->friendly_line;
