@@ -67,6 +67,25 @@ bool init_cache (
 	Assert(0 == cache->lv[level].way_size%cache_line_size, "set_num should not be a float val.");
 
 	cache->lv[level].line = (cache_line_t **)malloc(sizeof(cache_line_t*)*cache->lv[level].set_num);
+<<<<<<< Updated upstream
+=======
+	// pre setting
+	switch (cache->lv[level].swap_policy) {
+	case CACHE_SWAP_SRRIP: assert(set_info); cache->lv[level].age_bits = set_info; break;
+	case CACHE_SWAP_HAWKEYE:
+		Assert(cache->lv[level].set_num >= 64, "Set Num is too small for hawkeye");
+		cache->lv[level].hawkeye.cache_history_sampler = (history_t *)malloc(sizeof(history_t) * HAWKEYE_SAMPLER_SETS);
+		memset(cache->lv[level].hawkeye.cache_history_sampler, 0, sizeof(history_t) * HAWKEYE_SAMPLER_SETS);
+		cache->lv[level].hawkeye.set_timer = (uint64_t *)malloc(sizeof(uint64_t) * cache->lv[level].set_num);
+		memset(cache->lv[level].hawkeye.set_timer, 0, sizeof(uint64_t) * cache->lv[level].set_num);
+		cache->lv[level].hawkeye.optgen_occup_vector = (optgen_t *)malloc(sizeof(optgen_t) * cache->lv[level].set_num);
+		memset(cache->lv[level].hawkeye.optgen_occup_vector, 0, sizeof(optgen_t) * cache->lv[level].set_num);
+		init_optgen_t(cache->lv[level].hawkeye.optgen_occup_vector);
+		break;
+	default: break;
+	}
+
+>>>>>>> Stashed changes
 	for (size_t s = 0; s < cache->lv[level].set_num; s++)
 		cache->lv[level].line[s] = (cache_line_t *)malloc(sizeof(cache_line_t)*cache->lv[level].way_num);
 	assert(cache->lv[level].line);
@@ -198,6 +217,56 @@ paddr_t get_cache_free_line(uint8_t level, paddr_t index, bool *isWriteBack) {
 			}
 		}
 		break;
+<<<<<<< Updated upstream
+=======
+	case CACHE_SWAP_SRRIP: /* 查找age bits为2^m-i的数据，并对其进行LRU的替换算法 */
+		bool isGetted = false;
+		SET_INFO_T m = (SET_INFO_T)pow(2, cache->lv[level].age_bits) - 1;
+		while (true) {
+			count = cache->tick_count;
+			for (size_t w = 0; w < cache->lv[level].way_num; w++) {
+				if (m == cache->lv[level].line[index][w].srrip.rrpv &&
+				cache->lv[level].line[index][w].srrip.rrip_count < count) {
+					count = cache->lv[level].line[index][w].srrip.rrip_count;
+					free_line = w;
+					isGetted = true;
+				}
+			}
+			if (!isGetted) {
+				for (size_t w = 0; w < cache->lv[level].way_num; w++) {
+					cache->lv[level].line[index][w].srrip.rrpv++;
+				}
+			} else break;
+		}
+		break;
+	case CACHE_SWAP_HAWKEYE:
+		SET_INFO_T max_rrpv = 0;
+		bool isGetted = false;
+		// Find the line with RRPV of 7 in that set
+		for (size_t w = 0; w < cache->lv[level].way_num; w++) {
+			if (HAWKEYE_MAX_RRIP == cache->lv[level].line[index][w].hawkeye.rrip) {
+				free_line = w;
+				isGetted = true;
+				break;
+			} }
+
+		if (!isGetted) {
+			// If no RRPV of 7, then we find next highest RRPV value (oldest cache-friendly line)
+			for (size_t w = 0; w < cache->lv[level].way_num; w++) {
+				if (cache->lv[level].line[index][w].hawkeye.rrip >= max_rrpv) {
+					max_rrpv = cache->lv[level].line[index][w].hawkeye.rrip;
+					free_line = w;
+				}
+			}
+			// Predictor will be trained negatively on evictions.
+			if (SAMPLED_SET(index, cache->lv[level].set_num)) {
+				predictor_decrease(cache->lv[level].hawkeye.predictor_prefetch, cache->lv[level].line[index][free_line].hawkeye.sample_signature);
+			} else {
+				predictor_decrease(cache->lv[level].hawkeye.predictor_demand, cache->lv[level].line[index][free_line].hawkeye.sample_signature);
+			}
+		}
+		break;
+>>>>>>> Stashed changes
 	default: Assert(true, "Should not reach here."); break;
 	}
 

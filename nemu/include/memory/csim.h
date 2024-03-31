@@ -3,6 +3,26 @@
 
 #include <common.h>
 #include <math.h>
+<<<<<<< Updated upstream
+=======
+#include <memory/hawkeye/helper_function.h>
+#include <memory/hawkeye/optgen.h>
+
+/* Based on paper, I set the hawkeye's config info as DEFINE. Details as following. */
+// 3-bit RRIP counter
+#define HAWKEYE_MAX_RRIP 7
+// Sampler components tracking cache history
+#define HAWKEYE_SAMPLER_ENTRIES 2800
+#define HAWKEYE_SAMPLER_HIST 8
+#define HAWKEYE_SAMPLER_SETS HAWKEYE_SAMPLER_ENTRIES/HAWKEYE_SAMPLER_HIST
+#define HAWKEYE_TIMER_SIZE 1024
+// History time
+#define TIMER_SIZE 1024
+// 2^6 = 64，因此通过判断前6位和后6位，即可快速实现采样。
+#define bitmask(l) (((l) == 64) ? (unsigned long long)(-1LL) : ((1LL << (l))-1LL))
+#define bits(x, i, l) (((x) >> (i)) & bitmask(l))
+#define SAMPLED_SET(set, set_num) (unsigned long long)log2(set_num) < 6? true : (bits(set, 0, 6) == bits(set, ((unsigned long long)log2(set_num) - 6), 6) ) // Helper function to sample 64 sets for each core
+>>>>>>> Stashed changes
 
 #define print_line_info(line, byte_len, info) \
 	Log("Print: %s", info); \
@@ -20,15 +40,51 @@ typedef struct cache_line {
 	uint8_t *data; bool dirty;
 	paddr_t tag; bool valid; // TagAddr bits wouldn't bigger than paddr.
 	union {
+<<<<<<< Updated upstream
 		uint64_t count;
 		uint64_t fifo_count; // 记录最一开始的访问时间
 		uint64_t lru_count; // 记录上一次访问的时间
+=======
+		TIME_COUNT_T fifo_count; // 记录最一开始的访问时间
+		TIME_COUNT_T lru_count; // 记录上一次访问的时间
+		struct {
+			TIME_COUNT_T rrip_count;
+			SET_INFO_T rrpv;
+		} srrip; // SRRIP
+		struct {
+			SET_INFO_T rrip; // 3-bits RRIP counter.
+			paddr_t sample_signature; // ???
+			bool prefetching;
+		} hawkeye;		
+>>>>>>> Stashed changes
 	};
 } cache_line_t;
 
 /* Cache update policy: write back */
 typedef struct cachelv {
 	cache_line_t** line; // == line[SET_NUM][WAY_NUM]
+<<<<<<< Updated upstream
+=======
+	union {
+		SET_INFO_T age_bits; // For Static RRIP
+		struct {
+			/* Each set should have a occupancy vector,
+			each occupancy vector should have entries 8 times of ways number,
+			each entry should have bits that euqal with log2(ways number). */
+
+			// Hawkeye predictors for demand and prefetch requests.
+			predictor_t *predictor_demand; // 2K entries, 5-bit counter per each entry
+			predictor_t *predictor_prefetch; // 2K entries, 5-bit counter per each entry
+			uint8_t **occupancy_vector; // == [SET][ENTRY]
+			history_t *cache_history_sampler; // 2800 entries, 4-bytes per each entry
+			uint64_t *set_timer; // ???
+			optgen_t *optgen_occup_vector; // 64 vectors, 128 entries each; [SET]
+			// Config info
+			int occupancy_size;
+		} hawkeye;
+	};
+	
+>>>>>>> Stashed changes
 // 单位：Byte
 	uint32_t cache_size, cache_line_size;
 	uint32_t way_num, way_size;
