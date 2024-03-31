@@ -1,10 +1,10 @@
 #ifndef __CSIM_H__
 #define __CSIM_H__
 
+// TODO 重构架构，以支持对Hawkeye算法更好的支持
+
 #include <common.h>
 #include <math.h>
-<<<<<<< Updated upstream
-=======
 #include <memory/hawkeye/helper_function.h>
 #include <memory/hawkeye/optgen.h>
 
@@ -18,11 +18,6 @@
 #define HAWKEYE_TIMER_SIZE 1024
 // History time
 #define TIMER_SIZE 1024
-// 2^6 = 64，因此通过判断前6位和后6位，即可快速实现采样。
-#define bitmask(l) (((l) == 64) ? (unsigned long long)(-1LL) : ((1LL << (l))-1LL))
-#define bits(x, i, l) (((x) >> (i)) & bitmask(l))
-#define SAMPLED_SET(set, set_num) (unsigned long long)log2(set_num) < 6? true : (bits(set, 0, 6) == bits(set, ((unsigned long long)log2(set_num) - 6), 6) ) // Helper function to sample 64 sets for each core
->>>>>>> Stashed changes
 
 #define print_line_info(line, byte_len, info) \
 	Log("Print: %s", info); \
@@ -31,7 +26,10 @@
 		printf("%02x ", *(line+i)); \
 	} \
 	printf("\n");
+
 #define BYTE_MASK 0x00000000000000ff
+#define TIME_COUNT_T uint64_t
+#define SET_INFO_T uint16_t
 
 typedef __uint128_t uint128_t;
 
@@ -40,11 +38,6 @@ typedef struct cache_line {
 	uint8_t *data; bool dirty;
 	paddr_t tag; bool valid; // TagAddr bits wouldn't bigger than paddr.
 	union {
-<<<<<<< Updated upstream
-		uint64_t count;
-		uint64_t fifo_count; // 记录最一开始的访问时间
-		uint64_t lru_count; // 记录上一次访问的时间
-=======
 		TIME_COUNT_T fifo_count; // 记录最一开始的访问时间
 		TIME_COUNT_T lru_count; // 记录上一次访问的时间
 		struct {
@@ -53,18 +46,15 @@ typedef struct cache_line {
 		} srrip; // SRRIP
 		struct {
 			SET_INFO_T rrip; // 3-bits RRIP counter.
-			paddr_t sample_signature; // ???
+			uint64_t sample_signature; // ???
 			bool prefetching;
 		} hawkeye;		
->>>>>>> Stashed changes
 	};
 } cache_line_t;
 
 /* Cache update policy: write back */
 typedef struct cachelv {
 	cache_line_t** line; // == line[SET_NUM][WAY_NUM]
-<<<<<<< Updated upstream
-=======
 	union {
 		SET_INFO_T age_bits; // For Static RRIP
 		struct {
@@ -76,7 +66,7 @@ typedef struct cachelv {
 			predictor_t *predictor_demand; // 2K entries, 5-bit counter per each entry
 			predictor_t *predictor_prefetch; // 2K entries, 5-bit counter per each entry
 			uint8_t **occupancy_vector; // == [SET][ENTRY]
-			history_t *cache_history_sampler; // 2800 entries, 4-bytes per each entry
+???			history_t *cache_history_sampler; // 2800 entries, 4-bytes per each entry
 			uint64_t *set_timer; // ???
 			optgen_t *optgen_occup_vector; // 64 vectors, 128 entries each; [SET]
 			// Config info
@@ -84,7 +74,6 @@ typedef struct cachelv {
 		} hawkeye;
 	};
 	
->>>>>>> Stashed changes
 // 单位：Byte
 	uint32_t cache_size, cache_line_size;
 	uint32_t way_num, way_size;
@@ -94,18 +83,28 @@ typedef struct cachelv {
 	paddr_t set_offset_mask, set_index_mask, set_tag_mask;
 
 	uint64_t hit_count, miss_count;
-	uint128_t cache_free_num;
+	uint64_t cache_free_num;
 } cachelv_t;
+
 typedef struct cache {
 	cachelv_t lv[CONFIG_CACHE_LEVEL];
-	uint64_t tick_count;
+
+	TIME_COUNT_T tick_count;
 	uint64_t read_count, write_count, write_mem_count;
 } cache_t;
+
+enum cache_access {
+	CACHE_ACCESS_DATA,
+	CACHE_ACCESS_INSTR
+};
 
 enum cache_swap_policy {
 	CACHE_SWAP_RAND,
 	CACHE_SWAP_FIFO,
-	CACHE_SWAP_LRU
+	CACHE_SWAP_LRU,
+	CACHE_SWAP_SRRIP,
+	CACHE_SWAP_DRRIP,
+	CACHE_SWAP_HAWKEYE
 };
 
 enum cache_oper {
@@ -113,11 +112,16 @@ enum cache_oper {
 	OPERATION_WRITE
 };
 
-bool init_cache(
-	uint8_t level, uint8_t policy,
+cache_t *init_cache(
+	uint8_t level, SET_INFO_T set_info, uint8_t policy,
 	uint32_t cache_size, uint32_t cache_line_size, uint32_t way_num
 );
-void free_cache(uint8_t level);
-word_t do_cache_op(paddr_t addr, char oper_style, int byte_len, word_t write_data);
-void cache_statistic();
+void free_cache(cache_t *cache, uint8_t level);
+word_t do_cache_op(cache_t *cache, paddr_t addr, char oper_style, int byte_len, word_t write_data);
+void do_cache_scan(cache_t *cache, uint8_t level);
+void cache_statistic(cache_t *cache);
+
+extern cache_t *icache;
+extern cache_t *dcache;
+
 #endif

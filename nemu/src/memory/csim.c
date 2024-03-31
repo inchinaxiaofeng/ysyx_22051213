@@ -1,22 +1,3 @@
-/*
-csim.c - A cache simulator that can replay traces from Valgrind
-	and output statistics such as number of hits, misses, and
-	evictions. The replacement policy is LRU.
-
-Implementation and assumptions:
-	1. Each load/store can cause at most one cache miss.
-
-The function printSummary() is given to print output.
-Please use this function to print the numberof hits, misses and eviction.
-
-操作函数具有do\set两种前缀
-	do前缀用于执行对data操作，是为了保证操作原子性的。应当避免直接调用。
-	set通过调用do来完成包括cacheline标签在内的所有数据的操作，应当调用set开头的函数完成操作。
-函数do_cache_read_line和do_cache_write_line用于完成对cacheline中data字段的原子化操作
-函数set_cache_read和set_cache_write完成对cache数据的读写操作
-采用了do_cache_read_line和do_cache_write_line
-*/
-
 #include <getopt.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -29,19 +10,22 @@ Please use this function to print the numberof hits, misses and eviction.
 #include <memory/paddr.h>
 #include <memory/csim.h>
 
-/* The cache we are simulating. */
-cache_t *cache;
+///* The cache we are simulating. */
+cache_t *icache;
+cache_t *dcache;
 
 /* init_cache - Allocate memory, write 0's for valid. */
-bool init_cache (
-	uint8_t level, uint8_t policy,
+cache_t *init_cache (
+	uint8_t level, SET_INFO_T set_info, uint8_t policy,
 	uint32_t cache_size, uint32_t cache_line_size, uint32_t way_num
 ) {
 	Log("Initing cache...");
+	Assert(cache_size >= sizeof(word_t), "The Cacheline size is too short!");
 	Assert(level+1 <= CONFIG_CACHE_LEVEL && level+1 > 0, "Cache level does not exist.");
 	Assert(cache_size && cache_line_size && way_num, "Wrong args to set.");
 	Assert(0 == cache_size%way_num, "way_size should not be a float val.");
-	bool success = false;
+
+	cache_t *cache;
 
 	cache = (cache_t *)malloc(sizeof(cache_t));
 	assert(cache);
@@ -61,19 +45,18 @@ bool init_cache (
 	cache->lv[level].hit_count = 0;
 	cache->lv[level].miss_count = 0;
 	// Set init val
-	cache->lv[level].cache_free_num = cache->lv[level].set_num; // Fixme Maybe cache->read_count = 0; cache->write_count = 0;
+	cache->lv[level].cache_free_num = cache->lv[level].set_num;
+	cache->read_count = 0;
+	cache->write_count = 0;
 	cache->write_mem_count = 0;
 	cache->tick_count = 0;
 	Assert(0 == cache->lv[level].way_size%cache_line_size, "set_num should not be a float val.");
 
 	cache->lv[level].line = (cache_line_t **)malloc(sizeof(cache_line_t*)*cache->lv[level].set_num);
-<<<<<<< Updated upstream
-=======
 	// pre setting
 	switch (cache->lv[level].swap_policy) {
 	case CACHE_SWAP_SRRIP: assert(set_info); cache->lv[level].age_bits = set_info; break;
 	case CACHE_SWAP_HAWKEYE:
-		Assert(cache->lv[level].set_num >= 64, "Set Num is too small for hawkeye");
 		cache->lv[level].hawkeye.cache_history_sampler = (history_t *)malloc(sizeof(history_t) * HAWKEYE_SAMPLER_SETS);
 		memset(cache->lv[level].hawkeye.cache_history_sampler, 0, sizeof(history_t) * HAWKEYE_SAMPLER_SETS);
 		cache->lv[level].hawkeye.set_timer = (uint64_t *)malloc(sizeof(uint64_t) * cache->lv[level].set_num);
@@ -85,56 +68,70 @@ bool init_cache (
 	default: break;
 	}
 
->>>>>>> Stashed changes
 	for (size_t s = 0; s < cache->lv[level].set_num; s++)
 		cache->lv[level].line[s] = (cache_line_t *)malloc(sizeof(cache_line_t)*cache->lv[level].way_num);
 	assert(cache->lv[level].line);
 
 	for (size_t s = 0; s < cache->lv[level].set_num; s++) {
 		for (size_t w = 0; w < cache->lv[level].way_num; w++) {
-			cache->lv[level].line[s][w].valid = false; // FIXME: 这里报READ错误
+			cache->lv[level].line[s][w].valid = false;
+			cache->lv[level].line[s][w].dirty = false;
 			cache->lv[level].line[s][w].data = (uint8_t *)malloc(sizeof(uint8_t)*cache->lv[level].cache_line_size);
+			switch (cache->lv[level].swap_policy)
+			{
+			case CACHE_SWAP_FIFO: cache->lv[level].line[s][w].fifo_count = 0; break;
+			case CACHE_SWAP_LRU: cache->lv[level].line[s][w].lru_count = 0; break;
+			case CACHE_SWAP_SRRIP:
+				cache->lv[level].line[s][w].srrip.rrip_count = 0;
+				cache->lv[level].line[s][w].srrip.rrpv = (SET_INFO_T)pow(2, cache->lv[level].age_bits) - 1;
+				break;
+			case CACHE_SWAP_HAWKEYE: 
+				cache->lv[level].line[s][w].hawkeye.rrip = HAWKEYE_MAX_RRIP;
+				cache->lv[level].line[s][w].hawkeye.sample_signature = 0;
+				cache->lv[level].line[s][w].hawkeye.prefetching = false;
+				break;
+			default: break;
+			}
 		}
 	}
 
-	success = true;
-	return success;
+	Log("Dont! cs %d cls %d ws %d wn %d sn %x tiolen %d %d %d",
+		cache_size, cache_line_size, cache->lv[level].way_size,
+		cache->lv[level].way_num, cache->lv[level].set_num,
+		cache->lv[level].tlen, cache->lv[level].ilen, cache->lv[level].olen);
+
+	return cache;
 }
 
 /* free_cache - free allocated memory */
-void free_cache(uint8_t level) {
+void free_cache(cache_t *cache, uint8_t level) {
 	for (size_t s = 0; s < cache->lv[level].set_num; s++) {
 		for (size_t w = 0; w < cache->lv[level].way_num; w++) {
 			free(cache->lv[level].line[s][w].data);
 			cache->lv[level].line[s][w].data = NULL;
-			free(cache->lv[level].line);
-			cache->lv[level].line = NULL;
 		}
 	}
+	for (size_t s = 0; s < cache->lv[level].set_num; s++) {
+		free(cache->lv[level].line[s]);
+		cache->lv[level].line[s] = NULL;
+	}
+
+	free(cache->lv[level].line);
+	cache->lv[level].line = NULL;
 
 	free(cache);
 	cache = NULL;
+	Log("Free Cache space");
 	return;
 }
 
-/* 
-描述
-	用于判断所查找地址是否在Cache中并有效。
-参数
-	level 获取cache级数
-	addr 尝试check的地址
-	hit 标定是否hit的指针，作为输出使用
-返回值
-	如果hit为true，则返回对应line在set中的way
-	如果hit为false，返回值无意义
-行为
-	在函数中会更新Hit count与Miss count
-	如果更新策略为LRU，则在函数中更新LRU时间戳
-*/
-paddr_t check_cache_hit(uint8_t level, paddr_t index, paddr_t tag, bool *hit) {
-//	paddr_t index = (addr&cache->lv[level].set_index_mask) >> cache->lv[level].olen;
-//	paddr_t tag = (addr&cache->lv[level].set_tag_mask) >> (cache->lv[level].olen + cache->lv[level].ilen);
-	// 循环检查当前set的所有way，通过tag匹配，查看当前地址是否在cache中
+/// @brief 用于判断所查找地址是否在Cache中并有效。
+/// @param level 获取cache级数
+/// @param addr 尝试check的地址
+/// @param hit 标定是否hit的指针，作为输出使用
+/// @return 如果hit为true，则返回对应line在set中的way；如果hit为false，返回值无意义
+/// @note 在函数中会更新Hit count与Miss count，如果更新策略为LRU，则在函数中更新LRU时间戳
+paddr_t check_cache_hit(cache_t *cache, uint8_t level, paddr_t index, paddr_t tag, bool *hit) {
 	for (size_t w = 0; w < cache->lv[level].way_num; w++) {
 		if (tag == cache->lv[level].line[index][w].tag &&
 			true == cache->lv[level].line[index][w].valid) {
@@ -147,39 +144,38 @@ paddr_t check_cache_hit(uint8_t level, paddr_t index, paddr_t tag, bool *hit) {
 			case CACHE_SWAP_LRU: /* 当查询到line的时候，更新LRU的时间戳 */
 				cache->lv[level].line[index][w].lru_count = cache->tick_count;
 				break;
+			case CACHE_SWAP_SRRIP: /* 当Hit到line时，同LRU一样更新时间戳，但是还需要设置age bits，表示在最近的将来，该cacheline(block)很有可能再次被访问到*/
+				cache->lv[level].line[index][w].srrip.rrip_count = cache->tick_count;
+				cache->lv[level].line[index][w].srrip.rrpv = 0;
+				break;
+			case CACHE_SWAP_HAWKEYE:
+				break;
 			default: break;
 			}
 			return w;
 		}
 	}
 	cache->lv[level].miss_count++;
-	IFDEF(CONFIG_CACHE_TRACE, printf(ANSI_BG_RED"Miss"ANSI_NONE"\n"));
 	*hit = false;
+	IFDEF(CONFIG_CACHE_TRACE, printf(ANSI_BG_RED"Miss"ANSI_NONE"\n"));
 	return 0;
 }
 
-/*
-描述
-	获取当前set中空闲way(line)
-参数
-	level 用于获取cache级数
-	addr 尝试获取的地址
-	isWriteBack 用于标定返回的way是否需要被写回
-返回值
-	返回获取到的free line的way(line)
-行为
-	对于某一个line，以下情况将会被视作空闲
-		valid标签为false
-	对于一个line，以下情况将会被视作不需要写回
-		valid标签为false
-		dirty标签为false
-		#TODO# allocation policy被设置为WRITE_THROUGH
-	在cache中存在可用line时直接返回way
-	在cache中不存在可用line时，执行替换算法，得出要替换的line的way
-*/
-paddr_t get_cache_free_line(uint8_t level, paddr_t index, bool *isWriteBack) {
+/// @brief 获取当前set中空闲way(line)
+/// @param level 用于获取cache级数
+/// @param addr 尝试获取的地址
+/// @param isWriteBack 用于标定返回的way是否需要被写回
+/// @return 返回获取到的free line的way(line)
+/// @note 对于某一个line，以下情况将会被视作空闲
+/// @note {*}valid标签为false;
+/// @note 对于一个line，以下情况将会被视作不需要写回
+/// @note {*}valid标签为false
+/// @note {*}dirty标签为false
+/// @note {*}#TODO# allocation policy被设置为WRITE_THROUGH;
+/// @note 在cache中存在可用line时直接返回way，在cache中不存在可用line时，执行替换算法，得出要替换的line的way
+paddr_t get_cache_free_line(cache_t *cache, uint8_t level, paddr_t index, bool *isWriteBack) {
 	// 如果能够在当前line中，找到空闲的，则将free_line设置为
-	paddr_t free_line; // 用来决定当前set中，哪个line应当被替换
+	paddr_t free_line = 0; // 用来决定当前set中，哪个line应当被替换
 	uint64_t count;
 
 	/* 从当前的Set中到找空闲的way(line)
@@ -209,16 +205,14 @@ paddr_t get_cache_free_line(uint8_t level, paddr_t index, bool *isWriteBack) {
 		}
 		break;
 	case CACHE_SWAP_LRU: /* 依据时间戳，将最近最少访问的line进行替换 */
-		count = 0;
+		count = cache->tick_count;
 		for (size_t w = 0; w < cache->lv[level].way_num; w++) {
-			if (cache->lv[level].line[index][w].lru_count > count) {
+			if (cache->lv[level].line[index][w].lru_count < count) {
 				count = cache->lv[level].line[index][w].lru_count;
 				free_line = w;
 			}
 		}
 		break;
-<<<<<<< Updated upstream
-=======
 	case CACHE_SWAP_SRRIP: /* 查找age bits为2^m-i的数据，并对其进行LRU的替换算法 */
 		bool isGetted = false;
 		SET_INFO_T m = (SET_INFO_T)pow(2, cache->lv[level].age_bits) - 1;
@@ -248,7 +242,8 @@ paddr_t get_cache_free_line(uint8_t level, paddr_t index, bool *isWriteBack) {
 				free_line = w;
 				isGetted = true;
 				break;
-			} }
+			}
+		}
 
 		if (!isGetted) {
 			// If no RRPV of 7, then we find next highest RRPV value (oldest cache-friendly line)
@@ -259,14 +254,13 @@ paddr_t get_cache_free_line(uint8_t level, paddr_t index, bool *isWriteBack) {
 				}
 			}
 			// Predictor will be trained negatively on evictions.
-			if (SAMPLED_SET(index, cache->lv[level].set_num)) {
-				predictor_decrease(cache->lv[level].hawkeye.predictor_prefetch, cache->lv[level].line[index][free_line].hawkeye.sample_signature);
+			if () {
+				predictor_decrease(predictor_prefetch, );
 			} else {
-				predictor_decrease(cache->lv[level].hawkeye.predictor_demand, cache->lv[level].line[index][free_line].hawkeye.sample_signature);
+				predictor_decrease();
 			}
 		}
 		break;
->>>>>>> Stashed changes
 	default: Assert(true, "Should not reach here."); break;
 	}
 
@@ -297,7 +291,7 @@ static inline int word_t2byteArr(
 	uint8_t *byte, int byte_len, word_t word
 ) {
 	int trans_discount = sizeof(word_t) - byte_len;
-	for (size_t i = 0; i < (trans_discount?byte_len:sizeof(word_t)); i++) {
+	for (size_t i = 0; i < (trans_discount>0?byte_len:sizeof(word_t)); i++) {
 		byte[i] = word&BYTE_MASK;
 		word = word >> 8;
 	}
@@ -327,8 +321,9 @@ static inline int byteArr2word_t(
 	uint8_t *byte, int byte_len, word_t *word
 ) {
 	int trans_discount = byte_len - sizeof(word_t);
-	for (size_t i = 0; i < (trans_discount?sizeof(word_t):byte_len); i++)
-		*word |= byte[i] << i*8;
+	for (size_t i = 0; i < (trans_discount>0?sizeof(word_t):byte_len); i++) {
+		*word |= (word_t)byte[i] << i*8;
+	}
 	return trans_discount;
 }
 
@@ -356,6 +351,7 @@ Behavior
 	用于读取数据的line，其大小必须大与等与cls
 */
 static inline int do_cache_read_line(
+	cache_t *cache,
 	uint8_t level, paddr_t offset, paddr_t index, paddr_t way,
 	uint8_t *read_data, int access_len
 ) {
@@ -387,8 +383,8 @@ Behavior
 	inline_access will access the data correctly,
 	and outline_access will only access the line_margin part.
 */
-// TODO: 没有成功写入
 int do_cache_write_line(
+	cache_t *cache,
 	uint8_t level, paddr_t offset, paddr_t index, paddr_t way,
 	uint8_t* write_data, int access_len
 ) {
@@ -434,6 +430,7 @@ int do_cache_write_line(
 	对于Cache碎片中的内容，任何值都是有可能的。
 */
 void do_cache_update_line(
+	cache_t *cache,
 	uint8_t level, paddr_t index, paddr_t way, paddr_t new_tag,
 	bool isWriteBack
 ) {
@@ -453,7 +450,9 @@ void do_cache_update_line(
 		));
 
 	uint8_t *line = malloc(sizeof(uint8_t)*cls);
+	memset(line, 0, sizeof(uint8_t)*cls);
 	word_t *tmp_val = malloc(sizeof(word_t));
+	memset(line, 0, sizeof(word_t));
 
 /*
 写会导致连续传输，但是读不会导致连续传输
@@ -484,17 +483,26 @@ last_trans_offset = cls
 
 	size_t i;
 	if (isWriteBack) {
-		assert(0 <= do_cache_read_line(level, 0, index, way, line, cls)); // which is inline_access.
+		assert(0 <= do_cache_read_line(cache, level, 0, index, way, line, cls)); // which is inline_access.
 		for (i = 0; i < full_trans_count; i++) { // cls >= pmem
+			*tmp_val = 0;
 			assert(!byteArr2word_t(line + i*sizeof(word_t), sizeof(word_t), tmp_val));
-			if (likely(in_pmem(old_mapping_addr + i*sizeof(word_t))))
+			IFDEF(CONFIG_CACHE_TRACE, print_line_info(line, cls, "inline line:"));
+			if (likely(in_pmem(old_mapping_addr + i*sizeof(word_t)))) {
 				proxy_pmem_write(old_mapping_addr + i*sizeof(word_t), sizeof(word_t), *tmp_val);
+				cache->write_mem_count++;
+			}
 		}
 		if (last_trans_offset != 0) { // cls offset or cls < pmem
+			*tmp_val = 0;
 			assert(!byteArr2word_t(line + i*sizeof(word_t), last_trans_offset, tmp_val));
-			if (likely(in_pmem(old_mapping_addr + i*sizeof(word_t))))
+			IFDEF(CONFIG_CACHE_TRACE, print_line_info(line, cls, "outline line:"));
+			if (likely(in_pmem(old_mapping_addr + i*sizeof(word_t)))) {
 				proxy_pmem_write(old_mapping_addr + i*sizeof(word_t), last_trans_offset, *tmp_val);
+				cache->write_mem_count++;
+			}
 		}
+		IFDEF(CONFIG_CACHE_TRACE, printf(ANSI_BG_MAGENTA"Evict"ANSI_NONE"\n"));
 	}
 
 	// write data from main memory to cache
@@ -502,13 +510,15 @@ last_trans_offset = cls
 		if (likely(in_pmem(new_mapping_addr + i*sizeof(word_t))))
 			*tmp_val = proxy_pmem_read(new_mapping_addr + i*sizeof(word_t), sizeof(word_t));
 		assert(!word_t2byteArr(line, sizeof(word_t), *tmp_val));
-		assert(0 <= do_cache_write_line(level, i*sizeof(word_t), index, way, line, sizeof(word_t)));
+		*tmp_val = 0;
+		assert(0 <= do_cache_write_line(cache, level, i*sizeof(word_t), index, way, line, sizeof(word_t)));
 	}
 	if (last_trans_offset != 0) { // cls offset or cls < pmem
 		if (likely(in_pmem(new_mapping_addr + i*sizeof(word_t))))
 			*tmp_val = proxy_pmem_read(new_mapping_addr + i*sizeof(word_t), last_trans_offset);
-		assert(!word_t2byteArr(line, last_trans_offset, *tmp_val));
-		assert(0 <= do_cache_write_line(level, i*sizeof(word_t), index, way, line, last_trans_offset));
+		word_t2byteArr(line, last_trans_offset, *tmp_val);
+		*tmp_val = 0;
+		assert(0 <= do_cache_write_line(cache, level, i*sizeof(word_t), index, way, line, last_trans_offset));
 	}
 
 	cache->lv[level].line[index][way].valid = true;
@@ -522,6 +532,12 @@ last_trans_offset = cls
 		break;
 	case CACHE_SWAP_LRU:
 		cache->lv[level].line[index][way].lru_count = cache->tick_count;
+		break;
+	case CACHE_SWAP_SRRIP:
+		cache->lv[level].line[index][way].srrip.rrip_count = cache->tick_count;
+		cache->lv[level].line[index][way].srrip.rrpv = (SET_INFO_T)pow(2, cache->lv[level].age_bits) - 2;
+		break;
+	case CACHE_SWAP_HAWKEYE:
 		break;
 	default: break;
 	}
@@ -546,7 +562,7 @@ last_trans_offset = cls
 	如果oper_style为read的话，则返回读出的数据
 	如果oper_style为write的话，则返回值无意义
 */
-word_t do_cache_op(paddr_t addr, char oper_style, int byte_len, word_t write_data) {
+word_t do_cache_op(cache_t *cache, paddr_t addr, char oper_style, int byte_len, word_t write_data) {
 	word_t ret_val = 0;
 	cache->tick_count++;
 
@@ -567,6 +583,7 @@ word_t do_cache_op(paddr_t addr, char oper_style, int byte_len, word_t write_dat
 		paddr_t index = (addr&cache->lv[0].set_index_mask) >> cache->lv[0].olen;
 		paddr_t tag = (addr&cache->lv[0].set_tag_mask) >> (cache->lv[0].olen + cache->lv[0].ilen);
 		paddr_t cls = cache->lv[0].cache_line_size;
+		IFDEF(CONFIG_CACHE_TRACE, Log("tag %d index %d offset %d", tag, index, offset));
 /*
 line cls = 8
 |			cls					|				cls				|				cls				|
@@ -578,63 +595,73 @@ Return access_margin, which is cls-offset-access_len
 不论如何访问cacheline，一定会从第一个cacheline的内部出发
 	所以无论何时，我们都可以进行一次访问Cacheline的尝试，参数为offset、len，通过返回值判断是否完成读取
 如果返回值小于0,则说明访问越界线，再次访问，以offset = 0、len为-access_margin，直到返回的访存余量>=0
+
+|		cls		|		cls		|		cls		|
+{		instr	}
+				{		instr	}
+
+{			data				}
 */
 		int full_access_count = (offset+byte_len)/cls;
 		paddr_t last_access_len = full_access_count ? (offset+byte_len)%cls : (byte_len+offset)%cls-offset;
 		IFDEF(CONFIG_CACHE_TRACE,
-			printf(ANSI_FG_YELLOW"Addr 0x"FMT_PADDR" full_count %d last_len %d isWrite %d"ANSI_NONE"\n",
-			addr, full_access_count, last_access_len, oper_style));
+			printf(ANSI_FG_YELLOW"Addr 0x"FMT_PADDR" byte_len %d full_count %d last_len %d isWrite %d"ANSI_NONE"\n",
+			addr, byte_len, full_access_count, last_access_len, oper_style));
 
 		switch (oper_style)
 		{
 		case OPERATION_READ:
 			for (i = 0; i < full_access_count; i++) {
-				hit_way_l1 = check_cache_hit(0, index+i, tag, &hit_l1);
+				Assert(i < cache->lv[0].set_num, "Cache has no space.");
+				hit_way_l1 = check_cache_hit(cache, 0, index+i, tag, &hit_l1);
 				if (!hit_l1) { // Miss
-					hit_way_l1 = get_cache_free_line(0, index+i, &hit_l1_wb);
-					do_cache_update_line(0, index+i, hit_way_l1, tag, hit_l1_wb);
+					hit_way_l1 = get_cache_free_line(cache, 0, index+i, &hit_l1_wb);
+					do_cache_update_line(cache, 0, index+i, hit_way_l1, tag, hit_l1_wb);
 				}
 
-				Assert(0 <= do_cache_read_line(0, i?0:offset, index+i, hit_way_l1, line, i?cls:cls-offset), 
-					"access_margin: i %lx offset %x byte_len %x cls %x", i, i?0:offset, byte_len, cls);
-				Assert(0 >= byteArr2word_t(line, i?cls:cls-offset, &tmp_val),
-					"part_trans: byte_len %x word_t %lx", i?cls:cls-offset, sizeof(word_t));
-				ret_val |= tmp_val << (i*cls);
+				Assert(0 <= do_cache_read_line(cache, 0, i?0:offset, index+i, hit_way_l1, line, i?cls:cls-offset), "access_margin: i %lx offset %x byte_len %x cls %x", i, i?0:offset, byte_len, cls);
+				IFDEF(CONFIG_CACHE_TRACE, print_line_info(line, cls, "The data after read cacheline:"));
+				tmp_val = 0;
+				Assert(0 >= byteArr2word_t(line, i?cls:cls-offset, &tmp_val), "part_trans: byte_len %x word_t %lx", i?cls:cls-offset, sizeof(word_t));
+				ret_val |= tmp_val << (i*cls*8);
 			}
 
 			if (0 != last_access_len) {
-				hit_way_l1 = check_cache_hit(0, index+i, tag, &hit_l1);
+				Assert(i < cache->lv[0].set_num, "Cache has no space.");
+				hit_way_l1 = check_cache_hit(cache, 0, index+i, tag, &hit_l1);
 				if (!hit_l1) {
-					hit_way_l1 = get_cache_free_line(0, index+i, &hit_l1_wb);
-					do_cache_update_line(0, index+i, hit_way_l1, tag, hit_l1_wb);
-				}
-				Assert(0 <= do_cache_read_line(0, 0, index+i, hit_way_l1, line, last_access_len),
-					"access_margin: i %lx offset %x byte_len %x cls %x", i, 0, byte_len, cls);
-				Assert(0 >= byteArr2word_t(line, last_access_len, &tmp_val),
-					"part_trans: byte_len %x word_t %lx", last_access_len, sizeof(word_t));
-				ret_val |= tmp_val << (i*cls);
+					hit_way_l1 = get_cache_free_line(cache, 0, index+i, &hit_l1_wb);
+					do_cache_update_line(cache, 0, index+i, hit_way_l1, tag, hit_l1_wb);
+				} Assert(0 <= do_cache_read_line(cache, 0, i?0:offset, index+i, hit_way_l1, line, last_access_len), "access_margin: i %lx offset %x byte_len %x cls %x", i, 0, byte_len, cls);
+				IFDEF(CONFIG_CACHE_TRACE, print_line_info(line, cls, "The data after read cacheline:"));
+				tmp_val = 0;
+				Assert(0 >= byteArr2word_t(line, last_access_len, &tmp_val), "part_trans: byte_len %x word_t %lx", last_access_len, sizeof(word_t));
+				ret_val |= tmp_val << (i*cls*8);
 			}
 			break;
 		case OPERATION_WRITE:
 			for (i = 0; i < full_access_count; i++) {
-				hit_way_l1 = check_cache_hit(0, index+i, tag, &hit_l1);
+				Assert(i < cache->lv[0].set_num, "Cache has no space.");
+				hit_way_l1 = check_cache_hit(cache, 0, index+i, tag, &hit_l1);
 				if (!hit_l1) { // Miss
-					hit_way_l1 = get_cache_free_line(0, index+i, &hit_l1_wb);
-					do_cache_update_line(0, index+i, hit_way_l1, tag, hit_l1_wb);
+					hit_way_l1 = get_cache_free_line(cache, 0, index+i, &hit_l1_wb);
+					do_cache_update_line(cache, 0, index+i, hit_way_l1, tag, hit_l1_wb);
 				}
-				assert(0 >= word_t2byteArr(line, i?cls:cls-offset, write_data));
-				assert(0 <= do_cache_write_line(0, i?0:offset, index+i, hit_way_l1, line, i?cls:cls-offset));
+				word_t2byteArr(line, i?cls:cls-offset, write_data);
+				assert(0 <= do_cache_write_line(cache, 0, i?0:offset, index+i, hit_way_l1, line, i?cls:cls-offset));
+				IFDEF(CONFIG_CACHE_TRACE, print_line_info(line, cls, "The data write to cacheline:"));
 				cache->lv[0].line[index][hit_way_l1].dirty = true;
 			}
 
 			if (0 != last_access_len) {
-				hit_way_l1  = check_cache_hit(0, index+i, tag, &hit_l1);
+				Assert(i < cache->lv[0].set_num, "Cache has no space.");
+				hit_way_l1  = check_cache_hit(cache, 0, index+i, tag, &hit_l1);
 				if (!hit_l1) {
-					hit_way_l1 = get_cache_free_line(0, index+i, &hit_l1_wb);
-					do_cache_update_line(0, index+i, hit_way_l1, tag, hit_l1_wb);
+					hit_way_l1 = get_cache_free_line(cache, 0, index+i, &hit_l1_wb);
+					do_cache_update_line(cache, 0, index+i, hit_way_l1, tag, hit_l1_wb);
 				}
-				assert(0 >= word_t2byteArr(line, last_access_len, write_data));
-				assert(0 <= do_cache_write_line(0, 0, index+i, hit_way_l1, line, last_access_len));
+				word_t2byteArr(line, last_access_len, write_data);
+				assert(0 <= do_cache_write_line(cache, 0, i?0:offset, index+i, hit_way_l1, line, last_access_len));
 				cache->lv[0].line[index][hit_way_l1].dirty = true;
 			}
 			break;
@@ -642,6 +669,7 @@ Return access_margin, which is cls-offset-access_len
 		}
 		free(line);
 		line = 0;
+		IFDEF(CONFIG_CACHE_TRACE, Log("RET "FMT_WORD, ret_val));
 		return ret_val;
 	case 2: Assert(true, "Do not support L2 yet.");
 	case 3: Assert(true, "Do not support L3 yet.");
@@ -652,7 +680,29 @@ Return access_margin, which is cls-offset-access_len
 	return 0;
 }
 
-void cache_statistic() {
+void do_cache_scan(cache_t *cache, uint8_t level) {
+	for (size_t s = 0; s < cache->lv[level].set_num; s++) {
+		printf(ANSI_BG_BLUE"SET:%ld"ANSI_NONE"\n", s << cache->lv[level].olen);
+		for (size_t w = 0; w < cache->lv[level].way_num; w++) {
+			printf(ANSI_BG_YELLOW"Way%ld"ANSI_NONE" ", w);
+			if (cache->lv[level].line[s][w].valid) printf("\033[1m"); else printf("\033[2m");
+			printf("v%d"" addr(tag) "FMT_PADDR" ",
+				cache->lv[level].line[s][w].valid,
+				cache->lv[level].line[s][w].tag << (cache->lv[level].olen + cache->lv[level].ilen));
+			if (cache->lv[level].line[s][w].dirty && cache->lv[level].line[s][w].valid) printf(ANSI_NONE"\033[4m");
+			printf("d%d"" data:", cache->lv[level].line[s][w].dirty);
+			for (size_t d = 0; d < cache->lv[level].cache_line_size; d++) {
+				printf("%02x ", cache->lv[level].line[s][w].data[d]);
+			}
+			printf(ANSI_NONE);
+			if (0!=w%2) printf("\n");
+			else printf("\t");
+		}
+	}
+	printf(ANSI_NONE);
+}
+
+void cache_statistic(cache_t *cache) {
 	switch (CONFIG_CACHE_LEVEL)
 	{
 	case 1:

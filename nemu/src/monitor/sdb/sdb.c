@@ -18,10 +18,10 @@
 #include <readline/readline.h>
 #include <readline/history.h>
 #include <memory/paddr.h>
+#include <memory/csim.h>
 #include <sys/mman.h>
 #include "sdb.h"
 
-#define __REGION_CMD_FUNCT_DECLEAR__
 #define __REGION_CMD_FUNCT_ACCOMPLISH__
 
 static int is_batch_mode = false;
@@ -47,29 +47,18 @@ static char* rl_gets() {
   return line_read;
 }
 
-#ifdef __REGION_CMD_FUNCT_DECLEAR__
 
 static int cmd_c(char *args);
-
 static int cmd_q(char *args);
-
 static int cmd_help(char *args);
-
 static int cmd_si(char *args);
-
 static int cmd_info(char *args);
-
 static int cmd_x(char *args);
-
 static int cmd_p(char *args);
-
 static int cmd_w(char *args);
-
 static int cmd_d(char *args);
-
 static int cmd_b(char *args);
-
-#endif
+IFDEF(CONFIG_CACHE_ENABLE, static int cmd_xc(char *args));
 
 static struct {
   const char *name;
@@ -85,7 +74,10 @@ static struct {
   { "p", "[p EXPR]. Figure out the value of EXPR", cmd_p },
   { "w", "[w EXPR]. Pause program execution when the value of the expression EXPR changes", cmd_w },
   { "d", "[d N]. Delete the watch point with the serial number N", cmd_d },
-  { "b", "[b ADDR]. Set a break point in [ADDR], which requires 64bits", cmd_b}
+  { "b", "[b ADDR]. Set a break point in [ADDR], which requires 64bits", cmd_b},
+#ifdef CONFIG_CACHE_ENABLE
+  { "xc", "[xc SUBCMD]. Scan the [i]cache data or [d]cache data", cmd_xc}
+#endif
 };
 
 #define NR_CMD ARRLEN(cmd_table)
@@ -288,7 +280,36 @@ static int cmd_b(char *args) {
   printf("Please use [w] to replace this.\n");
   return 0;
 }
-
+#ifdef CONFIG_CACHE_ENABLE
+static int cmd_xc(char *args) {
+  /* extract the first argument */
+  char *arg = strtok(NULL, " ");
+  /* no argument given, print all data. */
+  if (NULL == arg) {
+    do_cache_scan(icache, 0);
+    do_cache_scan(dcache, 0);
+    return 0;
+  } else if(!isalpha(arg[0])) {  // 合法性判断
+    Log("The parameter is inllegal and requires the first character of [SUBCMD] is alphabet.");
+    return 0;
+  }
+//  // 获取arg第一个参数的第一个字符作为选项
+//  switch (arg[0])
+//  {
+//    case 'r':
+//      isa_reg_display();
+//      break;
+//    case 'w':
+//      watchpoint_display();
+//      break;
+//    default:
+//      printf("Unknown option.\n");
+//      break;
+//  }
+  
+  return 0;
+}
+#endif
 #endif
 
 void sdb_set_batch_mode() {

@@ -6,6 +6,7 @@
 
 // The Hawkeye Predictor has 8K entries, it uses 3-bits counters for training, and ti is indexed by a 13-bits hashed PC.
 #define PCMAP_SIZE 2048
+#define MAX_PCMAP 31
 
 // FIXME！！！！！！！！！！！！！！
 作为一个Predictor，这里不需要维护RRIP值，这个RRIP值应当在LLC中维护
@@ -13,9 +14,6 @@ typedef struct hawkeye_predictor {
 	bool *valid;
 	paddr_t hashed_pc;
 	int *rrip;
-//	int size; // the size of predictor
-//	int friendly_line; // x belong [0, friendly_line], x is friendly; default is 7
-//	int max_rrip; // default is 8
 } predictor_t;
 
 /// @brief Return rrip val from predictor
