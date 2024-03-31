@@ -15,10 +15,14 @@
 
 #include <common.h>
 
+#include <memory/csim.h>
+
 void init_monitor(int, char *[]);
 void am_init_monitor();
 void engine_start();
 int is_exit_status_bad();
+
+void free_map();
 
 int main(int argc, char *argv[]) {
   /* Initialize the monitor. */
@@ -30,6 +34,10 @@ int main(int argc, char *argv[]) {
 
   /* Start engine. */
   engine_start();
+
+IFDEF(CONFIG_CACHE_ENABLE, free_cache(icache, 0));
+IFDEF(CONFIG_CACHE_ENABLE, free_cache(dcache, 0));
+IFDEF(CONFIG_DEVICE, free_map());
 
   return is_exit_status_bad();
 }
