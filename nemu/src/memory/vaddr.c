@@ -15,15 +15,16 @@
 
 #include <isa.h>
 #include <memory/paddr.h>
+#include <memory/csim.h>
 
 #define CHECK_MEM 0x8046a038
 
 word_t vaddr_ifetch(vaddr_t addr, int len) {
-  return paddr_read(addr, len);
+  return paddr_read(addr, len, CACHE_ACCESS_INSTR);
 }
 
 word_t vaddr_read(vaddr_t addr, int len) {
-  word_t retVal = paddr_read(addr, len);
+  word_t retVal = paddr_read(addr, len, CACHE_ACCESS_DATA);
   if (CHECK_MEM == addr) 
     printf(
       "[NEMU] vaddr_read: addr:%lx, len:%d, retVal: %lx\n",
@@ -38,5 +39,5 @@ void vaddr_write(vaddr_t addr, int len, word_t data) {
   if (CHECK_MEM == addr) 
     printf("[NEMU] vaddr_write: addr:%lx, len:%d, data:%lx\n",
       addr, len, data);
-  paddr_write(addr, len, data);
+  paddr_write(addr, len, data, CACHE_ACCESS_DATA);
 }
