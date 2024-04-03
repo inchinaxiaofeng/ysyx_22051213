@@ -6,6 +6,7 @@
 #include <common.h>
 #include <math.h>
 #include <memory/hawkeye/helper_function.h>
+#include <memory/hawkeye/hawkeye_predictor.h>
 #include <memory/hawkeye/optgen.h>
 
 /* Based on paper, I set the hawkeye's config info as DEFINE. Details as following. */
@@ -18,6 +19,10 @@
 #define HAWKEYE_TIMER_SIZE 1024
 // History time
 #define TIMER_SIZE 1024
+// Mathmatical functions needed for sampling set
+#define bitmask(l) (((l) == 64) ? (unsigned long long)(-1LL) : ((1LL << (l))-1LL))
+#define bits(x, i, l) (((x) << (i)) & bitmask(l))
+#define SAMPLED_SET(set, set_num) (unsigned long long)log2(set_num) < 6 ? true : (bits(set, 0, 6) == bits(set, ((unsigned long long)log2(set_num) - 6), 6)) // Helper function to sample 64 sets for each core
 
 #define print_line_info(line, byte_len, info) \
 	Log("Print: %s", info); \
@@ -45,9 +50,12 @@ typedef struct cache_line {
 			SET_INFO_T rrpv;
 		} srrip; // SRRIP
 		struct {
-			SET_INFO_T rrip; // 3-bits RRIP counter.
-			uint64_t sample_signature; // ???
+			// 3-bits RRIP counter.
+			SET_INFO_T rrip;
+			// Prefetching.
 			bool prefetching;
+			// Sampler components tracking cache history.
+			paddr_t sample_signature;
 		} hawkeye;		
 	};
 } cache_line_t;
@@ -65,10 +73,12 @@ typedef struct cachelv {
 			// Hawkeye predictors for demand and prefetch requests.
 			predictor_t *predictor_demand; // 2K entries, 5-bit counter per each entry
 			predictor_t *predictor_prefetch; // 2K entries, 5-bit counter per each entry
-			uint8_t **occupancy_vector; // == [SET][ENTRY]
-???			history_t *cache_history_sampler; // 2800 entries, 4-bytes per each entry
-			uint64_t *set_timer; // ???
 			optgen_t *optgen_occup_vector; // 64 vectors, 128 entries each; [SET]
+			// Sampler components tracking cache history.
+			history_map_entry_t **cache_history_sampler; // 2800 entries, 4-bytes per each entry
+			int *cache_history_sampler_set_size; // cache_history_sampelr[sample_set].size;
+			// History time
+			uint64_t *set_timer; // [SET]. 64 sets, where 1 timer is used for every set.
 			// Config info
 			int occupancy_size;
 		} hawkeye;

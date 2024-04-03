@@ -14,7 +14,17 @@
 cache_t *icache;
 cache_t *dcache;
 
-/* init_cache - Allocate memory, write 0's for valid. */
+/**
+ * @brief Allocate memory, write 0's for valid.
+ * @param level 
+ * @param set_info
+ * @param policy
+ * @param cache_size
+ * @param cache_line_size
+ * @param way_num
+ * @return return cache_t * pointer.
+ * @bug 初始化sampler cache
+*/
 cache_t *init_cache (
 	uint8_t level, SET_INFO_T set_info, uint8_t policy,
 	uint32_t cache_size, uint32_t cache_line_size, uint32_t way_num
@@ -58,12 +68,12 @@ cache_t *init_cache (
 	case CACHE_SWAP_SRRIP: assert(set_info); cache->lv[level].age_bits = set_info; break;
 	case CACHE_SWAP_HAWKEYE:
 		cache->lv[level].hawkeye.cache_history_sampler = (history_t *)malloc(sizeof(history_t) * HAWKEYE_SAMPLER_SETS);
+		cache->lv[level].hawkeye.cache_history_sampler_key = (history_t *)malloc(sizeof(uint64_t) * HAWKEYE_SAMPLER_SETS);
 		memset(cache->lv[level].hawkeye.cache_history_sampler, 0, sizeof(history_t) * HAWKEYE_SAMPLER_SETS);
+		memset(cache->lv[level].hawkeye.cache_history_sampler_key, 0, sizeof(uint64_t) * HAWKEYE_SAMPLER_SETS);
+
 		cache->lv[level].hawkeye.set_timer = (uint64_t *)malloc(sizeof(uint64_t) * cache->lv[level].set_num);
-		memset(cache->lv[level].hawkeye.set_timer, 0, sizeof(uint64_t) * cache->lv[level].set_num);
 		cache->lv[level].hawkeye.optgen_occup_vector = (optgen_t *)malloc(sizeof(optgen_t) * cache->lv[level].set_num);
-		memset(cache->lv[level].hawkeye.optgen_occup_vector, 0, sizeof(optgen_t) * cache->lv[level].set_num);
-		init_optgen_t(cache->lv[level].hawkeye.optgen_occup_vector);
 		break;
 	default: break;
 	}
@@ -92,6 +102,13 @@ cache_t *init_cache (
 				break;
 			default: break;
 			}
+		}
+		switch (cache->lv[level].swap_policy) {
+		case CACHE_SWAP_HAWKEYE:
+			cache->lv[level].hawkeye.set_timer[s] = 0;
+			optgen_init(&(cache->lv[level].hawkeye.optgen_occup_vector[s]), cache->lv[level].way_num-2);
+			break;
+		default: break;
 		}
 	}
 
@@ -125,14 +142,19 @@ void free_cache(cache_t *cache, uint8_t level) {
 	return;
 }
 
-/// @brief 用于判断所查找地址是否在Cache中并有效。
-/// @param level 获取cache级数
-/// @param addr 尝试check的地址
-/// @param hit 标定是否hit的指针，作为输出使用
-/// @return 如果hit为true，则返回对应line在set中的way；如果hit为false，返回值无意义
-/// @note 在函数中会更新Hit count与Miss count，如果更新策略为LRU，则在函数中更新LRU时间戳
+/**
+ * @brief 用于判断所查找地址是否在Cache中并有效。
+ * @param cache _this
+ * @param level 获取cache级数
+ * @param index set index
+ * @param tag pc tag
+ * @param hit return val: return is hit
+ * @return If hit is true, return the way of current set；If hit is false, return can be any number.
+ * @note Update hit count and miss count, and update swap policy's info.
+*/
 paddr_t check_cache_hit(cache_t *cache, uint8_t level, paddr_t index, paddr_t tag, bool *hit) {
-	for (size_t w = 0; w < cache->lv[level].way_num; w++) {
+	size_t w;
+	for (w = 0; w < cache->lv[level].way_num; w++) {
 		if (tag == cache->lv[level].line[index][w].tag &&
 			true == cache->lv[level].line[index][w].valid) {
 			cache->lv[level].hit_count++;
@@ -148,13 +170,110 @@ paddr_t check_cache_hit(cache_t *cache, uint8_t level, paddr_t index, paddr_t ta
 				cache->lv[level].line[index][w].srrip.rrip_count = cache->tick_count;
 				cache->lv[level].line[index][w].srrip.rrpv = 0;
 				break;
-			case CACHE_SWAP_HAWKEYE:
+			case CACHE_SWAP_HAWKEYE: // Update Replacement state
+				history_map_entry_t **cache_history_sampler = cache->lv[level].hawkeye.cache_history_sampler;
+				uint64_t *set_timer = cache->lv[level].hawkeye.set_timer;
+				optgen_t *optgen_occup_vector = cache->lv[level].hawkeye.optgen_occup_vector;
+				// paddr = (paddr >> 6) << 6;
+
+//				if (type = WRITEBACK) {
+//					return;
+//				}
+				if (true/*type!=FREFETCH*/)
+					cache->lv[level].line[index][w].hawkeye.prefetching = false;
+
+				if (SAMPLED_SET(index, cache->lv[level].set_num)) { // Only if we are using sampling sets for OPTgen
+					uint64_t crtVal = cache->lv[level].hawkeye.set_timer[index] % HAWKEYE_OPTGEN_SIZE;
+					uint64_t sample_tag = CRC(paddr >> 12) % 256;
+					uint32_t sample_set = (paddr >> 6) % HAWKEYE_SAMPLER_SETS;
+
+					// If line has been used before, ignoring prefetching (demand access operation).
+					if ((type != PREFETCH) && (cache_history_sampler)) {
+
+					} // If line has not been used before, mark as prefetch or demand.
+					else if () {
+						// If sampling, find victim from cache
+						if (cache->lv[level].hawkeye.cache_history_sampler_set_size == HAWKEYE_SAMPLER_HIST) {
+							// Replace the element in the cache history
+							uint64_t addr_val = 0;
+							for (size_t tag = 0; tag < HAWKEYE_SAMPLER_HIST; tag++) {
+								if (cache_history_sampler[sample_set][tag].v.lru == (HAWKEYE_SAMPLER_HIST-1)) {
+									addr_val = cache_history_sampler[sample_set][tag].k;
+									break;
+								}
+							}
+							predictor_map_erase
+						}
+
+						// Create new entry
+						history_init(&cache_history_sampler[sample_set][sample_tag].v);
+						// If prefetch, mark it as a prefetching or if not, just set the demand access.
+						if (false/*type==PREFETCH*/) {
+							history_set_prefetch(&cache_history_sampler[sample_set][sample_tag]);
+							optgen_set_prefetch(&optgen_occup_vector[index], crtVal);
+						} else {
+							optgen_set_access(&optgen_occup_vector[index], crtVal);
+						}
+					} else { // If line is neither of the two above options, then it is a prefetch line.
+						uint64_t prvVal = cache_history_sampler[sample_set][sample_tag].v.prvVal % HAWKEYE_OPTGEN_SIZE;
+						if (set_timer[index] - cache_history_sampler[sample_set][sample_tag].v.prvVal < 5)
+							if (optgen_is_cached(&optgen_occup_vector[index], crtVal, prvVal))
+								if (cache_history_sampler[sample_set][sample_tag].v.prefetching)
+									predictor_increase(cache->lv[level].hawkeye.predictor_prefetch, cache_history_sampler[sample_set][sample_tag].v.pcVal);
+								else
+									predictor_increase(cache->lv[level].hawkeye.predictor_demand, cache_history_sampler[sample_set][sample_tag].v.pcVal);
+						history_set_prefetch(&cache_history_sampler[sample_set][sample_tag].v);
+						optgen_set_prefetch(cache->lv[level].hawkeye.optgen_occup_vector, crtVal);
+						// Update cache history
+						update_cache_history(cache_history_sampler, sample_set, cache_history_sampler[sample_set][sample_tag].v.lru);
+					}
+					// Update the sample with time and PC.
+					history_update(&cache_history_sampler[sample_set][sample_tag].v, set_timer[index], PC);
+					cache_history_sampler[sample_set][sample_tag].v.lru = 0;
+					set_timer[index] = (set_timer[index] + 1) % HAWKEYE_TIMER_SIZE;
+				}
+
+				// Retrieve Hawkeye's prediction for line
+				bool prediction = predictor_get_prediction(cache->lv[level].hawkeye.predictor_demand, PC);
+				if (false /*type == PREFETCH*/)
+					prediction = prediction_get_prediction(cache->lv[level].hawkeye.predictor_prefetch, PC);
+
+				cache->lv[level].line[index][w].hawkeye.sample_signature = PC;
+				// Fix RRIP counters with correct RRPVs and age accordingly
+				if (!prediction) cache->lv[level].line[index][w].hawkeye.rrip = HAWKEYE_MAX_RRIP;
+				else
+					cache->lv[level].line[index][w].hawkeye.rrip = 0;
 				break;
 			default: break;
 			}
 			return w;
 		}
 	}
+
+	switch (cache->lv[level].swap_policy) {
+	case CACHE_SWAP_HAWKEYE:
+		if (false/*type == PREFETCH*/)
+			cache->lv[level].line[index][w].hawkeye.prefetching = true;
+		bool prediction = predictor_get_prediction(cache->lv[level].hawkeye.predictor_demand, PC);
+
+		if (prediction) {
+			// Verifying RRPV of lines has not saturated.
+			bool isMaxVal = false;
+			for (size_t i = 0; i < cache->lv[level].way_num; i++)
+				if (HAWKEYE_MAX_RRIP-1 == cache->lv[level].line[index][i].hawkeye.rrip)
+					isMaxVal = true;
+			
+			// Aging cache-friendly lines that have not saturated.
+			for (size_t i = 0; i < cache->lv[level].way_num; i++) {
+				if (!isMaxVal && cache->lv[level].line[index][i].hawkeye.rrip < HAWKEYE_MAX_RRIP-1)
+					cache->lv[level].line[index][i].hawkeye.rrip++;
+			}
+			cache->lv[level].line[index][w].hawkeye.rrip = 0;
+		}
+		break;
+	default: break;
+	}
+
 	cache->lv[level].miss_count++;
 	*hit = false;
 	IFDEF(CONFIG_CACHE_TRACE, printf(ANSI_BG_RED"Miss"ANSI_NONE"\n"));
@@ -253,12 +372,14 @@ paddr_t get_cache_free_line(cache_t *cache, uint8_t level, paddr_t index, bool *
 					free_line = w;
 				}
 			}
+
 			// Predictor will be trained negatively on evictions.
-			if () {
-				predictor_decrease(predictor_prefetch, );
-			} else {
-				predictor_decrease();
-			}
+			if (SAMPLED_SET(index, cache->lv[level].set_num))
+				predictor_decrease(cache->lv[level].hawkeye.predictor_prefetch,
+					cache->lv[level].line[index][free_line].hawkeye.sample_signature);
+			else
+				predictor_decrease(cache->lv[level].hawkeye.predictor_demand,
+					cache->lv[level].line[index][free_line].hawkeye.sample_signature);
 		}
 		break;
 	default: Assert(true, "Should not reach here."); break;
@@ -420,14 +541,12 @@ int do_cache_write_line(
 	值得注意的是，在连续访存的长度大于1的情况下，除了传输起始地址，都可能发生访问的pmem地址是内存映射地址或非法地址。
 	所以需要在执行访存函数时，通过in_pmem函数判断以避免访问这些地址。
 	在单次访问的情况下，CPU给出的地址在到达Cache之前，
-	访问的地址已经被in_pmem函数检查过一次，而NEMU默认检查地址往后的paddr_t都不会越界，
-	所以不会发生访问非法地址空间的情况。
+	访问的地址已经被in_pmem函数检查过一次，而NEMU默认检查地址往后的paddr_t都不会越界，所以不会发生访问非法地址空间的情况。
 	但是这里为了简化代码，并没有对单次访问的情况做优化
 ----
 	任何时候进行访问的地址到达Cache前都应当被判断是否访问到不当地址，
 	所以对于不当地址的访问不可能到达Cache，这一情况会造成在LineSize大于paddr_t时，
-	某些line中的数据是不可访问的，我称之为Cache碎片。
-	对于Cache碎片中的内容，任何值都是有可能的。
+	某些line中的数据是不可访问的，我称之为Cache碎片。对于Cache碎片中的内容，任何值都是有可能的。
 */
 void do_cache_update_line(
 	cache_t *cache,

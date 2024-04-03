@@ -8,7 +8,6 @@
         "stdlib.h": "c",
         "paddr.h": "c",
         "host.h": "c",
-        "mmio.h": "c",
-        "map.h": "c"
+        "mmio.h": "c"
     }
 }

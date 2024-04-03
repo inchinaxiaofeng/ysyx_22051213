@@ -5,6 +5,9 @@ import chisel3.util._
 
 import defs._
 import utils._
+import UInt
+import UInt
+import UInt
 
 object AXI4Parameters extends HasMarCoreParameter {
 	// These are all fixed by the AXI4 standard:
@@ -117,19 +120,47 @@ class AXI4BundleA(override val idBits: Int) extends AXI4LiteBundleA with AXI4Has
 	// val region = UInt(width = 4) // optional
 
 	override def toPrintable: Printable = p"addr = 0x${Hexadecimal(addr)}, id = ${id}, len = ${len}, size = ${size}"
+	def apply(addr: UInt, prot: UInt, id: UInt, len: UInt, size: UInt, burst: UInt, lock: UInt, cache: UInt, qos: UInt) = {
+		this.addr := addr
+		this.prot := prot
+		this.id := id
+		this.len := len
+		this.size := size
+		this.burst := burst
+		this.lock := lock
+		this.cache := cache
+		this.qos := qos
+	}
 }
 
 // id ... removed in AXI4
 class AXI4BundleW(override val dataBits: Int) extends AXI4LiteBundleW(dataBits) with AXI4HasLast {
 	override def toPrintable: Printable = p"data = ${Hexadecimal(data)}, wmask = 0x${strb}, last = ${last}"
+	def apply(data: UInt, strb: UInt, last: UInt) = {
+		this.resp := resp
+		this.data := data
+		this.last := last
+	}
 }
 
 class AXI4BundleB(override val idBits: Int) extends AXI4LiteBundleB with AXI4HasId with AXI4HasUser {
 	override def toPrintable: Printable = p"resp = ${resp}, id = ${id}"
+	def apply(resp: UInt, id: UInt, user: UInt) = {
+		this.resp := resp
+		this.id := id
+		this.user := user
+	}
 }
 
 class AXI4BundleR(override val dataBits: Int, override val idBits: Int) extends AXI4LiteBundleR(dataBits) with AXI4HasLast with AXI4HasId with AXI4HasUser {
 	override def toPrintable: Printable = p"resp = ${resp}, id = ${id}, data = ${Hexadecimal(data)}, last = ${last}"
+	def apply(resp: UInt, data: UInt, last: UInt, id: UInt, user: UInt) = {
+		this.resp := resp
+		this.data := data
+		this.last := last
+		this.id := id
+		this.user := user
+	}
 }
 
 class AXI4(val dataBits: Int = AXI4Parameters.dataBits, val idBits: Int = AXI4Parameters.idBits) extends AXI4Lite {

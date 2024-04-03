@@ -1681,6 +1681,8 @@ Caused by: java.lang.UnsupportedOperationException: tail of empty list
 2024.03.18 19:55:47 INFO  Shutting down server
 2024.03.18 19:55:47 INFO  shutting down Metals
 2024.03.18 19:55:47 INFO  Exiting server
+<<<<<<< Updated upstream
+=======
 2024.03.26 21:54:19 INFO  Started: Metals version 1.2.2 in folders '/home/marinatoo/ysyx-workbench' for client Visual Studio Code 1.84.2.
 21:54:19.558 [pool-1-thread-1] INFO org.flywaydb.core.internal.license.VersionPrinter -- Flyway Community Edition 9.22.3 by Redgate
 21:54:19.559 [pool-1-thread-1] INFO org.flywaydb.core.internal.license.VersionPrinter -- See release notes here: https://rd.gt/416ObMi
@@ -2063,3 +2065,257 @@ Caused by: java.lang.UnsupportedOperationException: tail of empty list
 2024.03.30 11:26:37 INFO  no build target found for /home/marinatoo/ysyx-workbench/npc/playground/src/utils/Debug.scala. Using presentation compiler with project's scala-library version: 3.3.1
 2024.03.30 11:26:39 INFO  time: code lens generation in 2.47s
 2024.03.30 11:26:39 INFO  time: code lens generation in 2.47s
+3月 30, 2024 5:07:37 下午 org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+信息: Unsupported notification method: $/setTrace
+>>>>>>> Stashed changes
+2024.04.01 14:38:50 INFO  Started: Metals version 1.2.2 in folders '/home/marinatoo/ysyx-workbench' for client Visual Studio Code 1.84.2.
+14:38:50.388 [pool-1-thread-1] INFO org.flywaydb.core.internal.license.VersionPrinter -- Flyway Community Edition 9.22.3 by Redgate
+14:38:50.390 [pool-1-thread-1] INFO org.flywaydb.core.internal.license.VersionPrinter -- See release notes here: https://rd.gt/416ObMi
+14:38:50.390 [pool-1-thread-1] INFO org.flywaydb.core.internal.license.VersionPrinter -- 
+14:38:50.391 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Scanning for classpath resources at 'classpath:db/callback' ...
+14:38:50.391 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Determining location urls for classpath:db/callback using ClassLoader jdk.internal.loader.ClassLoaders$AppClassLoader@1698c449 ...
+14:38:50.391 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Unable to resolve location classpath:db/callback.
+14:38:50.391 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Scanning for classpath resources at 'classpath:db/migration' ...
+14:38:50.391 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Determining location urls for classpath:db/migration using ClassLoader jdk.internal.loader.ClassLoaders$AppClassLoader@1698c449 ...
+14:38:50.391 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Scanning URL: jar:file:/home/marinatoo/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scalameta/metals_2.13/1.2.2/metals_2.13-1.2.2.jar!/db/migration
+14:38:50.393 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Found resource: db/migration/
+14:38:50.393 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Found resource: db/migration/V1__Create_tables.sql
+14:38:50.393 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Found resource: db/migration/V2__Server_discovery.sql
+14:38:50.393 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Found resource: db/migration/V3__Jar_symbols.sql
+14:38:50.393 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Found resource: db/migration/V4__Fingerprints.sql
+14:38:50.393 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Scanning for classes at classpath:db/migration
+14:38:50.395 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/ (filename: )
+14:38:50.395 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.resource.ResourceNameValidator -- Validating V1__Create_tables.sql
+14:38:50.396 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.resource.ResourceNameValidator -- Validating V2__Server_discovery.sql
+14:38:50.396 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.resource.ResourceNameValidator -- Validating V3__Jar_symbols.sql
+14:38:50.396 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.resource.ResourceNameValidator -- Validating V4__Fingerprints.sql
+14:38:50.447 [pool-1-thread-1] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:h2:file:/home/marinatoo/ysyx-workbench/.metals/metals (H2 2.2)
+14:38:50.448 [pool-1-thread-1] DEBUG org.flywaydb.core.FlywayExecutor -- Driver: H2 JDBC Driver 2.2.224 (2023-09-17)
+14:38:50.448 [pool-1-thread-1] DEBUG org.flywaydb.core.FlywayExecutor -- DDL Transactions Supported: false
+14:38:50.448 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.schemahistory.SchemaHistoryFactory -- Schemas: 
+14:38:50.448 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.schemahistory.SchemaHistoryFactory -- Default schema: null
+14:38:50.450 [pool-1-thread-1] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+14:38:50.451 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.callback.SqlScriptCallbackFactory -- Scanning for SQL callbacks ...
+14:38:50.451 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/ (filename: )
+14:38:50.454 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.command.DbValidate -- Validating migrations ...
+14:38:50.455 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/ (filename: )
+14:38:50.459 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/V1__Create_tables.sql (filename: V1__Create_tables.sql)
+14:38:50.459 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/V2__Server_discovery.sql (filename: V2__Server_discovery.sql)
+14:38:50.459 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/ (filename: )
+14:38:50.459 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/V3__Jar_symbols.sql (filename: V3__Jar_symbols.sql)
+14:38:50.459 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/V4__Fingerprints.sql (filename: V4__Fingerprints.sql)
+14:38:50.459 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/V1__Create_tables.sql (filename: V1__Create_tables.sql)
+14:38:50.459 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/V2__Server_discovery.sql (filename: V2__Server_discovery.sql)
+14:38:50.459 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/ (filename: )
+14:38:50.459 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/V3__Jar_symbols.sql (filename: V3__Jar_symbols.sql)
+14:38:50.459 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/V4__Fingerprints.sql (filename: V4__Fingerprints.sql)
+14:38:50.464 [pool-1-thread-1] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.010s)
+14:38:50.466 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.command.DbSchemas -- Skipping creation of existing schema: "PUBLIC"
+14:38:50.470 [pool-1-thread-1] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "PUBLIC": 4
+14:38:50.473 [pool-1-thread-1] INFO org.flywaydb.core.internal.command.DbMigrate -- Schema "PUBLIC" is up to date. No migration necessary.
+14:38:50.478 [pool-1-thread-1] DEBUG org.flywaydb.core.FlywayExecutor -- Memory usage: 40 of 100M
+2024.04.01 14:38:50 WARN  Build server is not auto-connectable.
+2024.04.01 14:38:50 INFO  skipping build import with status 'Failed'
+2024.04.01 14:38:53 INFO  no build target found for /home/marinatoo/ysyx-workbench/npc/playground/src/utils/Debug.scala. Using presentation compiler with project's scala-library version: 3.3.1
+2024.04.01 14:38:54 INFO  time: code lens generation in 3.65s
+2024.04.01 14:38:54 INFO  time: code lens generation in 3.73s
+2024.04.01 15:08:55 INFO  Shutting down server
+2024.04.01 15:08:55 INFO  shutting down Metals
+2024.04.01 15:08:55 INFO  Exiting server
+2024.04.01 15:09:05 INFO  Started: Metals version 1.2.2 in folders '/home/marinatoo/ysyx-workbench' for client Visual Studio Code 1.84.2.
+15:09:05.998 [pool-1-thread-1] INFO org.flywaydb.core.internal.license.VersionPrinter -- Flyway Community Edition 9.22.3 by Redgate
+15:09:05.999 [pool-1-thread-1] INFO org.flywaydb.core.internal.license.VersionPrinter -- See release notes here: https://rd.gt/416ObMi
+15:09:05.999 [pool-1-thread-1] INFO org.flywaydb.core.internal.license.VersionPrinter -- 
+15:09:06.000 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Scanning for classpath resources at 'classpath:db/callback' ...
+15:09:06.001 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Determining location urls for classpath:db/callback using ClassLoader jdk.internal.loader.ClassLoaders$AppClassLoader@1698c449 ...
+15:09:06.001 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Unable to resolve location classpath:db/callback.
+15:09:06.001 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Scanning for classpath resources at 'classpath:db/migration' ...
+15:09:06.001 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Determining location urls for classpath:db/migration using ClassLoader jdk.internal.loader.ClassLoaders$AppClassLoader@1698c449 ...
+15:09:06.001 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Scanning URL: jar:file:/home/marinatoo/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scalameta/metals_2.13/1.2.2/metals_2.13-1.2.2.jar!/db/migration
+15:09:06.002 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Found resource: db/migration/
+15:09:06.002 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Found resource: db/migration/V1__Create_tables.sql
+15:09:06.002 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Found resource: db/migration/V2__Server_discovery.sql
+15:09:06.002 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Found resource: db/migration/V3__Jar_symbols.sql
+15:09:06.002 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Found resource: db/migration/V4__Fingerprints.sql
+15:09:06.002 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner -- Scanning for classes at classpath:db/migration
+15:09:06.004 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/ (filename: )
+15:09:06.004 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.resource.ResourceNameValidator -- Validating V1__Create_tables.sql
+15:09:06.004 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.resource.ResourceNameValidator -- Validating V2__Server_discovery.sql
+15:09:06.004 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.resource.ResourceNameValidator -- Validating V3__Jar_symbols.sql
+15:09:06.004 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.resource.ResourceNameValidator -- Validating V4__Fingerprints.sql
+15:09:06.056 [pool-1-thread-1] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:h2:file:/home/marinatoo/ysyx-workbench/.metals/metals (H2 2.2)
+15:09:06.056 [pool-1-thread-1] DEBUG org.flywaydb.core.FlywayExecutor -- Driver: H2 JDBC Driver 2.2.224 (2023-09-17)
+15:09:06.056 [pool-1-thread-1] DEBUG org.flywaydb.core.FlywayExecutor -- DDL Transactions Supported: false
+15:09:06.056 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.schemahistory.SchemaHistoryFactory -- Schemas: 
+15:09:06.057 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.schemahistory.SchemaHistoryFactory -- Default schema: null
+15:09:06.059 [pool-1-thread-1] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+15:09:06.060 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.callback.SqlScriptCallbackFactory -- Scanning for SQL callbacks ...
+15:09:06.060 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/ (filename: )
+15:09:06.063 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.command.DbValidate -- Validating migrations ...
+15:09:06.065 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/ (filename: )
+15:09:06.069 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/V1__Create_tables.sql (filename: V1__Create_tables.sql)
+15:09:06.070 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/V2__Server_discovery.sql (filename: V2__Server_discovery.sql)
+15:09:06.070 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/ (filename: )
+15:09:06.070 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/V3__Jar_symbols.sql (filename: V3__Jar_symbols.sql)
+15:09:06.070 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/V4__Fingerprints.sql (filename: V4__Fingerprints.sql)
+15:09:06.070 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/V1__Create_tables.sql (filename: V1__Create_tables.sql)
+15:09:06.070 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/V2__Server_discovery.sql (filename: V2__Server_discovery.sql)
+15:09:06.070 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/ (filename: )
+15:09:06.070 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/V3__Jar_symbols.sql (filename: V3__Jar_symbols.sql)
+15:09:06.070 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.scanner.Scanner -- Filtering out resource: db/migration/V4__Fingerprints.sql (filename: V4__Fingerprints.sql)
+15:09:06.075 [pool-1-thread-1] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.011s)
+15:09:06.076 [pool-1-thread-1] DEBUG org.flywaydb.core.internal.command.DbSchemas -- Skipping creation of existing schema: "PUBLIC"
+15:09:06.079 [pool-1-thread-1] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "PUBLIC": 4
+15:09:06.080 [pool-1-thread-1] INFO org.flywaydb.core.internal.command.DbMigrate -- Schema "PUBLIC" is up to date. No migration necessary.
+15:09:06.087 [pool-1-thread-1] DEBUG org.flywaydb.core.FlywayExecutor -- Memory usage: 40 of 100M
+2024.04.01 15:09:06 WARN  Build server is not auto-connectable.
+2024.04.01 15:09:06 INFO  skipping build import with status 'Failed'
+2024.04.01 15:09:07 INFO  no build target found for /home/marinatoo/ysyx-workbench/npc/playground/src/top/Settings.scala. Using presentation compiler with project's scala-library version: 3.3.1
+2024.04.01 15:09:08 INFO  time: code lens generation in 2.29s
+2024.04.01 15:09:08 INFO  time: code lens generation in 2.29s
+2024.04.03 16:44:29 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 16:44:37 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/ICache.scala
+2024.04.03 16:44:38 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 16:44:48 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 16:44:51 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 16:44:51 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 16:44:56 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 16:44:57 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 16:44:59 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 16:45:04 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 16:45:04 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 16:46:36 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 16:46:36 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 17:10:53 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 17:10:53 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 17:11:36 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 17:11:36 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+4月 03, 2024 9:49:19 下午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 1284
+2024.04.03 21:51:46 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 21:51:46 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 21:52:06 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 21:52:06 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 21:53:10 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 21:53:10 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+4月 03, 2024 9:57:09 下午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 2248
+2024.04.03 21:58:02 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 21:58:02 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 21:58:38 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 21:58:38 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 21:59:33 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 21:59:33 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 21:59:34 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 21:59:33 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 22:00:25 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 22:00:25 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 22:01:16 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 22:01:16 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 22:02:30 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 22:02:30 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 22:02:34 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 22:02:34 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 22:04:57 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 22:04:57 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 22:04:58 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 22:04:58 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 22:04:59 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 22:04:59 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 23:34:02 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.03 23:34:02 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/DCache.scala
+2024.04.03 23:36:26 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/ICache.scala
+2024.04.04 00:08:51 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+4月 04, 2024 12:10:04 上午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 3669
+2024.04.04 00:11:05 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+4月 04, 2024 12:11:22 上午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 3760
+2024.04.04 00:13:22 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 00:13:35 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+4月 04, 2024 12:13:37 上午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 4101
+4月 04, 2024 12:13:37 上午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 4102
+4月 04, 2024 12:13:37 上午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 4103
+2024.04.04 00:14:21 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 00:14:35 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 00:14:43 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 00:14:44 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:25:40 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:25:51 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:26:23 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:26:24 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:27:12 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:27:12 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:27:12 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:27:51 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:27:51 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+4月 04, 2024 1:29:36 上午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 5258
+2024.04.04 01:29:39 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:29:39 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:29:52 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:29:52 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:29:52 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:29:52 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:30:20 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:30:20 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+4月 04, 2024 1:30:24 上午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 5525
+2024.04.04 01:30:47 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:30:47 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:31:21 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:31:21 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+4月 04, 2024 1:31:22 上午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 5635
+4月 04, 2024 1:31:22 上午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 5636
+2024.04.04 01:31:32 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:31:32 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:32:03 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:32:03 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:32:12 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:32:12 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+4月 04, 2024 1:32:58 上午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 5957
+2024.04.04 01:33:15 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:33:15 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:34:09 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:34:09 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:36:28 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:36:28 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:38:58 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:38:58 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:39:03 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:39:03 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+Exception in thread "pool-3-thread-1" java.lang.InterruptedException
+	at scala.meta.internal.metals.FutureCancelToken.checkCanceled(FutureCancelToken.scala:29)
+	at scala.meta.internal.pc.CompilerAccess.onCompilerJobQueue$$anonfun$1(CompilerAccess.scala:243)
+	at scala.meta.internal.pc.CompilerJobQueue$Job.run(CompilerJobQueue.scala:152)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+2024.04.04 01:39:52 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:39:52 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:40:02 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:40:02 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:40:12 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:40:12 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:40:53 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:40:53 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+4月 04, 2024 1:41:16 上午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 7335
+2024.04.04 01:41:18 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:41:18 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+4月 04, 2024 1:41:26 上午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 7366
+2024.04.04 01:41:38 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:41:38 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:41:44 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:41:44 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:42:06 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:42:06 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:42:24 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:42:24 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
