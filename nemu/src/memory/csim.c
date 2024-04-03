@@ -66,15 +66,15 @@ cache_t *init_cache (
 	// pre setting
 	switch (cache->lv[level].swap_policy) {
 	case CACHE_SWAP_SRRIP: assert(set_info); cache->lv[level].age_bits = set_info; break;
-	case CACHE_SWAP_HAWKEYE:
-		cache->lv[level].hawkeye.cache_history_sampler = (history_t *)malloc(sizeof(history_t) * HAWKEYE_SAMPLER_SETS);
-		cache->lv[level].hawkeye.cache_history_sampler_key = (history_t *)malloc(sizeof(uint64_t) * HAWKEYE_SAMPLER_SETS);
-		memset(cache->lv[level].hawkeye.cache_history_sampler, 0, sizeof(history_t) * HAWKEYE_SAMPLER_SETS);
-		memset(cache->lv[level].hawkeye.cache_history_sampler_key, 0, sizeof(uint64_t) * HAWKEYE_SAMPLER_SETS);
-
-		cache->lv[level].hawkeye.set_timer = (uint64_t *)malloc(sizeof(uint64_t) * cache->lv[level].set_num);
-		cache->lv[level].hawkeye.optgen_occup_vector = (optgen_t *)malloc(sizeof(optgen_t) * cache->lv[level].set_num);
-		break;
+//	case CACHE_SWAP_HAWKEYE:
+//		cache->lv[level].hawkeye.cache_history_sampler = (history_t *)malloc(sizeof(history_t) * HAWKEYE_SAMPLER_SETS);
+//		cache->lv[level].hawkeye.cache_history_sampler_key = (history_t *)malloc(sizeof(uint64_t) * HAWKEYE_SAMPLER_SETS);
+//		memset(cache->lv[level].hawkeye.cache_history_sampler, 0, sizeof(history_t) * HAWKEYE_SAMPLER_SETS);
+//		memset(cache->lv[level].hawkeye.cache_history_sampler_key, 0, sizeof(uint64_t) * HAWKEYE_SAMPLER_SETS);
+//
+//		cache->lv[level].hawkeye.set_timer = (uint64_t *)malloc(sizeof(uint64_t) * cache->lv[level].set_num);
+//		cache->lv[level].hawkeye.optgen_occup_vector = (optgen_t *)malloc(sizeof(optgen_t) * cache->lv[level].set_num);
+//		break;
 	default: break;
 	}
 
@@ -95,19 +95,19 @@ cache_t *init_cache (
 				cache->lv[level].line[s][w].srrip.rrip_count = 0;
 				cache->lv[level].line[s][w].srrip.rrpv = (SET_INFO_T)pow(2, cache->lv[level].age_bits) - 1;
 				break;
-			case CACHE_SWAP_HAWKEYE: 
-				cache->lv[level].line[s][w].hawkeye.rrip = HAWKEYE_MAX_RRIP;
-				cache->lv[level].line[s][w].hawkeye.sample_signature = 0;
-				cache->lv[level].line[s][w].hawkeye.prefetching = false;
-				break;
+//			case CACHE_SWAP_HAWKEYE: 
+//				cache->lv[level].line[s][w].hawkeye.rrip = HAWKEYE_MAX_RRIP;
+//				cache->lv[level].line[s][w].hawkeye.sample_signature = 0;
+//				cache->lv[level].line[s][w].hawkeye.prefetching = false;
+//				break;
 			default: break;
 			}
 		}
 		switch (cache->lv[level].swap_policy) {
-		case CACHE_SWAP_HAWKEYE:
-			cache->lv[level].hawkeye.set_timer[s] = 0;
-			optgen_init(&(cache->lv[level].hawkeye.optgen_occup_vector[s]), cache->lv[level].way_num-2);
-			break;
+//		case CACHE_SWAP_HAWKEYE:
+//			cache->lv[level].hawkeye.set_timer[s] = 0;
+//			optgen_init(&(cache->lv[level].hawkeye.optgen_occup_vector[s]), cache->lv[level].way_num-2);
+//			break;
 		default: break;
 		}
 	}
@@ -170,80 +170,80 @@ paddr_t check_cache_hit(cache_t *cache, uint8_t level, paddr_t index, paddr_t ta
 				cache->lv[level].line[index][w].srrip.rrip_count = cache->tick_count;
 				cache->lv[level].line[index][w].srrip.rrpv = 0;
 				break;
-			case CACHE_SWAP_HAWKEYE: // Update Replacement state
-				history_map_entry_t **cache_history_sampler = cache->lv[level].hawkeye.cache_history_sampler;
-				uint64_t *set_timer = cache->lv[level].hawkeye.set_timer;
-				optgen_t *optgen_occup_vector = cache->lv[level].hawkeye.optgen_occup_vector;
-				// paddr = (paddr >> 6) << 6;
-
-//				if (type = WRITEBACK) {
-//					return;
+//			case CACHE_SWAP_HAWKEYE: // Update Replacement state
+//				history_map_entry_t **cache_history_sampler = cache->lv[level].hawkeye.cache_history_sampler;
+//				uint64_t *set_timer = cache->lv[level].hawkeye.set_timer;
+//				optgen_t *optgen_occup_vector = cache->lv[level].hawkeye.optgen_occup_vector;
+//				// paddr = (paddr >> 6) << 6;
+//
+////				if (type = WRITEBACK) {
+////					return;
+////				}
+//				if (true/*type!=FREFETCH*/)
+//					cache->lv[level].line[index][w].hawkeye.prefetching = false;
+//
+//				if (SAMPLED_SET(index, cache->lv[level].set_num)) { // Only if we are using sampling sets for OPTgen
+//					uint64_t crtVal = cache->lv[level].hawkeye.set_timer[index] % HAWKEYE_OPTGEN_SIZE;
+//					uint64_t sample_tag = CRC(paddr >> 12) % 256;
+//					uint32_t sample_set = (paddr >> 6) % HAWKEYE_SAMPLER_SETS;
+//
+//					// If line has been used before, ignoring prefetching (demand access operation).
+//					if ((type != PREFETCH) && (cache_history_sampler)) {
+//
+//					} // If line has not been used before, mark as prefetch or demand.
+//					else if () {
+//						// If sampling, find victim from cache
+//						if (cache->lv[level].hawkeye.cache_history_sampler_set_size == HAWKEYE_SAMPLER_HIST) {
+//							// Replace the element in the cache history
+//							uint64_t addr_val = 0;
+//							for (size_t tag = 0; tag < HAWKEYE_SAMPLER_HIST; tag++) {
+//								if (cache_history_sampler[sample_set][tag].v.lru == (HAWKEYE_SAMPLER_HIST-1)) {
+//									addr_val = cache_history_sampler[sample_set][tag].k;
+//									break;
+//								}
+//							}
+//							predictor_map_erase
+//						}
+//
+//						// Create new entry
+//						history_init(&cache_history_sampler[sample_set][sample_tag].v);
+//						// If prefetch, mark it as a prefetching or if not, just set the demand access.
+//						if (false/*type==PREFETCH*/) {
+//							history_set_prefetch(&cache_history_sampler[sample_set][sample_tag]);
+//							optgen_set_prefetch(&optgen_occup_vector[index], crtVal);
+//						} else {
+//							optgen_set_access(&optgen_occup_vector[index], crtVal);
+//						}
+//					} else { // If line is neither of the two above options, then it is a prefetch line.
+//						uint64_t prvVal = cache_history_sampler[sample_set][sample_tag].v.prvVal % HAWKEYE_OPTGEN_SIZE;
+//						if (set_timer[index] - cache_history_sampler[sample_set][sample_tag].v.prvVal < 5)
+//							if (optgen_is_cached(&optgen_occup_vector[index], crtVal, prvVal))
+//								if (cache_history_sampler[sample_set][sample_tag].v.prefetching)
+//									predictor_increase(cache->lv[level].hawkeye.predictor_prefetch, cache_history_sampler[sample_set][sample_tag].v.pcVal);
+//								else
+//									predictor_increase(cache->lv[level].hawkeye.predictor_demand, cache_history_sampler[sample_set][sample_tag].v.pcVal);
+//						history_set_prefetch(&cache_history_sampler[sample_set][sample_tag].v);
+//						optgen_set_prefetch(cache->lv[level].hawkeye.optgen_occup_vector, crtVal);
+//						// Update cache history
+//						update_cache_history(cache_history_sampler, sample_set, cache_history_sampler[sample_set][sample_tag].v.lru);
+//					}
+//					// Update the sample with time and PC.
+//					history_update(&cache_history_sampler[sample_set][sample_tag].v, set_timer[index], PC);
+//					cache_history_sampler[sample_set][sample_tag].v.lru = 0;
+//					set_timer[index] = (set_timer[index] + 1) % HAWKEYE_TIMER_SIZE;
 //				}
-				if (true/*type!=FREFETCH*/)
-					cache->lv[level].line[index][w].hawkeye.prefetching = false;
-
-				if (SAMPLED_SET(index, cache->lv[level].set_num)) { // Only if we are using sampling sets for OPTgen
-					uint64_t crtVal = cache->lv[level].hawkeye.set_timer[index] % HAWKEYE_OPTGEN_SIZE;
-					uint64_t sample_tag = CRC(paddr >> 12) % 256;
-					uint32_t sample_set = (paddr >> 6) % HAWKEYE_SAMPLER_SETS;
-
-					// If line has been used before, ignoring prefetching (demand access operation).
-					if ((type != PREFETCH) && (cache_history_sampler)) {
-
-					} // If line has not been used before, mark as prefetch or demand.
-					else if () {
-						// If sampling, find victim from cache
-						if (cache->lv[level].hawkeye.cache_history_sampler_set_size == HAWKEYE_SAMPLER_HIST) {
-							// Replace the element in the cache history
-							uint64_t addr_val = 0;
-							for (size_t tag = 0; tag < HAWKEYE_SAMPLER_HIST; tag++) {
-								if (cache_history_sampler[sample_set][tag].v.lru == (HAWKEYE_SAMPLER_HIST-1)) {
-									addr_val = cache_history_sampler[sample_set][tag].k;
-									break;
-								}
-							}
-							predictor_map_erase
-						}
-
-						// Create new entry
-						history_init(&cache_history_sampler[sample_set][sample_tag].v);
-						// If prefetch, mark it as a prefetching or if not, just set the demand access.
-						if (false/*type==PREFETCH*/) {
-							history_set_prefetch(&cache_history_sampler[sample_set][sample_tag]);
-							optgen_set_prefetch(&optgen_occup_vector[index], crtVal);
-						} else {
-							optgen_set_access(&optgen_occup_vector[index], crtVal);
-						}
-					} else { // If line is neither of the two above options, then it is a prefetch line.
-						uint64_t prvVal = cache_history_sampler[sample_set][sample_tag].v.prvVal % HAWKEYE_OPTGEN_SIZE;
-						if (set_timer[index] - cache_history_sampler[sample_set][sample_tag].v.prvVal < 5)
-							if (optgen_is_cached(&optgen_occup_vector[index], crtVal, prvVal))
-								if (cache_history_sampler[sample_set][sample_tag].v.prefetching)
-									predictor_increase(cache->lv[level].hawkeye.predictor_prefetch, cache_history_sampler[sample_set][sample_tag].v.pcVal);
-								else
-									predictor_increase(cache->lv[level].hawkeye.predictor_demand, cache_history_sampler[sample_set][sample_tag].v.pcVal);
-						history_set_prefetch(&cache_history_sampler[sample_set][sample_tag].v);
-						optgen_set_prefetch(cache->lv[level].hawkeye.optgen_occup_vector, crtVal);
-						// Update cache history
-						update_cache_history(cache_history_sampler, sample_set, cache_history_sampler[sample_set][sample_tag].v.lru);
-					}
-					// Update the sample with time and PC.
-					history_update(&cache_history_sampler[sample_set][sample_tag].v, set_timer[index], PC);
-					cache_history_sampler[sample_set][sample_tag].v.lru = 0;
-					set_timer[index] = (set_timer[index] + 1) % HAWKEYE_TIMER_SIZE;
-				}
-
-				// Retrieve Hawkeye's prediction for line
-				bool prediction = predictor_get_prediction(cache->lv[level].hawkeye.predictor_demand, PC);
-				if (false /*type == PREFETCH*/)
-					prediction = prediction_get_prediction(cache->lv[level].hawkeye.predictor_prefetch, PC);
-
-				cache->lv[level].line[index][w].hawkeye.sample_signature = PC;
-				// Fix RRIP counters with correct RRPVs and age accordingly
-				if (!prediction) cache->lv[level].line[index][w].hawkeye.rrip = HAWKEYE_MAX_RRIP;
-				else
-					cache->lv[level].line[index][w].hawkeye.rrip = 0;
-				break;
+//
+//				// Retrieve Hawkeye's prediction for line
+//				bool prediction = predictor_get_prediction(cache->lv[level].hawkeye.predictor_demand, PC);
+//				if (false /*type == PREFETCH*/)
+//					prediction = prediction_get_prediction(cache->lv[level].hawkeye.predictor_prefetch, PC);
+//
+//				cache->lv[level].line[index][w].hawkeye.sample_signature = PC;
+//				// Fix RRIP counters with correct RRPVs and age accordingly
+//				if (!prediction) cache->lv[level].line[index][w].hawkeye.rrip = HAWKEYE_MAX_RRIP;
+//				else
+//					cache->lv[level].line[index][w].hawkeye.rrip = 0;
+//				break;
 			default: break;
 			}
 			return w;
@@ -251,26 +251,26 @@ paddr_t check_cache_hit(cache_t *cache, uint8_t level, paddr_t index, paddr_t ta
 	}
 
 	switch (cache->lv[level].swap_policy) {
-	case CACHE_SWAP_HAWKEYE:
-		if (false/*type == PREFETCH*/)
-			cache->lv[level].line[index][w].hawkeye.prefetching = true;
-		bool prediction = predictor_get_prediction(cache->lv[level].hawkeye.predictor_demand, PC);
-
-		if (prediction) {
-			// Verifying RRPV of lines has not saturated.
-			bool isMaxVal = false;
-			for (size_t i = 0; i < cache->lv[level].way_num; i++)
-				if (HAWKEYE_MAX_RRIP-1 == cache->lv[level].line[index][i].hawkeye.rrip)
-					isMaxVal = true;
-			
-			// Aging cache-friendly lines that have not saturated.
-			for (size_t i = 0; i < cache->lv[level].way_num; i++) {
-				if (!isMaxVal && cache->lv[level].line[index][i].hawkeye.rrip < HAWKEYE_MAX_RRIP-1)
-					cache->lv[level].line[index][i].hawkeye.rrip++;
-			}
-			cache->lv[level].line[index][w].hawkeye.rrip = 0;
-		}
-		break;
+//	case CACHE_SWAP_HAWKEYE:
+//		if (false/*type == PREFETCH*/)
+//			cache->lv[level].line[index][w].hawkeye.prefetching = true;
+//		bool prediction = predictor_get_prediction(cache->lv[level].hawkeye.predictor_demand, PC);
+//
+//		if (prediction) {
+//			// Verifying RRPV of lines has not saturated.
+//			bool isMaxVal = false;
+//			for (size_t i = 0; i < cache->lv[level].way_num; i++)
+//				if (HAWKEYE_MAX_RRIP-1 == cache->lv[level].line[index][i].hawkeye.rrip)
+//					isMaxVal = true;
+//			
+//			// Aging cache-friendly lines that have not saturated.
+//			for (size_t i = 0; i < cache->lv[level].way_num; i++) {
+//				if (!isMaxVal && cache->lv[level].line[index][i].hawkeye.rrip < HAWKEYE_MAX_RRIP-1)
+//					cache->lv[level].line[index][i].hawkeye.rrip++;
+//			}
+//			cache->lv[level].line[index][w].hawkeye.rrip = 0;
+//		}
+//		break;
 	default: break;
 	}
 
@@ -352,36 +352,36 @@ paddr_t get_cache_free_line(cache_t *cache, uint8_t level, paddr_t index, bool *
 			} else break;
 		}
 		break;
-	case CACHE_SWAP_HAWKEYE:
-		SET_INFO_T max_rrpv = 0;
-		bool isGetted = false;
-		// Find the line with RRPV of 7 in that set
-		for (size_t w = 0; w < cache->lv[level].way_num; w++) {
-			if (HAWKEYE_MAX_RRIP == cache->lv[level].line[index][w].hawkeye.rrip) {
-				free_line = w;
-				isGetted = true;
-				break;
-			}
-		}
-
-		if (!isGetted) {
-			// If no RRPV of 7, then we find next highest RRPV value (oldest cache-friendly line)
-			for (size_t w = 0; w < cache->lv[level].way_num; w++) {
-				if (cache->lv[level].line[index][w].hawkeye.rrip >= max_rrpv) {
-					max_rrpv = cache->lv[level].line[index][w].hawkeye.rrip;
-					free_line = w;
-				}
-			}
-
-			// Predictor will be trained negatively on evictions.
-			if (SAMPLED_SET(index, cache->lv[level].set_num))
-				predictor_decrease(cache->lv[level].hawkeye.predictor_prefetch,
-					cache->lv[level].line[index][free_line].hawkeye.sample_signature);
-			else
-				predictor_decrease(cache->lv[level].hawkeye.predictor_demand,
-					cache->lv[level].line[index][free_line].hawkeye.sample_signature);
-		}
-		break;
+//	case CACHE_SWAP_HAWKEYE:
+//		SET_INFO_T max_rrpv = 0;
+//		bool isGetted = false;
+//		// Find the line with RRPV of 7 in that set
+//		for (size_t w = 0; w < cache->lv[level].way_num; w++) {
+//			if (HAWKEYE_MAX_RRIP == cache->lv[level].line[index][w].hawkeye.rrip) {
+//				free_line = w;
+//				isGetted = true;
+//				break;
+//			}
+//		}
+//
+//		if (!isGetted) {
+//			// If no RRPV of 7, then we find next highest RRPV value (oldest cache-friendly line)
+//			for (size_t w = 0; w < cache->lv[level].way_num; w++) {
+//				if (cache->lv[level].line[index][w].hawkeye.rrip >= max_rrpv) {
+//					max_rrpv = cache->lv[level].line[index][w].hawkeye.rrip;
+//					free_line = w;
+//				}
+//			}
+//
+//			// Predictor will be trained negatively on evictions.
+//			if (SAMPLED_SET(index, cache->lv[level].set_num))
+//				predictor_decrease(cache->lv[level].hawkeye.predictor_prefetch,
+//					cache->lv[level].line[index][free_line].hawkeye.sample_signature);
+//			else
+//				predictor_decrease(cache->lv[level].hawkeye.predictor_demand,
+//					cache->lv[level].line[index][free_line].hawkeye.sample_signature);
+//		}
+//		break;
 	default: Assert(true, "Should not reach here."); break;
 	}
 
@@ -656,8 +656,8 @@ last_trans_offset = cls
 		cache->lv[level].line[index][way].srrip.rrip_count = cache->tick_count;
 		cache->lv[level].line[index][way].srrip.rrpv = (SET_INFO_T)pow(2, cache->lv[level].age_bits) - 2;
 		break;
-	case CACHE_SWAP_HAWKEYE:
-		break;
+//	case CACHE_SWAP_HAWKEYE:
+//		break;
 	default: break;
 	}
 
