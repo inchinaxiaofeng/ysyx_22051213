@@ -49,14 +49,14 @@ typedef struct cache_line {
 			TIME_COUNT_T rrip_count;
 			SET_INFO_T rrpv;
 		} srrip; // SRRIP
-		struct {
-			// 3-bits RRIP counter.
-			SET_INFO_T rrip;
-			// Prefetching.
-			bool prefetching;
-			// Sampler components tracking cache history.
-			paddr_t sample_signature;
-		} hawkeye;		
+//		struct {
+//			// 3-bits RRIP counter.
+//			SET_INFO_T rrip;
+//			// Prefetching.
+//			bool prefetching;
+//			// Sampler components tracking cache history.
+//			paddr_t sample_signature;
+//		} hawkeye;		
 	};
 } cache_line_t;
 
@@ -65,22 +65,23 @@ typedef struct cachelv {
 	cache_line_t** line; // == line[SET_NUM][WAY_NUM]
 	union {
 		SET_INFO_T age_bits; // For Static RRIP
-		struct {
-			/* Each set should have a occupancy vector,
-			each occupancy vector should have entries 8 times of ways number,
-			each entry should have bits that euqal with log2(ways number). */
-
-			// Hawkeye predictors for demand and prefetch requests.
-			predictor_t *predictor_demand; // 2K entries, 5-bit counter per each entry
-			predictor_t *predictor_prefetch; // 2K entries, 5-bit counter per each entry
-			optgen_t *optgen_occup_vector; // 64 vectors, 128 entries each; [SET]
-			// Sampler components tracking cache history.
-			history_map_entry_t **cache_history_sampler; // 2800 entries, 4-bytes per each entry
-			// History time
-			uint64_t *set_timer; // [SET]. 64 sets, where 1 timer is used for every set.
-			// Config info
-			int occupancy_size;
-		} hawkeye;
+//		struct {
+//			/* Each set should have a occupancy vector,
+//			each occupancy vector should have entries 8 times of ways number,
+//			each entry should have bits that euqal with log2(ways number). */
+//
+//			// Hawkeye predictors for demand and prefetch requests.
+//			predictor_t *predictor_demand; // 2K entries, 5-bit counter per each entry
+//			predictor_t *predictor_prefetch; // 2K entries, 5-bit counter per each entry
+//			optgen_t *optgen_occup_vector; // 64 vectors, 128 entries each; [SET]
+//			// Sampler components tracking cache history.
+//			history_map_entry_t **cache_history_sampler; // 2800 entries, 4-bytes per each entry
+//			int *cache_history_sampler_set_size; // cache_history_sampelr[sample_set].size;
+//			// History time
+//			uint64_t *set_timer; // [SET]. 64 sets, where 1 timer is used for every set.
+//			// Config info
+//			int occupancy_size;
+//		} hawkeye;
 	};
 	
 // 单位：Byte
