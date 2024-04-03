@@ -135,7 +135,7 @@ class AXI4BundleW(override val dataBits: Int) extends AXI4LiteBundleW(dataBits) 
 	override def toPrintable: Printable = p"data = ${Hexadecimal(data)}, wmask = 0x${strb}, last = ${last}"
 	def apply(data: UInt, strb: UInt, last: UInt) = {
 		this.data := data
-		this.strb = strb
+		this.strb := strb
 		this.last := last
 	}
 }
