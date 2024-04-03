@@ -134,8 +134,8 @@ class AXI4BundleA(override val idBits: Int) extends AXI4LiteBundleA with AXI4Has
 class AXI4BundleW(override val dataBits: Int) extends AXI4LiteBundleW(dataBits) with AXI4HasLast {
 	override def toPrintable: Printable = p"data = ${Hexadecimal(data)}, wmask = 0x${strb}, last = ${last}"
 	def apply(data: UInt, strb: UInt, last: UInt) = {
-		this.resp := resp
 		this.data := data
+		this.strb = strb
 		this.last := last
 	}
 }
