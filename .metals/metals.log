@@ -2319,3 +2319,5 @@ Exception in thread "pool-3-thread-1" java.lang.InterruptedException
 2024.04.04 01:42:06 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
 2024.04.04 01:42:24 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
 2024.04.04 01:42:24 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.04 01:43:17 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.04 01:43:17 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala

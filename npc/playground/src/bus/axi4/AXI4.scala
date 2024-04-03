@@ -5,9 +5,6 @@ import chisel3.util._
 
 import defs._
 import utils._
-import UInt
-import UInt
-import UInt
 
 object AXI4Parameters extends HasMarCoreParameter {
 	// These are all fixed by the AXI4 standard:
