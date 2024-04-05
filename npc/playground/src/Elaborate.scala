@@ -9,7 +9,7 @@ object Elaborate extends App {
   val generator = Seq(chisel3.stage.ChiselGeneratorAnnotation(() => top))
   val firtoolOptions = Seq (
     FirtoolOption(
-      "--lowering-options=disallowLocalVariables,disallowPackedArrays"
+      "--lowering-options=disallowLocalVariables,disallowPackedArrays,locationInfoStyle=wrapInAtSquareBracket"
     )
   )
   val chiselStageOptions = generator :+ CIRCTTargetAnnotation(CIRCTTarget.Verilog)
