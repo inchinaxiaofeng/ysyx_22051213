@@ -117,7 +117,7 @@ class AXI4BundleA(override val idBits: Int) extends AXI4LiteBundleA with AXI4Has
 	// val region = UInt(width = 4) // optional
 
 	override def toPrintable: Printable = p"addr = 0x${Hexadecimal(addr)}, id = ${id}, len = ${len}, size = ${size}"
-	def apply(addr: UInt = 0.U, prot: UInt, id: UInt, len: UInt, size: UInt, burst: UInt, lock: UInt, cache: UInt, qos: UInt) = {
+	def apply(addr: UInt, prot: UInt, id: UInt, len: UInt, size: UInt, burst: UInt, lock: UInt, cache: UInt, qos: UInt) = {
 		this.addr := addr
 		this.prot := prot
 		this.id := id
