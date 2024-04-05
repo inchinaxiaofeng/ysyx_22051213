@@ -14,7 +14,7 @@ object Elaborate extends App {
   )
   val executeOptions = firtoolOptions
   if (useMFC) {
-    (new ChiselStage).execute(firtoolOptions, generator :+ CIRCTTargetAnnotation(CIRCTTarget.Verilog))
+    (new ChiselStage).execute(args, firtoolOptions, generator :+ CIRCTTargetAnnotation(CIRCTTarget.Verilog))
   } else {
     (new chisel3.stage.ChiselStage).execute(args, generator)
   }
