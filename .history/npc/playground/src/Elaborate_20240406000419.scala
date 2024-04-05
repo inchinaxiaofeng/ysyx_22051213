@@ -7,9 +7,14 @@ object Elaborate extends App {
   def top = new SimTop()
   val useMFC = true // use MLIR-based firrtl compiler
   val generator = Seq(chisel3.stage.ChiselGeneratorAnnotation(() => top))
-  // println(generator)
+  val firtoolOptions = Seq (
+    FirtoolOption(
+      "--lowering-options=disallowLocalVariables,disallowPackedArrays"
+    )
+  )
+  val executeOptions = firtoolOptions
   if (useMFC) {
-    (new ChiselStage).execute(args, generator :+ CIRCTTargetAnnotation(CIRCTTarget.Verilog))
+    (new ChiselStage).execute(firtoolOptions, generator :+ CIRCTTargetAnnotation(CIRCTTarget.Verilog))
   } else {
     (new chisel3.stage.ChiselStage).execute(args, generator)
   }
