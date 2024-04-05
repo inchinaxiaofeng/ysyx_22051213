@@ -2521,3 +2521,5 @@ sealed abstract class CacheBundle(implicit cacheConfig: CacheConfig）)
 4月 05, 2024 10:46:35 下午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
 警告: Unmatched cancel notification for request id 1265
 2024.04.05 22:46:39 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/units/IFU.scala
+2024.04.05 22:59:17 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/test/src/Tester.scala
+2024.04.05 22:59:18 WARN  Could not find semantic tokens for: file:///home/marinatoo/ysyx-workbench/npc/playground/test/src/GCDSpec.scala
