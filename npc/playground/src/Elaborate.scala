@@ -12,9 +12,10 @@ object Elaborate extends App {
       "--lowering-options=disallowLocalVariables,disallowPackedArrays"
     )
   )
-  val executeOptions = firtoolOptions
+  val chiselStageOptions = generator :+ CIRCTTargetAnnotation(CIRCTTarget.Verilog)
+  val executeOptions = firtoolOptions ++ chiselStageOptions
   if (useMFC) {
-    (new ChiselStage).execute(args, firtoolOptions ++ generator :+ CIRCTTargetAnnotation(CIRCTTarget.Verilog))
+    (new ChiselStage).execute(args, executeOptions)
   } else {
     (new chisel3.stage.ChiselStage).execute(args, generator)
   }

@@ -2534,3 +2534,7 @@ sealed abstract class CacheBundle(implicit cacheConfig: CacheConfig）)
 2024.04.06 00:05:30 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/Elaborate.scala
 2024.04.06 00:08:21 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/Elaborate.scala
 2024.04.06 00:08:37 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/axi4/AXI4.scala
+2024.04.06 00:13:44 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/Elaborate.scala
+2024.04.06 00:13:52 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/Elaborate.scala
+2024.04.06 00:14:02 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/Elaborate.scala
+2024.04.06 00:14:47 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/Elaborate.scala
