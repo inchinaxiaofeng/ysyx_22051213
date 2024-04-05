@@ -11,7 +11,7 @@ test:
 verilog:
 	$(call git_commit, "generate verilog")
 	mkdir -p $(BUILD_DIR) $(VSRC_DIR)
-	mill -i __.test.runMain Elaborate --lowering-options=disallowLocalVariables -td $(BUILD_DIR)
+	mill -i __.test.runMain Elaborate -td $(BUILD_DIR)
 	mv $(BUILD_DIR)/*.v $(VSRC_DIR)/
 
 help:
