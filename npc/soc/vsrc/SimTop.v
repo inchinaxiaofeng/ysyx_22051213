@@ -301,15 +301,15 @@ module IFU_embedded(	// <stdin>:2:10
     `ifdef FIRRTL_BEFORE_INITIAL	// <stdin>:2:10
       `FIRRTL_BEFORE_INITIAL	// <stdin>:2:10
     `endif // FIRRTL_BEFORE_INITIAL
+    logic [31:0] _RANDOM_0;	// <stdin>:2:10
+    logic [31:0] _RANDOM_1;	// <stdin>:2:10
+    logic [31:0] _RANDOM_2;	// <stdin>:2:10
+    logic [31:0] _RANDOM_3;	// <stdin>:2:10
+    logic [31:0] _RANDOM_4;	// <stdin>:2:10
+    logic [31:0] _RANDOM_5;	// <stdin>:2:10
+    logic [31:0] _RANDOM_6;	// <stdin>:2:10
+    logic [31:0] _RANDOM_7;	// <stdin>:2:10
     initial begin	// <stdin>:2:10
-      automatic logic [31:0] _RANDOM_0;	// <stdin>:2:10
-      automatic logic [31:0] _RANDOM_1;	// <stdin>:2:10
-      automatic logic [31:0] _RANDOM_2;	// <stdin>:2:10
-      automatic logic [31:0] _RANDOM_3;	// <stdin>:2:10
-      automatic logic [31:0] _RANDOM_4;	// <stdin>:2:10
-      automatic logic [31:0] _RANDOM_5;	// <stdin>:2:10
-      automatic logic [31:0] _RANDOM_6;	// <stdin>:2:10
-      automatic logic [31:0] _RANDOM_7;	// <stdin>:2:10
       `ifdef INIT_RANDOM_PROLOG_	// <stdin>:2:10
         `INIT_RANDOM_PROLOG_	// <stdin>:2:10
       `endif // INIT_RANDOM_PROLOG_
@@ -674,9 +674,8 @@ module Frontend_embedded(	// <stdin>:1550:10
   reg  [63:0] c_1;	// GTimer.scala:8:32
   reg  [63:0] c_2;	// GTimer.scala:8:32
   reg  [63:0] c_3;	// GTimer.scala:8:32
+  wire        _idu_io_in_0_bits_T = _ifu_io_out_valid & _idu_io_in_0_ready;	// Frontend.scala:23:25, :24:25, Pipeline.scala:12:26
   always @(posedge clock) begin
-    automatic logic _idu_io_in_0_bits_T;	// Pipeline.scala:12:26
-    _idu_io_in_0_bits_T = _ifu_io_out_valid & _idu_io_in_0_ready;	// Frontend.scala:23:25, :24:25, Pipeline.scala:12:26
     if (reset) begin
       valid <= 1'h0;	// <stdin>:1550:10, Pipeline.scala:10:28
       c <= 64'h0;	// <stdin>:1550:10, GTimer.scala:8:32
@@ -702,27 +701,27 @@ module Frontend_embedded(	// <stdin>:1550:10
     `ifdef FIRRTL_BEFORE_INITIAL	// <stdin>:1550:10
       `FIRRTL_BEFORE_INITIAL	// <stdin>:1550:10
     `endif // FIRRTL_BEFORE_INITIAL
+    logic [31:0] _RANDOM_0;	// <stdin>:1550:10
+    logic [31:0] _RANDOM_1;	// <stdin>:1550:10
+    logic [31:0] _RANDOM_2;	// <stdin>:1550:10
+    logic [31:0] _RANDOM_3;	// <stdin>:1550:10
+    logic [31:0] _RANDOM_4;	// <stdin>:1550:10
+    logic [31:0] _RANDOM_5;	// <stdin>:1550:10
+    logic [31:0] _RANDOM_6;	// <stdin>:1550:10
+    logic [31:0] _RANDOM_7;	// <stdin>:1550:10
+    logic [31:0] _RANDOM_8;	// <stdin>:1550:10
+    logic [31:0] _RANDOM_9;	// <stdin>:1550:10
+    logic [31:0] _RANDOM_10;	// <stdin>:1550:10
+    logic [31:0] _RANDOM_11;	// <stdin>:1550:10
+    logic [31:0] _RANDOM_12;	// <stdin>:1550:10
+    logic [31:0] _RANDOM_13;	// <stdin>:1550:10
+    logic [31:0] _RANDOM_14;	// <stdin>:1550:10
+    logic [31:0] _RANDOM_15;	// <stdin>:1550:10
+    logic [31:0] _RANDOM_16;	// <stdin>:1550:10
+    logic [31:0] _RANDOM_17;	// <stdin>:1550:10
+    logic [31:0] _RANDOM_18;	// <stdin>:1550:10
+    logic [31:0] _RANDOM_19;	// <stdin>:1550:10
     initial begin	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_0;	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_1;	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_2;	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_3;	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_4;	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_5;	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_6;	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_7;	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_8;	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_9;	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_10;	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_11;	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_12;	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_13;	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_14;	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_15;	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_16;	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_17;	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_18;	// <stdin>:1550:10
-      automatic logic [31:0] _RANDOM_19;	// <stdin>:1550:10
       `ifdef INIT_RANDOM_PROLOG_	// <stdin>:1550:10
         `INIT_RANDOM_PROLOG_	// <stdin>:1550:10
       `endif // INIT_RANDOM_PROLOG_
@@ -912,25 +911,24 @@ module ISU(	// <stdin>:1741:10
   wire        _io_out_valid_T_1 = io_in_0_valid & (~(_srcAReady_T[0]) | srcAForwardNextCycle | srcAForward) &
                 (~(_srcBReady_T[0]) | srcBForwardNextCycle | srcBForward);	// ISU.scala:39:49, :40:49, :41:40, :42:40, :45:{25,68}, :46:{25,68}, :47:53, RegisterFile.scala:28:43
   wire        _io_in_0_ready_T_1 = io_out_ready & _io_out_valid_T_1;	// Decoupled.scala:52:35, ISU.scala:47:53
+  wire [62:0] _wbClearMask_T_6 = 63'h1 << io_wb_rfDest;	// RegisterFile.scala:29:45
+  wire [62:0] _isuFireSetMask_T_1 = 63'h1 << io_in_0_bits_ctrl_rfDest;	// RegisterFile.scala:29:45
   always @(posedge clock) begin
     if (reset)
       busy <= 32'h0;	// RegisterFile.scala:27:27
     else if (io_flush)
       busy <= 32'h0;	// RegisterFile.scala:27:27
-    else begin
-      automatic logic [62:0] _wbClearMask_T_6 = 63'h1 << io_wb_rfDest;	// RegisterFile.scala:29:45
-      automatic logic [62:0] _isuFireSetMask_T_1 = 63'h1 << io_in_0_bits_ctrl_rfDest;	// RegisterFile.scala:29:45
+    else
       busy <= {busy[31:1] & ~(io_wb_rfWen & ~((|io_wb_rfDest) & io_wb_rfDest == io_forward_wb_rfDest &
                                                 forwardRfWen) ? _wbClearMask_T_6[31:1] : 31'h0) | (_io_in_0_ready_T_1 ?
                                                 _isuFireSetMask_T_1[31:1] : 31'h0), 1'h0};	// <stdin>:1741:10, Cat.scala:33:92, Decoupled.scala:52:35, ISU.scala:30:{75,94,106}, :32:48, :83:{30,43,46}, :84:33, RegisterFile.scala:27:27, :29:{45,52}, :35:{36,38,50}
-    end
   end // always @(posedge)
   `ifndef SYNTHESIS	// <stdin>:1741:10
     `ifdef FIRRTL_BEFORE_INITIAL	// <stdin>:1741:10
       `FIRRTL_BEFORE_INITIAL	// <stdin>:1741:10
     `endif // FIRRTL_BEFORE_INITIAL
+    logic [31:0] _RANDOM_0;	// <stdin>:1741:10
     initial begin	// <stdin>:1741:10
-      automatic logic [31:0] _RANDOM_0;	// <stdin>:1741:10
       `ifdef INIT_RANDOM_PROLOG_	// <stdin>:1741:10
         `INIT_RANDOM_PROLOG_	// <stdin>:1741:10
       `endif // INIT_RANDOM_PROLOG_
@@ -1172,17 +1170,17 @@ module ALU(	// <stdin>:2062:10
     `ifdef FIRRTL_BEFORE_INITIAL	// <stdin>:2062:10
       `FIRRTL_BEFORE_INITIAL	// <stdin>:2062:10
     `endif // FIRRTL_BEFORE_INITIAL
+    logic [31:0] _RANDOM_0;	// <stdin>:2062:10
+    logic [31:0] _RANDOM_1;	// <stdin>:2062:10
+    logic [31:0] _RANDOM_2;	// <stdin>:2062:10
+    logic [31:0] _RANDOM_3;	// <stdin>:2062:10
+    logic [31:0] _RANDOM_4;	// <stdin>:2062:10
+    logic [31:0] _RANDOM_5;	// <stdin>:2062:10
+    logic [31:0] _RANDOM_6;	// <stdin>:2062:10
+    logic [31:0] _RANDOM_7;	// <stdin>:2062:10
+    logic [31:0] _RANDOM_8;	// <stdin>:2062:10
+    logic [31:0] _RANDOM_9;	// <stdin>:2062:10
     initial begin	// <stdin>:2062:10
-      automatic logic [31:0] _RANDOM_0;	// <stdin>:2062:10
-      automatic logic [31:0] _RANDOM_1;	// <stdin>:2062:10
-      automatic logic [31:0] _RANDOM_2;	// <stdin>:2062:10
-      automatic logic [31:0] _RANDOM_3;	// <stdin>:2062:10
-      automatic logic [31:0] _RANDOM_4;	// <stdin>:2062:10
-      automatic logic [31:0] _RANDOM_5;	// <stdin>:2062:10
-      automatic logic [31:0] _RANDOM_6;	// <stdin>:2062:10
-      automatic logic [31:0] _RANDOM_7;	// <stdin>:2062:10
-      automatic logic [31:0] _RANDOM_8;	// <stdin>:2062:10
-      automatic logic [31:0] _RANDOM_9;	// <stdin>:2062:10
       `ifdef INIT_RANDOM_PROLOG_	// <stdin>:2062:10
         `INIT_RANDOM_PROLOG_	// <stdin>:2062:10
       `endif // INIT_RANDOM_PROLOG_
@@ -1246,12 +1244,27 @@ module LSExecUnit(	// <stdin>:2290:10
 
   wire        _io_ioStoreAddrMisaligned_T_2;	// UnpipelinedLSU.scala:298:54
   wire        _io_ioLoadAddrMisaligned_T_3;	// UnpipelinedLSU.scala:297:55
+  wire        _io_out_valid_T_3;	// UnpipelinedLSU.scala:235:36
+  wire        rValid;	// UnpipelinedLSU.scala:229:96
+  reg  [1:0]  casez_tmp;	// UnpipelinedLSU.scala:188:29, :190:57
   reg  [63:0] addrLatch;	// UnpipelinedLSU.scala:179:32
   wire        isStore = io_in_valid & io_in_bits_ctrl[3];	// LSU.scala:25:45, UnpipelinedLSU.scala:180:29
   wire        partialLoad = ~isStore & io_in_bits_ctrl != 7'h3;	// UnpipelinedLSU.scala:180:29, :181:{27,36,45}
   reg  [1:0]  state_load;	// UnpipelinedLSU.scala:185:33
   reg         state_store;	// UnpipelinedLSU.scala:186:34
   wire        _io_in_ready_T = state_load == 2'h0;	// UnpipelinedLSU.scala:185:33, :188:29
+  always_comb begin	// UnpipelinedLSU.scala:185:33, :188:29, :190:57, :196:44, :201:50
+    casez (state_load)	// UnpipelinedLSU.scala:185:33, :188:29, :190:57, :196:44, :201:50
+      2'b00:
+        casez_tmp = io_dmem_ar_ready & rValid & ~isStore ? 2'h1 : state_load;	// UnpipelinedLSU.scala:180:29, :181:27, :185:33, :188:29, :190:{44,57}, :191:44, :196:44, :201:50, :229:96
+      2'b01:
+        casez_tmp = _io_out_valid_T_3 & io_dmem_r_valid ? {partialLoad, 1'h0} : state_load;	// Decoupled.scala:52:35, UnpipelinedLSU.scala:179:32, :181:36, :185:33, :188:29, :190:57, :196:44, :197:{44,50}, :201:50, :235:36
+      2'b10:
+        casez_tmp = 2'h0;	// UnpipelinedLSU.scala:185:33, :188:29, :190:57, :196:44, :201:50
+      default:
+        casez_tmp = state_load;	// UnpipelinedLSU.scala:185:33, :188:29, :190:57, :196:44, :201:50
+    endcase	// UnpipelinedLSU.scala:185:33, :188:29, :190:57, :196:44, :201:50
+  end // always_comb
   reg  [63:0] c;	// GTimer.scala:8:32
   wire        _reqWmask_T_1 = io_in_bits_ctrl[1:0] == 2'h1;	// LookupTree.scala:8:38, UnpipelinedLSU.scala:191:44, :222:27
   wire        _reqWmask_T_2 = io_in_bits_ctrl[1:0] == 2'h2;	// LookupTree.scala:8:38, UnpipelinedLSU.scala:197:50, :222:27
@@ -1259,9 +1272,9 @@ module LSExecUnit(	// <stdin>:2290:10
                 {4{_reqWmask_T_2}}} | {8{&(io_in_bits_ctrl[1:0])}}} << io_in_bits_srcA[2:0];	// LookupTree.scala:8:38, Mux.scala:27:73, UnpipelinedLSU.scala:150:{20,27}, :179:32, :185:33, :222:27
   wire        wValid = io_in_valid & ~state_store & isStore & ~_io_ioLoadAddrMisaligned_T_3 &
                 ~_io_ioStoreAddrMisaligned_T_2;	// UnpipelinedLSU.scala:180:29, :186:34, :204:30, :228:{71,96,99}, :297:55, :298:54
-  wire        rValid = io_in_valid & _io_in_ready_T & ~isStore & ~_io_ioLoadAddrMisaligned_T_3 &
+  assign rValid = io_in_valid & _io_in_ready_T & ~isStore & ~_io_ioLoadAddrMisaligned_T_3 &
                 ~_io_ioStoreAddrMisaligned_T_2;	// UnpipelinedLSU.scala:180:29, :181:27, :188:29, :228:{71,99}, :229:96, :297:55, :298:54
-  wire        _io_out_valid_T_3 = state_load == 2'h1;	// UnpipelinedLSU.scala:185:33, :191:44, :235:36
+  assign _io_out_valid_T_3 = state_load == 2'h1;	// UnpipelinedLSU.scala:185:33, :191:44, :235:36
   reg  [63:0] c_1;	// GTimer.scala:8:32
   reg  [63:0] rdataLatch;	// UnpipelinedLSU.scala:253:33
   wire        _addrAligned_T_17 = ~(|(io_in_bits_ctrl[1:0])) | io_in_bits_ctrl[1:0] == 2'h1 & ~(io_in_bits_srcA[0]) |
@@ -1283,10 +1296,7 @@ module LSExecUnit(	// <stdin>:2290:10
       c_3 <= 64'h0;	// GTimer.scala:8:32
     end
     else begin
-      automatic logic [3:0][1:0] _GEN;	// UnpipelinedLSU.scala:185:33, :188:29, :190:57, :196:44, :201:50
-      _GEN = {{state_load}, {2'h0}, {_io_out_valid_T_3 & io_dmem_r_valid ? {partialLoad, 1'h0} :
-                                                state_load}, {io_dmem_ar_ready & rValid & ~isStore ? 2'h1 : state_load}};	// Decoupled.scala:52:35, UnpipelinedLSU.scala:179:32, :180:29, :181:{27,36}, :185:33, :188:29, :190:{44,57}, :191:44, :196:44, :197:{44,50}, :201:50, :229:96, :235:36
-      state_load <= _GEN[state_load];	// UnpipelinedLSU.scala:185:33, :188:29, :190:57, :196:44, :201:50
+      state_load <= casez_tmp;	// UnpipelinedLSU.scala:185:33, :188:29, :190:57
       if (state_store)	// UnpipelinedLSU.scala:186:34
         state_store <= (~state_store | ~(state_store & io_dmem_b_valid)) & state_store;	// Decoupled.scala:52:35, UnpipelinedLSU.scala:186:34, :204:30, :212:{44,58}
       else	// UnpipelinedLSU.scala:186:34
@@ -1301,20 +1311,20 @@ module LSExecUnit(	// <stdin>:2290:10
     `ifdef FIRRTL_BEFORE_INITIAL	// <stdin>:2290:10
       `FIRRTL_BEFORE_INITIAL	// <stdin>:2290:10
     `endif // FIRRTL_BEFORE_INITIAL
+    logic [31:0] _RANDOM_0;	// <stdin>:2290:10
+    logic [31:0] _RANDOM_1;	// <stdin>:2290:10
+    logic [31:0] _RANDOM_2;	// <stdin>:2290:10
+    logic [31:0] _RANDOM_3;	// <stdin>:2290:10
+    logic [31:0] _RANDOM_4;	// <stdin>:2290:10
+    logic [31:0] _RANDOM_5;	// <stdin>:2290:10
+    logic [31:0] _RANDOM_6;	// <stdin>:2290:10
+    logic [31:0] _RANDOM_7;	// <stdin>:2290:10
+    logic [31:0] _RANDOM_8;	// <stdin>:2290:10
+    logic [31:0] _RANDOM_9;	// <stdin>:2290:10
+    logic [31:0] _RANDOM_10;	// <stdin>:2290:10
+    logic [31:0] _RANDOM_11;	// <stdin>:2290:10
+    logic [31:0] _RANDOM_12;	// <stdin>:2290:10
     initial begin	// <stdin>:2290:10
-      automatic logic [31:0] _RANDOM_0;	// <stdin>:2290:10
-      automatic logic [31:0] _RANDOM_1;	// <stdin>:2290:10
-      automatic logic [31:0] _RANDOM_2;	// <stdin>:2290:10
-      automatic logic [31:0] _RANDOM_3;	// <stdin>:2290:10
-      automatic logic [31:0] _RANDOM_4;	// <stdin>:2290:10
-      automatic logic [31:0] _RANDOM_5;	// <stdin>:2290:10
-      automatic logic [31:0] _RANDOM_6;	// <stdin>:2290:10
-      automatic logic [31:0] _RANDOM_7;	// <stdin>:2290:10
-      automatic logic [31:0] _RANDOM_8;	// <stdin>:2290:10
-      automatic logic [31:0] _RANDOM_9;	// <stdin>:2290:10
-      automatic logic [31:0] _RANDOM_10;	// <stdin>:2290:10
-      automatic logic [31:0] _RANDOM_11;	// <stdin>:2290:10
-      automatic logic [31:0] _RANDOM_12;	// <stdin>:2290:10
       `ifdef INIT_RANDOM_PROLOG_	// <stdin>:2290:10
         `INIT_RANDOM_PROLOG_	// <stdin>:2290:10
       `endif // INIT_RANDOM_PROLOG_
@@ -1410,10 +1420,10 @@ module UnpipelinedLSU(	// <stdin>:2571:10
     `ifdef FIRRTL_BEFORE_INITIAL	// <stdin>:2571:10
       `FIRRTL_BEFORE_INITIAL	// <stdin>:2571:10
     `endif // FIRRTL_BEFORE_INITIAL
+    logic [31:0] _RANDOM_0;	// <stdin>:2571:10
+    logic [31:0] _RANDOM_1;	// <stdin>:2571:10
+    logic [31:0] _RANDOM_2;	// <stdin>:2571:10
     initial begin	// <stdin>:2571:10
-      automatic logic [31:0] _RANDOM_0;	// <stdin>:2571:10
-      automatic logic [31:0] _RANDOM_1;	// <stdin>:2571:10
-      automatic logic [31:0] _RANDOM_2;	// <stdin>:2571:10
       `ifdef INIT_RANDOM_PROLOG_	// <stdin>:2571:10
         `INIT_RANDOM_PROLOG_	// <stdin>:2571:10
       `endif // INIT_RANDOM_PROLOG_
@@ -1501,9 +1511,9 @@ module MDU(	// <stdin>:2718:10
     `ifdef FIRRTL_BEFORE_INITIAL	// <stdin>:2718:10
       `FIRRTL_BEFORE_INITIAL	// <stdin>:2718:10
     `endif // FIRRTL_BEFORE_INITIAL
+    logic [31:0] _RANDOM_0;	// <stdin>:2718:10
+    logic [31:0] _RANDOM_1;	// <stdin>:2718:10
     initial begin	// <stdin>:2718:10
-      automatic logic [31:0] _RANDOM_0;	// <stdin>:2718:10
-      automatic logic [31:0] _RANDOM_1;	// <stdin>:2718:10
       `ifdef INIT_RANDOM_PROLOG_	// <stdin>:2718:10
         `INIT_RANDOM_PROLOG_	// <stdin>:2718:10
       `endif // INIT_RANDOM_PROLOG_
@@ -1600,6 +1610,7 @@ module CSR(	// <stdin>:2847:10
   wire [6:0]  _GEN = {_csrExpectionVec_11_T_2, _csrExpectionVec_9_T_2, _csrExpectionVec_8_T_2,
                 io_cfIn_exceptionVec_6, io_cfIn_exceptionVec_4, _csrExpectionVec_3_T, _exceptionNO_T_20};	// CSR.scala:272:52, :273:72, :274:76, :275:76, :279:56
   wire        raiseExceptionIntr = (|_GEN) & io_instrValid;	// CSR.scala:279:56, :280:48, :287:64
+  wire        _T_10 = _wen_T_4 & ~isIllegalAccess;	// CSR.scala:246:51, :250:45, :252:{57,60}
   always @(posedge clock) begin
     if (reset) begin
       mtvec <= 64'h0;	// <stdin>:2847:10, CSR.scala:172:34
@@ -1610,8 +1621,6 @@ module CSR(	// <stdin>:2847:10
       priviledgeMode <= 2'h3;	// CSR.scala:213:37
     end
     else begin
-      automatic logic _T_10;	// CSR.scala:252:57
-      _T_10 = _wen_T_4 & ~isIllegalAccess;	// CSR.scala:246:51, :250:45, :252:{57,60}
       if (_T_10 & _isIllegalAddr_illegalAddr_T_4)	// CSR.scala:252:57, LookupTree.scala:8:38, RegMap.scala:34:74
         mtvec <= _wdata_T_22;	// CSR.scala:172:34, Mux.scala:27:73
       if (raiseExceptionIntr) begin	// CSR.scala:287:64
@@ -1643,20 +1652,20 @@ module CSR(	// <stdin>:2847:10
     `ifdef FIRRTL_BEFORE_INITIAL	// <stdin>:2847:10
       `FIRRTL_BEFORE_INITIAL	// <stdin>:2847:10
     `endif // FIRRTL_BEFORE_INITIAL
+    logic [31:0] _RANDOM_0;	// <stdin>:2847:10
+    logic [31:0] _RANDOM_1;	// <stdin>:2847:10
+    logic [31:0] _RANDOM_2;	// <stdin>:2847:10
+    logic [31:0] _RANDOM_3;	// <stdin>:2847:10
+    logic [31:0] _RANDOM_4;	// <stdin>:2847:10
+    logic [31:0] _RANDOM_5;	// <stdin>:2847:10
+    logic [31:0] _RANDOM_6;	// <stdin>:2847:10
+    logic [31:0] _RANDOM_7;	// <stdin>:2847:10
+    logic [31:0] _RANDOM_8;	// <stdin>:2847:10
+    logic [31:0] _RANDOM_9;	// <stdin>:2847:10
+    logic [31:0] _RANDOM_10;	// <stdin>:2847:10
+    logic [31:0] _RANDOM_11;	// <stdin>:2847:10
+    logic [31:0] _RANDOM_12;	// <stdin>:2847:10
     initial begin	// <stdin>:2847:10
-      automatic logic [31:0] _RANDOM_0;	// <stdin>:2847:10
-      automatic logic [31:0] _RANDOM_1;	// <stdin>:2847:10
-      automatic logic [31:0] _RANDOM_2;	// <stdin>:2847:10
-      automatic logic [31:0] _RANDOM_3;	// <stdin>:2847:10
-      automatic logic [31:0] _RANDOM_4;	// <stdin>:2847:10
-      automatic logic [31:0] _RANDOM_5;	// <stdin>:2847:10
-      automatic logic [31:0] _RANDOM_6;	// <stdin>:2847:10
-      automatic logic [31:0] _RANDOM_7;	// <stdin>:2847:10
-      automatic logic [31:0] _RANDOM_8;	// <stdin>:2847:10
-      automatic logic [31:0] _RANDOM_9;	// <stdin>:2847:10
-      automatic logic [31:0] _RANDOM_10;	// <stdin>:2847:10
-      automatic logic [31:0] _RANDOM_11;	// <stdin>:2847:10
-      automatic logic [31:0] _RANDOM_12;	// <stdin>:2847:10
       `ifdef INIT_RANDOM_PROLOG_	// <stdin>:2847:10
         `INIT_RANDOM_PROLOG_	// <stdin>:2847:10
       `endif // INIT_RANDOM_PROLOG_
@@ -1782,11 +1791,11 @@ module EXU(	// <stdin>:3585:10
     `ifdef FIRRTL_BEFORE_INITIAL	// <stdin>:3585:10
       `FIRRTL_BEFORE_INITIAL	// <stdin>:3585:10
     `endif // FIRRTL_BEFORE_INITIAL
+    logic [31:0] _RANDOM_0;	// <stdin>:3585:10
+    logic [31:0] _RANDOM_1;	// <stdin>:3585:10
+    logic [31:0] _RANDOM_2;	// <stdin>:3585:10
+    logic [31:0] _RANDOM_3;	// <stdin>:3585:10
     initial begin	// <stdin>:3585:10
-      automatic logic [31:0] _RANDOM_0;	// <stdin>:3585:10
-      automatic logic [31:0] _RANDOM_1;	// <stdin>:3585:10
-      automatic logic [31:0] _RANDOM_2;	// <stdin>:3585:10
-      automatic logic [31:0] _RANDOM_3;	// <stdin>:3585:10
       `ifdef INIT_RANDOM_PROLOG_	// <stdin>:3585:10
         `INIT_RANDOM_PROLOG_	// <stdin>:3585:10
       `endif // INIT_RANDOM_PROLOG_
@@ -1924,13 +1933,28 @@ module WBU(	// <stdin>:3882:10
                 io_difftest_redirect_target,
   output        io_difftest_redirect_valid);
 
-  wire [4:0][63:0] _GEN = {{64'h0}, {io_in_bits_commits_3}, {io_in_bits_commits_2}, {io_in_bits_commits_1},
-                {io_in_bits_commits_0}};	// <stdin>:3882:10, WBU.scala:22:22
-  wire [63:0]      _GEN_0;	// WBU.scala:22:22
+  reg  [63:0] casez_tmp;	// WBU.scala:22:22
+  wire [63:0] _GEN;	// WBU.scala:22:22
+  always_comb begin	// WBU.scala:22:22
+    casez (io_in_bits_decode_ctrl_fuType)	// WBU.scala:22:22
+      3'b000:
+        casez_tmp = io_in_bits_commits_0;	// WBU.scala:22:22
+      3'b001:
+        casez_tmp = io_in_bits_commits_1;	// WBU.scala:22:22
+      3'b010:
+        casez_tmp = io_in_bits_commits_2;	// WBU.scala:22:22
+      3'b011:
+        casez_tmp = io_in_bits_commits_3;	// WBU.scala:22:22
+      3'b100:
+        casez_tmp = 64'h0;	// <stdin>:3882:10, WBU.scala:22:22
+      default:
+        casez_tmp = 64'bx;	// WBU.scala:22:22
+    endcase	// WBU.scala:22:22
+  end // always_comb
   /* synopsys infer_mux_override */
-  assign _GEN_0 = _GEN[io_in_bits_decode_ctrl_fuType] /* cadence map_to_mux */;	// WBU.scala:22:22
-  wire             _io_difftest_redirect_valid_T = io_in_bits_decode_cf_redirect_valid & io_in_valid;	// WBU.scala:28:66
-  reg  [63:0]      c;	// GTimer.scala:8:32
+  assign _GEN = casez_tmp;	// WBU.scala:22:22
+  wire        _io_difftest_redirect_valid_T = io_in_bits_decode_cf_redirect_valid & io_in_valid;	// WBU.scala:28:66
+  reg  [63:0] c;	// GTimer.scala:8:32
   always @(posedge clock) begin
     if (reset)
       c <= 64'h0;	// <stdin>:3882:10, GTimer.scala:8:32
@@ -1941,9 +1965,9 @@ module WBU(	// <stdin>:3882:10
     `ifdef FIRRTL_BEFORE_INITIAL	// <stdin>:3882:10
       `FIRRTL_BEFORE_INITIAL	// <stdin>:3882:10
     `endif // FIRRTL_BEFORE_INITIAL
+    logic [31:0] _RANDOM_0;	// <stdin>:3882:10
+    logic [31:0] _RANDOM_1;	// <stdin>:3882:10
     initial begin	// <stdin>:3882:10
-      automatic logic [31:0] _RANDOM_0;	// <stdin>:3882:10
-      automatic logic [31:0] _RANDOM_1;	// <stdin>:3882:10
       `ifdef INIT_RANDOM_PROLOG_	// <stdin>:3882:10
         `INIT_RANDOM_PROLOG_	// <stdin>:3882:10
       `endif // INIT_RANDOM_PROLOG_
@@ -1959,7 +1983,7 @@ module WBU(	// <stdin>:3882:10
   `endif // not def SYNTHESIS
   assign io_wb_rfWen = io_in_bits_decode_ctrl_rfWen & io_in_valid;	// <stdin>:3882:10, WBU.scala:20:53
   assign io_wb_rfDest = io_in_bits_decode_ctrl_rfDest;	// <stdin>:3882:10
-  assign io_wb_rfData = io_in_bits_decode_ctrl_fuType > 3'h4 ? io_in_bits_commits_0 : _GEN_0;	// <stdin>:3882:10, WBU.scala:22:22
+  assign io_wb_rfData = io_in_bits_decode_ctrl_fuType > 3'h4 ? io_in_bits_commits_0 : _GEN;	// <stdin>:3882:10, WBU.scala:22:22
   assign io_redirect_target = io_in_bits_decode_cf_redirect_target;	// <stdin>:3882:10
   assign io_redirect_valid = _io_difftest_redirect_valid_T;	// <stdin>:3882:10, WBU.scala:28:66
   assign io_difftest_commit_valid = io_in_valid;	// <stdin>:3882:10
@@ -2108,9 +2132,8 @@ module Backend_inorder(	// <stdin>:3918:10
   reg  [63:0] wbu_io_in_bits_r_commits_3;	// Reg.scala:19:16
   reg  [63:0] c;	// GTimer.scala:8:32
   reg  [63:0] c_1;	// GTimer.scala:8:32
+  wire        _exu_io_in_bits_T = _isu_io_out_valid & _exu_io_in_ready;	// Backend.scala:26:25, :27:25, Pipeline.scala:12:26
   always @(posedge clock) begin
-    automatic logic _exu_io_in_bits_T;	// Pipeline.scala:12:26
-    _exu_io_in_bits_T = _isu_io_out_valid & _exu_io_in_ready;	// Backend.scala:26:25, :27:25, Pipeline.scala:12:26
     if (reset) begin
       valid <= 1'h0;	// <stdin>:3918:10, Pipeline.scala:10:28
       valid_1 <= 1'h0;	// <stdin>:3918:10, Pipeline.scala:10:28
@@ -2155,60 +2178,60 @@ module Backend_inorder(	// <stdin>:3918:10
     `ifdef FIRRTL_BEFORE_INITIAL	// <stdin>:3918:10
       `FIRRTL_BEFORE_INITIAL	// <stdin>:3918:10
     `endif // FIRRTL_BEFORE_INITIAL
+    logic [31:0] _RANDOM_0;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_1;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_2;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_3;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_4;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_5;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_6;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_7;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_8;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_9;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_10;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_11;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_12;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_13;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_14;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_15;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_16;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_17;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_18;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_19;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_20;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_21;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_22;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_23;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_24;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_25;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_26;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_27;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_28;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_29;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_30;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_31;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_32;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_33;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_34;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_35;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_36;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_37;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_38;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_39;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_40;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_41;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_42;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_43;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_44;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_45;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_46;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_47;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_48;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_49;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_50;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_51;	// <stdin>:3918:10
+    logic [31:0] _RANDOM_52;	// <stdin>:3918:10
     initial begin	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_0;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_1;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_2;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_3;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_4;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_5;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_6;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_7;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_8;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_9;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_10;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_11;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_12;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_13;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_14;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_15;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_16;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_17;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_18;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_19;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_20;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_21;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_22;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_23;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_24;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_25;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_26;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_27;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_28;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_29;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_30;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_31;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_32;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_33;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_34;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_35;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_36;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_37;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_38;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_39;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_40;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_41;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_42;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_43;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_44;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_45;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_46;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_47;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_48;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_49;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_50;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_51;	// <stdin>:3918:10
-      automatic logic [31:0] _RANDOM_52;	// <stdin>:3918:10
       `ifdef INIT_RANDOM_PROLOG_	// <stdin>:3918:10
         `INIT_RANDOM_PROLOG_	// <stdin>:3918:10
       `endif // INIT_RANDOM_PROLOG_
@@ -2572,6 +2595,10 @@ module Core(	// <stdin>:4142:10
   wire        _frontend_io_out_1_ready_T_1 = ringBufferAllowin | ~_frontend_io_out_1_valid;	// PipelineVector.scala:16:137, :34:{48,51}, TopMain.scala:32:50
   wire        _backend_io_in_0_valid_T = ringBufferHead != ringBufferTail;	// PipelineVector.scala:13:45, :14:45, :39:46
   reg  [63:0] c;	// GTimer.scala:8:32
+  wire [1:0]  enqueueSize = {1'h0, _frontend_io_out_0_valid} + {1'h0, _frontend_io_out_1_valid};	// <stdin>:4142:10, PipelineVector.scala:23:56, TopMain.scala:32:50
+  wire        wen = _frontend_io_out_0_ready_T_1 & _frontend_io_out_0_valid | _frontend_io_out_1_ready_T_1 &
+                _frontend_io_out_1_valid;	// Decoupled.scala:52:35, PipelineVector.scala:26:36, :33:48, :34:48, TopMain.scala:32:50
+  wire        _dequeueSize_T = _backend_io_in_0_ready & _backend_io_in_0_valid_T;	// Decoupled.scala:52:35, PipelineVector.scala:39:46, TopMain.scala:40:37
   always @(posedge clock) begin
     if (reset) begin
       dataBuffer_0_cf_instr <= 64'h0;	// <stdin>:4142:10, PipelineVector.scala:12:41
@@ -2592,11 +2619,6 @@ module Core(	// <stdin>:4142:10
       c <= 64'h0;	// <stdin>:4142:10, GTimer.scala:8:32
     end
     else begin
-      automatic logic [1:0] enqueueSize;	// PipelineVector.scala:23:56
-      automatic logic       wen = _frontend_io_out_0_ready_T_1 & _frontend_io_out_0_valid | _frontend_io_out_1_ready_T_1 &
-                                                _frontend_io_out_1_valid;	// Decoupled.scala:52:35, PipelineVector.scala:26:36, :33:48, :34:48, TopMain.scala:32:50
-      automatic logic       _dequeueSize_T = _backend_io_in_0_ready & _backend_io_in_0_valid_T;	// Decoupled.scala:52:35, PipelineVector.scala:39:46, TopMain.scala:40:37
-      enqueueSize = {1'h0, _frontend_io_out_0_valid} + {1'h0, _frontend_io_out_1_valid};	// <stdin>:4142:10, PipelineVector.scala:23:56, TopMain.scala:32:50
       if (wen) begin	// PipelineVector.scala:26:36
         if (enqueueSize[1]) begin	// PipelineVector.scala:23:56, :24:65
           dataBuffer_0_cf_instr <= _frontend_io_out_1_bits_cf_instr;	// PipelineVector.scala:12:41, TopMain.scala:32:50
@@ -2656,28 +2678,28 @@ module Core(	// <stdin>:4142:10
     `ifdef FIRRTL_BEFORE_INITIAL	// <stdin>:4142:10
       `FIRRTL_BEFORE_INITIAL	// <stdin>:4142:10
     `endif // FIRRTL_BEFORE_INITIAL
+    logic [31:0] _RANDOM_0;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_1;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_2;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_3;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_4;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_5;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_6;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_7;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_8;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_9;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_10;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_11;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_12;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_13;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_14;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_15;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_16;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_17;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_18;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_19;	// <stdin>:4142:10
+    logic [31:0] _RANDOM_20;	// <stdin>:4142:10
     initial begin	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_0;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_1;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_2;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_3;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_4;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_5;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_6;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_7;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_8;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_9;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_10;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_11;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_12;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_13;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_14;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_15;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_16;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_17;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_18;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_19;	// <stdin>:4142:10
-      automatic logic [31:0] _RANDOM_20;	// <stdin>:4142:10
       `ifdef INIT_RANDOM_PROLOG_	// <stdin>:4142:10
         `INIT_RANDOM_PROLOG_	// <stdin>:4142:10
       `endif // INIT_RANDOM_PROLOG_
@@ -2937,20 +2959,20 @@ module AXI4Lite_Arbiter(	// <stdin>:4442:10
     `ifdef FIRRTL_BEFORE_INITIAL	// <stdin>:4442:10
       `FIRRTL_BEFORE_INITIAL	// <stdin>:4442:10
     `endif // FIRRTL_BEFORE_INITIAL
+    logic [31:0] _RANDOM_0;	// <stdin>:4442:10
+    logic [31:0] _RANDOM_1;	// <stdin>:4442:10
+    logic [31:0] _RANDOM_2;	// <stdin>:4442:10
+    logic [31:0] _RANDOM_3;	// <stdin>:4442:10
+    logic [31:0] _RANDOM_4;	// <stdin>:4442:10
+    logic [31:0] _RANDOM_5;	// <stdin>:4442:10
+    logic [31:0] _RANDOM_6;	// <stdin>:4442:10
+    logic [31:0] _RANDOM_7;	// <stdin>:4442:10
+    logic [31:0] _RANDOM_8;	// <stdin>:4442:10
+    logic [31:0] _RANDOM_9;	// <stdin>:4442:10
+    logic [31:0] _RANDOM_10;	// <stdin>:4442:10
+    logic [31:0] _RANDOM_11;	// <stdin>:4442:10
+    logic [31:0] _RANDOM_12;	// <stdin>:4442:10
     initial begin	// <stdin>:4442:10
-      automatic logic [31:0] _RANDOM_0;	// <stdin>:4442:10
-      automatic logic [31:0] _RANDOM_1;	// <stdin>:4442:10
-      automatic logic [31:0] _RANDOM_2;	// <stdin>:4442:10
-      automatic logic [31:0] _RANDOM_3;	// <stdin>:4442:10
-      automatic logic [31:0] _RANDOM_4;	// <stdin>:4442:10
-      automatic logic [31:0] _RANDOM_5;	// <stdin>:4442:10
-      automatic logic [31:0] _RANDOM_6;	// <stdin>:4442:10
-      automatic logic [31:0] _RANDOM_7;	// <stdin>:4442:10
-      automatic logic [31:0] _RANDOM_8;	// <stdin>:4442:10
-      automatic logic [31:0] _RANDOM_9;	// <stdin>:4442:10
-      automatic logic [31:0] _RANDOM_10;	// <stdin>:4442:10
-      automatic logic [31:0] _RANDOM_11;	// <stdin>:4442:10
-      automatic logic [31:0] _RANDOM_12;	// <stdin>:4442:10
       `ifdef INIT_RANDOM_PROLOG_	// <stdin>:4442:10
         `INIT_RANDOM_PROLOG_	// <stdin>:4442:10
       `endif // INIT_RANDOM_PROLOG_
@@ -3046,8 +3068,8 @@ module TP_SRAM(	// <stdin>:4670:10
     `ifdef FIRRTL_BEFORE_INITIAL	// <stdin>:4670:10
       `FIRRTL_BEFORE_INITIAL	// <stdin>:4670:10
     `endif // FIRRTL_BEFORE_INITIAL
+    logic [31:0] _RANDOM_0;	// <stdin>:4670:10
     initial begin	// <stdin>:4670:10
-      automatic logic [31:0] _RANDOM_0;	// <stdin>:4670:10
       `ifdef INIT_RANDOM_PROLOG_	// <stdin>:4670:10
         `INIT_RANDOM_PROLOG_	// <stdin>:4670:10
       `endif // INIT_RANDOM_PROLOG_
@@ -3175,12 +3197,12 @@ module SimTop(	// <stdin>:4735:10
     `ifdef FIRRTL_BEFORE_INITIAL	// <stdin>:4735:10
       `FIRRTL_BEFORE_INITIAL	// <stdin>:4735:10
     `endif // FIRRTL_BEFORE_INITIAL
+    logic [31:0] _RANDOM_0;	// <stdin>:4735:10
+    logic [31:0] _RANDOM_1;	// <stdin>:4735:10
+    logic [31:0] _RANDOM_2;	// <stdin>:4735:10
+    logic [31:0] _RANDOM_3;	// <stdin>:4735:10
+    logic [31:0] _RANDOM_4;	// <stdin>:4735:10
     initial begin	// <stdin>:4735:10
-      automatic logic [31:0] _RANDOM_0;	// <stdin>:4735:10
-      automatic logic [31:0] _RANDOM_1;	// <stdin>:4735:10
-      automatic logic [31:0] _RANDOM_2;	// <stdin>:4735:10
-      automatic logic [31:0] _RANDOM_3;	// <stdin>:4735:10
-      automatic logic [31:0] _RANDOM_4;	// <stdin>:4735:10
       `ifdef INIT_RANDOM_PROLOG_	// <stdin>:4735:10
         `INIT_RANDOM_PROLOG_	// <stdin>:4735:10
       `endif // INIT_RANDOM_PROLOG_
