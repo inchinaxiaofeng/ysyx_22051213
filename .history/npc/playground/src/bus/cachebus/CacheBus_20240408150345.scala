@@ -1,0 +1,37 @@
+package bus.cacheBus
+
+import chisel3._
+import chisel3.uitl._
+
+import defs._
+import utils._
+import javax.xml.transform.OutputKeys
+
+case class CacheBusConfig {
+	userBits: Int = 0,
+	idBits: Int = 0,
+}
+
+sealed trait HasCacheBusConst extends HasMarCoreParameter {
+	implicit val config: CacheBusConfig
+	val addrBits = PAddrBits
+	val dataBits = DataBits
+	val idBits = config.idBits
+	val userBits = config.dataBits
+	val lenBits = 8
+	val sizeBits = 3
+	val burstBits = 2
+}
+
+class CacheBusReqBundle(val userBits: Int = 0, val idBits: Int = 0) extends CacheBusBundle {
+	val user = if (userBits > 0) Some(Output(UInt(userBits.W))) else None
+	val id = if (idBits > 0) Some(Output(UInt(idBits.W))) else None
+    val addr = Output(UInt(addrBits.W))		// Read Write
+    val data = Output(UInt(dataBits.W))		// Write Only
+	val strb = Output(UInt((dataBits/8).W))	// Write Only
+	val len = Output(UInt(lenBits.W))
+	val size = Output(UInt(sizeBits.W))
+	val burst = Output(UInt(burstBits.W))
+	val last = Output(Bool())				// Write Only
+	val write = Output(Bool())
+}

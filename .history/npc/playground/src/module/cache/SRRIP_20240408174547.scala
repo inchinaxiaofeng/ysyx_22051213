@@ -1,0 +1,75 @@
+import module.cache
+
+import chisel3._
+import chisel3.util._
+import chisel3.util.experimental.BoringUtils
+
+import defs._
+import utils._
+import top.Settings
+import bus.cacheBus._
+
+sealed class SRRIPMetaBundle(ageBits: Int)(implicit val cacheConfig: CacheConfig) extends MetaBundle {
+	val rripCount = Output(UInt(counterBits.W))
+	val rrpv = Output(UInt(ageBits.W))
+
+	def apply(tag: UInt, valid: Bool, dirty: Bool, rripCount: UInt, rrpv: UInt) = {
+		this.tag := tag
+		this.valid := valid
+		this.dirty := dirty
+		this.rripCount := rripCount
+		this.rrpv := rrpv
+		this
+	}
+}
+
+sealed class SRRIPCacheStage2(val ageBits: Int)(implicit val cacheConfig: CacheConfig) extends CacheModule {
+	class CacheStage2IO extends Bundle {
+		val in = Flipped(Decoupled(Stage1IO))
+		val out = Decoupled(new Stage2IO)
+		val metaReadResp = Flipped(Vec(Ways, new MetaBundle))
+		val dataReadResp = Flipped(Vec(Ways, new DataBundle))
+		val metaWriteBus = Input(CacheMetaArrayWriteBus())
+		val dataWriteBus = Input(CacheDataArrayWriteBus())
+	}
+	val io = IO(new CacheStage2IO)
+
+	val req = io.in.bits.req
+	val addr = req.addr.asTypeOf(addrBundle)
+
+	val isForwardMeta = io.in.valid && io.metaWriteBus.req.valid && io.metaWriteBus.req.bits.setIdx === getMetaIdx(req.addr)
+	val isForwardMetaReg = RegInit(false.B)
+	when (isForwardMeta) { isForwardMetaReg := false.B }
+	when (io.in.fire || !io.in.valid) { isForwardMetaReg := false.B }
+	val forwardMetaReg = RegEnable(io.metaWriteBus.req.bits, isForwardMeta)
+
+	val metaWay = Wire(Vec(Ways, chiselTypeOf(forwardMetaReg.data)))
+	val pickForwardMeta = isForwardMetaReg || isForwardMeta
+}
+
+class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO {
+	override def CacheMetaArrayReadBus() = new SRAMReadBus(new SRRIPMetaBundle(ageBits = ageBits), set = Sets, way = Ways)
+	override def CacheMetaArrayWriteBus() = new SRAMWriteBus(new SRRIPMetaBundle(ageBits = ageBits), set = Sets, way = Ways)
+
+	// CPU pipeline
+	val s1 = Module(new CacheStage1)
+	val s2 = Module(new SRRIPCacheStage2)
+	val s3 = Module(new SRRIPCacheStage3)
+	val metaArray = Module(new )
+	val dataArray = Module(new )
+	
+	if (cacheName == "icache") {
+		// flush icache when executing fence.i
+		val flushICache = WireInit(false.B)
+//		BoringUtils.addSink(flushICache, "MOUFlushICache")
+		metaArray.reset := reset.asBool || flushICache
+	}
+
+	val arb = Module(new Arbiter(new AXI4BundleA(AXI4Parameters.idBits)), hasCohInt + 1)
+	arb.io.in(hasCohInt + 0) <> io.in.ar
+
+	PipelineConnect(s1.io.out, s2.io.in, s2.io.out.fire, io.flush(0))
+	PipelineConnect(s2.io.out, s3.io.in, s3.io.isFinish, io.flush(1))
+
+	s1.io.in <> arb.io.out
+}

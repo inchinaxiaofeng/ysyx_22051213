@@ -4,7 +4,7 @@ import chisel3._
 import chisel3.util._
 import chisel3.util.experimental.BoringUtils
 
-import bus.axi4._
+import bus.cacheBus._
 import module.fu._
 import defs._
 import utils._
@@ -17,7 +17,7 @@ trait HasResetVector {
 class IFU_embedded extends MarCoreModule with HasResetVector {
 	implicit val moduleName: String = this.name
 	val io = IO(new Bundle {
-		val imem = new AXI4Lite
+		val imem = new CacheBus(addrBits = VAddrBits)
 		val out = Decoupled(new CtrlFlowIO)
 		val redirect = Flipped(new RedirectIO)
 		val flushVec = Output(UInt(4.W))
@@ -26,7 +26,7 @@ class IFU_embedded extends MarCoreModule with HasResetVector {
 	})
 
 	val pc = RegInit(resetVector.U(VAddrBits.W))
-	val pcUpdate = io.redirect.valid || io.imem.r.fire
+	val pcUpdate = io.redirect.valid || io.imem.resp.fire
 	val snpc = pc + 4.U // sequential next PC
 
 	// predict next pc
@@ -39,22 +39,26 @@ class IFU_embedded extends MarCoreModule with HasResetVector {
 	io.bpFlush := false.B
 
 	io.imem := DontCare
-	io.imem.ar.bits.apply(addr = pc)
-	io.imem.ar.valid := io.out.ready
-	io.imem.r.ready := io.out.ready || io.flushVec(0)
+	io.imem.req.bits.apply(
+		addr = pc,
+		len = 1.U,
+		size = 4.U,
+		last = true.B,
+		write = false.B
+	)
+	io.imem.req.valid := io.out.ready
+	io.imem.resp.ready := io.out.ready || io.flushVec(0)
 
 	io.out.bits := DontCare
-	io.out.bits.instr := io.imem.r.bits.data
+	io.out.bits.instr := io.imem.resp.bits.data
 
 	io.out.bits.pc := pc
 	io.out.bits.pnpc := pnpc
-	io.out.valid := io.imem.r.valid && !io.flushVec(0)
+	io.out.valid := io.imem.resp.valid && !io.flushVec(0)
 
-//	Info("imem valid %x\n", io.imem.r.valid)
-
-	Debug(io.imem.r.fire || io.imem.ar.fire, magentaFG+"[IFI]"+resetColor+
+	Debug(io.imem.resp.fire || io.imem.req.fire, magentaFG+"[IFI]"+resetColor+
 		" pc=%x redirect %x npc %x pc %x pnpc %x\n",
-		io.imem.ar.bits.addr, io.redirect.valid, npc, pc, npc)
+		io.imem.req.bits.addr, io.redirect.valid, npc, pc, npc)
 	Debug(io.out.fire, magentaFG+"[IFO]"+resetColor+
 		" pc=%x inst=%x npc=%x ipf %x\n",
 		io.out.bits.pc, io.out.bits.instr, io.out.bits.pnpc, io.ipf)

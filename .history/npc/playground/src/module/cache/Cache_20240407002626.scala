@@ -1,0 +1,142 @@
+package  module.cache
+
+import chisel3._
+import chisel3.util._
+import chisel3.util.experimental.BoringUtils
+
+import defs._
+import utils._
+import top.Settings
+import scala.runtime.stdLibPatches.language.experimental.pureFunctions
+
+case class CacheConfig (
+	ro: Boolean = false,
+	name: String = "cache",
+	swapPolicy: String = "LRU",
+	cacheLevel: Int = 1,
+
+	cacheSize: Int = 32, // Kbytes
+	ways: Int = 4,
+	counterBits: Int = 64 // timeCount(63) is overflow bit, if overflow, set all reg is 0
+)
+
+sealed trait HasCacheConst {
+	implicit val cacheConfig: CacheConfig
+
+	val PAddrBits: Int
+	val XLEN: Int
+
+	val cacheName = cacheConfig.name
+
+	val ro = cacheConfig.ro // Read Only
+	val hasCoh = !ro
+	val hasCohInt = (if (hasCoh) 1 else 0)
+	val hasPrefetch = cacheName == "l2cache"
+
+	val cacheSwapPolicy = cacheConfig.swapPolicy
+
+	val cacheLevel = cacheConfig.cacheLevel
+	val CacheSize = cacheConfig.cacheSize
+	val Ways = cacheConfig.ways
+	val LineSize = XLEN // byte
+	val LineBeats = LineSize / 8 // Data Width 64
+	val Sets = TotalSize * 1024 / LineSize / Ways
+	val OffsetBits = log2Up(LineSize)
+	val IndexBits = log2Up(Sets)
+	val WordIndexBits = log2Up(LineBeats)
+	val TagBits = PAddrBits - OffsetBits - IndexBits
+
+	val debug = false
+
+	def addrBundle = new Bundle {
+		val tag = UInt(TagBits.W)
+		val index = UInt(IndexBits.W)
+		val wordIndex = UInt(WordIndexBits.W)
+		val byteOffset = UInt((if (XLEN == 64) 3 else 2).W)
+	}
+}
+
+sealed abstract class CacheBundle(implicit cacheConfig: CacheConfig) extends Bundle with HasMarCoreParameter with HasCacheConst
+sealed abstract class CacheModule(implicit cacheConfig: CacheConfig) extends Module with HasMarCoreParameter with HasCacheConst with HasMarCoreLog
+
+sealed class MetaBundle(implicit val cacheConfig: CacheConfig) extends CacheBundle {
+	val tag = Output(UInt(TagBits.W))
+	val valid = Output(Bool())
+	val dirty = Output(Bool())
+
+	def apply(tag: Int, valid: Int, dirty: Int) = {
+		this.tag := tag
+		this.valid := valid
+		this.dirty := dirty
+		this
+	}
+}
+
+sealed class LRUMetaBundle(implicit val cacheConfig: CacheConfig) extends MetaBundle {
+	val lruCount = Output(UInt(counterBits.W))
+}
+
+sealed class DataBundle(implicit val cacheConfig: CacheConfig) extends CacheBundle {
+	val data = Output(UInt(DataBits.W))
+
+	def apply(data: Int) = {
+		this.data := data
+		this
+	}
+}
+
+class CacheIO(implicit val cacheConfig: CacheConfig) extends Bundle with HasNutCoreParameter with HasCacheConst {
+	val io = Flipped(new AXI4)
+	val flush = Input(UInt(2.W))
+	val mmio = new AXI4Lite
+	val empty = Output(Bool())
+}
+trait HasCacheIO {
+	implicit val cacheConfig: CacheConfig
+	val io = IO(new CacheIO)
+}
+
+class Cache_fake(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO {
+	val s_idle :: s_memReq :: s_memResp :: s_mmioReq :: s_mmioResp :: s_wait_resp :: Nil = Enum(6)
+	val state = RegInit(s_idle)
+
+	val requireType
+
+	val ismmio = AddressSpace.isMMIO(Mux(io.in.r.valid, io.in.r.bits.addr))
+}
+
+class Cache_dummy(implicit val cacheConfig: CacheConfig) extends CacheModule with  HasCacheIO {
+	val needFlush = RegInit(false.B)
+	when (io.flush(0)) {
+		needFlush := true.B
+	}
+	when (io.in.req.fire && !io.flush(0)) {
+		needFlush := false.B
+	}
+
+	io.in.ar.ready := io.out.ar.ready
+	io.in.aw.ready := io.out.aw.ready
+	io.in.w.ready := io.out.w.ready
+	io.in.r.valid := (io.out.r.valid && !needFlush) || io.flush(0)
+	io.in.b.valid := (io.out.b.valid && !needFlush) || io.flush(0)
+
+	io.in.r.bits.data := io.out.r.bits.data
+	io.in.b.bits.data := io.out.b.bits.data
+	io.in.r.bits.
+
+	io.in.req.ready := io.out.req.ready
+	io.in.resp.valid := (io.out.mem.resp.valid && !needFlush) || io.flush(0)
+
+	io.in.resp.bits.rdata := io.out.mem.resp.
+
+	io.empty := false.B
+	io.mmio := DontCare
+//	io.out.coh := DontCare
+}
+
+object Cache {
+	def apply(io: AXI4, mmio: Seq[AXI4], flush: UInt, empty: Bool, enable: Boolean = true, swapPolicy: String = "FIFO")(implicit cacheConfig: CacheConfig) = {
+		val cache = if (enable) Module(new Cache)
+					else (Module(new Cache_fake))
+	}
+}

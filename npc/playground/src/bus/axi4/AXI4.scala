@@ -107,7 +107,7 @@ class AXI4Lite extends Bundle {
 
 // AXI4-full
 
-class AXI4BundleA(override val idBits: Int) extends AXI4LiteBundleA with AXI4HasId with AXI4HasUser {
+class AXI4BundleA(override val idBits: Int = AXI4Parameters.idBits) extends AXI4LiteBundleA with AXI4HasId with AXI4HasUser {
 	val len		= Output(UInt(AXI4Parameters.lenBits.W)) // number of beats - 1
 	val size	= Output(UInt(AXI4Parameters.sizeBits.W)) // bytes in beat = 2^size
 	val burst	= Output(UInt(AXI4Parameters.burstBits.W))
@@ -117,10 +117,11 @@ class AXI4BundleA(override val idBits: Int) extends AXI4LiteBundleA with AXI4Has
 	// val region = UInt(width = 4) // optional
 
 	override def toPrintable: Printable = p"addr = 0x${Hexadecimal(addr)}, id = ${id}, len = ${len}, size = ${size}"
-	def apply(addr: UInt, prot: UInt, id: UInt, len: UInt, size: UInt, burst: UInt, lock: UInt, cache: UInt, qos: UInt) = {
+	def apply(addr: UInt, prot: UInt, id: UInt, user: UInt, len: UInt, size: UInt, burst: UInt, lock: UInt, cache: UInt, qos: UInt) = {
 		this.addr := addr
 		this.prot := prot
 		this.id := id
+		this.user := user
 		this.len := len
 		this.size := size
 		this.burst := burst
@@ -168,10 +169,10 @@ class AXI4(val dataBits: Int = AXI4Parameters.dataBits, val idBits: Int = AXI4Pa
 	override val r	= Flipped(Decoupled(new AXI4BundleR(dataBits, idBits)))
 
 	def dump(name: String) = {
-		when (aw.fire) { printf(p"${GTimer()},[${name}.aw] ${aw.bits}\n") }
-		when (w.fire) { printf(p"${GTimer()},[${name}.w] ${w.bits}\n") }
-		when (b.fire) { printf(p"${GTimer()},[${name}.b] ${b.bits}\n") }
-		when (ar.fire) { printf(p"${GTimer()},[${name}.ar] ${ar.bits}\n") }
-		when (r.fire) { printf(p"${GTimer()},[${name}.r] ${r.bits}\n") }
+		when (aw.fire)	{ printf(p"${GTimer()},[${name}.aw] ${aw.bits}\n") }
+		when (w.fire)	{ printf(p"${GTimer()},[${name}.w] ${w.bits}\n") }
+		when (b.fire)	{ printf(p"${GTimer()},[${name}.b] ${b.bits}\n") }
+		when (ar.fire)	{ printf(p"${GTimer()},[${name}.ar] ${ar.bits}\n") }
+		when (r.fire)	{ printf(p"${GTimer()},[${name}.r] ${r.bits}\n") }
 	}
 }

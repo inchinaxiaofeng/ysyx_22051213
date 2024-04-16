@@ -1,0 +1,106 @@
+package  module.cache
+
+import chisel3._
+import chisel3.util._
+import chisel3.util.experimental.BoringUtils
+
+import defs._
+import utils._
+import top.Settings
+import scala.runtime.stdLibPatches.language.experimental.pureFunctions
+
+case class CacheConfig (
+	ro: Boolean = false,
+	name: String = "cache",
+	cacheLevel: Int = 1,
+
+	cacheSize: Int = 32, // Kbytes
+	ways: Int = 4
+)
+
+sealed trait HasCacheConst {
+	implicit val cacheConfig: CacheConfig
+
+	val PAddrBits: Int
+	val XLEN: Int
+
+	val cacheName = cacheConfig.name
+
+	val ro = cacheConfig.ro
+	val hasCoh = !ro
+	val hasCohInt = (if (hasCoh) 1 else 0)
+	val hasPrefetch = cacheName == "l2cache"
+
+	val cacheLevel = cacheConfig.cacheLevel
+	val TotalSize = cacheConfig.totalSize
+	val Ways = cacheConfig.ways
+	val LineSize = XLEN // byte
+	val LineBeats = LineSize / 8 // Data Width 64
+	val Sets = TotalSize * 1024 / LineSize / Ways
+	val OffsetBits = log2Up(LineSize)
+	val IndexBits = log2Up(Sets)
+	val WordIndexBits = log2Up(LineBeats)
+	val TagBits = PAddrBits - OffsetBits - IndexBits
+
+	val debug = false
+
+	def addrBundle = new Bundle {
+		val tag = UInt(TagBits.W)
+		val index = UInt(IndexBits.W)
+		val wordIndex = UInt(WordIndexBits.W)
+		val byteOffset = UInt((if (XLEN == 64) 3 else 2).W)
+	}
+}
+
+sealed abstract class CacheBundle(implicit cacheConfig: CacheConfig) extends Bundle with HasMarCoreParameter with HasCacheConst
+sealed abstract class CacheModule(implicit cacheConfig: CacheConfig) extends Module with HasMarCoreParameter with HasCacheConst with HasMarCoreLog
+
+sealed class MetaBundle(implicit val cacheConfig: CacheConfig) extends CacheBundle {
+	val tag = Output(UInt(TagBits.W))
+	val valid = Output(Bool())
+	val dirty = Outout(Bool())
+
+	def apply(tag: Int, valid: Int, dirty: Int) = {
+		this.tag := tag
+		this.valid := valid
+		this.dirty := dirty
+		this
+	}
+}
+
+sealed class DataBundle(implicit val cacheConfig: CacheConfig) extends CacheBundle {
+	val data = Output(UInt(DataBits.W))
+
+	def apply(data: Int) = {
+		this.data := data
+		this
+	}
+}
+
+class CacheIO(implicit val cacheConfig: CacheConfig) extends Bundle with HasNutCoreParameter with HasCacheConst {
+	val io = Flipped(new AXI4Lite)
+	val flush = Input(UInt(2.W))
+	val mmio = new AXI4Lite
+}
+trait HasCacheIO {
+	implicit val cacheConfig: CacheConfig
+	val io = IO(new CacheIO)
+}
+
+class Cache_fake(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO {
+	val s_idle :: s_mem	
+}
+
+class Cache_dummy(implicit val cacheConfig: CacheConfig) extends CacheModule with  HasCacheIO {
+	val needFlush = RegInit(false.B)
+	when (io.flush(0)) {
+		needFlush := true.B
+	}
+}
+
+object Cache {
+	def apply(io: AXI4, mmio: Seq[AXI4], flush: UInt, empty: Bool, enable: Boolean = true)(implicit cacheConfig: CacheConfig) = {
+		val cache = if (enable) Module(new Cache)
+					else Module(new Cache_fake())
+	}
+}

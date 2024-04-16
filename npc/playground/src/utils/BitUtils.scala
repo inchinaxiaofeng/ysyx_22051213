@@ -3,6 +3,10 @@ package utils
 import chisel3._
 import chisel3.util._
 
+object MaskExpend {
+	def apply(m: UInt) = Cat(m.asBools.map(Fill(8, _)).reverse)
+}
+
 object MaskData { // 用于选择性的更新oldData和newData的位，并返回新的结果。这种操作通常用于处理和更新寄存器的数据
 	def apply(oldData: UInt, newData: UInt, fullmask: UInt) = {
 		require(oldData.getWidth == newData.getWidth) // 类似于assert检查
