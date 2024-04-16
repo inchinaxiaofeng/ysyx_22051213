@@ -3,13 +3,14 @@ package units
 import chisel3._
 import chisel3.util._
 
-import bus.axi4._
 import defs._
 import utils._
+import bus.cacheBus._
+import module.cache._
 
 class FrontendIO(implicit val p: MarCoreConfig) extends Bundle with HasMarCoreConst {
-//	val imem = new SimpleBusUC(userBits = ICacheUserBundleWidth, addrBits = VAddrBits)
-	val imem = new AXI4Lite
+//	val imem = new AXI4Lite
+	val imem = new CacheBus
 	val out = Vec(2, Decoupled(new DecodeIO))
 	val flushVec = Output(UInt(4.W))
 	val redirect = Flipped(new RedirectIO)

@@ -5,14 +5,16 @@ import chisel3.util._
 
 import defs._
 import utils._
-import bus.axi4._
+import bus.cacheBus._
+import module.cache._
 
 class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 	implicit val moduleName: String = this.name
 	val io = IO(new Bundle {
 		val in = Vec(2, Flipped(Decoupled(new DecodeIO)))
 		val flush = Input(UInt(2.W))
-		val dmem = new AXI4Lite
+//		val dmem = new AXI4Lite
+		val dmem = new CacheBus
 
 		val redirect = new RedirectIO
 		// DiffTest

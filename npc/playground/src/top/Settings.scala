@@ -1,12 +1,23 @@
 package top
 
+import scala.annotation.meta.field
+
 object DefaultSettings {
 	def apply() = Map(
 		"ResetVector"				-> 0x80000000L,
+		"MMIOBase"					-> 0x0000000040000000L,
+		"MMIOSize"					-> 0x0000000040000000L,
 
+		"HasL2Cache"				-> false,
+		"HasPrefetch"				-> false,
 		"EnableMultiIssue"			-> false,
 		"EnableOutOfOrderExec"		-> false,
+		"HasITLB"					-> false,
 		"HasDTLB"					-> false,
+		"HasICache"					-> true,
+		"HasDCache"					-> true,
+		"ICacheSwapPolicy"			-> "SRRIP",
+		"DCacheSwapPolicy"			-> "SRRIP",
 		"IsRV32"					-> false,
 
 		"FPGAPlatform"				-> false,
@@ -24,7 +35,8 @@ object DefaultSettings {
 }
 
 object Settings {
-	var settings: Map[String, AnyVal] = DefaultSettings()
+//	var settings: Map[String, AnyVal] = DefaultSettings()
+	var settings: Map[String, Any] = DefaultSettings()
 	def get(field: String) = {
 		settings(field).asInstanceOf[Boolean]
 	}
@@ -33,5 +45,8 @@ object Settings {
 	}
 	def getInt(field: String) = {
 		settings(field).asInstanceOf[Int]
+	}
+	def getString(field: String) = {
+		settings(field).asInstanceOf[String]
 	}
 }

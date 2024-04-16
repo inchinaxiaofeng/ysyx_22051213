@@ -6,13 +6,14 @@ import chisel3.util.experimental.BoringUtils
 
 import defs._
 import utils._
-import bus.axi4._
+import bus.cacheBus._
+import module.cache._
 import top.Settings
 
 class UnpipeLSUIO extends FuCtrlIO {
 	val wdata = Input(UInt(XLEN.W))
 	val instr = Input(UInt(32.W)) // Atom insts need aq rl funct3 bit from instr
-	val dmem = new AXI4Lite
+	val dmem = new CacheBus(addrBits = VAddrBits)
 	val ioLoadAddrMisaligned = Output(Bool()) // TODO: refactor it for new backend
 	val ioStoreAddrMisaligned = Output(Bool()) // TODO: refactor it for new backend
 }
@@ -113,8 +114,7 @@ class UnpipelinedLSU extends MarCoreModule with HasLSUConst {
 		io.in.ready := true.B
 	}
 
-	Debug(io.out.fire, "[LSU-AGU] state %x inv %x inr %x\n",
-		state, io.in.valid, io.in.ready)
+	Debug(io.out.fire, "[LSU-AGU] state %x inv %x inr %x\n", state, io.in.valid, io.in.ready)
 
 	// Controled by FSM
 	io.in.ready := lsExecUnit.io.in.ready
@@ -180,76 +180,45 @@ class LSExecUnit extends MarCoreModule {
 	val isStore = valid && LSUCtrl.isStore(ctrl)
 	val partialLoad = !isStore && (ctrl =/= LSUCtrl.ld)
 
-	val sl_idle :: sl_wait_resp :: sl_partialLoad :: Nil = Enum(3)
-	val ss_idle :: ss_wait_resp :: Nil = Enum(2)
-	val state_load = RegInit(sl_idle)
-	val state_store = RegInit(ss_idle)
+	val s_idle :: s_wait_resp :: s_partialLoad :: Nil = Enum(3)
+	val state = RegInit(s_idle)
 
-	switch (state_load) {
-		is (sl_idle) {
-			when (dmem.ar.fire && !isStore) {
-				state_load := sl_wait_resp
-			}
-		}
-
-		is (sl_wait_resp) {
-			when (dmem.r.fire) {
-				state_load := Mux(partialLoad, sl_partialLoad, sl_idle)
-			}
-		}
-
-		is (sl_partialLoad) { state_load := sl_idle }
+	switch (state) {
+		is (s_idle) { when (dmem.req.fire) { state := s_wait_resp} }
+		is (s_wait_resp) { when (dmem.resp.fire) { state := Mux(partialLoad, s_partialLoad, s_idle) } }
+		is (s_partialLoad) { state := s_idle }
 	}
 
-	switch (state_store) {
-		is (ss_idle) {
-			when (dmem.aw.fire && dmem.w.fire && isStore) {
-				state_store := ss_wait_resp
-			}
-		}
-
-		is (ss_wait_resp) {
-			when (dmem.b.fire) { state_store := ss_idle }
-		}
-	}
 //	Info("[State] statels (%x,%x)" +
 //		" arv %x arr %x bv %b br %b\n",
 //		state_load, state_store, dmem.ar.valid, dmem.ar.ready,
 //		dmem.b.valid, dmem.b.ready)
 
-	Debug(dmem.aw.ready&&dmem.w.ready || dmem.ar.ready&&dmem.r.ready,
-		"[LSU] addr %x, size %x, wdata_raw %x, isStore %x\n",
-		addr, ctrl(1, 0), io.wdata, isStore)
+	Debug(dmem.req.fire, "[LSU] $x, size %x, wdata_raw %x, isStore %x\n", addr, ctrl(1, 0), io.wdata, isStore)
 
 	val size = ctrl(1, 0)
 	val reqAddr  = if (XLEN == 32) SignExt(addr, VAddrBits)   else addr(VAddrBits-1, 0)
 	val reqWdata = if (XLEN == 32) genWdata32(io.wdata, size) else genWdata(io.wdata, size)
 	val reqWmask = if (XLEN == 32) genWmask32(addr, size)     else genWmask(addr, size)
-	val wValid = valid && (state_store === ss_idle) && isStore && !io.ioLoadAddrMisaligned && !io.ioStoreAddrMisaligned
-	val rValid = valid && (state_load === sl_idle) && !isStore && !io.ioLoadAddrMisaligned && !io.ioStoreAddrMisaligned
-
-	dmem.aw.bits.apply(addr = reqAddr); dmem.aw.valid := wValid;
-	dmem.w.bits.apply(data = reqWdata, strb = reqWmask); dmem.w.valid := wValid;
-	dmem.b.ready := state_store === ss_wait_resp
-	dmem.ar.bits.apply(addr = reqAddr); dmem.ar.valid := rValid;
-	dmem.r.ready := state_load === sl_wait_resp
-
-	io.out.valid := Mux(
-		io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned,
-		true.B, Mux(partialLoad,
-			state_load === sl_partialLoad,
-			(dmem.r.fire && state_load === sl_wait_resp) ||
-			(dmem.b.fire && state_store === ss_wait_resp)
-		)
+	dmem.req.bits.apply(
+		addr = reqAddr,
+		len	= 1.U,
+		size = size,
+		data = reqWdata,
+		strb = reqWmask,
+		last = true.B,
+		write = isStore
 	)
-	io.in.ready := state_load === sl_idle && state_store === ss_idle
+	dmem.req.valid := valid && (state == s_idle).B && !io.ioLoadAddrMisaligned && !io.ioStoreAddrMisaligned
+	dmem.resp.ready := true.B
 
-	Debug(io.out.fire,
-		"[LSU-EXECUNIT] statels (%x,%x) rResp %x wResp %x lm %x sm %x\n", 
-		state_load, state_store, dmem.r.fire, dmem.b.fire,
-		io.ioLoadAddrMisaligned, io.ioStoreAddrMisaligned)
+	// Fixme maybe
+	io.out.valid := Mux(state =/= s_idle || io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned, true.B, Mux(partialLoad, state === s_partialLoad, dmem.resp.fire && (state === s_wait_resp)))
+	io.in.ready := state === s_idle
 
-	val rdata = dmem.r.bits.data
+	Debug(io.out.fire, "[LSU-EXECUNIT] state %x Resp %x lm %x sm %x\n", state, dmem.resp.fire, io.ioLoadAddrMisaligned, io.ioStoreAddrMisaligned)
+
+	val rdata = dmem.resp.bits.data
 	val rdataLatch = RegNext(rdata)
 	// Fixme 在这里，因为地址为0x800002b4，后三位的读取为100
 	// 所以截取了(63, 32)，使得0x00000001成为了0x0000____
@@ -285,20 +254,14 @@ class LSExecUnit extends MarCoreModule {
 		"b11".U	-> (addr(2, 0) === 0.U)		// d
 	))
 
-	Debug(dmem.aw.ready&&dmem.w.ready || dmem.ar.ready&&dmem.r.ready,
-		"[LSU] statels (%x,%x) Raddr %x rFire %x RData %x AddrLatch %x " +
-		"RDataLatch %x RDataPartialLoad %x\n",
-		state_load, state_store, dmem.ar.bits.addr,
-		dmem.r.fire, dmem.r.bits.data, addrLatch(2, 0),
-		rdataLatch, rdataPartialLoad)
+	Debug(dmem.req.ready && dmem.resp.ready, "[LSU] state %x Write ReqAddr %x Fire %x Data %x AddrLatch %x RDataLatch %x RDataPartialLoad %x\n", state, dmem.req.bits.write, dmem.req.bits.addr, dmem.req.fire, dmem.req.bits.data, addrLatch(2, 0), rdataLatch, rdataPartialLoad)
 	
 	io.out.bits := Mux(partialLoad, rdataPartialLoad, rdata(XLEN-1, 0))
 
 	io.ioLoadAddrMisaligned  := valid && !isStore && !addrAligned
 	io.ioStoreAddrMisaligned := valid && isStore && !addrAligned
 
-	Debug(io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned,
-		"[EXCEPTION] misaligned addr detected\n")
+	Debug(io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned, "[EXCEPTION] misaligned addr detected\n")
 
 //	BoringUtils.addSource(WireInit(dmem.isRead && dmem.req.fire), "perfCntCondMloadInstr")
 //	BoringUtils.addSource(BoolStopWatch(dmem.isRead, dmem.resp.fire), "perfCntCondMloadStall")

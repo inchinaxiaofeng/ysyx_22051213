@@ -48,6 +48,8 @@ trait HasMarCoreParameter {
 	val BYTELEN		= 8
 //**********************************************
 	val XLEN = if (Settings.get("IsRV32")) 32 else 64
+	val HasICache = Settings.get("HasICache")
+	val HasDCache = Settings.get("HasDCache")
 	val HasMExtension = true
 	val HasCExtension = Settings.get("EnableRVC")
 	val HasDiv = true
@@ -61,7 +63,9 @@ trait HasMarCoreParameter {
 
 // NEW
 trait HasMarCoreConst extends HasMarCoreParameter {
-	val ICacheUserBundleWidth = VAddrBits*2 + 9
+	val CacheReadWidth = 64
+	val DCacheUserBundleWidth = 0
+	val ICacheUserBundleWidth = 0
 	val IndependentBru = if (Settings.get("EnableOutOfOrderExec")) true else false
 }
 
@@ -73,6 +77,21 @@ case class MarCoreConfig (
 	EnableDebug: Boolean = Settings.get("EnableDebug"),
 	EnhancedLog: Boolean = true,
 )
+
+object AddressSpace extends HasMarCoreParameter {
+	// (start, size)
+	// address out of MMIO will be considered as DRAM
+	def mmio = List(
+		(0x30000000L, 0x10000000L), // internal devices, such as CLINT and PLIC
+		(Settings.getLong("MMIOBase"), Settings.getLong("MMIOSize")) // external devices
+	)
+
+	def isMMIO(addr: UInt) = mmio.map(range => {
+		require(isPow2(range._2))
+		val bits = log2Up(range._2)
+		(addr ^ range._1.U)(PAddrBits-1, bits) === 0.U
+	}).reduce(_ || _)
+}
 
 trait __HasFU {
 	def FUOpTypeBits = 5
