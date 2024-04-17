@@ -15736,3 +15736,9 @@ scala.meta.tokenizers.TokenizeException: <input>:26: error: unclosed comment
 4月 17, 2024 9:46:56 上午 scala.meta.internal.pc.CompilerAccess handleError
 严重: A severe compiler error occurred, full details of the error can be found in the error report /home/marinatoo/ysyx-workbench/.metals/.reports/metals-full/2024-04-17/r_compiler-error_09-46-56-770.md
 2024.04.17 09:47:00 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/SRRIP.scala
+2024.04.17 09:47:23 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/SRRIP.scala
+2024.04.17 09:47:28 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/SRRIP.scala
+4月 17, 2024 9:49:42 上午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 45368
+2024.04.17 09:51:32 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/SRRIP.scala
+2024.04.17 09:53:53 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/SRRIP.scala

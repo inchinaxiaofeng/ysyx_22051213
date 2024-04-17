@@ -82,7 +82,6 @@ sealed class SRRIPCacheStage2(implicit val cacheConfig: CacheConfig) extends Cac
 	class CacheStage2IO extends Bundle {
 		val in = Flipped(Decoupled(new Stage1IO))
 		val out = Decoupled(new Stage2IO)
-//		val cacheCnt = Input(UInt(counterBits.W))
 		val metaReadResp = Flipped(Vec(Ways, new SRRIPMetaBundle(ageBits = ageBits)))
 		val dataReadResp = Flipped(Vec(Ways, new DataBundle))
 		val metaWriteBus = Input(CacheMetaArrayWriteBus()) // Refill
