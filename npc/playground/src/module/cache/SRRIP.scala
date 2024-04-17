@@ -26,8 +26,8 @@ sealed class SRRIPMetaBundle(ageBits: Int)(implicit cacheConfig: CacheConfig) ex
 
 sealed trait HasSRRIPConst extends HasCacheConst {
 	//implicit val cacheConfig: CacheConfig
-	val ageBits = 2
-	val maxRRPV = ((1.U << ageBits)-1.U)(ageBits.W)
+	val ageBits = 2.U
+	val maxRRPV = ((1.U<<ageBits)-1.U)(ageBits.W)
 	def CacheMetaArrayReadBus ()	= new SRAMReadBus (new SRRIPMetaBundle(ageBits = ageBits), set = Sets, way = Ways)
 	def CacheMetaArrayWriteBus()	= new SRAMWriteBus(new SRRIPMetaBundle(ageBits = ageBits), set = Sets, way = Ways)
 	def CacheMetaArrayFlushBus()	= new SRAMFlushBus(new SRRIPMetaBundle(ageBits = ageBits), way = Ways)
