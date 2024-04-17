@@ -15,7 +15,6 @@ sealed class SRRIPMetaBundle(ageBits: Int)(implicit cacheConfig: CacheConfig) ex
 
 	def apply(tag: UInt = 0.U, valid: Bool = false.B, dirty: Bool = false.B, rrpv: UInt = 0.U) = {
 		super.apply(tag = tag, valid = valid, dirty = dirty)
-//		supper.apply(tag = tag, valid = valid, dirty = dirty)
 //		this.tag := tag
 //		this.valid := valid
 //		this.dirty := dirty
@@ -35,7 +34,7 @@ sealed trait HasSRRIPConst extends HasCacheConst {
 	def CacheDataArrayWriteBus()	= new SRAMWriteBus(new DataBundle, set = Sets * LineBeats, way = Ways)
 }
 
-sealed class Stage1IO(implicit val cacheConfig: CacheConfig) extends CacheBundle {
+sealed class Stage1IO(implicit val cacheConfig: CacheConfig) extends CacheBundle with HasSRRIPConst {
 	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
 }
 
