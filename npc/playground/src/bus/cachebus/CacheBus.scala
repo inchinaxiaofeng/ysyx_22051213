@@ -22,7 +22,6 @@ object CacheBusParameters extends HasMarCoreParameter{
 }
 
 sealed abstract class CacheBusBundle extends Bundle with HasMarCoreParameter
-
 /* 对于CacheBus要求，len、last、size在任何一个传输中都需要正确的设置。
  * CacheBus是基于突发传输的总线协议。
  * Trans Event:

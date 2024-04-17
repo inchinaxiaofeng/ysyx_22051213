@@ -23,7 +23,7 @@ sealed class SRRIPMetaBundle(ageBits: Int)(implicit cacheConfig: CacheConfig) ex
 	}
 }
 
-sealed trait HasSRRIPConst extends HasCacheConst {
+trait HasSRRIPConst extends HasCacheConst {
 	//implicit val cacheConfig: CacheConfig
 	val ageBits = 2
 	val maxRRPV: UInt = ((1 << ageBits) - 1).U(ageBits.W)
@@ -63,7 +63,7 @@ sealed class SRRIPCacheStage1(implicit val cacheConfig: CacheConfig) extends Cac
 	Debug("in.vr(%d,%d), out.vr(%d,%d), addr = %x, dataReadBus.req.valid = %d\n", io.in.valid, io.in.ready, io.out.valid, io.out.ready, io.in.bits.addr, io.dataReadBus.req.valid)
 }
 
-sealed class Stage2IO(implicit val cacheConfig: CacheConfig) extends CacheBundle {
+sealed class Stage2IO(implicit val cacheConfig: CacheConfig) extends CacheBundle with HasSRRIPConst {
 	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
 	val metas = Vec(Ways, new SRRIPMetaBundle(ageBits))
 	val datas = Vec(Ways, new DataBundle)

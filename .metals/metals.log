@@ -15759,3 +15759,22 @@ scala.meta.tokenizers.TokenizeException: <input>:26: error: unclosed comment
 4月 17, 2024 12:50:43 下午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
 警告: Unmatched cancel notification for request id 46700
 2024.04.17 12:50:58 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/SRRIP.scala
+2024.04.17 12:51:10 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/SRRIP.scala
+4月 17, 2024 1:10:36 下午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 46933
+4月 17, 2024 1:10:38 下午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 46934
+2024.04.17 13:10:47 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/bus/cachebus/CacheBus.scala
+2024.04.17 13:10:52 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+2024.04.17 13:10:53 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/Cache.scala
+4月 17, 2024 1:10:54 下午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 47007
+2024.04.17 13:10:59 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/SRRIP.scala
+2024.04.17 13:16:45 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/SRRIP.scala
+4月 17, 2024 1:16:46 下午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 47068
+4月 17, 2024 1:19:21 下午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 47074
+4月 17, 2024 1:28:22 下午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 47079
+2024.04.17 13:28:37 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/SRRIP.scala
