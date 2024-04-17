@@ -6,7 +6,8 @@ import chisel3.util._
 import utils._
 import defs._
 import module.fu._
-import bus.axi4._
+import module.cache._
+import bus.cacheBus._
 
 class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	implicit val moduleName: String = this.name

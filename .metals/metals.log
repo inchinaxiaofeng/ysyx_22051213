@@ -15711,3 +15711,4 @@ scala.meta.tokenizers.TokenizeException: <input>:26: error: unclosed comment
 2024.04.17 09:34:51 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/fu/UnpipelinedLSU.scala
 2024.04.17 09:35:36 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/units/EXU.scala
 2024.04.17 09:35:37 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/units/EXU.scala
+2024.04.17 09:36:23 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/units/EXU.scala
