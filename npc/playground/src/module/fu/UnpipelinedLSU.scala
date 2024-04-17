@@ -194,7 +194,7 @@ class LSExecUnit extends MarCoreModule {
 //		state_load, state_store, dmem.ar.valid, dmem.ar.ready,
 //		dmem.b.valid, dmem.b.ready)
 
-	Debug(dmem.req.fire, "[LSU] $x, size %x, wdata_raw %x, isStore %x\n", addr, ctrl(1, 0), io.wdata, isStore)
+	Debug(dmem.req.fire, "[LSU] addr %x, size %x, wdata_raw %x, isStore %x\n", addr, ctrl(1, 0), io.wdata, isStore)
 
 	val size = ctrl(1, 0)
 	val reqAddr  = if (XLEN == 32) SignExt(addr, VAddrBits)   else addr(VAddrBits-1, 0)
