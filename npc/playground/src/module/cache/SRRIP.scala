@@ -25,13 +25,13 @@ sealed class SRRIPMetaBundle(ageBits: Int)(implicit cacheConfig: CacheConfig) ex
 
 sealed trait HasSRRIPConst extends HasCacheConst {
 	//implicit val cacheConfig: CacheConfig
-	val ageBits = 2
-	val maxRRPV: UInt = ((1 << ageBits) - 1).U(ageBits.W)
-	def CacheMetaArrayReadBus ()	= new SRAMReadBus (new SRRIPMetaBundle(ageBits = ageBits), set = Sets, way = Ways)
-	def CacheMetaArrayWriteBus()	= new SRAMWriteBus(new SRRIPMetaBundle(ageBits = ageBits), set = Sets, way = Ways)
-	def CacheMetaArrayFlushBus()	= new SRAMFlushBus(new SRRIPMetaBundle(ageBits = ageBits), way = Ways)
-	def CacheDataArrayReadBus ()	= new SRAMReadBus (new DataBundle, set = Sets * LineBeats, way = Ways)
-	def CacheDataArrayWriteBus()	= new SRAMWriteBus(new DataBundle, set = Sets * LineBeats, way = Ways)
+	def ageBits = 2
+	def maxRRPV: UInt = ((1 << ageBits) - 1).U(ageBits.W)
+	def CacheMetaArrayReadBus () = new SRAMReadBus (new SRRIPMetaBundle(ageBits = ageBits), set = Sets, way = Ways)
+	def CacheMetaArrayWriteBus() = new SRAMWriteBus(new SRRIPMetaBundle(ageBits = ageBits), set = Sets, way = Ways)
+	def CacheMetaArrayFlushBus() = new SRAMFlushBus(new SRRIPMetaBundle(ageBits = ageBits), way = Ways)
+	def CacheDataArrayReadBus () = new SRAMReadBus (new DataBundle, set = Sets * LineBeats, way = Ways)
+	def CacheDataArrayWriteBus() = new SRAMWriteBus(new DataBundle, set = Sets * LineBeats, way = Ways)
 }
 
 sealed class Stage1IO(implicit val cacheConfig: CacheConfig) extends CacheBundle {
