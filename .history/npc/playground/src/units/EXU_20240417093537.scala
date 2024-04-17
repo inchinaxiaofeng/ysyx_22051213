@@ -14,8 +14,7 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val in = Flipped(Decoupled(new DecodeIO))
 		val out = Decoupled(new CommitIO)
 		val flush = Input(Bool())
-//		val dmem = new SimpleBusUC(addrBits = VAddrBits)
-		val dmem = new AXI4Lite
+		val dmem = new CacheBus
 		val forward = new ForwardIO
 //		val memMMU = Flipped(new MemMMUIO)
 		val csr = new RegsDiffIO(num = 4)
@@ -95,9 +94,12 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 
 	io.out.bits.commits(FuType.alu) := aluOut
 	io.out.bits.commits(FuType.lsu) := lsuOut
-	io.out.bits.commits(FuType.csr) := csrOut
 	io.out.bits.commits(FuType.mdu) := mduOut
+	io.out.bits.commits(FuType.csr) := csrOut
 	io.out.bits.commits(FuType.mou) := 0.U
+
+	Debug(io.out.fire, "[FIRE] FuType %x alu %x lsu %x mdu %x csr %x\n",
+		io.in.bits.ctrl.fuType, aluOut, lsuOut, mduOut, csrOut)
 
 	io.in.ready := !io.in.valid || io.out.fire
 
@@ -128,7 +130,7 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 //		difftest.instrCnt	:= instrCnt
 //		difftest.hasWFI		:= false.B
 //	}
-	io.csr <> csr.io.csr
 	// For DiffTest
+	io.csr <> csr.io.csr
 	io.out.bits.decode.cf.pnpc := io.in.bits.cf.pnpc
 }

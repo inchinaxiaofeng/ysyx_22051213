@@ -15,7 +15,7 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val out = Decoupled(new CommitIO)
 		val flush = Input(Bool())
 //		val dmem = new SimpleBusUC(addrBits = VAddrBits)
-		val dmem = new AXI4Lite
+		val dmem = new CacheBus
 		val forward = new ForwardIO
 //		val memMMU = Flipped(new MemMMUIO)
 		val csr = new RegsDiffIO(num = 4)
