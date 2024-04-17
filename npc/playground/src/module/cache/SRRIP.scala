@@ -27,7 +27,7 @@ sealed class SRRIPMetaBundle(ageBits: Int)(implicit cacheConfig: CacheConfig) ex
 sealed trait HasSRRIPConst extends HasCacheConst {
 	//implicit val cacheConfig: CacheConfig
 	val ageBits = 2
-	val maxRRPV: UInt = ((1 << ageBits) - 1).U(ageBits.W)
+	val maxRRPV1: UInt = ((1 << ageBits) - 1).U(ageBits.W)
 	def CacheMetaArrayReadBus ()	= new SRAMReadBus (new SRRIPMetaBundle(ageBits = ageBits), set = Sets, way = Ways)
 	def CacheMetaArrayWriteBus()	= new SRAMWriteBus(new SRRIPMetaBundle(ageBits = ageBits), set = Sets, way = Ways)
 	def CacheMetaArrayFlushBus()	= new SRAMFlushBus(new SRRIPMetaBundle(ageBits = ageBits), way = Ways)
@@ -311,9 +311,9 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	metaWriteArb.io.in(0) <> metaHitWriteBus.req
 	metaWriteArb.io.in(1) <> metaRefillWriteBus.req
 	io.metaWriteBus.req <> metaWriteArb.io.out // Forwarding and Write to SRAM
-	io.forwardRRPVBios := maxRRPV - io.in.bits.crtMaxRRPV
+	io.forwardRRPVBios := maxRRPV1 - io.in.bits.crtMaxRRPV
 
-	val metaFlushWriteBus = Wire(CacheMetaArrayFlushBus()).apply(valid = io.in.bits.crtMaxRRPV =/= maxRRPV, waymask = io.in.bits.flushWaymask, data = Wire(new SRRIPMetaBundle(ageBits = ageBits)).apply(rrpv = io.in.bits.crtMaxRRPV), cmd = FlushCmd.PLUS)
+	val metaFlushWriteBus = Wire(CacheMetaArrayFlushBus()).apply(valid = io.in.bits.crtMaxRRPV =/= maxRRPV1, waymask = io.in.bits.flushWaymask, data = Wire(new SRRIPMetaBundle(ageBits = ageBits)).apply(rrpv = io.in.bits.crtMaxRRPV), cmd = FlushCmd.PLUS)
 	io.flushBus <> metaFlushWriteBus // Forwarding and Write to SRAM
 
 	if (cacheLevel == 2) {
