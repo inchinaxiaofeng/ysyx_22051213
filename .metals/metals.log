@@ -15788,3 +15788,8 @@ scala.meta.tokenizers.TokenizeException: <input>:26: error: unclosed comment
 警告: Unmatched cancel notification for request id 47402
 2024.04.17 13:31:40 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/SRRIP.scala
 2024.04.17 13:31:42 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/SRRIP.scala
+4月 17, 2024 1:37:21 下午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 47702
+4月 17, 2024 1:37:37 下午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 47834
+2024.04.17 13:38:04 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/cache/SRRIP.scala

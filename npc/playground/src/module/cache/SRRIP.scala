@@ -104,7 +104,7 @@ sealed class SRRIPCacheStage2(implicit val cacheConfig: CacheConfig) extends Cac
 	val metaWay = Wire(Vec(Ways, chiselTypeOf(forwardMetaReg.data))) // Vec(Ways, MetaBundle)
 	val pickForwardMeta = isForwardMetaReg || isForwardMeta
 	val forwardMeta = Mux(isForwardMeta, io.metaWriteBus.req.bits, forwardMetaReg) // Forwarding, 直接指向当前的Meta，否则指向暂存的Meta
-	val forwardBios = Mux(isForwardData, io.forwardRRPVBios, forwardRRPVBiosReg) // Bios the RRPV
+	val forwardBios = Mux(isForwardMeta, io.forwardRRPVBios, forwardRRPVBiosReg) // Bios the RRPV
 	val forwardWayMask = forwardMeta.waymask.getOrElse("1".U).asBools // 转换为Bool值序列，指出当前对应的Meta是哪个way有效
 	forwardWayMask.zipWithIndex.map { case(w, i) => {
 		io.metaReadResp(i).rrpv := io.metaReadResp(i).rrpv + forwardBios
