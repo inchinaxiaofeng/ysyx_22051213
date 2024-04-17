@@ -23,7 +23,7 @@ sealed class SRRIPMetaBundle(ageBits: Int)(implicit cacheConfig: CacheConfig) ex
 	}
 }
 
-trait HasSRRIPConst extends HasCacheConst {
+sealed trait HasSRRIPConst extends HasCacheConst {
 	//implicit val cacheConfig: CacheConfig
 	val ageBits = 2
 	val maxRRPV: UInt = ((1 << ageBits) - 1).U(ageBits.W)
