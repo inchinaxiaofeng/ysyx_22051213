@@ -15,9 +15,7 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 	class MarCoreIO extends Bundle {
 		val imem = new CacheBus
 		val dmem = new CacheBus
-//		val mmio = new CacheBus
-//		val dmmio = new CacheBus
-//		val immio = new CacheBus
+		val mmio = new CacheBus
 		val gpr = new RegsDiffIO(num = 32)
 		val csr = new RegsDiffIO(num = 4)
 		val difftest_commit = Decoupled(new CommitIO)
@@ -33,26 +31,21 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 	}
 
 
-// FIXME: 当我们把TopMain复原的时候，可以跑过
-
 	// Backend
 	if (EnableOutOfOrderExec) {
 		// TODO
 	} else {
-//		val mmioXbar = Module(new CacheBusCrossbarNto1(2))
+		val mmioXbar = Module(new CacheBusCrossbarNto1(2))
 		val backend = Module(new Backend_inorder)
 
 		val itlb = Reg(Bool())
 		val dtlb = Reg(Bool())
 
-		io.imem <> frontend.io.imem
-		io.dmem <> backend.io.dmem
-
-//		io.dmem <> Cache(in = backend.io.dmem, mmio = io.dmmio /*mmioXbar.io.in.drop(1)*/, flush = "b00".U, empty = dtlb, swapPolicy = Settings.getString("DCacheSwapPolicy"), enable = HasDCache)(CacheConfig(ro = false, name = "dcache", userBits = DCacheUserBundleWidth))
+		io.dmem <> Cache(in = backend.io.dmem, mmio = mmioXbar.io.in.drop(1), flush = "b00".U, empty = dtlb, swapPolicy = Settings.getString("DCacheSwapPolicy"), enable = HasDCache)(CacheConfig(ro = false, name = "dcache", userBits = DCacheUserBundleWidth))
+		io.imem <> Cache(in = frontend.io.imem, mmio = mmioXbar.io.in.take(1), flush = Fill(2, frontend.io.flushVec(0)), empty = itlb, swapPolicy = Settings.getString("ICacheSwapPolicy"), enable = HasICache)(CacheConfig(ro = true, name = "icache", userBits = ICacheUserBundleWidth))
 		
 		PipelineVector2Connect(new DecodeIO, frontend.io.out(0), frontend.io.out(1), backend.io.in(0), backend.io.in(1), frontend.io.flushVec(1), 1)
 
-//		io.imem <> Cache(in = frontend.io.imem, mmio = io.immio /*mmioXbar.io.in.take(1)*/, flush = Fill(2, frontend.io.flushVec(0)), empty = itlb, swapPolicy = Settings.getString("ICacheSwapPolicy"), enable = HasICache)(CacheConfig(ro = true, name = "icache", userBits = ICacheUserBundleWidth))
 		frontend.io.ipf := false.B // Fixme maybe
 
 		// redirect
@@ -60,7 +53,7 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 		backend.io.flush := frontend.io.flushVec(3, 2)
 		Debug("flush = %b, 0: frontend:(%d,%d), backend:(%d,%d); " + "1: frontend:(%d,%d), backend:(%d,%d)\n", frontend.io.flushVec.asUInt, frontend.io.out(0).valid, frontend.io.out(0).ready, backend.io.in(0).valid, backend.io.in(0).ready, frontend.io.out(1).valid, frontend.io.out(1).ready, backend.io.in(1).valid, backend.io.in(1).ready)
 
-//		io.mmio <> mmioXbar.io.out
+		io.mmio <> mmioXbar.io.out
 
 		io.gpr <> backend.io.gpr
 		io.csr <> backend.io.csr

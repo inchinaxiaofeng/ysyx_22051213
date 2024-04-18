@@ -32,10 +32,10 @@ sealed abstract class CacheBusBundle extends Bundle with HasMarCoreParameter
 class CacheBusReqBundle(val userBits: Int = 0, val idBits: Int = 0, val addrBits: Int = CacheBusParameters.addrBits, val dataBits: Int = CacheBusParameters.dataBits, val lenBits: Int = CacheBusParameters.lenBits, val sizeBits: Int = CacheBusParameters.sizeBits) extends CacheBusBundle {
 	val user = if (userBits > 0) Some(Output(UInt(userBits.W))) else None
 	val id = if (idBits > 0) Some(Output(UInt(idBits.W))) else None
-    val addr = Output(UInt(addrBits.W))		// Read Write
+	val addr = Output(UInt(addrBits.W))		// Read Write
 	val len = Output(UInt(lenBits.W))		// Read Write
 	val size = Output(UInt(sizeBits.W))
-    val data = Output(UInt(dataBits.W))		// Write Only
+	val data = Output(UInt(dataBits.W))		// Write Only
 	val strb = Output(UInt((dataBits/8).W))	// Write Only
 	val last = Output(Bool())				// Write Only
 	val write = Output(Bool())
@@ -61,7 +61,7 @@ class CacheBusRespBundle(val userBits: Int = 0, val idBits: Int = 0, val addrBit
 	val user = if (userBits > 0) Some(Output(UInt(userBits.W))) else None
 	val id = if (idBits > 0) Some(Output(UInt(idBits.W))) else None
 	val resp = Output(UInt(respBits.W))	// Read Write
-    val data = Output(UInt(dataBits.W))	// Read Only
+	val data = Output(UInt(dataBits.W))	// Read Only
 	val last = Output(Bool())			// Read Only
 	val write = Output(Bool())
 

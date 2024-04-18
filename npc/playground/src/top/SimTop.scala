@@ -9,7 +9,7 @@ import module._
 import defs._
 import utils._
 import top.Settings
-import java.rmi.server.UID
+import bus.cacheBus._
 
 class SimTopIO extends Bundle {
 	val commit = Output(Bool())
@@ -29,9 +29,14 @@ class SimTop extends Module {
 	val core = Module(new Core()(config))
 	val arbiter = Module(new AXI4Lite_Arbiter())
 	val TP_SRAM = Module(new TP_SRAM())
+	val imemCB2AXI4 = Module(new CacheBus2AXI4LiteConverter(new AXI4Lite, true))
+	val dmemCB2AXI4 = Module(new CacheBus2AXI4LiteConverter(new AXI4Lite, true))
 
-	core.io.imem <> arbiter.InstFetch
-	core.io.dmem <> arbiter.LoadStore
+	core.io.imem <> imemCB2AXI4.io.in; imemCB2AXI4.io.out <> arbiter.InstFetch
+	core.io.dmem <> dmemCB2AXI4.io.in; dmemCB2AXI4.io.out <> arbiter.LoadStore
+
+//	core.io.imem <> arbiter.InstFetch
+//	core.io.dmem <> arbiter.LoadStore
 
 	arbiter.Arbiter <> TP_SRAM.io
 
