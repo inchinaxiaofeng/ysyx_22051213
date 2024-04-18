@@ -57,6 +57,7 @@ trait HasMarCoreParameter {
 	val PAddrBits	= 32 // PAddrBits is Physical Memory address bits
 	val AddrBits	= 64
 	val DataBits	= XLEN
+	val DataBytes	= DataBits / 8
 	val EnableMultiIssue = Settings.get("EnableMultiIssue")
 	val EnableOutOfOrderExec = Settings.get("EnableOutOfOrderExec")
 }

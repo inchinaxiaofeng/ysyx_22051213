@@ -107,8 +107,11 @@ sealed class SRRIPCacheStage2(implicit val cacheConfig: CacheConfig) extends Cac
 	val forwardBios = Mux(isForwardMeta, io.forwardRRPVBios, forwardRRPVBiosReg) // Bios the RRPV
 	val forwardWayMask = forwardMeta.waymask.getOrElse("1".U).asBools // 转换为Bool值序列，指出当前对应的Meta是哪个way有效
 	forwardWayMask.zipWithIndex.map { case(w, i) => {
-		io.metaReadResp(i).rrpv := io.metaReadResp(i).rrpv + forwardBios
-		metaWay(i) := Mux(pickForwardMeta && w, forwardMeta.data, io.metaReadResp(i))
+		val updateMetaReadResp = Wire(io.metaReadResp(i).cloneType)
+		updateMetaReadResp := io.metaReadResp(i)
+		updateMetaReadResp.rrpv := io.metaReadResp(i).rrpv + forwardBios
+		metaWay(i) := Mux(pickForwardMeta && w, forwardMeta.data, updateMetaReadResp)
+//		metaWay(i) := Mux(pickForwardMeta && w, forwardMeta.data, io.metaReadResp(i))
 	}} // 当使用Forward数据时，将Forward的某一个数据写入对应的way中（由forwardWayMask序列决定），其余的由前级读出数据驱动；不使用时，则全部驱动
 
 	/* Chose Victim line */
@@ -182,7 +185,7 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	val io = IO(new CacheStage3IO)
 
 	val metaWriteArb = Module(new Arbiter(CacheMetaArrayWriteBus().req.bits, 2))
-	val dataWriteArb = Module(new Arbiter(CacheMetaArrayWriteBus().req.bits, 2))
+	val dataWriteArb = Module(new Arbiter(CacheDataArrayWriteBus().req.bits, 2))
 
 	// rename the wire
 	val req		= io.in.bits.req
@@ -240,6 +243,7 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 							else Cat(req.addr(PAddrBits-1, 2), 0.U(2.W)))
 	// dirty block address
 	val waddr = Cat(meta.tag, addr.index, 0.U(OffsetBits.W))
+	io.mem.req.bits.apply(addr = Mux(state === s_memReadReq, raddr, waddr), size = (if (XLEN == 64) "b11".U else "b10".U), data = dataHitWay, strb = Fill(DataBytes, 1.U), write = state===s_memReadReq, last = writeBeatCnt.value===(LineBeats-1).U, len = LineBeats.U)
 
 	/* Mem通道握手信号 */
 	io.mem.resp.ready := true.B
@@ -285,12 +289,13 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 			when (io.mem.resp.fire) {
 				afterFirstRead := true.B
 				readBeatCnt.inc()
+				when (req.write && req.len =/= 1.U) { writeL2BeatCnt.value := 0.U}
 				when (io.mem.resp.bits.last) { state := s_wait_resp }
 			}
 		}
 
 		is (s_memWriteReq) {
-			when (io.mem.req.fire) { }
+			when (io.mem.req.fire) { writeBeatCnt.inc() }
 			when (io.mem.req.bits.last && io.mem.req.fire) { state := s_idle }
 		}
 
@@ -315,13 +320,14 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	val metaFlushWriteBus = Wire(CacheMetaArrayFlushBus()).apply(valid = io.in.bits.crtMaxRRPV =/= maxRRPV, waymask = io.in.bits.flushWaymask, data = Wire(new SRRIPMetaBundle(ageBits = ageBits)).apply(rrpv = io.in.bits.crtMaxRRPV), cmd = FlushCmd.PLUS)
 	io.flushBus <> metaFlushWriteBus // Forwarding and Write to SRAM
 
-	if (cacheLevel == 2) {
+//	if (cacheLevel == 2) {
 
-	} else { // 只有LLC的IO口宽度才是8位
+//	} else { // 只有LLC的IO口宽度才是8位
 		io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
 		io.out.bits.write := io.in.bits.req.write
 		io.out.bits.last := true.B
-	}
+		io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
+//	}
 
 	io.out.bits.user.zip(req.user).map { case(o,i) => o := i }
 	io.out.bits.id.zip(req.id).map { case(o,i) => o := i }
@@ -384,10 +390,11 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 		flushIO <> s3.io.flushBus
 	}
 
-	s2.io.metaReadResp := s1.io.metaReadBus.resp.data
-	s2.io.dataReadResp := s1.io.dataReadBus.resp.data
-	s2.io.metaWriteBus := s3.io.metaWriteBus
-	s2.io.dataWriteBus := s3.io.dataWriteBus
+	s2.io.metaReadResp		:= s1.io.metaReadBus.resp.data
+	s2.io.dataReadResp		:= s1.io.dataReadBus.resp.data
+	s2.io.metaWriteBus		:= s3.io.metaWriteBus
+	s2.io.dataWriteBus		:= s3.io.dataWriteBus
+	s2.io.forwardRRPVBios	:= s3.io.forwardRRPVBios
 
 	if (EnableOutOfOrderExec) {
 		BoringUtils.addSource(s3.io.out.fire &&  s3.io.in.bits.hit, "perfCntCondM" + cacheName + "Hit")

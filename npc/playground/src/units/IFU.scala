@@ -42,7 +42,7 @@ class IFU_embedded extends MarCoreModule with HasResetVector {
 	io.imem.req.bits.apply(
 		addr = pc,
 		len = 1.U,
-		size = 4.U,
+		size = "b10".U,
 		last = true.B,
 		write = false.B
 	)

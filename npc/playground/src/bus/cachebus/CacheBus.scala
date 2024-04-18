@@ -17,8 +17,8 @@ object CacheBusParameters extends HasMarCoreParameter{
 	val lenBits = 8
 	val sizeBits = 3
 
-	def RESP_HIT	= 0.U(respBits.W)
-	def RESP_MISS	= 1.U(respBits.W)
+	def RESP_DONTCARE	= 0.U(respBits.W)
+//	def RESP_DONTCARE	= 1.U(respBits.W)
 }
 
 sealed abstract class CacheBusBundle extends Bundle with HasMarCoreParameter

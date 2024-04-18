@@ -99,7 +99,7 @@ class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boole
 		resetSet := _resetSet
 	}
 
-	val flushValid	= if (flushSet) io.flush.get.req.valid else false.B
+	val flushValid	= if (flushSet) io.flush.get.req.valid else false.B // Maybe Could use DontCare
 	val flushCmd	= if (flushSet) io.flush.get.req.bits.cmd else 0.U
 	val flushData	= if (flushSet) io.flush.get.req.bits.data.asUInt else 0.U
 	val f_waymask	= if (flushSet) io.flush.get.req.bits.waymask.getOrElse("b1".U) else 0.U
@@ -112,7 +112,7 @@ class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boole
 	val fdataword	= MuxLookup(flushCmd, io.w.req.bits.data.asUInt,
 		Seq(
 			FlushCmd.FIXED		-> (flushData),
-			FlushCmd.PLUS		-> (flushData + array.read(io.w.req.bits.setIdx).asUInt) //确保使用这个命令时不会发生溢出，以避免出现BUG
+			FlushCmd.PLUS		-> (flushData) //确保使用这个命令时不会发生溢出，以避免出现BUG
 		))
 	val fdata		= VecInit(Seq.fill(way)(fdataword))
 
@@ -134,6 +134,9 @@ class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boole
 	io.r.resp.data := VecInit(rdata)
 	io.r.req.ready := !resetState && (if (singlePort) !wen else true.B)
 	io.w.req.ready := true.B
+	io.flush.foreach { flushIO =>
+		flushIO.req.ready := true.B
+	}
 }
 
 class SRAMTemplateWithArbiter[T <: Data](nRead: Int, gen: T, set: Int, way: Int = 1, shouldReset: Boolean = false, flushSet: Boolean = false, flushPriority: Boolean = false) extends Module {
@@ -150,7 +153,6 @@ class SRAMTemplateWithArbiter[T <: Data](nRead: Int, gen: T, set: Int, way: Int 
 	readArb.io.in <> io.r.map(_.req)
 	ram.io.r.req <> readArb.io.out
 
-//	ram.io.flush <> io.flush
 	io.flush.foreach { flushIO => 
 		flushIO <> ram.io.flush.get
 	}
