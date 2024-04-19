@@ -249,12 +249,9 @@ void sdb_set_batch_mode() {
 
 void sdb_mainloop() {
     if (is_batch_mode) {
-        assert(0);
         cmd_c(NULL);
         return;
     }
-
-    assert(0);
 
     for (char *str = 0; NULL != (str = rl_gets());) {
         char *str_end = str + strlen(str);
