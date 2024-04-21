@@ -37,7 +37,7 @@ class SimTop extends Module {
 	core.io.imem <> imemCB2AXI4.io.in; imemCB2AXI4.io.out <> arbiter.InstFetch
 	core.io.dmem <> dmemCB2AXI4.io.in; dmemCB2AXI4.io.out <> arbiter.LoadStore
 	core.io.mmio <> mmioCB2AXI4.io.in; mmioCB2AXI4.io.out <> MMIO.io
-	assert(true)
+	assert(false)
 
 	arbiter.Arbiter <> TP_SRAM.io
 
