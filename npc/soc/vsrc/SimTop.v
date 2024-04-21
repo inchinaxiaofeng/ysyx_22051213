@@ -3278,7 +3278,7 @@ endmodule
 
 // external module MEM
 
-module TP_SRAM(	// @[<stdin>:5229:10, :5304:10]
+module TP_SRAM(	// @[<stdin>:5229:10, :5320:10]
   input         clock,
                 reset,
   input  [31:0] io_aw_bits_addr,
@@ -3287,33 +3287,47 @@ module TP_SRAM(	// @[<stdin>:5229:10, :5304:10]
                 io_r_valid,
   output [63:0] io_r_bits_data);
 
-  reg state_load;	// @[TP_SRAM.scala:31:33]
+  reg state_load;	// @[TP_SRAM.scala:33:33]
   always @(posedge clock) begin
     if (reset)
-      state_load <= 1'h0;	// @[<stdin>:5229:10, TP_SRAM.scala:31:33]
+      state_load <= 1'h0;	// @[<stdin>:5229:10, TP_SRAM.scala:33:33]
     else
-      state_load <= ~state_load;	// @[TP_SRAM.scala:31:33, :34:29]
+      state_load <= ~state_load;	// @[TP_SRAM.scala:33:33, :36:29]
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:5229:10, :5304:10]
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5229:10, :5304:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5229:10, :5304:10]
+  `ifndef SYNTHESIS	// @[<stdin>:5229:10, :5320:10]
+    always @(posedge clock) begin	// @[TP_SRAM.scala:27:15]
+      if (~reset) begin	// @[TP_SRAM.scala:27:15]
+        if (`ASSERT_VERBOSE_COND_)	// @[TP_SRAM.scala:27:15]
+          $error("Assertion failed\n    at TP_SRAM.scala:27 assert(!io.ar.valid)\n");	// @[TP_SRAM.scala:27:15]
+        if (`STOP_COND_)	// @[TP_SRAM.scala:27:15]
+          $fatal;	// @[TP_SRAM.scala:27:15]
+      end
+      if (~reset & state_load) begin	// @[TP_SRAM.scala:28:15, :33:33]
+        if (`ASSERT_VERBOSE_COND_)	// @[TP_SRAM.scala:28:15]
+          $error("Assertion failed\n    at TP_SRAM.scala:28 assert(!io.r.valid)\n");	// @[TP_SRAM.scala:28:15]
+        if (`STOP_COND_)	// @[TP_SRAM.scala:28:15]
+          $fatal;	// @[TP_SRAM.scala:28:15]
+      end
+    end // always @(posedge)
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5229:10, :5320:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5229:10, :5320:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:5229:10, :5304:10]
-    initial begin	// @[<stdin>:5229:10, :5304:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5229:10, :5304:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:5229:10, :5304:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:5229:10, :5320:10]
+    initial begin	// @[<stdin>:5229:10, :5320:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5229:10, :5320:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:5229:10, :5320:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5229:10, :5304:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:5229:10, :5304:10]
-        state_load = _RANDOM_0[0];	// @[TP_SRAM.scala:31:33]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5229:10, :5320:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:5229:10, :5320:10]
+        state_load = _RANDOM_0[0];	// @[TP_SRAM.scala:33:33]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5229:10, :5304:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5229:10, :5304:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5229:10, :5320:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5229:10, :5320:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
-  MEM mem (	// @[TP_SRAM.scala:28:25]
-    .iRen       (state_load),	// @[TP_SRAM.scala:31:33]
+  MEM mem (	// @[TP_SRAM.scala:30:25]
+    .iRen       (state_load),	// @[TP_SRAM.scala:33:33]
     .iWen       (1'h0),	// @[<stdin>:5229:10]
     .iReadAddr  (io_ar_bits_addr),
     .iWriteAddr (io_aw_bits_addr),
@@ -3321,11 +3335,11 @@ module TP_SRAM(	// @[<stdin>:5229:10, :5304:10]
     .iWriteData (64'h0),	// @[<stdin>:5229:10]
     .oReadData  (io_r_bits_data)
   );
-  assign io_ar_ready = ~state_load;	// @[<stdin>:5229:10, :5304:10, TP_SRAM.scala:31:33, :34:29]
-  assign io_r_valid = state_load;	// @[<stdin>:5229:10, :5304:10, TP_SRAM.scala:31:33]
+  assign io_ar_ready = ~state_load;	// @[<stdin>:5229:10, :5320:10, TP_SRAM.scala:33:33, :36:29]
+  assign io_r_valid = state_load;	// @[<stdin>:5229:10, :5320:10, TP_SRAM.scala:33:33]
 endmodule
 
-module CacheBus2AXI4LiteConverter(	// @[<stdin>:5369:10, :5445:10, :5521:10]
+module CacheBus2AXI4LiteConverter(	// @[<stdin>:5401:10, :5477:10, :5553:10]
   input         clock,
                 reset,
                 io_in_req_valid,
@@ -3350,14 +3364,14 @@ module CacheBus2AXI4LiteConverter(	// @[<stdin>:5369:10, :5445:10, :5521:10]
       end
     end // always @(posedge)
   `endif // not def SYNTHESIS
-  assign io_in_req_ready = io_out_ar_ready;	// @[<stdin>:5369:10, :5445:10, :5521:10]
-  assign io_in_resp_valid = io_out_r_valid;	// @[<stdin>:5369:10, :5445:10, :5521:10]
-  assign io_in_resp_bits_data = io_out_r_bits_data;	// @[<stdin>:5369:10, :5445:10, :5521:10]
-  assign io_out_aw_bits_addr = io_in_req_bits_addr;	// @[<stdin>:5369:10, :5445:10, :5521:10]
-  assign io_out_ar_bits_addr = io_in_req_bits_addr;	// @[<stdin>:5369:10, :5445:10, :5521:10]
+  assign io_in_req_ready = io_out_ar_ready;	// @[<stdin>:5401:10, :5477:10, :5553:10]
+  assign io_in_resp_valid = io_out_r_valid;	// @[<stdin>:5401:10, :5477:10, :5553:10]
+  assign io_in_resp_bits_data = io_out_r_bits_data;	// @[<stdin>:5401:10, :5477:10, :5553:10]
+  assign io_out_aw_bits_addr = io_in_req_bits_addr;	// @[<stdin>:5401:10, :5477:10, :5553:10]
+  assign io_out_ar_bits_addr = io_in_req_bits_addr;	// @[<stdin>:5401:10, :5477:10, :5553:10]
 endmodule
 
-module SimTop(	// @[<stdin>:5597:10]
+module SimTop(	// @[<stdin>:5629:10]
   input         clock,
                 reset,
   output        io_commit,
@@ -3451,7 +3465,7 @@ module SimTop(	// @[<stdin>:5597:10]
     else	// @[SimTop.scala:29:26]
       io_pc_REG <= _core_io_difftest_commit_bits_decode_cf_pnpc;	// @[SimTop.scala:29:26, :73:25]
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:5597:10]
+  `ifndef SYNTHESIS	// @[<stdin>:5629:10]
     always @(posedge clock) begin	// @[SimTop.scala:40:15]
       if (~reset & _core_io_imem_req_valid) begin	// @[SimTop.scala:29:26, :40:15]
         if (`ASSERT_VERBOSE_COND_)	// @[SimTop.scala:40:15]
@@ -3465,44 +3479,44 @@ module SimTop(	// @[<stdin>:5597:10]
         if (`STOP_COND_)	// @[SimTop.scala:42:15]
           $fatal;	// @[SimTop.scala:42:15]
       end
-      if (~reset & _TP_SRAM_io_r_valid) begin	// @[SimTop.scala:31:29, :45:15]
+      if (~reset) begin	// @[SimTop.scala:45:15]
         if (`ASSERT_VERBOSE_COND_)	// @[SimTop.scala:45:15]
-          $error("Assertion failed\n    at SimTop.scala:45 assert(!arbiter.Arbiter.r.valid)\n");	// @[SimTop.scala:45:15]
+          $error("Assertion failed\n    at SimTop.scala:45 assert(!arbiter.Arbiter.ar.valid)\n");	// @[SimTop.scala:45:15]
         if (`STOP_COND_)	// @[SimTop.scala:45:15]
           $fatal;	// @[SimTop.scala:45:15]
       end
-      if (~reset & _MMIO_io_r_valid) begin	// @[SimTop.scala:32:33, :46:15]
+      if (~reset) begin	// @[SimTop.scala:46:15]
         if (`ASSERT_VERBOSE_COND_)	// @[SimTop.scala:46:15]
-          $error("Assertion failed\n    at SimTop.scala:46 assert(!mmioCB2AXI4.io.out.r.valid)\n");	// @[SimTop.scala:46:15]
+          $error("Assertion failed\n    at SimTop.scala:46 assert(!mmioCB2AXI4.io.out.ar.valid)\n");	// @[SimTop.scala:46:15]
         if (`STOP_COND_)	// @[SimTop.scala:46:15]
           $fatal;	// @[SimTop.scala:46:15]
       end
     end // always @(posedge)
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5597:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5597:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5629:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5629:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:5597:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:5597:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:5597:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:5597:10]
-    logic [31:0] _RANDOM_4;	// @[<stdin>:5597:10]
-    initial begin	// @[<stdin>:5597:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5597:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:5597:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:5629:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:5629:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:5629:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:5629:10]
+    logic [31:0] _RANDOM_4;	// @[<stdin>:5629:10]
+    initial begin	// @[<stdin>:5629:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5629:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:5629:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5597:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:5597:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:5597:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:5597:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:5597:10]
-        _RANDOM_4 = `RANDOM;	// @[<stdin>:5597:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5629:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:5629:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:5629:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:5629:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:5629:10]
+        _RANDOM_4 = `RANDOM;	// @[<stdin>:5629:10]
         io_commit_REG = _RANDOM_0[0];	// @[SimTop.scala:71:29]
         io_instr_REG = {_RANDOM_0[31:1], _RANDOM_1, _RANDOM_2[0]};	// @[SimTop.scala:71:29, :72:28]
         io_pc_REG = {_RANDOM_2[31:1], _RANDOM_3, _RANDOM_4[0]};	// @[SimTop.scala:72:28, :73:25]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5597:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5597:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5629:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5629:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   Core core (	// @[SimTop.scala:29:26]
@@ -3617,7 +3631,7 @@ module SimTop(	// @[<stdin>:5597:10]
   CacheBus2AXI4LiteConverter dmemCB2AXI4 (	// @[SimTop.scala:34:33]
     .clock                (clock),
     .reset                (reset),
-    .io_in_req_valid      (1'h0),	// @[SimTop.scala:35:33]
+    .io_in_req_valid      (1'h0),	// @[SimTop.scala:46:15]
     .io_in_req_bits_addr  (32'h0),	// @[SimTop.scala:34:33]
     .io_in_req_bits_len   (8'h0),	// @[SimTop.scala:34:33]
     .io_out_ar_ready      (_arbiter_LoadStore_ar_ready),	// @[SimTop.scala:30:29]
@@ -3644,9 +3658,9 @@ module SimTop(	// @[<stdin>:5597:10]
     .io_out_aw_bits_addr  (_mmioCB2AXI4_io_out_aw_bits_addr),
     .io_out_ar_bits_addr  (_mmioCB2AXI4_io_out_ar_bits_addr)
   );
-  assign io_commit = io_commit_REG;	// @[<stdin>:5597:10, SimTop.scala:71:29]
-  assign io_pc = io_pc_REG;	// @[<stdin>:5597:10, SimTop.scala:73:25]
-  assign io_instr = io_instr_REG;	// @[<stdin>:5597:10, SimTop.scala:72:28]
-  assign io_gpr_regs_0 = 64'h0;	// @[<stdin>:5597:10, SimTop.scala:35:33]
+  assign io_commit = io_commit_REG;	// @[<stdin>:5629:10, SimTop.scala:71:29]
+  assign io_pc = io_pc_REG;	// @[<stdin>:5629:10, SimTop.scala:73:25]
+  assign io_instr = io_instr_REG;	// @[<stdin>:5629:10, SimTop.scala:72:28]
+  assign io_gpr_regs_0 = 64'h0;	// @[<stdin>:5629:10, SimTop.scala:35:33]
 endmodule
 
