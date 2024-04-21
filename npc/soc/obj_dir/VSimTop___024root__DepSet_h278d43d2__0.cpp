@@ -117,7 +117,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3466, "");
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_WRITEF("[%0t] %%Error: SimTop.v:3470: Assertion failed in %NSimTop: Assertion failed\n    at SimTop.scala:45 assert(!arbiter.Arbiter.ar.valid)\n\n",
+        VL_WRITEF("[%0t] %%Error: SimTop.v:3470: Assertion failed in %NSimTop: Assertion failed\n    at SimTop.scala:45 assert(!mmioCB2AXI4.io.out.ar.valid)\n\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
         VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3470, "");
         VL_WRITEF("[%0t] %%Error: SimTop.v:3472: Assertion failed in %NSimTop\n",
@@ -125,7 +125,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3472, "");
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_WRITEF("[%0t] %%Error: SimTop.v:3476: Assertion failed in %NSimTop: Assertion failed\n    at SimTop.scala:46 assert(!mmioCB2AXI4.io.out.ar.valid)\n\n",
+        VL_WRITEF("[%0t] %%Error: SimTop.v:3476: Assertion failed in %NSimTop: Assertion failed\n    at SimTop.scala:46 assert(!arbiter.Arbiter.ar.valid)\n\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
         VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3476, "");
         VL_WRITEF("[%0t] %%Error: SimTop.v:3478: Assertion failed in %NSimTop\n",

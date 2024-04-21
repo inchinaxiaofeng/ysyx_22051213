@@ -3467,13 +3467,13 @@ module SimTop(	// @[<stdin>:5597:10]
       end
       if (~reset) begin	// @[SimTop.scala:45:15]
         if (`ASSERT_VERBOSE_COND_)	// @[SimTop.scala:45:15]
-          $error("Assertion failed\n    at SimTop.scala:45 assert(!arbiter.Arbiter.ar.valid)\n");	// @[SimTop.scala:45:15]
+          $error("Assertion failed\n    at SimTop.scala:45 assert(!mmioCB2AXI4.io.out.ar.valid)\n");	// @[SimTop.scala:45:15]
         if (`STOP_COND_)	// @[SimTop.scala:45:15]
           $fatal;	// @[SimTop.scala:45:15]
       end
       if (~reset) begin	// @[SimTop.scala:46:15]
         if (`ASSERT_VERBOSE_COND_)	// @[SimTop.scala:46:15]
-          $error("Assertion failed\n    at SimTop.scala:46 assert(!mmioCB2AXI4.io.out.ar.valid)\n");	// @[SimTop.scala:46:15]
+          $error("Assertion failed\n    at SimTop.scala:46 assert(!arbiter.Arbiter.ar.valid)\n");	// @[SimTop.scala:46:15]
         if (`STOP_COND_)	// @[SimTop.scala:46:15]
           $fatal;	// @[SimTop.scala:46:15]
       end
