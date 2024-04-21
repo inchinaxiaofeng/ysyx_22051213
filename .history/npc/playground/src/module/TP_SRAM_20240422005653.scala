@@ -6,6 +6,7 @@ import chisel3.util._
 import bus.axi4._
 import defs._
 import utils._
+import java.rmi.server.UID
 
 // Can't Change In YSYX
 class MEM extends BlackBox {
@@ -23,22 +24,13 @@ class MEM extends BlackBox {
 class TP_SRAM extends MarCoreModule {
 	implicit val moduleName: String = this.name
 	val io	= IO(Flipped(new AXI4Lite))
+	assert(io.r.valid)
 
 	val mem	= Module(new MEM())
 
 	val s_idle :: s_exec :: Nil = Enum(2)
 	val state_load = RegInit(s_idle)
 	val state_store = RegInit(s_idle)
-
-	Info("======================================= " +
-		"statels(%x,%x) " +
-		"arv%x arr%x araddr%x " +
-		"awv%x awr%x awaddr%x " +
-		"wv%x wr%x wdata%x\n" +
-		state_load, state_store,
-		io.ar.valid, io.ar.ready, io.ar.bits.addr,
-		io.aw.valid, io.aw.ready, io.aw.bits.addr,
-		io.w.valid, io.ready.ready, io.w.bits.data)
 
 	switch (state_load) {
 		is (s_idle) {
@@ -59,6 +51,8 @@ class TP_SRAM extends MarCoreModule {
 			when (io.b.fire) { state_store := s_idle }
 		}
 	}
+
+//	Info("[State] statels %x,%x\n", state_load, state_store)
 
 	/* Just push the data to SRAM and use enable signal control */
 	mem.io.iReadAddr := io.ar.bits.addr

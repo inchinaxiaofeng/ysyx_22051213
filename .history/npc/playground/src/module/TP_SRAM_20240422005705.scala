@@ -6,6 +6,7 @@ import chisel3.util._
 import bus.axi4._
 import defs._
 import utils._
+import java.rmi.server.UID
 
 // Can't Change In YSYX
 class MEM extends BlackBox {
@@ -23,34 +24,36 @@ class MEM extends BlackBox {
 class TP_SRAM extends MarCoreModule {
 	implicit val moduleName: String = this.name
 	val io	= IO(Flipped(new AXI4Lite))
+	assert(!io.ar.valid)
+	assert(!io.r.valid)
 
 	val mem	= Module(new MEM())
 
 	val s_idle :: s_exec :: Nil = Enum(2)
-	val state_read = RegInit(s_idle)
-	val state_write = RegInit(s_idle)
+	val state_load = RegInit(s_idle)
+	val state_store = RegInit(s_idle)
 
-	Info("=========== stateRW (%x,%x)\n", state_read, state_write)
-
-	switch (state_read) {
+	switch (state_load) {
 		is (s_idle) {
-			when (io.ar.fire) { state_read := s_exec }
+			when (io.ar.fire) { state_load := s_exec }
 		}
 
 		is (s_exec) {
-			when (io.r.ready) { state_read := s_idle }
+			when (io.r.fire) { state_load := s_idle }
 		}
 	}
 
-	switch (state_write) {
+	switch (state_store) {
 		is (s_idle) {
-			when (io.aw.fire && io.w.fire) { state_write := s_exec }
+			when (io.aw.fire && io.w.fire) { state_store := s_exec }
 		}
 
 		is (s_exec) {
-			when (io.b.ready) { state_write := s_idle }
+			when (io.b.fire) { state_store := s_idle }
 		}
 	}
+
+//	Info("[State] statels %x,%x\n", state_load, state_store)
 
 	/* Just push the data to SRAM and use enable signal control */
 	mem.io.iReadAddr := io.ar.bits.addr
@@ -60,18 +63,18 @@ class TP_SRAM extends MarCoreModule {
 
 	/* Write */
 	// Immediately ready
-	io.w.ready	:= state_write === s_idle
-	io.aw.ready	:= state_write === s_idle
-	mem.io.iWen := state_write === s_exec
-	io.b.valid := state_write === s_exec
+	io.w.ready	:= state_store === s_idle
+	io.aw.ready	:= state_store === s_idle
+	mem.io.iWen := state_store === s_exec
+	io.b.valid := state_store === s_exec
 	// if not ready, anything can be resp
 	io.b.bits.apply(resp = Mux(io.b.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR))
 
 	/* Read */
 	// Immediately ready
-	io.ar.ready := state_read === s_idle
-	mem.io.iRen := state_read === s_exec
-	io.r.valid := state_read === s_exec
+	io.ar.ready := state_load === s_idle
+	mem.io.iRen := state_load === s_exec
+	io.r.valid := state_load === s_exec
 	// if not ready, anything can be resp
 	io.r.bits.apply(data = mem.io.oReadData, resp =
 		Mux(io.r.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR))
