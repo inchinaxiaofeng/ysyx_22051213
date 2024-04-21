@@ -42,6 +42,8 @@ class SimTop extends Module {
 	assert(!core.io.mmio.req.valid)
 
 	arbiter.Arbiter <> TP_SRAM.io
+	assert(!arbiter.Arbiter.r.valid)
+	assert(!mmioCB2AXI4.io.out.r.valid)
 
 	if (Settings.get("DiffTestGPR")) {
 		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.regs(i)
