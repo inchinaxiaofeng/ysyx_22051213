@@ -3452,6 +3452,14 @@ module SimTop(	// @[<stdin>:5597:10]
       io_pc_REG <= _core_io_difftest_commit_bits_decode_cf_pnpc;	// @[SimTop.scala:29:26, :69:25]
   end // always @(posedge)
   `ifndef SYNTHESIS	// @[<stdin>:5597:10]
+    always @(posedge clock) begin	// @[SimTop.scala:40:15]
+      if (~reset & ~_core_io_imem_req_valid) begin	// @[SimTop.scala:29:26, :40:15]
+        if (`ASSERT_VERBOSE_COND_)	// @[SimTop.scala:40:15]
+          $error("Assertion failed\n    at SimTop.scala:40 assert(core.io.imem.req.valid)\n");	// @[SimTop.scala:40:15]
+        if (`STOP_COND_)	// @[SimTop.scala:40:15]
+          $fatal;	// @[SimTop.scala:40:15]
+      end
+    end // always @(posedge)
     `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5597:10]
       `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5597:10]
     `endif // FIRRTL_BEFORE_INITIAL
