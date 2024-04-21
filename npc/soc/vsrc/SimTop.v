@@ -3440,16 +3440,16 @@ module SimTop(	// @[<stdin>:5597:10]
   wire [63:0] _core_io_difftest_instr;	// @[SimTop.scala:29:26]
   wire [63:0] _core_io_difftest_redirect_target;	// @[SimTop.scala:29:26]
   wire        _core_io_difftest_redirect_valid;	// @[SimTop.scala:29:26]
-  reg         io_commit_REG;	// @[SimTop.scala:69:29]
-  reg  [63:0] io_instr_REG;	// @[SimTop.scala:70:28]
-  reg  [63:0] io_pc_REG;	// @[SimTop.scala:71:25]
+  reg         io_commit_REG;	// @[SimTop.scala:71:29]
+  reg  [63:0] io_instr_REG;	// @[SimTop.scala:72:28]
+  reg  [63:0] io_pc_REG;	// @[SimTop.scala:73:25]
   always @(posedge clock) begin
-    io_commit_REG <= _core_io_difftest_commit_valid;	// @[SimTop.scala:29:26, :69:29]
-    io_instr_REG <= _core_io_difftest_instr;	// @[SimTop.scala:29:26, :70:28]
+    io_commit_REG <= _core_io_difftest_commit_valid;	// @[SimTop.scala:29:26, :71:29]
+    io_instr_REG <= _core_io_difftest_instr;	// @[SimTop.scala:29:26, :72:28]
     if (_core_io_difftest_redirect_valid)	// @[SimTop.scala:29:26]
-      io_pc_REG <= _core_io_difftest_redirect_target;	// @[SimTop.scala:29:26, :71:25]
+      io_pc_REG <= _core_io_difftest_redirect_target;	// @[SimTop.scala:29:26, :73:25]
     else	// @[SimTop.scala:29:26]
-      io_pc_REG <= _core_io_difftest_commit_bits_decode_cf_pnpc;	// @[SimTop.scala:29:26, :71:25]
+      io_pc_REG <= _core_io_difftest_commit_bits_decode_cf_pnpc;	// @[SimTop.scala:29:26, :73:25]
   end // always @(posedge)
   `ifndef SYNTHESIS	// @[<stdin>:5597:10]
     always @(posedge clock) begin	// @[SimTop.scala:40:15]
@@ -3464,6 +3464,18 @@ module SimTop(	// @[<stdin>:5597:10]
           $error("Assertion failed\n    at SimTop.scala:42 assert(!core.io.mmio.req.valid)\n");	// @[SimTop.scala:42:15]
         if (`STOP_COND_)	// @[SimTop.scala:42:15]
           $fatal;	// @[SimTop.scala:42:15]
+      end
+      if (~reset & _TP_SRAM_io_r_valid) begin	// @[SimTop.scala:31:29, :45:15]
+        if (`ASSERT_VERBOSE_COND_)	// @[SimTop.scala:45:15]
+          $error("Assertion failed\n    at SimTop.scala:45 assert(!arbiter.Arbiter.r.valid)\n");	// @[SimTop.scala:45:15]
+        if (`STOP_COND_)	// @[SimTop.scala:45:15]
+          $fatal;	// @[SimTop.scala:45:15]
+      end
+      if (~reset & _MMIO_io_r_valid) begin	// @[SimTop.scala:32:33, :46:15]
+        if (`ASSERT_VERBOSE_COND_)	// @[SimTop.scala:46:15]
+          $error("Assertion failed\n    at SimTop.scala:46 assert(!mmioCB2AXI4.io.out.r.valid)\n");	// @[SimTop.scala:46:15]
+        if (`STOP_COND_)	// @[SimTop.scala:46:15]
+          $fatal;	// @[SimTop.scala:46:15]
       end
     end // always @(posedge)
     `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5597:10]
@@ -3484,9 +3496,9 @@ module SimTop(	// @[<stdin>:5597:10]
         _RANDOM_2 = `RANDOM;	// @[<stdin>:5597:10]
         _RANDOM_3 = `RANDOM;	// @[<stdin>:5597:10]
         _RANDOM_4 = `RANDOM;	// @[<stdin>:5597:10]
-        io_commit_REG = _RANDOM_0[0];	// @[SimTop.scala:69:29]
-        io_instr_REG = {_RANDOM_0[31:1], _RANDOM_1, _RANDOM_2[0]};	// @[SimTop.scala:69:29, :70:28]
-        io_pc_REG = {_RANDOM_2[31:1], _RANDOM_3, _RANDOM_4[0]};	// @[SimTop.scala:70:28, :71:25]
+        io_commit_REG = _RANDOM_0[0];	// @[SimTop.scala:71:29]
+        io_instr_REG = {_RANDOM_0[31:1], _RANDOM_1, _RANDOM_2[0]};	// @[SimTop.scala:71:29, :72:28]
+        io_pc_REG = {_RANDOM_2[31:1], _RANDOM_3, _RANDOM_4[0]};	// @[SimTop.scala:72:28, :73:25]
       `endif // RANDOMIZE_REG_INIT
     end // initial
     `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5597:10]
@@ -3632,9 +3644,9 @@ module SimTop(	// @[<stdin>:5597:10]
     .io_out_aw_bits_addr  (_mmioCB2AXI4_io_out_aw_bits_addr),
     .io_out_ar_bits_addr  (_mmioCB2AXI4_io_out_ar_bits_addr)
   );
-  assign io_commit = io_commit_REG;	// @[<stdin>:5597:10, SimTop.scala:69:29]
-  assign io_pc = io_pc_REG;	// @[<stdin>:5597:10, SimTop.scala:71:25]
-  assign io_instr = io_instr_REG;	// @[<stdin>:5597:10, SimTop.scala:70:28]
+  assign io_commit = io_commit_REG;	// @[<stdin>:5597:10, SimTop.scala:71:29]
+  assign io_pc = io_pc_REG;	// @[<stdin>:5597:10, SimTop.scala:73:25]
+  assign io_instr = io_instr_REG;	// @[<stdin>:5597:10, SimTop.scala:72:28]
   assign io_gpr_regs_0 = 64'h0;	// @[<stdin>:5597:10, SimTop.scala:35:33]
 endmodule
 
