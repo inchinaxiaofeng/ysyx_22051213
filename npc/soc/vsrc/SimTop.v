@@ -3473,32 +3473,6 @@ module SimTop(	// @[<stdin>:5606:10]
       io_pc_REG <= _core_io_difftest_commit_bits_decode_cf_pnpc;	// @[SimTop.scala:29:26, :73:25]
   end // always @(posedge)
   `ifndef SYNTHESIS	// @[<stdin>:5606:10]
-    always @(posedge clock) begin	// @[SimTop.scala:40:15]
-      if (~reset & _core_io_imem_req_valid) begin	// @[SimTop.scala:29:26, :40:15]
-        if (`ASSERT_VERBOSE_COND_)	// @[SimTop.scala:40:15]
-          $error("Assertion failed\n    at SimTop.scala:40 assert(!core.io.imem.req.valid)\n");	// @[SimTop.scala:40:15]
-        if (`STOP_COND_)	// @[SimTop.scala:40:15]
-          $fatal;	// @[SimTop.scala:40:15]
-      end
-      if (~reset & _core_io_mmio_req_valid) begin	// @[SimTop.scala:29:26, :42:15]
-        if (`ASSERT_VERBOSE_COND_)	// @[SimTop.scala:42:15]
-          $error("Assertion failed\n    at SimTop.scala:42 assert(!core.io.mmio.req.valid)\n");	// @[SimTop.scala:42:15]
-        if (`STOP_COND_)	// @[SimTop.scala:42:15]
-          $fatal;	// @[SimTop.scala:42:15]
-      end
-      if (~reset & _mmioCB2AXI4_io_out_ar_valid) begin	// @[SimTop.scala:35:33, :45:15]
-        if (`ASSERT_VERBOSE_COND_)	// @[SimTop.scala:45:15]
-          $error("Assertion failed\n    at SimTop.scala:45 assert(!mmioCB2AXI4.io.out.ar.valid)\n");	// @[SimTop.scala:45:15]
-        if (`STOP_COND_)	// @[SimTop.scala:45:15]
-          $fatal;	// @[SimTop.scala:45:15]
-      end
-      if (~reset & _arbiter_Arbiter_ar_valid) begin	// @[SimTop.scala:30:29, :46:15]
-        if (`ASSERT_VERBOSE_COND_)	// @[SimTop.scala:46:15]
-          $error("Assertion failed\n    at SimTop.scala:46 assert(!arbiter.Arbiter.ar.valid)\n");	// @[SimTop.scala:46:15]
-        if (`STOP_COND_)	// @[SimTop.scala:46:15]
-          $fatal;	// @[SimTop.scala:46:15]
-      end
-    end // always @(posedge)
     `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5606:10]
       `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5606:10]
     `endif // FIRRTL_BEFORE_INITIAL
