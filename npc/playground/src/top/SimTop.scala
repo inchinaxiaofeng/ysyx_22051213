@@ -58,7 +58,7 @@ class SimTop extends Module {
 		val dReq  = core.io.dmem.req
 		val dResp = core.io.dmem.resp
 		Debug("[LoadStore] ICache Req(%d,%d) addr 0x%x len %d size %d user %x id %d; Resp(%d,%d) data 0x%x last %d resp %d user %x id %d\n", iReq.valid, iReq.ready, iReq.bits.addr, iReq.bits.len, iReq.bits.size, iReq.bits.size, iReq.bits.user.getOrElse(0.U), iReq.bits.user.getOrElse(0.U), iResp.valid, iResp.ready, iResp.data, iResp.last, iResp.resp, iResp.bits.user.getOrElse(0.U), iResp.bits.id.getOrElse(0.U))
-		Debug("[LoadStore] DCache Req(%d,%d) isW %d addr 0x%x len %d size %d data 0x%x strb %b last %d user %d id %d; Resp(%d,%d) isW %d data 0x%x last %d resp %d user %x id %d")
+		Debug("[LoadStore] DCache Req(%d,%d) isW %d addr 0x%x len %d size %d data 0x%x strb %b last %d user %d id %d; Resp(%d,%d) isW %d data 0x%x last %d resp %d user %x id %d", dReq.valid, dReq.ready, dReq.bits.write, dReq.bits.addr, dReq.bits.len, dReq.bits.size, dReq.bits.data, dReq.bits.strb, dReq.bits.last, dReq.bits.user.getOrElse(0.U), dReq.bits.id.getOrElse(0.U), dResp.valid, dResp.ready, dResp.bits.write, dResp.bits.data, dResp.bits.last, dResp.bits.resp, dResp.bits.user.getOrElse(0.U), dResp.bits.id.getOrElse(0.U))
 	}
 
 	core.io.difftest_commit.ready := true.B
