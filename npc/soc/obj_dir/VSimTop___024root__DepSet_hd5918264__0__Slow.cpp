@@ -66,7 +66,7 @@ VL_ATTR_COLD void VSimTop___024root___eval_settle(VSimTop___024root* vlSelf) {
 #ifdef VL_DEBUG
                 VSimTop___024root___dump_triggers__stl(vlSelf);
 #endif
-                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3589, "", "Settle region did not converge.");
+                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3597, "", "Settle region did not converge.");
             }
             vlSelf->__VstlIterCount = ((IData)(1U) 
                                        + vlSelf->__VstlIterCount);
@@ -250,12 +250,12 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
     vlSelf->SimTop__DOT__arbiter__DOT___T_33 = (2U 
                                                 == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state));
     if ((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))) {
-        vlSelf->SimTop__DOT___dmemCB2AXI4_io_in_resp_valid 
-            = ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
-               & (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load));
         vlSelf->SimTop__DOT___dmemCB2AXI4_io_in_req_ready 
             = ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
                & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)));
+        vlSelf->SimTop__DOT___dmemCB2AXI4_io_in_resp_valid 
+            = ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
+               & (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load));
         vlSelf->SimTop__DOT___imemCB2AXI4_io_in_req_ready 
             = ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
                & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)));
@@ -263,12 +263,12 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
             = ((1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
                & (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load));
     } else {
-        vlSelf->SimTop__DOT___dmemCB2AXI4_io_in_resp_valid 
-            = ((1U != (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__state)) 
-               & (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load));
         vlSelf->SimTop__DOT___dmemCB2AXI4_io_in_req_ready 
             = ((1U != (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__state)) 
                & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)));
+        vlSelf->SimTop__DOT___dmemCB2AXI4_io_in_resp_valid 
+            = ((1U != (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__state)) 
+               & (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load));
         vlSelf->SimTop__DOT___imemCB2AXI4_io_in_req_ready 
             = ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
                & (1U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__state)));
@@ -1593,6 +1593,8 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT___imemCB2AXI4_io_in_resp_valid = 0;
     vlSelf->SimTop__DOT___MMIO_io_r_bits_data = 0;
     vlSelf->SimTop__DOT___TP_SRAM_io_r_bits_data = 0;
+    vlSelf->SimTop__DOT__c = 0;
+    vlSelf->SimTop__DOT__c_1 = 0;
     vlSelf->SimTop__DOT__io_commit_REG = 0;
     vlSelf->SimTop__DOT__io_instr_REG = 0;
     vlSelf->SimTop__DOT__io_pc_REG = 0;
@@ -1752,6 +1754,7 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__alreadyOutFire = 0;
     vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__reqAddr = 0;
     vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__reqLen = 0;
+    vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__reqSize = 0;
     vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__mmioData = 0;
     vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__memData = 0;
     vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__c = 0;
