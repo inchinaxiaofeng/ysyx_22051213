@@ -38,9 +38,6 @@ class SimTop extends Module {
 	core.io.dmem <> dmemCB2AXI4.io.in; dmemCB2AXI4.io.out <> arbiter.LoadStore
 	core.io.mmio <> mmioCB2AXI4.io.in; mmioCB2AXI4.io.out <> MMIO.io
 
-//	core.io.imem <> arbiter.InstFetch
-//	core.io.dmem <> arbiter.LoadStore
-
 	arbiter.Arbiter <> TP_SRAM.io
 
 	if (Settings.get("DiffTestGPR")) {
@@ -49,10 +46,19 @@ class SimTop extends Module {
 		for (i <- 0 until 32) io.gpr.regs(i) := 0.U(64.W)
 	}
 
-	if(Settings.get("DiffTestCSR")){
+	if (Settings.get("DiffTestCSR")) {
 		for (i <- 0 until 4) io.csr.regs(i) := core.io.csr.regs(i)
 	} else {
 		for (i <- 0 until 4) io.csr.regs(i) := 0.U(64.W)
+	}
+
+	if (Settings.get("TraceLoadStore")) {
+		val iReq  = core.io.imem.req
+		val iResp = core.io.imem.resp
+		val dReq  = core.io.dmem.req
+		val dResp = core.io.dmem.resp
+		Debug("[LoadStore] ICache Req(%d,%d) addr 0x%x len %d size %d user %x id %d; Resp(%d,%d) data 0x%x last %d resp %d user %x id %d\n", iReq.valid, iReq.ready, iReq.bits.addr, iReq.bits.len, iReq.bits.size, iReq.bits.size, iReq.bits.user.getOrElse(0.U), iReq.bits.user.getOrElse(0.U), iResp.valid, iResp.ready, iResp.data, iResp.last, iResp.resp, iResp.bits.user.getOrElse(0.U), iResp.bits.id.getOrElse(0.U))
+		Debug("[LoadStore] DCache Req(%d,%d) isW %d addr 0x%x len %d size %d data 0x%x strb %b last %d user %d id %d; Resp(%d,%d) isW %d data 0x%x last %d resp %d user %x id %d")
 	}
 
 	core.io.difftest_commit.ready := true.B

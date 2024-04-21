@@ -30,6 +30,7 @@ object DefaultSettings {
 		"DiffTestGPR"				-> true,
 		"DiffTestCSR"				-> true,
 		"TraceLoadStore"			-> false,
+		"TraceMMIO"					-> true,
 		"TraceInstrCommit"			-> false
 	)
 }
