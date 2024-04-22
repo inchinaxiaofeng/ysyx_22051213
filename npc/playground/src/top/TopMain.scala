@@ -13,8 +13,8 @@ import module.cache._
 class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 	implicit val moduleName: String = this.name
 	class MarCoreIO extends Bundle {
-		val imem = new CacheBus(userBits = ICacheUserBundleWidth)
-		val dmem = new CacheBus(userBits = DCacheUserBundleWidth)
+		val imem = new CacheBus()
+		val dmem = new CacheBus()
 		val mmio = new CacheBus
 		val gpr = new RegsDiffIO(num = 32)
 		val csr = new RegsDiffIO(num = 4)
