@@ -15,7 +15,7 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 	class MarCoreIO extends Bundle {
 		val imem = new CacheBus(userBits = ICacheUserBundleWidth)
 		val dmem = new CacheBus(userBits = DCacheUserBundleWidth)
-		val mmio = new CacheBus(userBits = 0.U)
+		val mmio = new CacheBus
 		val gpr = new RegsDiffIO(num = 32)
 		val csr = new RegsDiffIO(num = 4)
 		val difftest_commit = Decoupled(new CommitIO)
