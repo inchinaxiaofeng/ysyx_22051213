@@ -1468,7 +1468,7 @@ module LSExecUnit(	// @[<stdin>:2298:10]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] LSExecUnit: ", c);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "Rdata 0x%x", io_dmem_resp_bits_data);	// @[Debug.scala:34:43, :35:31]
+        $fwrite(32'h80000002, "Rdata 0x%x\n", io_dmem_resp_bits_data);	// @[Debug.scala:34:43, :35:31]
     end // always @(posedge)
     `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:2298:10]
       `FIRRTL_BEFORE_INITIAL	// @[<stdin>:2298:10]
