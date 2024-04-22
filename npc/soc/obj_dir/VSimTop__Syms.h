@@ -33,6 +33,8 @@ class VSimTop__Syms final : public VerilatedSyms {
     VerilatedScope __Vscope_SimTop__MMIO__mem;
     VerilatedScope __Vscope_SimTop__TP_SRAM__mem;
     VerilatedScope __Vscope_SimTop__core__backend__exu__alu;
+    VerilatedScope __Vscope_SimTop__core__backend__exu__lsu__lsExecUnit;
+    VerilatedScope __Vscope_SimTop__dmemCB2AXI4;
     VerilatedScope __Vscope_SimTop__imemCB2AXI4;
     VerilatedScope __Vscope_SimTop__mmioCB2AXI4;
 
