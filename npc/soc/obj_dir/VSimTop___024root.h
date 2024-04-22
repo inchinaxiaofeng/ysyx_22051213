@@ -174,9 +174,6 @@ class VSimTop___024root final : public VerilatedModule {
         VL_OUT64(io_csr_regs_3,63,0);
         QData/*63:0*/ SimTop__DOT___MMIO_io_r_bits_data;
         QData/*63:0*/ SimTop__DOT___TP_SRAM_io_r_bits_data;
-        QData/*63:0*/ SimTop__DOT__c;
-        QData/*63:0*/ SimTop__DOT__c_1;
-        QData/*63:0*/ SimTop__DOT__c_2;
         QData/*63:0*/ SimTop__DOT__io_instr_REG;
         QData/*63:0*/ SimTop__DOT__io_pc_REG;
         QData/*63:0*/ SimTop__DOT__core__DOT___frontend_io_out_0_bits_data_imm;
@@ -185,6 +182,9 @@ class VSimTop___024root final : public VerilatedModule {
         QData/*63:0*/ SimTop__DOT__core__DOT__dataBuffer_0_cf_pnpc;
         QData/*63:0*/ SimTop__DOT__core__DOT__dataBuffer_0_data_imm;
         QData/*63:0*/ SimTop__DOT__core__DOT__c;
+        QData/*63:0*/ SimTop__DOT__core__DOT__c_1;
+        QData/*63:0*/ SimTop__DOT__core__DOT__c_2;
+        QData/*63:0*/ SimTop__DOT__core__DOT__c_3;
         QData/*63:0*/ SimTop__DOT__core__DOT__frontend__DOT___ifu_io_out_bits_pnpc;
         QData/*63:0*/ SimTop__DOT__core__DOT__frontend__DOT__idu_io_in_0_bits_r_instr;
         QData/*63:0*/ SimTop__DOT__core__DOT__frontend__DOT__idu_io_in_0_bits_r_pc;
