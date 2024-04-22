@@ -110,8 +110,6 @@ class VSimTop___024root final : public VerilatedModule {
         CData/*0:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT__needFlush;
         CData/*0:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT__alreadyOutFire;
         CData/*7:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT__reqLen;
-        CData/*2:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT__reqSize;
-        CData/*0:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT__reqLast;
         CData/*1:0*/ SimTop__DOT__arbiter__DOT__state;
         CData/*0:0*/ SimTop__DOT__arbiter__DOT___T_26;
         CData/*0:0*/ SimTop__DOT__arbiter__DOT___T_33;
@@ -145,10 +143,10 @@ class VSimTop___024root final : public VerilatedModule {
         VL_OUT64(io_gpr_regs_8,63,0);
         VL_OUT64(io_gpr_regs_9,63,0);
         VL_OUT64(io_gpr_regs_10,63,0);
-    };
-    struct {
         VL_OUT64(io_gpr_regs_11,63,0);
         VL_OUT64(io_gpr_regs_12,63,0);
+    };
+    struct {
         VL_OUT64(io_gpr_regs_13,63,0);
         VL_OUT64(io_gpr_regs_14,63,0);
         VL_OUT64(io_gpr_regs_15,63,0);
@@ -182,9 +180,6 @@ class VSimTop___024root final : public VerilatedModule {
         QData/*63:0*/ SimTop__DOT__core__DOT__dataBuffer_0_cf_pnpc;
         QData/*63:0*/ SimTop__DOT__core__DOT__dataBuffer_0_data_imm;
         QData/*63:0*/ SimTop__DOT__core__DOT__c;
-        QData/*63:0*/ SimTop__DOT__core__DOT__c_1;
-        QData/*63:0*/ SimTop__DOT__core__DOT__c_2;
-        QData/*63:0*/ SimTop__DOT__core__DOT__c_3;
         QData/*63:0*/ SimTop__DOT__core__DOT__frontend__DOT___ifu_io_out_bits_pnpc;
         QData/*63:0*/ SimTop__DOT__core__DOT__frontend__DOT__idu_io_in_0_bits_r_instr;
         QData/*63:0*/ SimTop__DOT__core__DOT__frontend__DOT__idu_io_in_0_bits_r_pc;
@@ -211,13 +206,13 @@ class VSimTop___024root final : public VerilatedModule {
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__wbu_io_in_bits_r_decode_cf_redirect_target;
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__wbu_io_in_bits_r_commits_0;
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__wbu_io_in_bits_r_commits_1;
-    };
-    struct {
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__wbu_io_in_bits_r_commits_2;
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__wbu_io_in_bits_r_commits_3;
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__c;
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__c_1;
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT___csr_io_out_bits;
+    };
+    struct {
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT___lsu_io_out_bits;
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT___alu_io_out_bits;
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__c;

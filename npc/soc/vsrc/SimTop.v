@@ -867,23 +867,17 @@ module LockingArbiter(	// @[<stdin>:1740:10]
   input         io_in_0_valid,
   input  [31:0] io_in_0_bits_addr,
   input  [7:0]  io_in_0_bits_len,
-  input  [2:0]  io_in_0_bits_size,
-  input         io_in_0_bits_last,
-                io_out_ready,
+  input         io_out_ready,
   output        io_in_0_ready,
                 io_out_valid,
   output [31:0] io_out_bits_addr,
   output [7:0]  io_out_bits_len,
-  output [2:0]  io_out_bits_size,
-  output        io_out_bits_last,
-                io_chosen);
+  output        io_chosen);
 
   assign io_in_0_ready = io_out_ready;	// @[<stdin>:1740:10]
   assign io_out_valid = io_in_0_valid;	// @[<stdin>:1740:10]
   assign io_out_bits_addr = io_in_0_valid ? io_in_0_bits_addr : 32'h0;	// @[<stdin>:1740:10, Arbiter.scala:55:16]
   assign io_out_bits_len = io_in_0_valid ? io_in_0_bits_len : 8'h0;	// @[<stdin>:1740:10, Arbiter.scala:55:16]
-  assign io_out_bits_size = io_in_0_valid ? io_in_0_bits_size : 3'h0;	// @[<stdin>:1740:10, Arbiter.scala:55:16]
-  assign io_out_bits_last = io_in_0_valid & io_in_0_bits_last;	// @[<stdin>:1740:10, Arbiter.scala:55:16]
   assign io_chosen = ~io_in_0_valid;	// @[<stdin>:1740:10, :1746:12, Arbiter.scala:102:{26,35}]
 endmodule
 
@@ -893,9 +887,7 @@ module CacheBusCrossbarNto1(	// @[<stdin>:1779:10]
                 io_in_0_req_valid,
   input  [31:0] io_in_0_req_bits_addr,
   input  [7:0]  io_in_0_req_bits_len,
-  input  [2:0]  io_in_0_req_bits_size,
-  input         io_in_0_req_bits_last,
-                io_out_req_ready,
+  input         io_out_req_ready,
                 io_out_resp_valid,
   input  [63:0] io_out_resp_bits_data,
   output        io_in_0_req_ready,
@@ -903,9 +895,7 @@ module CacheBusCrossbarNto1(	// @[<stdin>:1779:10]
   output [63:0] io_in_0_resp_bits_data,
   output        io_out_req_valid,
   output [31:0] io_out_req_bits_addr,
-  output [7:0]  io_out_req_bits_len,
-  output [2:0]  io_out_req_bits_size,
-  output        io_out_req_bits_last);
+  output [7:0]  io_out_req_bits_len);
 
   wire       _inputArb_io_out_valid;	// @[Crossbar.scala:21:30]
   wire       _inputArb_io_chosen;	// @[Crossbar.scala:21:30]
@@ -957,15 +947,11 @@ module CacheBusCrossbarNto1(	// @[<stdin>:1779:10]
     .io_in_0_valid     (io_in_0_req_valid),
     .io_in_0_bits_addr (io_in_0_req_bits_addr),
     .io_in_0_bits_len  (io_in_0_req_bits_len),
-    .io_in_0_bits_size (io_in_0_req_bits_size),
-    .io_in_0_bits_last (io_in_0_req_bits_last),
     .io_out_ready      (_inputArb_io_out_ready_T_1),	// @[Crossbar.scala:29:43]
     .io_in_0_ready     (io_in_0_req_ready),
     .io_out_valid      (_inputArb_io_out_valid),
     .io_out_bits_addr  (io_out_req_bits_addr),
     .io_out_bits_len   (io_out_req_bits_len),
-    .io_out_bits_size  (io_out_req_bits_size),
-    .io_out_bits_last  (io_out_req_bits_last),
     .io_chosen         (_inputArb_io_chosen)
   );
   assign io_in_0_resp_valid = ~inflightSrc & io_out_resp_valid;	// @[<stdin>:1779:10, Crossbar.scala:24:34, :32:32, :33:80]
@@ -2728,12 +2714,9 @@ module Cache_fake_1(	// @[<stdin>:4434:10]
   output        io_mem_req_valid,
   output [31:0] io_mem_req_bits_addr,
   output [7:0]  io_mem_req_bits_len,
-  output [2:0]  io_mem_req_bits_size,
   output        io_mmio_req_valid,
   output [31:0] io_mmio_req_bits_addr,
-  output [7:0]  io_mmio_req_bits_len,
-  output [2:0]  io_mmio_req_bits_size,
-  output        io_mmio_req_bits_last);
+  output [7:0]  io_mmio_req_bits_len);
 
   wire        _io_mmio_req_valid_T;	// @[Cache.scala:176:37]
   wire        _io_mem_req_valid_T;	// @[Cache.scala:172:36]
@@ -2771,8 +2754,6 @@ module Cache_fake_1(	// @[<stdin>:4434:10]
   end // always_comb
   reg  [31:0] reqAddr;	// @[Reg.scala:19:16]
   reg  [7:0]  reqLen;	// @[Reg.scala:19:16]
-  reg  [2:0]  reqSize;	// @[Reg.scala:19:16]
-  reg         reqLast;	// @[Reg.scala:19:16]
   assign _io_in_resp_valid_T_2 = state == 3'h5 & ~needFlush;	// @[Cache.scala:117:28, :125:32, :137:67, :152:{36,53,57}]
   reg  [63:0] mmioData;	// @[Reg.scala:19:16]
   reg  [63:0] memData;	// @[Reg.scala:19:16]
@@ -2806,9 +2787,7 @@ module Cache_fake_1(	// @[<stdin>:4434:10]
       ismmioRec <= ismmio;	// @[MarCore.scala:94:21, Reg.scala:19:16]
       reqAddr <= io_in_req_bits_addr;	// @[Reg.scala:19:16]
       reqLen <= 8'h1;	// @[<stdin>:4434:10, Reg.scala:19:16]
-      reqSize <= 3'h2;	// @[<stdin>:4434:10, Reg.scala:19:16]
     end
-    reqLast <= _T_24 | reqLast;	// @[Decoupled.scala:52:35, Reg.scala:19:16, :20:{18,22}]
     if (io_mmio_resp_valid)
       mmioData <= io_mmio_resp_bits_data;	// @[Reg.scala:19:16]
     if (io_mem_resp_valid)
@@ -2886,8 +2865,6 @@ module Cache_fake_1(	// @[<stdin>:4434:10]
         alreadyOutFire = _RANDOM_0[5];	// @[Cache.scala:117:28, Reg.scala:35:20]
         reqAddr = {_RANDOM_0[31:6], _RANDOM_1[5:0]};	// @[Cache.scala:117:28, Reg.scala:19:16]
         reqLen = _RANDOM_1[13:6];	// @[Reg.scala:19:16]
-        reqSize = _RANDOM_1[16:14];	// @[Reg.scala:19:16]
-        reqLast = _RANDOM_3[25];	// @[Reg.scala:19:16]
         mmioData = {_RANDOM_3[31:27], _RANDOM_4, _RANDOM_5[26:0]};	// @[Reg.scala:19:16]
         memData = {_RANDOM_5[31:30], _RANDOM_6, _RANDOM_7[29:0]};	// @[Reg.scala:19:16]
         c = {_RANDOM_10[31:1], _RANDOM_11, _RANDOM_12[0]};	// @[GTimer.scala:8:32]
@@ -2906,12 +2883,9 @@ module Cache_fake_1(	// @[<stdin>:4434:10]
   assign io_mem_req_valid = _io_mem_req_valid_T;	// @[<stdin>:4434:10, Cache.scala:172:36]
   assign io_mem_req_bits_addr = reqAddr;	// @[<stdin>:4434:10, Reg.scala:19:16]
   assign io_mem_req_bits_len = reqLen;	// @[<stdin>:4434:10, Reg.scala:19:16]
-  assign io_mem_req_bits_size = reqSize;	// @[<stdin>:4434:10, Reg.scala:19:16]
   assign io_mmio_req_valid = _io_mmio_req_valid_T;	// @[<stdin>:4434:10, Cache.scala:176:37]
   assign io_mmio_req_bits_addr = reqAddr;	// @[<stdin>:4434:10, Reg.scala:19:16]
   assign io_mmio_req_bits_len = reqLen;	// @[<stdin>:4434:10, Reg.scala:19:16]
-  assign io_mmio_req_bits_size = reqSize;	// @[<stdin>:4434:10, Reg.scala:19:16]
-  assign io_mmio_req_bits_last = reqLast;	// @[<stdin>:4434:10, Reg.scala:19:16]
 endmodule
 
 module Core(	// @[<stdin>:4693:10]
@@ -2920,8 +2894,7 @@ module Core(	// @[<stdin>:4693:10]
                 io_imem_req_ready,
                 io_imem_resp_valid,
   input  [63:0] io_imem_resp_bits_data,
-  input         io_dmem_req_ready,
-                io_dmem_resp_valid,
+  input         io_dmem_resp_valid,
   input  [63:0] io_dmem_resp_bits_data,
   input         io_mmio_req_ready,
                 io_mmio_resp_valid,
@@ -2973,19 +2946,13 @@ module Core(	// @[<stdin>:4693:10]
                 io_difftest_redirect_target,
   output        io_difftest_redirect_valid);
 
-  wire        _io_imem_cache_io_in_req_ready;	// @[Cache.scala:222:35]
-  wire        _io_imem_cache_io_in_resp_valid;	// @[Cache.scala:222:35]
-  wire [63:0] _io_imem_cache_io_in_resp_bits_data;	// @[Cache.scala:222:35]
-  wire        _io_imem_cache_io_mem_req_valid;	// @[Cache.scala:222:35]
-  wire [31:0] _io_imem_cache_io_mem_req_bits_addr;	// @[Cache.scala:222:35]
-  wire [7:0]  _io_imem_cache_io_mem_req_bits_len;	// @[Cache.scala:222:35]
-  wire [2:0]  _io_imem_cache_io_mem_req_bits_size;	// @[Cache.scala:222:35]
-  wire        _io_imem_cache_io_mmio_req_valid;	// @[Cache.scala:222:35]
-  wire [31:0] _io_imem_cache_io_mmio_req_bits_addr;	// @[Cache.scala:222:35]
-  wire [7:0]  _io_imem_cache_io_mmio_req_bits_len;	// @[Cache.scala:222:35]
-  wire [2:0]  _io_imem_cache_io_mmio_req_bits_size;	// @[Cache.scala:222:35]
-  wire        _io_imem_cache_io_mmio_req_bits_last;	// @[Cache.scala:222:35]
-  wire [63:0] _io_dmem_cache_io_in_resp_bits_data;	// @[Cache.scala:222:35]
+  wire        _io_imem_cache_io_in_req_ready;	// @[Cache.scala:224:35]
+  wire        _io_imem_cache_io_in_resp_valid;	// @[Cache.scala:224:35]
+  wire [63:0] _io_imem_cache_io_in_resp_bits_data;	// @[Cache.scala:224:35]
+  wire        _io_imem_cache_io_mmio_req_valid;	// @[Cache.scala:224:35]
+  wire [31:0] _io_imem_cache_io_mmio_req_bits_addr;	// @[Cache.scala:224:35]
+  wire [7:0]  _io_imem_cache_io_mmio_req_bits_len;	// @[Cache.scala:224:35]
+  wire [63:0] _io_dmem_cache_io_in_resp_bits_data;	// @[Cache.scala:224:35]
   wire        _backend_io_in_0_ready;	// @[TopMain.scala:39:37]
   wire [31:0] _backend_io_dmem_req_bits_addr;	// @[TopMain.scala:39:37]
   wire [63:0] _backend_io_dmem_req_bits_data;	// @[TopMain.scala:39:37]
@@ -2996,11 +2963,6 @@ module Core(	// @[<stdin>:4693:10]
   wire        _mmioXbar_io_in_0_req_ready;	// @[TopMain.scala:38:38]
   wire        _mmioXbar_io_in_0_resp_valid;	// @[TopMain.scala:38:38]
   wire [63:0] _mmioXbar_io_in_0_resp_bits_data;	// @[TopMain.scala:38:38]
-  wire        _mmioXbar_io_out_req_valid;	// @[TopMain.scala:38:38]
-  wire [31:0] _mmioXbar_io_out_req_bits_addr;	// @[TopMain.scala:38:38]
-  wire [7:0]  _mmioXbar_io_out_req_bits_len;	// @[TopMain.scala:38:38]
-  wire [2:0]  _mmioXbar_io_out_req_bits_size;	// @[TopMain.scala:38:38]
-  wire        _mmioXbar_io_out_req_bits_last;	// @[TopMain.scala:38:38]
   wire        _frontend_io_imem_req_valid;	// @[TopMain.scala:30:50]
   wire [31:0] _frontend_io_imem_req_bits_addr;	// @[TopMain.scala:30:50]
   wire        _frontend_io_imem_resp_ready;	// @[TopMain.scala:30:50]
@@ -3057,9 +3019,6 @@ module Core(	// @[<stdin>:4693:10]
   wire        _backend_io_in_1_valid_T_1 = ringBufferHead != ringBufferTail - 1'h1 & _backend_io_in_0_valid_T;	// @[PipelineVector.scala:13:45, :14:45, :39:46, :42:54, :44:{46,66}]
   wire        _dequeueSize_T = _backend_io_in_0_ready & _backend_io_in_0_valid_T;	// @[Decoupled.scala:52:35, PipelineVector.scala:39:46, TopMain.scala:39:37]
   reg  [63:0] c;	// @[GTimer.scala:8:32]
-  reg  [63:0] c_1;	// @[GTimer.scala:8:32]
-  reg  [63:0] c_2;	// @[GTimer.scala:8:32]
-  reg  [63:0] c_3;	// @[GTimer.scala:8:32]
   wire        wen = _frontend_io_out_0_ready_T_1 & _frontend_io_out_0_valid | _frontend_io_out_1_ready_T_1 &
                 _frontend_io_out_1_valid;	// @[Decoupled.scala:52:35, PipelineVector.scala:26:36, :33:48, :34:48, TopMain.scala:30:50]
   always @(posedge clock) begin
@@ -3070,7 +3029,7 @@ module Core(	// @[<stdin>:4693:10]
       dataBuffer_0_cf_exceptionVec_2 <= 1'h0;	// @[<stdin>:4693:10, PipelineVector.scala:12:41]
       dataBuffer_0_ctrl_srcAType <= 1'h0;	// @[<stdin>:4693:10, PipelineVector.scala:12:41]
       dataBuffer_0_ctrl_srcBType <= 1'h0;	// @[<stdin>:4693:10, PipelineVector.scala:12:41]
-      dataBuffer_0_ctrl_fuType <= 3'h0;	// @[<stdin>:4693:10, PipelineVector.scala:12:41]
+      dataBuffer_0_ctrl_fuType <= 3'h0;	// @[PipelineVector.scala:12:{41,83}]
       dataBuffer_0_ctrl_fuCtrl <= 7'h0;	// @[<stdin>:4693:10, PipelineVector.scala:12:41]
       dataBuffer_0_ctrl_rfSrcA <= 5'h0;	// @[<stdin>:4693:10, PipelineVector.scala:12:41]
       dataBuffer_0_ctrl_rfSrcB <= 5'h0;	// @[<stdin>:4693:10, PipelineVector.scala:12:41]
@@ -3080,9 +3039,6 @@ module Core(	// @[<stdin>:4693:10]
       ringBufferHead <= 1'h0;	// @[<stdin>:4693:10, PipelineVector.scala:13:45]
       ringBufferTail <= 1'h0;	// @[<stdin>:4693:10, PipelineVector.scala:14:45]
       c <= 64'h0;	// @[<stdin>:4693:10, GTimer.scala:8:32]
-      c_1 <= 64'h0;	// @[<stdin>:4693:10, GTimer.scala:8:32]
-      c_2 <= 64'h0;	// @[<stdin>:4693:10, GTimer.scala:8:32]
-      c_3 <= 64'h0;	// @[<stdin>:4693:10, GTimer.scala:8:32]
     end
     else begin
       if (wen) begin	// @[PipelineVector.scala:26:36]
@@ -3138,9 +3094,6 @@ module Core(	// @[<stdin>:4693:10]
       ringBufferTail <= ~(_frontend_io_flushVec[1]) & (_dequeueSize_T ? ringBufferTail + _dequeueSize_T :
                                                 ringBufferTail);	// @[Decoupled.scala:52:35, PipelineVector.scala:14:45, :27:28, :49:36, :50:{36,54}, :54:30, :55:36, :56:36, TopMain.scala:30:50, :47:150]
       c <= c + 64'h1;	// @[GTimer.scala:8:32, :9:24]
-      c_1 <= c_1 + 64'h1;	// @[GTimer.scala:8:32, :9:24]
-      c_2 <= c_2 + 64'h1;	// @[GTimer.scala:8:32, :9:24]
-      c_3 <= c_3 + 64'h1;	// @[GTimer.scala:8:32, :9:24]
     end
   end // always @(posedge)
   `ifndef SYNTHESIS	// @[<stdin>:4693:10]
@@ -3151,18 +3104,6 @@ module Core(	// @[<stdin>:4693:10]
         $fwrite(32'h80000002, "[%d] Core: ", c);	// @[Debug.scala:34:43, GTimer.scala:8:32, PipelineVector.scala:60:27]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:35:31, PipelineVector.scala:60:27]
         $fwrite(32'h80000002, "flush = %b, 0: frontend:(%d,%d), backend:(%d,%d); 1: frontend:(%d,%d), backend:(%d,%d)\n", _frontend_io_flushVec, _frontend_io_out_0_valid, _frontend_io_out_0_ready_T_1, _backend_io_in_0_valid_T, _backend_io_in_0_ready, _frontend_io_out_1_valid, _frontend_io_out_1_ready_T_1, _backend_io_in_1_valid_T_1, 1'h0);	// @[<stdin>:4693:10, Debug.scala:35:31, PipelineVector.scala:33:48, :34:48, :39:46, :44:66, :60:27, TopMain.scala:30:50, :39:37]
-      if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, PipelineVector.scala:60:27]
-        $fwrite(32'h80000002, "[%d] Core: ", c_1);	// @[Debug.scala:34:43, GTimer.scala:8:32, PipelineVector.scala:60:27]
-      if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:35:31, PipelineVector.scala:60:27]
-        $fwrite(32'h80000002, "[InstFetch] Req(%d,%d) addr 0x%x len %d size %d user %x id %d; Resp(%d,%d) data 0x%x last %d resp %d user %x id %d\n", _io_imem_cache_io_mem_req_valid, io_imem_req_ready, _io_imem_cache_io_mem_req_bits_addr, _io_imem_cache_io_mem_req_bits_len, _io_imem_cache_io_mem_req_bits_size, 1'h0, 1'h0, io_imem_resp_valid, 1'h1, io_imem_resp_bits_data, 1'h1, 1'h0, 1'h0, 1'h0);	// @[<stdin>:4693:10, Cache.scala:222:35, Debug.scala:35:31, PipelineVector.scala:60:27]
-      if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, PipelineVector.scala:60:27]
-        $fwrite(32'h80000002, "[%d] Core: ", c_2);	// @[Debug.scala:34:43, GTimer.scala:8:32, PipelineVector.scala:60:27]
-      if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:35:31, PipelineVector.scala:60:27]
-        $fwrite(32'h80000002, "[LoadStore] Req(%d,%d) isW %d addr 0x%x len %d size %d data 0x%x strb %b last %d user %d id %d; Resp(%d,%d) isW %d data 0x%x last %d resp %d user %x id %d\n", 1'h0, io_dmem_req_ready, 1'h0, 32'h0, 8'h0, 3'h0, 64'h0, 8'h0, 1'h0, 1'h0, 1'h0, io_dmem_resp_valid, 1'h1, 1'h0, io_dmem_resp_bits_data, 1'h1, 1'h0, 1'h0, 1'h0);	// @[<stdin>:4693:10, Debug.scala:35:31, PipelineVector.scala:60:27]
-      if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, PipelineVector.scala:60:27]
-        $fwrite(32'h80000002, "[%d] Core: ", c_3);	// @[Debug.scala:34:43, GTimer.scala:8:32, PipelineVector.scala:60:27]
-      if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:35:31, PipelineVector.scala:60:27]
-        $fwrite(32'h80000002, "[MMIO] Req(%d,%d) isW %d addr 0x%x len %d size %d data 0x%x strb %b last %d user %d id %d; Resp(%d,%d) isW %d data 0x%x last %d resp %d user %x id %d\n", _mmioXbar_io_out_req_valid, io_mmio_req_ready, 1'h0, _mmioXbar_io_out_req_bits_addr, _mmioXbar_io_out_req_bits_len, _mmioXbar_io_out_req_bits_size, 64'h0, 8'h0, _mmioXbar_io_out_req_bits_last, 1'h0, 1'h0, io_mmio_resp_valid, 1'h1, 1'h0, io_mmio_resp_bits_data, 1'h1, 1'h0, 1'h0, 1'h0);	// @[<stdin>:4693:10, Debug.scala:35:31, PipelineVector.scala:60:27, TopMain.scala:38:38]
     end // always @(posedge)
     `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:4693:10]
       `FIRRTL_BEFORE_INITIAL	// @[<stdin>:4693:10]
@@ -3188,12 +3129,6 @@ module Core(	// @[<stdin>:4693:10]
     logic [31:0] _RANDOM_18;	// @[<stdin>:4693:10]
     logic [31:0] _RANDOM_19;	// @[<stdin>:4693:10]
     logic [31:0] _RANDOM_20;	// @[<stdin>:4693:10]
-    logic [31:0] _RANDOM_21;	// @[<stdin>:4693:10]
-    logic [31:0] _RANDOM_22;	// @[<stdin>:4693:10]
-    logic [31:0] _RANDOM_23;	// @[<stdin>:4693:10]
-    logic [31:0] _RANDOM_24;	// @[<stdin>:4693:10]
-    logic [31:0] _RANDOM_25;	// @[<stdin>:4693:10]
-    logic [31:0] _RANDOM_26;	// @[<stdin>:4693:10]
     initial begin	// @[<stdin>:4693:10]
       `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:4693:10]
         `INIT_RANDOM_PROLOG_	// @[<stdin>:4693:10]
@@ -3220,12 +3155,6 @@ module Core(	// @[<stdin>:4693:10]
         _RANDOM_18 = `RANDOM;	// @[<stdin>:4693:10]
         _RANDOM_19 = `RANDOM;	// @[<stdin>:4693:10]
         _RANDOM_20 = `RANDOM;	// @[<stdin>:4693:10]
-        _RANDOM_21 = `RANDOM;	// @[<stdin>:4693:10]
-        _RANDOM_22 = `RANDOM;	// @[<stdin>:4693:10]
-        _RANDOM_23 = `RANDOM;	// @[<stdin>:4693:10]
-        _RANDOM_24 = `RANDOM;	// @[<stdin>:4693:10]
-        _RANDOM_25 = `RANDOM;	// @[<stdin>:4693:10]
-        _RANDOM_26 = `RANDOM;	// @[<stdin>:4693:10]
         dataBuffer_0_cf_instr = {_RANDOM_0[31:2], _RANDOM_1, _RANDOM_2[1:0]};	// @[PipelineVector.scala:12:41]
         dataBuffer_0_cf_pc = {_RANDOM_2[31:2], _RANDOM_3, _RANDOM_4[1:0]};	// @[PipelineVector.scala:12:41]
         dataBuffer_0_cf_pnpc = {_RANDOM_4[31:2], _RANDOM_5, _RANDOM_6[1:0]};	// @[PipelineVector.scala:12:41]
@@ -3242,9 +3171,6 @@ module Core(	// @[<stdin>:4693:10]
         ringBufferHead = _RANDOM_18[8];	// @[PipelineVector.scala:12:41, :13:45]
         ringBufferTail = _RANDOM_18[9];	// @[PipelineVector.scala:12:41, :14:45]
         c = {_RANDOM_18[31:10], _RANDOM_19, _RANDOM_20[9:0]};	// @[GTimer.scala:8:32, PipelineVector.scala:12:41]
-        c_1 = {_RANDOM_20[31:10], _RANDOM_21, _RANDOM_22[9:0]};	// @[GTimer.scala:8:32]
-        c_2 = {_RANDOM_22[31:10], _RANDOM_23, _RANDOM_24[9:0]};	// @[GTimer.scala:8:32]
-        c_3 = {_RANDOM_24[31:10], _RANDOM_25, _RANDOM_26[9:0]};	// @[GTimer.scala:8:32]
       `endif // RANDOMIZE_REG_INIT
     end // initial
     `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:4693:10]
@@ -3254,9 +3180,9 @@ module Core(	// @[<stdin>:4693:10]
   Frontend_embedded frontend (	// @[TopMain.scala:30:50]
     .clock                           (clock),
     .reset                           (reset),
-    .io_imem_req_ready               (_io_imem_cache_io_in_req_ready),	// @[Cache.scala:222:35]
-    .io_imem_resp_valid              (_io_imem_cache_io_in_resp_valid),	// @[Cache.scala:222:35]
-    .io_imem_resp_bits_data          (_io_imem_cache_io_in_resp_bits_data),	// @[Cache.scala:222:35]
+    .io_imem_req_ready               (_io_imem_cache_io_in_req_ready),	// @[Cache.scala:224:35]
+    .io_imem_resp_valid              (_io_imem_cache_io_in_resp_valid),	// @[Cache.scala:224:35]
+    .io_imem_resp_bits_data          (_io_imem_cache_io_in_resp_bits_data),	// @[Cache.scala:224:35]
     .io_out_0_ready                  (_frontend_io_out_0_ready_T_1),	// @[PipelineVector.scala:33:48]
     .io_out_1_ready                  (_frontend_io_out_1_ready_T_1),	// @[PipelineVector.scala:34:48]
     .io_redirect_target              (_backend_io_redirect_target),	// @[TopMain.scala:39:37]
@@ -3297,22 +3223,18 @@ module Core(	// @[<stdin>:4693:10]
   CacheBusCrossbarNto1 mmioXbar (	// @[TopMain.scala:38:38]
     .clock                  (clock),
     .reset                  (reset),
-    .io_in_0_req_valid      (_io_imem_cache_io_mmio_req_valid),	// @[Cache.scala:222:35]
-    .io_in_0_req_bits_addr  (_io_imem_cache_io_mmio_req_bits_addr),	// @[Cache.scala:222:35]
-    .io_in_0_req_bits_len   (_io_imem_cache_io_mmio_req_bits_len),	// @[Cache.scala:222:35]
-    .io_in_0_req_bits_size  (_io_imem_cache_io_mmio_req_bits_size),	// @[Cache.scala:222:35]
-    .io_in_0_req_bits_last  (_io_imem_cache_io_mmio_req_bits_last),	// @[Cache.scala:222:35]
+    .io_in_0_req_valid      (_io_imem_cache_io_mmio_req_valid),	// @[Cache.scala:224:35]
+    .io_in_0_req_bits_addr  (_io_imem_cache_io_mmio_req_bits_addr),	// @[Cache.scala:224:35]
+    .io_in_0_req_bits_len   (_io_imem_cache_io_mmio_req_bits_len),	// @[Cache.scala:224:35]
     .io_out_req_ready       (io_mmio_req_ready),
     .io_out_resp_valid      (io_mmio_resp_valid),
     .io_out_resp_bits_data  (io_mmio_resp_bits_data),
     .io_in_0_req_ready      (_mmioXbar_io_in_0_req_ready),
     .io_in_0_resp_valid     (_mmioXbar_io_in_0_resp_valid),
     .io_in_0_resp_bits_data (_mmioXbar_io_in_0_resp_bits_data),
-    .io_out_req_valid       (_mmioXbar_io_out_req_valid),
-    .io_out_req_bits_addr   (_mmioXbar_io_out_req_bits_addr),
-    .io_out_req_bits_len    (_mmioXbar_io_out_req_bits_len),
-    .io_out_req_bits_size   (_mmioXbar_io_out_req_bits_size),
-    .io_out_req_bits_last   (_mmioXbar_io_out_req_bits_last)
+    .io_out_req_valid       (io_mmio_req_valid),
+    .io_out_req_bits_addr   (io_mmio_req_bits_addr),
+    .io_out_req_bits_len    (io_mmio_req_bits_len)
   );
   Backend_inorder backend (	// @[TopMain.scala:39:37]
     .clock                                  (clock),
@@ -3333,7 +3255,7 @@ module Core(	// @[<stdin>:4693:10]
     .io_in_0_bits_data_imm                  (dataBuffer_0_data_imm),	// @[PipelineVector.scala:12:41]
     .io_in_1_valid                          (_backend_io_in_1_valid_T_1),	// @[PipelineVector.scala:44:66]
     .io_flush                               (_frontend_io_flushVec[3:2]),	// @[TopMain.scala:30:50, :53:57]
-    .io_dmem_resp_bits_data                 (_io_dmem_cache_io_in_resp_bits_data),	// @[Cache.scala:222:35]
+    .io_dmem_resp_bits_data                 (_io_dmem_cache_io_in_resp_bits_data),	// @[Cache.scala:224:35]
     .io_in_0_ready                          (_backend_io_in_0_ready),
     .io_dmem_req_bits_addr                  (_backend_io_dmem_req_bits_addr),
     .io_dmem_req_bits_data                  (_backend_io_dmem_req_bits_data),
@@ -3382,7 +3304,7 @@ module Core(	// @[<stdin>:4693:10]
     .io_difftest_redirect_valid             (io_difftest_redirect_valid),
     .io_difftest_instr                      (io_difftest_instr)
   );
-  Cache_fake io_dmem_cache (	// @[Cache.scala:222:35]
+  Cache_fake io_dmem_cache (	// @[Cache.scala:224:35]
     .clock                 (clock),
     .reset                 (reset),
     .io_in_req_bits_addr   (_backend_io_dmem_req_bits_addr),	// @[TopMain.scala:39:37]
@@ -3393,7 +3315,7 @@ module Core(	// @[<stdin>:4693:10]
     .io_mem_resp_bits_data (io_dmem_resp_bits_data),
     .io_in_resp_bits_data  (_io_dmem_cache_io_in_resp_bits_data)
   );
-  Cache_fake_1 io_imem_cache (	// @[Cache.scala:222:35]
+  Cache_fake_1 io_imem_cache (	// @[Cache.scala:224:35]
     .clock                  (clock),
     .reset                  (reset),
     .io_in_req_valid        (_frontend_io_imem_req_valid),	// @[TopMain.scala:30:50]
@@ -3409,25 +3331,16 @@ module Core(	// @[<stdin>:4693:10]
     .io_in_req_ready        (_io_imem_cache_io_in_req_ready),
     .io_in_resp_valid       (_io_imem_cache_io_in_resp_valid),
     .io_in_resp_bits_data   (_io_imem_cache_io_in_resp_bits_data),
-    .io_mem_req_valid       (_io_imem_cache_io_mem_req_valid),
-    .io_mem_req_bits_addr   (_io_imem_cache_io_mem_req_bits_addr),
-    .io_mem_req_bits_len    (_io_imem_cache_io_mem_req_bits_len),
-    .io_mem_req_bits_size   (_io_imem_cache_io_mem_req_bits_size),
+    .io_mem_req_valid       (io_imem_req_valid),
+    .io_mem_req_bits_addr   (io_imem_req_bits_addr),
+    .io_mem_req_bits_len    (io_imem_req_bits_len),
     .io_mmio_req_valid      (_io_imem_cache_io_mmio_req_valid),
     .io_mmio_req_bits_addr  (_io_imem_cache_io_mmio_req_bits_addr),
-    .io_mmio_req_bits_len   (_io_imem_cache_io_mmio_req_bits_len),
-    .io_mmio_req_bits_size  (_io_imem_cache_io_mmio_req_bits_size),
-    .io_mmio_req_bits_last  (_io_imem_cache_io_mmio_req_bits_last)
+    .io_mmio_req_bits_len   (_io_imem_cache_io_mmio_req_bits_len)
   );
-  assign io_imem_req_valid = _io_imem_cache_io_mem_req_valid;	// @[<stdin>:4693:10, Cache.scala:222:35]
-  assign io_imem_req_bits_addr = _io_imem_cache_io_mem_req_bits_addr;	// @[<stdin>:4693:10, Cache.scala:222:35]
-  assign io_imem_req_bits_len = _io_imem_cache_io_mem_req_bits_len;	// @[<stdin>:4693:10, Cache.scala:222:35]
-  assign io_mmio_req_valid = _mmioXbar_io_out_req_valid;	// @[<stdin>:4693:10, TopMain.scala:38:38]
-  assign io_mmio_req_bits_addr = _mmioXbar_io_out_req_bits_addr;	// @[<stdin>:4693:10, TopMain.scala:38:38]
-  assign io_mmio_req_bits_len = _mmioXbar_io_out_req_bits_len;	// @[<stdin>:4693:10, TopMain.scala:38:38]
 endmodule
 
-module AXI4Lite_Arbiter(	// @[<stdin>:5052:10]
+module AXI4Lite_Arbiter(	// @[<stdin>:5007:10]
   input         clock,
                 reset,
                 InstFetch_ar_valid,
@@ -3467,22 +3380,22 @@ module AXI4Lite_Arbiter(	// @[<stdin>:5052:10]
   wire        _GEN_3 = (|state) ? _T_26 & Arbiter_r_valid : ~_T_1 & _T_8 & Arbiter_r_valid;	// @[AXI4_Arbiter.scala:30:28, :32:24, :34:{50,73}, :40:52, :41:51, :44:{56,80}, :72:38]
   always @(posedge clock) begin
     if (reset) begin
-      state <= 2'h0;	// @[<stdin>:5052:10, AXI4_Arbiter.scala:30:28]
-      c <= 64'h0;	// @[<stdin>:5052:10, GTimer.scala:8:32]
-      c_1 <= 64'h0;	// @[<stdin>:5052:10, GTimer.scala:8:32]
-      c_2 <= 64'h0;	// @[<stdin>:5052:10, GTimer.scala:8:32]
-      c_3 <= 64'h0;	// @[<stdin>:5052:10, GTimer.scala:8:32]
-      c_4 <= 64'h0;	// @[<stdin>:5052:10, GTimer.scala:8:32]
-      c_5 <= 64'h0;	// @[<stdin>:5052:10, GTimer.scala:8:32]
+      state <= 2'h0;	// @[<stdin>:5007:10, AXI4_Arbiter.scala:30:28]
+      c <= 64'h0;	// @[<stdin>:5007:10, GTimer.scala:8:32]
+      c_1 <= 64'h0;	// @[<stdin>:5007:10, GTimer.scala:8:32]
+      c_2 <= 64'h0;	// @[<stdin>:5007:10, GTimer.scala:8:32]
+      c_3 <= 64'h0;	// @[<stdin>:5007:10, GTimer.scala:8:32]
+      c_4 <= 64'h0;	// @[<stdin>:5007:10, GTimer.scala:8:32]
+      c_5 <= 64'h0;	// @[<stdin>:5007:10, GTimer.scala:8:32]
     end
     else begin
       if (|state) begin	// @[AXI4_Arbiter.scala:30:28, :32:24]
         if (_T_26) begin	// @[AXI4_Arbiter.scala:32:24]
           if (_GEN_3)	// @[AXI4_Arbiter.scala:32:24, :34:73]
-            state <= 2'h0;	// @[<stdin>:5052:10, AXI4_Arbiter.scala:30:28]
+            state <= 2'h0;	// @[<stdin>:5007:10, AXI4_Arbiter.scala:30:28]
         end
         else if (_T_33 & _GEN_1)	// @[AXI4_Arbiter.scala:30:28, :32:24, :34:73, :88:49]
-          state <= 2'h0;	// @[<stdin>:5052:10, AXI4_Arbiter.scala:30:28]
+          state <= 2'h0;	// @[<stdin>:5007:10, AXI4_Arbiter.scala:30:28]
       end
       else if (_T_1)	// @[AXI4_Arbiter.scala:30:28, :32:24, :34:50]
         state <= 2'h2;	// @[AXI4_Arbiter.scala:30:28, :43:39]
@@ -3498,7 +3411,7 @@ module AXI4Lite_Arbiter(	// @[<stdin>:5052:10]
       c_5 <= c_5 + 64'h1;	// @[GTimer.scala:8:32, :9:24]
     end
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:5052:10]
+  `ifndef SYNTHESIS	// @[<stdin>:5007:10]
     wire         _GEN_4 = ~(|state) & _T_1;	// @[AXI4_Arbiter.scala:30:28, :32:24, :34:{50,73}]
     wire         _GEN_5 = ~(|state) & ~_T_1;	// @[AXI4_Arbiter.scala:30:28, :32:24, :34:{50,73}]
     wire         _GEN_6 = _GEN_5 & _T_8;	// @[AXI4_Arbiter.scala:34:73, :44:{56,80}]
@@ -3533,40 +3446,40 @@ module AXI4Lite_Arbiter(	// @[<stdin>:5052:10]
       if ((`PRINTF_COND_) & _GEN_11 & ~reset)	// @[AXI4_Arbiter.scala:32:24, Debug.scala:34:43, :35:31]
         $fwrite(32'h80000002, "[LoadStore <===> SRAM] exec ifvr%x,%x lsvr%x,%x\n", InstFetch_ar_valid, _GEN_2, LoadStore_ar_valid, _GEN_0);	// @[AXI4_Arbiter.scala:32:24, :34:73, Debug.scala:34:43, :35:31]
     end // always @(posedge)
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5052:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5052:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5007:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5007:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:5052:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:5052:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:5052:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:5052:10]
-    logic [31:0] _RANDOM_4;	// @[<stdin>:5052:10]
-    logic [31:0] _RANDOM_5;	// @[<stdin>:5052:10]
-    logic [31:0] _RANDOM_6;	// @[<stdin>:5052:10]
-    logic [31:0] _RANDOM_7;	// @[<stdin>:5052:10]
-    logic [31:0] _RANDOM_8;	// @[<stdin>:5052:10]
-    logic [31:0] _RANDOM_9;	// @[<stdin>:5052:10]
-    logic [31:0] _RANDOM_10;	// @[<stdin>:5052:10]
-    logic [31:0] _RANDOM_11;	// @[<stdin>:5052:10]
-    logic [31:0] _RANDOM_12;	// @[<stdin>:5052:10]
-    initial begin	// @[<stdin>:5052:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5052:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:5052:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:5007:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:5007:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:5007:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:5007:10]
+    logic [31:0] _RANDOM_4;	// @[<stdin>:5007:10]
+    logic [31:0] _RANDOM_5;	// @[<stdin>:5007:10]
+    logic [31:0] _RANDOM_6;	// @[<stdin>:5007:10]
+    logic [31:0] _RANDOM_7;	// @[<stdin>:5007:10]
+    logic [31:0] _RANDOM_8;	// @[<stdin>:5007:10]
+    logic [31:0] _RANDOM_9;	// @[<stdin>:5007:10]
+    logic [31:0] _RANDOM_10;	// @[<stdin>:5007:10]
+    logic [31:0] _RANDOM_11;	// @[<stdin>:5007:10]
+    logic [31:0] _RANDOM_12;	// @[<stdin>:5007:10]
+    initial begin	// @[<stdin>:5007:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5007:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:5007:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5052:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:5052:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:5052:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:5052:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:5052:10]
-        _RANDOM_4 = `RANDOM;	// @[<stdin>:5052:10]
-        _RANDOM_5 = `RANDOM;	// @[<stdin>:5052:10]
-        _RANDOM_6 = `RANDOM;	// @[<stdin>:5052:10]
-        _RANDOM_7 = `RANDOM;	// @[<stdin>:5052:10]
-        _RANDOM_8 = `RANDOM;	// @[<stdin>:5052:10]
-        _RANDOM_9 = `RANDOM;	// @[<stdin>:5052:10]
-        _RANDOM_10 = `RANDOM;	// @[<stdin>:5052:10]
-        _RANDOM_11 = `RANDOM;	// @[<stdin>:5052:10]
-        _RANDOM_12 = `RANDOM;	// @[<stdin>:5052:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5007:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:5007:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:5007:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:5007:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:5007:10]
+        _RANDOM_4 = `RANDOM;	// @[<stdin>:5007:10]
+        _RANDOM_5 = `RANDOM;	// @[<stdin>:5007:10]
+        _RANDOM_6 = `RANDOM;	// @[<stdin>:5007:10]
+        _RANDOM_7 = `RANDOM;	// @[<stdin>:5007:10]
+        _RANDOM_8 = `RANDOM;	// @[<stdin>:5007:10]
+        _RANDOM_9 = `RANDOM;	// @[<stdin>:5007:10]
+        _RANDOM_10 = `RANDOM;	// @[<stdin>:5007:10]
+        _RANDOM_11 = `RANDOM;	// @[<stdin>:5007:10]
+        _RANDOM_12 = `RANDOM;	// @[<stdin>:5007:10]
         state = _RANDOM_0[1:0];	// @[AXI4_Arbiter.scala:30:28]
         c = {_RANDOM_0[31:2], _RANDOM_1, _RANDOM_2[1:0]};	// @[AXI4_Arbiter.scala:30:28, GTimer.scala:8:32]
         c_1 = {_RANDOM_2[31:2], _RANDOM_3, _RANDOM_4[1:0]};	// @[GTimer.scala:8:32]
@@ -3576,26 +3489,26 @@ module AXI4Lite_Arbiter(	// @[<stdin>:5052:10]
         c_5 = {_RANDOM_10[31:2], _RANDOM_11, _RANDOM_12[1:0]};	// @[GTimer.scala:8:32]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5052:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5052:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5007:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5007:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
-  assign InstFetch_ar_ready = _GEN_2;	// @[<stdin>:5052:10, AXI4_Arbiter.scala:32:24, :34:73]
-  assign InstFetch_r_valid = _GEN_3;	// @[<stdin>:5052:10, AXI4_Arbiter.scala:32:24, :34:73]
-  assign InstFetch_r_bits_data = (|state) ? (_T_26 ? Arbiter_r_bits_data : 64'h0) : _GEN ? 64'h0 : Arbiter_r_bits_data;	// @[<stdin>:5052:10, AXI4.scala:96:27, AXI4_Arbiter.scala:30:28, :32:24, :34:73, :38:46, :44:80, :72:38]
-  assign LoadStore_ar_ready = _GEN_0;	// @[<stdin>:5052:10, AXI4_Arbiter.scala:32:24, :34:73]
-  assign LoadStore_r_valid = _GEN_1;	// @[<stdin>:5052:10, AXI4_Arbiter.scala:32:24, :34:73]
-  assign LoadStore_r_bits_data = (|state) ? (_T_26 ? 64'h0 : Arbiter_r_bits_data) : _GEN ? Arbiter_r_bits_data : 64'h0;	// @[<stdin>:5052:10, AXI4.scala:96:27, AXI4_Arbiter.scala:30:28, :32:24, :34:73, :38:46, :39:46, :44:80]
-  assign Arbiter_aw_bits_addr = LoadStore_aw_bits_addr;	// @[<stdin>:5052:10]
+  assign InstFetch_ar_ready = _GEN_2;	// @[<stdin>:5007:10, AXI4_Arbiter.scala:32:24, :34:73]
+  assign InstFetch_r_valid = _GEN_3;	// @[<stdin>:5007:10, AXI4_Arbiter.scala:32:24, :34:73]
+  assign InstFetch_r_bits_data = (|state) ? (_T_26 ? Arbiter_r_bits_data : 64'h0) : _GEN ? 64'h0 : Arbiter_r_bits_data;	// @[<stdin>:5007:10, AXI4.scala:96:27, AXI4_Arbiter.scala:30:28, :32:24, :34:73, :38:46, :44:80, :72:38]
+  assign LoadStore_ar_ready = _GEN_0;	// @[<stdin>:5007:10, AXI4_Arbiter.scala:32:24, :34:73]
+  assign LoadStore_r_valid = _GEN_1;	// @[<stdin>:5007:10, AXI4_Arbiter.scala:32:24, :34:73]
+  assign LoadStore_r_bits_data = (|state) ? (_T_26 ? 64'h0 : Arbiter_r_bits_data) : _GEN ? Arbiter_r_bits_data : 64'h0;	// @[<stdin>:5007:10, AXI4.scala:96:27, AXI4_Arbiter.scala:30:28, :32:24, :34:73, :38:46, :39:46, :44:80]
+  assign Arbiter_aw_bits_addr = LoadStore_aw_bits_addr;	// @[<stdin>:5007:10]
   assign Arbiter_ar_valid = (|state) ? (_T_26 ? InstFetch_ar_valid : LoadStore_ar_valid) : _GEN ? LoadStore_ar_valid :
-                InstFetch_ar_valid;	// @[<stdin>:5052:10, AXI4_Arbiter.scala:30:28, :32:24, :34:73, :38:46, :44:80, :71:38]
+                InstFetch_ar_valid;	// @[<stdin>:5007:10, AXI4_Arbiter.scala:30:28, :32:24, :34:73, :38:46, :44:80, :71:38]
   assign Arbiter_ar_bits_addr = (|state) ? (_T_26 ? InstFetch_ar_bits_addr : LoadStore_ar_bits_addr) : _GEN ?
-                LoadStore_ar_bits_addr : InstFetch_ar_bits_addr;	// @[<stdin>:5052:10, AXI4_Arbiter.scala:30:28, :32:24, :34:73, :38:46, :44:80, :71:38]
+                LoadStore_ar_bits_addr : InstFetch_ar_bits_addr;	// @[<stdin>:5007:10, AXI4_Arbiter.scala:30:28, :32:24, :34:73, :38:46, :44:80, :71:38]
 endmodule
 
 // external module MEM
 
-module TP_SRAM(	// @[<stdin>:5280:10, :5355:10]
+module TP_SRAM(	// @[<stdin>:5235:10, :5310:10]
   input         clock,
                 reset,
   input  [31:0] io_aw_bits_addr,
@@ -3608,42 +3521,42 @@ module TP_SRAM(	// @[<stdin>:5280:10, :5355:10]
   reg state_load;	// @[TP_SRAM.scala:32:33]
   always @(posedge clock) begin
     if (reset)
-      state_load <= 1'h0;	// @[<stdin>:5280:10, TP_SRAM.scala:32:33]
+      state_load <= 1'h0;	// @[<stdin>:5235:10, TP_SRAM.scala:32:33]
     else
       state_load <= ~state_load & (~state_load & io_ar_valid | state_load);	// @[Decoupled.scala:52:35, TP_SRAM.scala:32:33, :35:29, :37:{43,56}]
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:5280:10, :5355:10]
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5280:10, :5355:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5280:10, :5355:10]
+  `ifndef SYNTHESIS	// @[<stdin>:5235:10, :5310:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5235:10, :5310:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5235:10, :5310:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:5280:10, :5355:10]
-    initial begin	// @[<stdin>:5280:10, :5355:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5280:10, :5355:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:5280:10, :5355:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:5235:10, :5310:10]
+    initial begin	// @[<stdin>:5235:10, :5310:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5235:10, :5310:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:5235:10, :5310:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5280:10, :5355:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:5280:10, :5355:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5235:10, :5310:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:5235:10, :5310:10]
         state_load = _RANDOM_0[0];	// @[TP_SRAM.scala:32:33]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5280:10, :5355:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5280:10, :5355:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5235:10, :5310:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5235:10, :5310:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   MEM mem (	// @[TP_SRAM.scala:29:25]
     .iRen       (state_load),	// @[TP_SRAM.scala:32:33]
-    .iWen       (1'h0),	// @[<stdin>:5280:10]
+    .iWen       (1'h0),	// @[<stdin>:5235:10]
     .iReadAddr  (io_ar_bits_addr),
     .iWriteAddr (io_aw_bits_addr),
-    .iByteMask  (8'h0),	// @[<stdin>:5280:10]
-    .iWriteData (64'h0),	// @[<stdin>:5280:10]
+    .iByteMask  (8'h0),	// @[<stdin>:5235:10]
+    .iWriteData (64'h0),	// @[<stdin>:5235:10]
     .oReadData  (io_r_bits_data)
   );
-  assign io_ar_ready = ~state_load;	// @[<stdin>:5280:10, :5355:10, TP_SRAM.scala:32:33, :35:29]
-  assign io_r_valid = state_load;	// @[<stdin>:5280:10, :5355:10, TP_SRAM.scala:32:33]
+  assign io_ar_ready = ~state_load;	// @[<stdin>:5235:10, :5310:10, TP_SRAM.scala:32:33, :35:29]
+  assign io_r_valid = state_load;	// @[<stdin>:5235:10, :5310:10, TP_SRAM.scala:32:33]
 endmodule
 
-module CacheBus2AXI4LiteConverter(	// @[<stdin>:5420:10, :5499:10, :5578:10]
+module CacheBus2AXI4LiteConverter(	// @[<stdin>:5375:10, :5454:10, :5533:10]
   input         clock,
                 reset,
                 io_in_req_valid,
@@ -3669,15 +3582,15 @@ module CacheBus2AXI4LiteConverter(	// @[<stdin>:5420:10, :5499:10, :5578:10]
       end
     end // always @(posedge)
   `endif // not def SYNTHESIS
-  assign io_in_req_ready = io_out_ar_ready;	// @[<stdin>:5420:10, :5499:10, :5578:10]
-  assign io_in_resp_valid = io_out_r_valid;	// @[<stdin>:5420:10, :5499:10, :5578:10]
-  assign io_in_resp_bits_data = io_out_r_bits_data;	// @[<stdin>:5420:10, :5499:10, :5578:10]
-  assign io_out_aw_bits_addr = io_in_req_bits_addr;	// @[<stdin>:5420:10, :5499:10, :5578:10]
-  assign io_out_ar_valid = io_in_req_valid;	// @[<stdin>:5420:10, :5499:10, :5578:10]
-  assign io_out_ar_bits_addr = io_in_req_bits_addr;	// @[<stdin>:5420:10, :5499:10, :5578:10]
+  assign io_in_req_ready = io_out_ar_ready;	// @[<stdin>:5375:10, :5454:10, :5533:10]
+  assign io_in_resp_valid = io_out_r_valid;	// @[<stdin>:5375:10, :5454:10, :5533:10]
+  assign io_in_resp_bits_data = io_out_r_bits_data;	// @[<stdin>:5375:10, :5454:10, :5533:10]
+  assign io_out_aw_bits_addr = io_in_req_bits_addr;	// @[<stdin>:5375:10, :5454:10, :5533:10]
+  assign io_out_ar_valid = io_in_req_valid;	// @[<stdin>:5375:10, :5454:10, :5533:10]
+  assign io_out_ar_bits_addr = io_in_req_bits_addr;	// @[<stdin>:5375:10, :5454:10, :5533:10]
 endmodule
 
-module SimTop(	// @[<stdin>:5657:10]
+module SimTop(	// @[<stdin>:5612:10]
   input         clock,
                 reset,
   output        io_commit,
@@ -3775,32 +3688,32 @@ module SimTop(	// @[<stdin>:5657:10]
     else	// @[SimTop.scala:29:26]
       io_pc_REG <= _core_io_difftest_commit_bits_decode_cf_pnpc;	// @[SimTop.scala:29:26, :64:25]
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:5657:10]
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5657:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5657:10]
+  `ifndef SYNTHESIS	// @[<stdin>:5612:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5612:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5612:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:5657:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:5657:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:5657:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:5657:10]
-    logic [31:0] _RANDOM_4;	// @[<stdin>:5657:10]
-    initial begin	// @[<stdin>:5657:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5657:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:5657:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:5612:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:5612:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:5612:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:5612:10]
+    logic [31:0] _RANDOM_4;	// @[<stdin>:5612:10]
+    initial begin	// @[<stdin>:5612:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5612:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:5612:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5657:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:5657:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:5657:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:5657:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:5657:10]
-        _RANDOM_4 = `RANDOM;	// @[<stdin>:5657:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5612:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:5612:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:5612:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:5612:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:5612:10]
+        _RANDOM_4 = `RANDOM;	// @[<stdin>:5612:10]
         io_commit_REG = _RANDOM_0[0];	// @[SimTop.scala:62:29]
         io_instr_REG = {_RANDOM_0[31:1], _RANDOM_1, _RANDOM_2[0]};	// @[SimTop.scala:62:29, :63:28]
         io_pc_REG = {_RANDOM_2[31:1], _RANDOM_3, _RANDOM_4[0]};	// @[SimTop.scala:63:28, :64:25]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5657:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5657:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5612:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5612:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   Core core (	// @[SimTop.scala:29:26]
@@ -3809,7 +3722,6 @@ module SimTop(	// @[<stdin>:5657:10]
     .io_imem_req_ready                      (_imemCB2AXI4_io_in_req_ready),	// @[SimTop.scala:33:33]
     .io_imem_resp_valid                     (_imemCB2AXI4_io_in_resp_valid),	// @[SimTop.scala:33:33]
     .io_imem_resp_bits_data                 (_imemCB2AXI4_io_in_resp_bits_data),	// @[SimTop.scala:33:33]
-    .io_dmem_req_ready                      (_dmemCB2AXI4_io_in_req_ready),	// @[SimTop.scala:34:33]
     .io_dmem_resp_valid                     (_dmemCB2AXI4_io_in_resp_valid),	// @[SimTop.scala:34:33]
     .io_dmem_resp_bits_data                 (_dmemCB2AXI4_io_in_resp_bits_data),	// @[SimTop.scala:34:33]
     .io_mmio_req_ready                      (_mmioCB2AXI4_io_in_req_ready),	// @[SimTop.scala:35:33]
@@ -3951,9 +3863,9 @@ module SimTop(	// @[<stdin>:5657:10]
     .io_out_ar_valid      (_mmioCB2AXI4_io_out_ar_valid),
     .io_out_ar_bits_addr  (_mmioCB2AXI4_io_out_ar_bits_addr)
   );
-  assign io_commit = io_commit_REG;	// @[<stdin>:5657:10, SimTop.scala:62:29]
-  assign io_pc = io_pc_REG;	// @[<stdin>:5657:10, SimTop.scala:64:25]
-  assign io_instr = io_instr_REG;	// @[<stdin>:5657:10, SimTop.scala:63:28]
-  assign io_gpr_regs_0 = 64'h0;	// @[<stdin>:5657:10, SimTop.scala:35:33]
+  assign io_commit = io_commit_REG;	// @[<stdin>:5612:10, SimTop.scala:62:29]
+  assign io_pc = io_pc_REG;	// @[<stdin>:5612:10, SimTop.scala:64:25]
+  assign io_instr = io_instr_REG;	// @[<stdin>:5612:10, SimTop.scala:63:28]
+  assign io_gpr_regs_0 = 64'h0;	// @[<stdin>:5612:10, SimTop.scala:35:33]
 endmodule
 
