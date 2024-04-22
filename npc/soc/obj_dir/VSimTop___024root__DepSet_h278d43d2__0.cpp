@@ -107,7 +107,8 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    64,vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__lsu__DOT__lsExecUnit__DOT__c);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"Rdata 0x%x\n",64,vlSelf->SimTop__DOT__core__DOT___io_dmem_cache_io_in_resp_bits_data);
+        VL_FWRITEF(0x80000002U,"dmem data 0x%x\n",64,
+                   vlSelf->SimTop__DOT__core__DOT___io_dmem_cache_io_in_resp_bits_data);
     }
     if (VL_UNLIKELY((((~ (IData)(vlSelf->reset)) & (IData)(vlSelf->SimTop__DOT___core_io_mmio_req_valid)) 
                      & (1U != (IData)(vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_bits_len))))) {
