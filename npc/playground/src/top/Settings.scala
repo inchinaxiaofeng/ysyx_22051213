@@ -25,17 +25,21 @@ object DefaultSettings {
 		"EnableTrace"				-> true,
 		"EnableRVC"					-> false,
 
-		// Simualtion Settings
+		/* Simualtion Settings */
+		// If not set true when Elaborating, firtool will fail and exit with code 134
+		"IsChiselTest"				-> false,
+		// Trace Func Unit
 		"TraceLSU"					-> false,
 		"TraceALU"					-> false,
 		"TraceMDU"					-> false,
-		"IsChiselTest"				-> false, // If not set true when Elaborating, firtool will fail and exit with code 134.
-		"DiffTestGPR"				-> true,
-		"DiffTestCSR"				-> true,
+		// Trace Top IO
 		"TraceLoadStore"			-> false,
 		"TraceMMIO"					-> false,
+		// Trace Cache
 		"TraceCache"				-> true,
-		"TraceInstrCommit"			-> false
+		// Difftest
+		"DiffTestGPR"				-> true,
+		"DiffTestCSR"				-> true
 	)
 }
 
