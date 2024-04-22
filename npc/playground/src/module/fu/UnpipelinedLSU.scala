@@ -114,7 +114,7 @@ class UnpipelinedLSU extends MarCoreModule with HasLSUConst {
 		io.in.ready := true.B
 	}
 
-	Debug(io.out.fire, "[LSU-AGU] state %x inv %x inr %x\n", state, io.in.valid, io.in.ready)
+	if (Settings.get("TraceLSU")) Debug(io.out.fire, "[LSU-AGU] state %x inv %x inr %x\n", state, io.in.valid, io.in.ready)
 
 	// Controled by FSM
 	io.in.ready := lsExecUnit.io.in.ready
@@ -194,7 +194,7 @@ class LSExecUnit extends MarCoreModule {
 //		state_load, state_store, dmem.ar.valid, dmem.ar.ready,
 //		dmem.b.valid, dmem.b.ready)
 
-	Debug(dmem.req.fire, "[LSU] addr %x, size %x, wdata_raw %x, isStore %x\n", addr, ctrl(1, 0), io.wdata, isStore)
+	if (Settings.get("TraceLSU")) Debug(dmem.req.fire, "[LSU] addr %x, size %x, wdata_raw %x, isStore %x\n", addr, ctrl(1, 0), io.wdata, isStore)
 
 	val size = ctrl(1, 0)
 	val reqAddr  = if (XLEN == 32) SignExt(addr, VAddrBits)   else addr(VAddrBits-1, 0)
@@ -219,7 +219,7 @@ class LSExecUnit extends MarCoreModule {
 	io.out.valid := Mux(state =/= s_idle || io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned, true.B, Mux(partialLoad, state === s_partialLoad, dmem.resp.fire && (state === s_wait_resp)))
 	io.in.ready := state === s_idle
 
-	Debug(io.out.fire, "[LSU-EXECUNIT] state %x Resp %x lm %x sm %x\n", state, dmem.resp.fire, io.ioLoadAddrMisaligned, io.ioStoreAddrMisaligned)
+	if (Settings.get("TraceLSU")) Debug(io.out.fire, "[LSU-EXECUNIT] state %x Resp %x lm %x sm %x\n", state, dmem.resp.fire, io.ioLoadAddrMisaligned, io.ioStoreAddrMisaligned)
 
 	val rdata = dmem.resp.bits.data
 	val rdataLatch = RegNext(rdata)
@@ -257,14 +257,14 @@ class LSExecUnit extends MarCoreModule {
 		"b11".U	-> (addr(2, 0) === 0.U)		// d
 	))
 
-	Debug(dmem.req.ready && dmem.resp.ready, "[LSU] state %x Write %x ReqAddr %x Fire %x Data %x AddrLatch %x RDataLatch %x RDataPartialLoad %x\n", state, dmem.req.bits.write, dmem.req.bits.addr, dmem.req.fire, dmem.req.bits.data, addrLatch(2, 0), rdataLatch, rdataPartialLoad)
+	if (Settings.get("TraceLSU")) Debug(dmem.req.ready && dmem.resp.ready, "[LSU] state %x Write %x ReqAddr %x Fire %x Data %x AddrLatch %x RDataLatch %x RDataPartialLoad %x\n", state, dmem.req.bits.write, dmem.req.bits.addr, dmem.req.fire, dmem.req.bits.data, addrLatch(2, 0), rdataLatch, rdataPartialLoad)
 	
 	io.out.bits := Mux(partialLoad, rdataPartialLoad, rdata(XLEN-1, 0))
 
 	io.ioLoadAddrMisaligned  := valid && !isStore && !addrAligned
 	io.ioStoreAddrMisaligned := valid && isStore && !addrAligned
 
-	Debug(io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned, "[EXCEPTION] misaligned addr detected\n")
+	if (Settings.get("TraceLSU")) Debug(io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned, "[EXCEPTION] misaligned addr detected\n")
 
 //	BoringUtils.addSource(WireInit(dmem.isRead && dmem.req.fire), "perfCntCondMloadInstr")
 //	BoringUtils.addSource(BoolStopWatch(dmem.isRead, dmem.resp.fire), "perfCntCondMloadStall")
