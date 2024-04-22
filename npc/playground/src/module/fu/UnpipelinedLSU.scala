@@ -256,6 +256,7 @@ class LSExecUnit extends MarCoreModule {
 	if (Settings.get("TraceLSU")) Debug(dmem.req.ready && dmem.resp.ready, "[LSU] state %x Write %x ReqAddr %x Fire %x Data %x AddrLatch %x RDataLatch %x RDataPartialLoad %x\n", state, dmem.req.bits.write, dmem.req.bits.addr, dmem.req.fire, dmem.req.bits.data, addrLatch(2, 0), rdataLatch, rdataPartialLoad)
 	
 	io.out.bits := Mux(partialLoad, rdataPartialLoad, rdata(XLEN-1, 0))
+	Info("Rdata 0x%x", rdata(XLEN-1, 0))
 
 	io.ioLoadAddrMisaligned  := valid && !isStore && !addrAligned
 	io.ioStoreAddrMisaligned := valid && isStore && !addrAligned
