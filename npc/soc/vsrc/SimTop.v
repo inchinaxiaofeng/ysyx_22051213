@@ -1657,25 +1657,25 @@ module EXU(	// @[<stdin>:3446:10]
                 io_csr_regs_2,
                 io_csr_regs_3);
 
-  wire [63:0] _csr_io_out_bits;	// @[EXU.scala:57:25]
-  wire [63:0] _csr_io_redirect_target;	// @[EXU.scala:57:25]
-  wire        _csr_io_redirect_valid;	// @[EXU.scala:57:25]
-  wire        _csr_io_wenFix;	// @[EXU.scala:57:25]
-  wire [63:0] _mdu_io_out_bits;	// @[EXU.scala:52:25]
-  wire        _lsu_io_out_valid;	// @[EXU.scala:42:25]
-  wire [63:0] _lsu_io_out_bits;	// @[EXU.scala:42:25]
-  wire [63:0] _lsu_io_dmem_req_bits_addr;	// @[EXU.scala:42:25]
-  wire        _lsu_io_ioLoadAddrMisaligned;	// @[EXU.scala:42:25]
-  wire        _lsu_io_ioStoreAddrMisaligned;	// @[EXU.scala:42:25]
-  wire        _alu_io_out_valid;	// @[EXU.scala:33:25]
-  wire [63:0] _alu_io_out_bits;	// @[EXU.scala:33:25]
-  wire [63:0] _alu_io_redirect_target;	// @[EXU.scala:33:25]
-  wire        _alu_io_redirect_valid;	// @[EXU.scala:33:25]
-  wire        _io_out_valid_T = io_in_bits_ctrl_fuType == 3'h1;	// @[EXU.scala:30:63]
-  wire        _fuValids_1_T_3 = _io_out_valid_T & io_in_valid & ~io_flush;	// @[EXU.scala:30:{63,87,90}]
-  wire        _fuValids_3_T_3 = io_in_bits_ctrl_fuType == 3'h3 & io_in_valid & ~io_flush;	// @[EXU.scala:30:{63,87,90}]
+  wire [63:0] _csr_io_out_bits;	// @[EXU.scala:58:25]
+  wire [63:0] _csr_io_redirect_target;	// @[EXU.scala:58:25]
+  wire        _csr_io_redirect_valid;	// @[EXU.scala:58:25]
+  wire        _csr_io_wenFix;	// @[EXU.scala:58:25]
+  wire [63:0] _mdu_io_out_bits;	// @[EXU.scala:53:25]
+  wire        _lsu_io_out_valid;	// @[EXU.scala:43:25]
+  wire [63:0] _lsu_io_out_bits;	// @[EXU.scala:43:25]
+  wire [63:0] _lsu_io_dmem_req_bits_addr;	// @[EXU.scala:43:25]
+  wire        _lsu_io_ioLoadAddrMisaligned;	// @[EXU.scala:43:25]
+  wire        _lsu_io_ioStoreAddrMisaligned;	// @[EXU.scala:43:25]
+  wire        _alu_io_out_valid;	// @[EXU.scala:34:25]
+  wire [63:0] _alu_io_out_bits;	// @[EXU.scala:34:25]
+  wire [63:0] _alu_io_redirect_target;	// @[EXU.scala:34:25]
+  wire        _alu_io_redirect_valid;	// @[EXU.scala:34:25]
+  wire        _io_out_valid_T = io_in_bits_ctrl_fuType == 3'h1;	// @[EXU.scala:31:63]
+  wire        _fuValids_1_T_3 = _io_out_valid_T & io_in_valid & ~io_flush;	// @[EXU.scala:31:{63,87,90}]
+  wire        _fuValids_3_T_3 = io_in_bits_ctrl_fuType == 3'h3 & io_in_valid & ~io_flush;	// @[EXU.scala:31:{63,87,90}]
   reg  [63:0] c;	// @[GTimer.scala:8:32]
-  wire        _io_out_valid_T_4 = io_in_valid & (io_in_bits_ctrl_fuType == 3'h2 | ~_io_out_valid_T | _lsu_io_out_valid);	// @[EXU.scala:30:63, :42:25, :88:37, Mux.scala:81:58]
+  wire        _io_out_valid_T_4 = io_in_valid & (io_in_bits_ctrl_fuType == 3'h2 | ~_io_out_valid_T | _lsu_io_out_valid);	// @[EXU.scala:31:63, :43:25, :89:37, Mux.scala:81:58]
   reg  [63:0] c_1;	// @[GTimer.scala:8:32]
   always @(posedge clock) begin
     if (reset) begin
@@ -1688,16 +1688,16 @@ module EXU(	// @[<stdin>:3446:10]
     end
   end // always @(posedge)
   `ifndef SYNTHESIS	// @[<stdin>:3446:10]
-    wire         _T_1 = _csr_io_redirect_valid | _alu_io_redirect_valid;	// @[EXU.scala:33:25, :57:25, :86:37]
+    wire         _T_1 = _csr_io_redirect_valid | _alu_io_redirect_valid;	// @[EXU.scala:34:25, :58:25, :87:73]
     always @(posedge clock) begin	// @[Debug.scala:34:43]
-      if ((`PRINTF_COND_) & _T_1 & ~reset)	// @[Debug.scala:34:43, EXU.scala:86:37]
+      if ((`PRINTF_COND_) & _T_1 & ~reset)	// @[Debug.scala:34:43, EXU.scala:87:73]
         $fwrite(32'h80000002, "[%d] EXU: ", c);	// @[Debug.scala:34:43, GTimer.scala:8:32]
-      if ((`PRINTF_COND_) & _T_1 & ~reset)	// @[Debug.scala:34:43, :35:31, EXU.scala:86:37]
-        $fwrite(32'h80000002, "[REDIRECT] flush: %d csr (%b,%x) alu (%b,%x)\n", io_flush, _csr_io_redirect_valid, _csr_io_redirect_target, _alu_io_redirect_valid, _alu_io_redirect_target);	// @[Debug.scala:34:43, :35:31, EXU.scala:33:25, :57:25]
-      if ((`PRINTF_COND_) & _io_out_valid_T_4 & ~reset)	// @[Debug.scala:34:43, EXU.scala:88:37]
+      if ((`PRINTF_COND_) & _T_1 & ~reset)	// @[Debug.scala:34:43, :35:31, EXU.scala:87:73]
+        $fwrite(32'h80000002, "[REDIRECT] flush: %d csr (%b,%x) alu (%b,%x)\n", io_flush, _csr_io_redirect_valid, _csr_io_redirect_target, _alu_io_redirect_valid, _alu_io_redirect_target);	// @[Debug.scala:34:43, :35:31, EXU.scala:34:25, :58:25]
+      if ((`PRINTF_COND_) & _io_out_valid_T_4 & ~reset)	// @[Debug.scala:34:43, EXU.scala:89:37]
         $fwrite(32'h80000002, "[%d] EXU: ", c_1);	// @[Debug.scala:34:43, GTimer.scala:8:32]
-      if ((`PRINTF_COND_) & _io_out_valid_T_4 & ~reset)	// @[Debug.scala:34:43, :35:31, EXU.scala:88:37]
-        $fwrite(32'h80000002, "[FIRE] FuType %x alu %x lsu %x mdu %x csr %x\n", io_in_bits_ctrl_fuType, _alu_io_out_bits, _lsu_io_out_bits, _mdu_io_out_bits, _csr_io_out_bits);	// @[Debug.scala:34:43, :35:31, EXU.scala:33:25, :42:25, :52:25, :57:25]
+      if ((`PRINTF_COND_) & _io_out_valid_T_4 & ~reset)	// @[Debug.scala:34:43, :35:31, EXU.scala:89:37]
+        $fwrite(32'h80000002, "[FIRE] FuType %x alu %x lsu %x mdu %x csr %x\n", io_in_bits_ctrl_fuType, _alu_io_out_bits, _lsu_io_out_bits, _mdu_io_out_bits, _csr_io_out_bits);	// @[Debug.scala:34:43, :35:31, EXU.scala:34:25, :43:25, :53:25, :58:25]
     end // always @(posedge)
     `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:3446:10]
       `FIRRTL_BEFORE_INITIAL	// @[<stdin>:3446:10]
@@ -1723,10 +1723,10 @@ module EXU(	// @[<stdin>:3446:10]
       `FIRRTL_AFTER_INITIAL	// @[<stdin>:3446:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
-  ALU alu (	// @[EXU.scala:33:25]
+  ALU alu (	// @[EXU.scala:34:25]
     .clock              (clock),
     .reset              (reset),
-    .io_in_valid        (io_in_bits_ctrl_fuType == 3'h0 & io_in_valid & ~io_flush),	// @[EXU.scala:30:{63,87,90}]
+    .io_in_valid        (io_in_bits_ctrl_fuType == 3'h0 & io_in_valid & ~io_flush),	// @[EXU.scala:31:{63,87,90}]
     .io_in_bits_srcA    (io_in_bits_data_srcA),
     .io_in_bits_srcB    (io_in_bits_data_srcB),
     .io_in_bits_ctrl    (io_in_bits_ctrl_fuCtrl),
@@ -1738,9 +1738,9 @@ module EXU(	// @[<stdin>:3446:10]
     .io_redirect_target (_alu_io_redirect_target),
     .io_redirect_valid  (_alu_io_redirect_valid)
   );
-  UnpipelinedLSU lsu (	// @[EXU.scala:42:25]
+  UnpipelinedLSU lsu (	// @[EXU.scala:43:25]
     .clock                    (clock),
-    .io_in_valid              (_fuValids_1_T_3),	// @[EXU.scala:30:87]
+    .io_in_valid              (_fuValids_1_T_3),	// @[EXU.scala:31:87]
     .io_in_bits_srcA          (io_in_bits_data_srcA),
     .io_in_bits_srcB          (io_in_bits_data_imm),
     .io_in_bits_ctrl          (io_in_bits_ctrl_fuCtrl),
@@ -1755,25 +1755,25 @@ module EXU(	// @[<stdin>:3446:10]
     .io_ioLoadAddrMisaligned  (_lsu_io_ioLoadAddrMisaligned),
     .io_ioStoreAddrMisaligned (_lsu_io_ioStoreAddrMisaligned)
   );
-  MDU mdu (	// @[EXU.scala:52:25]
+  MDU mdu (	// @[EXU.scala:53:25]
     .io_in_bits_srcA (io_in_bits_data_srcA),
     .io_in_bits_srcB (io_in_bits_data_srcB),
     .io_in_bits_ctrl (io_in_bits_ctrl_fuCtrl),
     .io_out_bits     (_mdu_io_out_bits)
   );
-  CSR csr (	// @[EXU.scala:57:25]
+  CSR csr (	// @[EXU.scala:58:25]
     .clock                  (clock),
     .reset                  (reset),
-    .io_in_valid            (_fuValids_3_T_3),	// @[EXU.scala:30:87]
+    .io_in_valid            (_fuValids_3_T_3),	// @[EXU.scala:31:87]
     .io_in_bits_srcA        (io_in_bits_data_srcA),
     .io_in_bits_srcB        (io_in_bits_data_srcB),
     .io_in_bits_ctrl        (io_in_bits_ctrl_fuCtrl),
     .io_cfIn_instr          (io_in_bits_cf_instr),
     .io_cfIn_pc             (io_in_bits_cf_pc),
     .io_cfIn_exceptionVec_2 (io_in_bits_cf_exceptionVec_2),
-    .io_cfIn_exceptionVec_4 (_lsu_io_ioLoadAddrMisaligned),	// @[EXU.scala:42:25]
-    .io_cfIn_exceptionVec_6 (_lsu_io_ioStoreAddrMisaligned),	// @[EXU.scala:42:25]
-    .io_instrValid          (io_in_valid & ~io_flush),	// @[EXU.scala:30:90, :62:42]
+    .io_cfIn_exceptionVec_4 (_lsu_io_ioLoadAddrMisaligned),	// @[EXU.scala:43:25]
+    .io_cfIn_exceptionVec_6 (_lsu_io_ioStoreAddrMisaligned),	// @[EXU.scala:43:25]
+    .io_instrValid          (io_in_valid & ~io_flush),	// @[EXU.scala:31:90, :63:42]
     .io_out_bits            (_csr_io_out_bits),
     .io_redirect_target     (_csr_io_redirect_target),
     .io_redirect_valid      (_csr_io_redirect_valid),
@@ -1783,26 +1783,26 @@ module EXU(	// @[<stdin>:3446:10]
     .io_csr_regs_2          (io_csr_regs_2),
     .io_csr_regs_3          (io_csr_regs_3)
   );
-  assign io_in_ready = ~io_in_valid | _io_out_valid_T_4;	// @[<stdin>:3446:10, EXU.scala:88:37, :101:{24,37}]
-  assign io_out_valid = _io_out_valid_T_4;	// @[<stdin>:3446:10, EXU.scala:88:37]
+  assign io_in_ready = ~io_in_valid | _io_out_valid_T_4;	// @[<stdin>:3446:10, EXU.scala:89:37, :102:{24,37}]
+  assign io_out_valid = _io_out_valid_T_4;	// @[<stdin>:3446:10, EXU.scala:89:37]
   assign io_out_bits_decode_cf_instr = io_in_bits_cf_instr;	// @[<stdin>:3446:10]
   assign io_out_bits_decode_cf_pc = io_in_bits_cf_pc;	// @[<stdin>:3446:10]
   assign io_out_bits_decode_cf_pnpc = io_in_bits_cf_pnpc;	// @[<stdin>:3446:10]
-  assign io_out_bits_decode_cf_redirect_target = _csr_io_redirect_valid ? _csr_io_redirect_target : _alu_io_redirect_target;	// @[<stdin>:3446:10, EXU.scala:33:25, :57:25, :84:20]
-  assign io_out_bits_decode_cf_redirect_valid = _csr_io_redirect_valid ? _csr_io_redirect_valid : _alu_io_redirect_valid;	// @[<stdin>:3446:10, EXU.scala:33:25, :57:25, :84:20]
+  assign io_out_bits_decode_cf_redirect_target = _csr_io_redirect_valid ? _csr_io_redirect_target : _alu_io_redirect_target;	// @[<stdin>:3446:10, EXU.scala:34:25, :58:25, :85:20]
+  assign io_out_bits_decode_cf_redirect_valid = _csr_io_redirect_valid ? _csr_io_redirect_valid : _alu_io_redirect_valid;	// @[<stdin>:3446:10, EXU.scala:34:25, :58:25, :85:20]
   assign io_out_bits_decode_ctrl_fuType = io_in_bits_ctrl_fuType;	// @[<stdin>:3446:10]
   assign io_out_bits_decode_ctrl_rfWen = io_in_bits_ctrl_rfWen & (~_lsu_io_ioLoadAddrMisaligned & ~_lsu_io_ioStoreAddrMisaligned |
-                ~_fuValids_1_T_3) & ~(_csr_io_wenFix & _fuValids_3_T_3);	// @[<stdin>:3446:10, EXU.scala:30:87, :42:25, :57:25, :75:{40,69,72,102,105,128,131,147}]
+                ~_fuValids_1_T_3) & ~(_csr_io_wenFix & _fuValids_3_T_3);	// @[<stdin>:3446:10, EXU.scala:31:87, :43:25, :58:25, :76:{40,69,72,102,105,128,131,147}]
   assign io_out_bits_decode_ctrl_rfDest = io_in_bits_ctrl_rfDest;	// @[<stdin>:3446:10]
-  assign io_out_bits_commits_0 = _alu_io_out_bits;	// @[<stdin>:3446:10, EXU.scala:33:25]
-  assign io_out_bits_commits_1 = _lsu_io_out_bits;	// @[<stdin>:3446:10, EXU.scala:42:25]
-  assign io_out_bits_commits_2 = _mdu_io_out_bits;	// @[<stdin>:3446:10, EXU.scala:52:25]
-  assign io_out_bits_commits_3 = _csr_io_out_bits;	// @[<stdin>:3446:10, EXU.scala:57:25]
-  assign io_dmem_req_bits_addr = _lsu_io_dmem_req_bits_addr[31:0];	// @[<stdin>:3446:10, EXU.scala:42:25, :48:17]
+  assign io_out_bits_commits_0 = _alu_io_out_bits;	// @[<stdin>:3446:10, EXU.scala:34:25]
+  assign io_out_bits_commits_1 = _lsu_io_out_bits;	// @[<stdin>:3446:10, EXU.scala:43:25]
+  assign io_out_bits_commits_2 = _mdu_io_out_bits;	// @[<stdin>:3446:10, EXU.scala:53:25]
+  assign io_out_bits_commits_3 = _csr_io_out_bits;	// @[<stdin>:3446:10, EXU.scala:58:25]
+  assign io_dmem_req_bits_addr = _lsu_io_dmem_req_bits_addr[31:0];	// @[<stdin>:3446:10, EXU.scala:43:25, :49:17]
   assign io_forward_valid = io_in_valid;	// @[<stdin>:3446:10]
   assign io_forward_wb_rfWen = io_in_bits_ctrl_rfWen;	// @[<stdin>:3446:10]
   assign io_forward_wb_rfDest = io_in_bits_ctrl_rfDest;	// @[<stdin>:3446:10]
-  assign io_forward_wb_rfData = _alu_io_out_valid ? _alu_io_out_bits : _lsu_io_out_bits;	// @[<stdin>:3446:10, EXU.scala:33:25, :42:25, :106:36]
+  assign io_forward_wb_rfData = _alu_io_out_valid ? _alu_io_out_bits : _lsu_io_out_bits;	// @[<stdin>:3446:10, EXU.scala:34:25, :43:25, :107:36]
   assign io_forward_fuType = io_in_bits_ctrl_fuType;	// @[<stdin>:3446:10]
 endmodule
 
