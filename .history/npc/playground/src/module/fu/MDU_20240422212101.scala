@@ -6,6 +6,7 @@ import chisel3.util.experimental.BoringUtils
 
 import defs._
 import utils._
+import top.Settings
 
 object MDUCtrl {
 /* [4]: None.
@@ -58,8 +59,10 @@ class Divider(len: Int) extends MarCoreModule {
 
 //	io.out.bits := (io.in.bits(0).asSInt / io.in.bits(1).asSInt).asUInt
 
-	val resQ = (io.in.bits(0).asSInt / io.in.bits(1).asSInt).asUInt
-	val resR = (io.in.bits(0).asSInt % io.in.bits(1).asSInt).asUInt
+	val resQ = io.in.bits(0) / io.in.bits(1)
+	val resR = io.in.bits(0) % io.in.bits(1)
+
+	io.out.bits := Cat(resR, resQ)
 
 	io.out.valid := true.B
 	io.out.valid := true.B

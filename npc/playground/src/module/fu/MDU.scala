@@ -6,6 +6,7 @@ import chisel3.util.experimental.BoringUtils
 
 import defs._
 import utils._
+import top.Settings
 
 object MDUCtrl {
 /* [4]: None.
@@ -128,7 +129,6 @@ class MDU extends MarCoreModule {
 		div.io.out.bits(2*XLEN-1, XLEN),
 		div.io.out.bits(XLEN-1, 0)
 	)
-	Info("DivOut %x divres %x\n", div.io.out.bits, divRes)
 	val res = Mux(isDiv, divRes, mulRes)
 	io.out.bits := Mux(isW, SignExt(res(31, 0), XLEN), res)
 
