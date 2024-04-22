@@ -13,7 +13,6 @@ class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 	val io = IO(new Bundle {
 		val in = Vec(2, Flipped(Decoupled(new DecodeIO)))
 		val flush = Input(UInt(2.W))
-//		val dmem = new AXI4Lite
 		val dmem = new CacheBus
 
 		val redirect = new RedirectIO
