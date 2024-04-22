@@ -83,7 +83,8 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	io.out.bits.decode.cf.redirect :=
 		Mux(csr.io.redirect.valid, csr.io.redirect, alu.io.redirect)
 
-	if (Settings.get("TraceBasicInfo")) Debug(csr.io.redirect.valid || alu.io.redirect.valid, "[REDIRECT] flush: %d csr (%b,%x) alu (%b,%x)\n", io.flush, csr.io.redirect.valid, csr.io.redirect.target, alu.io.redirect.valid, alu.io.redirect.target)
+	Debug(csr.io.redirect.valid || alu.io.redirect.valid,
+		"[REDIRECT] flush: %d csr (%b,%x) alu (%b,%x)\n", io.flush, csr.io.redirect.valid, csr.io.redirect.target, alu.io.redirect.valid, alu.io.redirect.target)
 
 	io.out.valid := io.in.valid && MuxLookup(fuType, true.B, List(
 		FuType.lsu	-> lsu.io.out.valid,
@@ -96,7 +97,7 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	io.out.bits.commits(FuType.csr) := csrOut
 	io.out.bits.commits(FuType.mou) := 0.U
 
-	if (Settings.get("TraceBasicInfo")) Debug(io.out.fire, "[FIRE] FuType %x alu %x lsu %x mdu %x csr %x\n", io.in.bits.ctrl.fuType, aluOut, lsuOut, mduOut, csrOut)
+	Debug(io.out.fire, "[FIRE] FuType %x alu %x lsu %x mdu %x csr %x\n", io.in.bits.ctrl.fuType, aluOut, lsuOut, mduOut, csrOut)
 
 	io.in.ready := !io.in.valid || io.out.fire
 
