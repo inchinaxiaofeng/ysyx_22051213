@@ -10,7 +10,7 @@ import utils._
  * resp
  */
 
-object CacheBusParameters extends HasMarCoreParameter{
+object CacheBusParameters extends HasMarCoreParameter {
 	val addrBits = PAddrBits
 	val dataBits = DataBits
 	val respBits = 1

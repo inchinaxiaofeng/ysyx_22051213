@@ -51,7 +51,6 @@ class IFU_embedded extends MarCoreModule with HasResetVector {
 	io.imem.req.bits.user.foreach { userIO =>
 		userIO := pc
 	}
-//	io.imem.req.bits.user := pc
 
 	io.out.bits := DontCare
 	io.out.bits.instr := io.imem.resp.bits.data

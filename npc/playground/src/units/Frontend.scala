@@ -9,7 +9,7 @@ import bus.cacheBus._
 import module.cache._
 
 class FrontendIO(implicit val p: MarCoreConfig) extends Bundle with HasMarCoreConst {
-	val imem = new CacheBus
+	val imem = new CacheBus(userBits = ICacheUserBundleWidth)
 	val out = Vec(2, Decoupled(new DecodeIO))
 	val flushVec = Output(UInt(4.W))
 	val redirect = Flipped(new RedirectIO)
