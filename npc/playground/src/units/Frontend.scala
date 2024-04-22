@@ -32,6 +32,9 @@ class Frontend_embedded(implicit val p: MarCoreConfig) extends MarCoreModule {
 	io.bpFlush <> ifu.io.bpFlush
 	io.ipf <> ifu.io.ipf
 	io.imem <> ifu.io.imem
+	io.imem.req.bits.user.foreach { userIO =>
+		userIO := ifu.io.imem.req.bits.user
+	}
 
 	Debug("---------------------- Frontend ----------------------\n")
 	Debug("flush = %b, [ifu]<%x--=%x%x>[idu]<%x%x==\n",
