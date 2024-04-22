@@ -6,6 +6,7 @@ import chisel3.util.experimental.BoringUtils
 
 import defs._
 import utils._
+import top.Settings
 
 object ALUCtrl {
 /* [6]: Add bit.
