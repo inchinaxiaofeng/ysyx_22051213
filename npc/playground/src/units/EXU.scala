@@ -92,7 +92,7 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	))
 
 	io.out.bits.commits(FuType.alu) := aluOut
-	io.out.bits.commits(FuType.lsu) := lsuOut
+	io.out.bits.commits(FuType.lsu) := lsuOut // Fixme: 不能正确的读出数据
 	io.out.bits.commits(FuType.mdu) := mduOut
 	io.out.bits.commits(FuType.csr) := csrOut
 	io.out.bits.commits(FuType.mou) := 0.U

@@ -210,11 +210,8 @@ class LSExecUnit extends MarCoreModule {
 		write = isStore
 	)
 	dmem.req.valid := valid && (state === s_idle) && !io.ioLoadAddrMisaligned && !io.ioStoreAddrMisaligned
-//	Info("valid %x state==s_ilde %x Misaligend %x\n", valid, state === s_ilde, !io.ioLoadAddrMisaligned && !io.ioStoreAddrMisaligned)
-//	assert(!dmem.req.valid)
 	dmem.resp.ready := true.B
 
-	// Fixme maybe
 	io.out.valid := Mux(state =/= s_idle || io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned, true.B, Mux(partialLoad, state === s_partialLoad, dmem.resp.fire && (state === s_wait_resp)))
 	io.in.ready := state === s_idle
 
