@@ -57,20 +57,6 @@ class SimTop extends Module {
 		for (i <- 0 until 4) io.csr.regs(i) := 0.U(64.W)
 	}
 
-	if (Settings.get("TraceLoadStore")) {
-		val iReq  = core.io.imem.req
-		val iResp = core.io.imem.resp
-		val dReq  = core.io.dmem.req
-		val dResp = core.io.dmem.resp
-		Debug("[InstFetch] Req(%d,%d) addr 0x%x len %d size %d; Resp(%d,%d) data 0x%x last %d resp %d\n", iReq.valid, iReq.ready, iReq.bits.addr, iReq.bits.len, iReq.bits.size, iResp.valid, iResp.ready, iResp.bits.data, iResp.bits.last, iResp.bits.resp)
-		Debug("[LoadStore] Req(%d,%d) isW %d addr 0x%x len %d size %d data 0x%x strb %b last %d; Resp(%d,%d) isW %d data 0x%x last %d resp %d\n", dReq.valid, dReq.ready, dReq.bits.write, dReq.bits.addr, dReq.bits.len, dReq.bits.size, dReq.bits.data, dReq.bits.strb, dReq.bits.last, dResp.valid, dResp.ready, dResp.bits.write, dResp.bits.data, dResp.bits.last, dResp.bits.resp)
-	}
-	if (Settings.get("TraceMMIO")) {
-		val mReq  = core.io.mmio.req
-		val mResp = core.io.mmio.resp
-		Debug("[MMIO] Req(%d,%d) isW %d addr 0x%x len %d size %d data 0x%x strb %b last %d; Resp(%d,%d) isW %d data 0x%x last %d resp %d\n", mReq.valid, mReq.ready, mReq.bits.write, mReq.bits.addr, mReq.bits.len, mReq.bits.size, mReq.bits.data, mReq.bits.strb, mReq.bits.last, mResp.valid, mResp.ready, mResp.bits.write, mResp.bits.data, mResp.bits.last, mResp.bits.resp)
-	}
-
 	core.io.difftest_commit.ready := true.B
 
 	io.commit := RegNext(core.io.difftest_commit.valid)

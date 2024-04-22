@@ -43,7 +43,7 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 
 		io.dmem <> Cache(in = backend.io.dmem, mmio = mmioXbar.io.in.drop(1), flush = "b00".U, empty = dtlb, swapPolicy = Settings.getString("DCacheSwapPolicy"), enable = HasDCache)(CacheConfig(ro = false, name = "dcache", userBits = DCacheUserBundleWidth))
 		io.imem <> Cache(in = frontend.io.imem, mmio = mmioXbar.io.in.take(1), flush = Fill(2, frontend.io.flushVec(0)), empty = itlb, swapPolicy = Settings.getString("ICacheSwapPolicy"), enable = HasICache)(CacheConfig(ro = true, name = "icache", userBits = ICacheUserBundleWidth))
-		
+
 		PipelineVector2Connect(new DecodeIO, frontend.io.out(0), frontend.io.out(1), backend.io.in(0), backend.io.in(1), frontend.io.flushVec(1), 1)
 
 		frontend.io.ipf := false.B // Fixme maybe
@@ -60,5 +60,19 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 		io.difftest_commit <> backend.io.difftest_commit
 		io.difftest_instr <> backend.io.difftest_instr
 		io.difftest_redirect <> backend.io.difftest_redirect
+
+		if (Settings.get("TraceLoadStore")) {
+			val iReq  = io.imem.req
+			val iResp = io.imem.resp
+			val dReq  = io.dmem.req
+			val dResp = io.dmem.resp
+			Debug("[InstFetch] Req(%d,%d) addr 0x%x len %d size %d; Resp(%d,%d) data 0x%x last %d resp %d\n", iReq.valid, iReq.ready, iReq.bits.addr, iReq.bits.len, iReq.bits.size, iResp.valid, iResp.ready, iResp.bits.data, iResp.bits.last, iResp.bits.resp)
+			Debug("[LoadStore] Req(%d,%d) isW %d addr 0x%x len %d size %d data 0x%x strb %b last %d; Resp(%d,%d) isW %d data 0x%x last %d resp %d\n", dReq.valid, dReq.ready, dReq.bits.write, dReq.bits.addr, dReq.bits.len, dReq.bits.size, dReq.bits.data, dReq.bits.strb, dReq.bits.last, dResp.valid, dResp.ready, dResp.bits.write, dResp.bits.data, dResp.bits.last, dResp.bits.resp)
+		}
+		if (Settings.get("TraceMMIO")) {
+			val mReq  = io.mmio.req
+			val mResp = io.mmio.resp
+			Debug("[MMIO] Req(%d,%d) isW %d addr 0x%x len %d size %d data 0x%x strb %b last %d; Resp(%d,%d) isW %d data 0x%x last %d resp %d\n", mReq.valid, mReq.ready, mReq.bits.write, mReq.bits.addr, mReq.bits.len, mReq.bits.size, mReq.bits.data, mReq.bits.strb, mReq.bits.last, mResp.valid, mResp.ready, mResp.bits.write, mResp.bits.data, mResp.bits.last, mResp.bits.resp)
+		}
 	}
 }
