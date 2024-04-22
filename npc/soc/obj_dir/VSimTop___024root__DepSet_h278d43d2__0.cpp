@@ -148,7 +148,10 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     if (VL_UNLIKELY((1U & (((1U != (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__state)) 
                             & (~ (IData)((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))))) 
                            & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"[DONT CARE <=X=> SRAM] idle");
+        VL_FWRITEF(0x80000002U,"[DONT CARE <=X=> SRAM] idle ifvr%x,%x lsvr0,%x\n",
+                   1,(1U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__state)),
+                   1,(IData)(vlSelf->SimTop__DOT___imemCB2AXI4_io_in_req_ready),
+                   1,vlSelf->SimTop__DOT___dmemCB2AXI4_io_in_req_ready);
     }
     if (VL_UNLIKELY((1U & (((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
                             & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))) 
