@@ -102,8 +102,8 @@ class DataBundle(implicit val cacheConfig: CacheConfig) extends CacheBundle {
 class CacheIO(implicit val cacheConfig: CacheConfig) extends Bundle with HasMarCoreParameter with HasCacheConst {
 	val in = Flipped(new CacheBus(userBits = userBits, idBits = idBits))
 	val flush = Input(UInt(2.W))
-	val mem = new CacheBus(userBits = userBits, idBits = idBits)
-	val mmio = new CacheBus(userBits = userBits, idBits = idBits)
+	val mem = new CacheBus()
+	val mmio = new CacheBus()
 	val empty = Output(Bool())
 }
 trait HasCacheIO {
