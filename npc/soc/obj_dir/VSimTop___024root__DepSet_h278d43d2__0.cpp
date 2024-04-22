@@ -423,7 +423,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    vlSelf->SimTop__DOT__c);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"[InstFetch] Req(%1#,%1#) addr 0x%x len %3# size %1# user 0 id 0; Resp(%1#,1) data 0x%x last 1 resp 0 user 0 id 0\n",
+        VL_FWRITEF(0x80000002U,"[InstFetch] Req(%1#,%1#) addr 0x%x len %3# size %1#; Resp(%1#,1) data 0x%x last 1 resp 0\n",
                    1,(1U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__state)),
                    1,(IData)(vlSelf->SimTop__DOT___imemCB2AXI4_io_in_req_ready),
                    32,vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__reqAddr,
@@ -442,7 +442,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    vlSelf->SimTop__DOT__c_1);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"[LoadStore] Req(0,%1#) isW 0 addr 0x00000000 len   0 size 0 data 0x0000000000000000 strb 00000000 last 0 user 0 id 0; Resp(%1#,1) isW 0 data 0x%x last 1 resp 0 user 0 id 0\n",
+        VL_FWRITEF(0x80000002U,"[LoadStore] Req(0,%1#) isW 0 addr 0x00000000 len   0 size 0 data 0x0000000000000000 strb 00000000 last 0; Resp(%1#,1) isW 0 data 0x%x last 1 resp 0\n",
                    1,vlSelf->SimTop__DOT___dmemCB2AXI4_io_in_req_ready,
                    1,(IData)(vlSelf->SimTop__DOT___dmemCB2AXI4_io_in_resp_valid),
                    64,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
@@ -456,7 +456,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    vlSelf->SimTop__DOT__c_2);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"[MMIO] Req(%1#,%1#) isW 0 addr 0x%x len %3# size %1# data 0x0000000000000000 strb 00000000 last %1# user 0 id 0; Resp(%1#,1) isW 0 data 0x%x last 1 resp 0 user 0 id 0\n",
+        VL_FWRITEF(0x80000002U,"[MMIO] Req(%1#,%1#) isW 0 addr 0x%x len %3# size %1# data 0x0000000000000000 strb 00000000 last %1#; Resp(%1#,1) isW 0 data 0x%x last 1 resp 0\n",
                    1,((3U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__state)) 
                       & (0U == (IData)(vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT__state))),
                    1,(1U & (~ (IData)(vlSelf->SimTop__DOT__MMIO__DOT__state_load))),
