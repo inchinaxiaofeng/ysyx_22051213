@@ -33,7 +33,7 @@ class Frontend_embedded(implicit val p: MarCoreConfig) extends MarCoreModule {
 	io.ipf <> ifu.io.ipf
 	io.imem <> ifu.io.imem
 	io.imem.req.bits.user.foreach { userIO =>
-		userIO := ifu.io.imem.req.bits.user.getOrElse(0.U)
+		userIO := ifu.io.imem.req.bits.user.get
 	}
 
 	Debug("---------------------- Frontend ----------------------\n")
