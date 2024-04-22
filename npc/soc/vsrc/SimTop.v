@@ -1420,8 +1420,8 @@ module LSExecUnit(	// @[<stdin>:2298:10]
                 io_ioLoadAddrMisaligned,
                 io_ioStoreAddrMisaligned);
 
-  wire        _io_ioStoreAddrMisaligned_T_2;	// @[UnpipelinedLSU.scala:264:54]
-  wire        _io_ioLoadAddrMisaligned_T_3;	// @[UnpipelinedLSU.scala:263:55]
+  wire        _io_ioStoreAddrMisaligned_T_2;	// @[UnpipelinedLSU.scala:261:54]
+  wire        _io_ioLoadAddrMisaligned_T_3;	// @[UnpipelinedLSU.scala:260:55]
   wire        _io_dmem_req_valid_T_5;	// @[UnpipelinedLSU.scala:212:83]
   reg  [1:0]  casez_tmp;	// @[UnpipelinedLSU.scala:186:24, :187:52]
   wire        isStore = io_in_valid & io_in_bits_ctrl[3];	// @[LSU.scala:25:45, UnpipelinedLSU.scala:180:29]
@@ -1444,19 +1444,19 @@ module LSExecUnit(	// @[<stdin>:2298:10]
   wire [14:0] reqWmask = {7'h0, {4'h0, {2'h0, {1'h0, ~(|(io_in_bits_ctrl[1:0]))} | {2{_reqWmask_T_1}}} |
                 {4{_reqWmask_T_2}}} | {8{&(io_in_bits_ctrl[1:0])}}} << io_in_bits_srcA[2:0];	// @[LookupTree.scala:8:38, Mux.scala:27:73, UnpipelinedLSU.scala:150:{20,27}, :179:32, :184:28, :199:24]
   assign _io_dmem_req_valid_T_5 = io_in_valid & state == 2'h0 & ~_io_ioLoadAddrMisaligned_T_3 &
-                ~_io_ioStoreAddrMisaligned_T_2;	// @[UnpipelinedLSU.scala:184:28, :186:24, :212:{58,83,86}, :263:55, :264:54]
-  reg  [63:0] rdataLatch;	// @[UnpipelinedLSU.scala:224:33]
+                ~_io_ioStoreAddrMisaligned_T_2;	// @[UnpipelinedLSU.scala:184:28, :186:24, :212:{58,83,86}, :260:55, :261:54]
+  reg  [63:0] rdataLatch;	// @[UnpipelinedLSU.scala:221:33]
   wire        _addrAligned_T_17 = ~(|(io_in_bits_ctrl[1:0])) | io_in_bits_ctrl[1:0] == 2'h1 & ~(io_in_bits_srcA[0]) |
                 io_in_bits_ctrl[1:0] == 2'h2 & io_in_bits_srcA[1:0] == 2'h0 | (&(io_in_bits_ctrl[1:0])) &
-                io_in_bits_srcA[2:0] == 3'h0;	// @[LookupTree.scala:8:38, Mux.scala:27:73, UnpipelinedLSU.scala:150:27, :184:28, :187:60, :188:72, :199:24, :254:{33,37}, :255:{33,40}, :256:40]
-  assign _io_ioLoadAddrMisaligned_T_3 = io_in_valid & ~isStore & ~_addrAligned_T_17;	// @[Mux.scala:27:73, UnpipelinedLSU.scala:180:29, :181:27, :263:{55,58}]
-  assign _io_ioStoreAddrMisaligned_T_2 = io_in_valid & isStore & ~_addrAligned_T_17;	// @[Mux.scala:27:73, UnpipelinedLSU.scala:180:29, :263:58, :264:54]
+                io_in_bits_srcA[2:0] == 3'h0;	// @[LookupTree.scala:8:38, Mux.scala:27:73, UnpipelinedLSU.scala:150:27, :184:28, :187:60, :188:72, :199:24, :251:{33,37}, :252:{33,40}, :253:40]
+  assign _io_ioLoadAddrMisaligned_T_3 = io_in_valid & ~isStore & ~_addrAligned_T_17;	// @[Mux.scala:27:73, UnpipelinedLSU.scala:180:29, :181:27, :260:{55,58}]
+  assign _io_ioStoreAddrMisaligned_T_2 = io_in_valid & isStore & ~_addrAligned_T_17;	// @[Mux.scala:27:73, UnpipelinedLSU.scala:180:29, :260:58, :261:54]
   always @(posedge clock) begin
     if (reset)
       state <= 2'h0;	// @[UnpipelinedLSU.scala:184:28]
     else
       state <= casez_tmp;	// @[UnpipelinedLSU.scala:184:28, :186:24, :187:52]
-    rdataLatch <= io_dmem_resp_bits_data;	// @[UnpipelinedLSU.scala:224:33]
+    rdataLatch <= io_dmem_resp_bits_data;	// @[UnpipelinedLSU.scala:221:33]
   end // always @(posedge)
   `ifndef SYNTHESIS	// @[<stdin>:2298:10]
     `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:2298:10]
@@ -1478,7 +1478,7 @@ module LSExecUnit(	// @[<stdin>:2298:10]
         _RANDOM_3 = `RANDOM;	// @[<stdin>:2298:10]
         _RANDOM_4 = `RANDOM;	// @[<stdin>:2298:10]
         state = _RANDOM_2[1:0];	// @[UnpipelinedLSU.scala:184:28]
-        rdataLatch = {_RANDOM_2[31:2], _RANDOM_3, _RANDOM_4[1:0]};	// @[UnpipelinedLSU.scala:184:28, :224:33]
+        rdataLatch = {_RANDOM_2[31:2], _RANDOM_3, _RANDOM_4[1:0]};	// @[UnpipelinedLSU.scala:184:28, :221:33]
       `endif // RANDOMIZE_REG_INIT
     end // initial
     `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:2298:10]
@@ -1486,13 +1486,13 @@ module LSExecUnit(	// @[<stdin>:2298:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   assign io_out_valid = (|state) | _io_ioLoadAddrMisaligned_T_3 | _io_ioStoreAddrMisaligned_T_2 | (partialLoad ?
-                state == 2'h2 : io_dmem_resp_valid & state == 2'h1);	// @[<stdin>:2298:10, UnpipelinedLSU.scala:181:36, :184:28, :187:60, :188:72, :218:{28,35,113,133,167,177}, :263:55, :264:54]
+                state == 2'h2 : io_dmem_resp_valid & state == 2'h1);	// @[<stdin>:2298:10, UnpipelinedLSU.scala:181:36, :184:28, :187:60, :188:72, :215:{28,35,113,133,167,177}, :260:55, :261:54]
   assign io_out_bits = partialLoad ? (io_in_bits_ctrl == 7'h0 ? {{56{rdataLatch[7]}}, rdataLatch[7:0]} : 64'h0) |
                 (io_in_bits_ctrl == 7'h1 ? {{48{rdataLatch[15]}}, rdataLatch[15:0]} : 64'h0) |
                 (io_in_bits_ctrl == 7'h2 ? {{32{rdataLatch[31]}}, rdataLatch[31:0]} : 64'h0) |
                 (io_in_bits_ctrl == 7'h4 ? {56'h0, rdataLatch[7:0]} : 64'h0) | (io_in_bits_ctrl == 7'h5 ?
                 {48'h0, rdataLatch[15:0]} : 64'h0) | (io_in_bits_ctrl == 7'h6 ? {32'h0, rdataLatch[31:0]} :
-                64'h0) : io_dmem_resp_bits_data;	// @[<stdin>:2298:10, BitUtils.scala:21:32, Bitwise.scala:77:12, Cat.scala:33:92, LookupTree.scala:8:38, Mux.scala:27:73, UnpipelinedLSU.scala:150:20, :181:36, :224:33, :245:66, :246:66, :247:66, :261:27]
+                64'h0) : io_dmem_resp_bits_data;	// @[<stdin>:2298:10, BitUtils.scala:21:32, Bitwise.scala:77:12, Cat.scala:33:92, LookupTree.scala:8:38, Mux.scala:27:73, UnpipelinedLSU.scala:150:20, :181:36, :221:33, :242:66, :243:66, :244:66, :258:27]
   assign io_dmem_req_valid = _io_dmem_req_valid_T_5;	// @[<stdin>:2298:10, UnpipelinedLSU.scala:212:83]
   assign io_dmem_req_bits_addr = io_in_bits_srcA;	// @[<stdin>:2298:10]
   assign io_dmem_req_bits_data = ((|(io_in_bits_ctrl[1:0])) ? 64'h0 : {2{{2{{2{io_wdata[7:0]}}}}}}) | (_reqWmask_T_1 ?
@@ -1500,8 +1500,8 @@ module LSExecUnit(	// @[<stdin>:2298:10]
                 ((&(io_in_bits_ctrl[1:0])) ? io_wdata : 64'h0);	// @[<stdin>:2298:10, Cat.scala:33:92, LookupTree.scala:8:38, Mux.scala:27:73, UnpipelinedLSU.scala:155:48, :156:48, :157:48, :199:24]
   assign io_dmem_req_bits_strb = reqWmask[7:0];	// @[<stdin>:2298:10, CacheBus.scala:54:27, UnpipelinedLSU.scala:150:20]
   assign io_dmem_req_bits_write = isStore;	// @[<stdin>:2298:10, UnpipelinedLSU.scala:180:29]
-  assign io_ioLoadAddrMisaligned = _io_ioLoadAddrMisaligned_T_3;	// @[<stdin>:2298:10, UnpipelinedLSU.scala:263:55]
-  assign io_ioStoreAddrMisaligned = _io_ioStoreAddrMisaligned_T_2;	// @[<stdin>:2298:10, UnpipelinedLSU.scala:264:54]
+  assign io_ioLoadAddrMisaligned = _io_ioLoadAddrMisaligned_T_3;	// @[<stdin>:2298:10, UnpipelinedLSU.scala:260:55]
+  assign io_ioStoreAddrMisaligned = _io_ioStoreAddrMisaligned_T_2;	// @[<stdin>:2298:10, UnpipelinedLSU.scala:261:54]
 endmodule
 
 module UnpipelinedLSU(	// @[<stdin>:2471:10]
