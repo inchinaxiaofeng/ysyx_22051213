@@ -35,7 +35,7 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 	if (EnableOutOfOrderExec) {
 		// TODO
 	} else {
-		val mmioXbar = Module(new CacheBusCrossbarNto1(2))
+		val mmioXbar = Module(new CacheBusCrossbarNto1(2, userBits = ICacheUserBundleWidth))
 		val backend = Module(new Backend_inorder)
 
 		val itlb = Reg(Bool())
