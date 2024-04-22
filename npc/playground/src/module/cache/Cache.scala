@@ -178,10 +178,12 @@ class Cache_fake(implicit val cacheConfig: CacheConfig) extends CacheModule with
 
 	io.empty := false.B
 
-	Debug(io.in.req.fire,	p"in.req: ${io.in.req.bits}\n")
-	Debug(io.mem.req.fire,	p"mem.req: ${io.mem.req.bits}\n")
-	Debug(io.mem.resp.fire,	p"mem.resp: ${io.mem.resp.bits}\n")
-	Debug(io.in.resp.fire,	p"in.resp: ${io.in.resp.bits}\n")
+	if (Settings.get("TraceCache")) {
+		Debug(io.in.req.fire,	p"in.req: ${io.in.req.bits}\n")
+		Debug(io.mem.req.fire,	p"mem.req: ${io.mem.req.bits}\n")
+		Debug(io.mem.resp.fire,	p"mem.resp: ${io.mem.resp.bits}\n")
+		Debug(io.in.resp.fire,	p"in.resp: ${io.in.resp.bits}\n")
+	}
 }
 
 //class Cache_dummy(implicit val cacheConfig: CacheConfig) extends CacheModule with  HasCacheIO {

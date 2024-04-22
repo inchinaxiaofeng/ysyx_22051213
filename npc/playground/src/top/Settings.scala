@@ -29,8 +29,8 @@ object DefaultSettings {
 		"IsChiselTest"				-> false, // If not set true when Elaborating, firtool will fail and exit with code 134.
 		"DiffTestGPR"				-> true,
 		"DiffTestCSR"				-> true,
-		"TraceLoadStore"			-> true,
-		"TraceMMIO"					-> true,
+		"TraceLoadStore"			-> false,
+		"TraceMMIO"					-> false,
 		"TraceCache"				-> true,
 		"TraceInstrCommit"			-> false
 	)
