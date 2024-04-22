@@ -24,7 +24,6 @@ class MEM extends BlackBox {
 class TP_SRAM extends MarCoreModule {
 	implicit val moduleName: String = this.name
 	val io	= IO(Flipped(new AXI4Lite))
-//	assert(!io.ar.valid)
 
 	val mem	= Module(new MEM())
 

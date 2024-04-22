@@ -210,9 +210,7 @@ class LSExecUnit extends MarCoreModule {
 		write = isStore
 	)
 	dmem.req.valid := valid && (state == s_idle).B && !io.ioLoadAddrMisaligned && !io.ioStoreAddrMisaligned
-//	dmem.req.bits.user.foreach { userIO =>
-//
-//	}
+	assert(!dmem.req.valid)
 	dmem.resp.ready := true.B
 
 	// Fixme maybe
