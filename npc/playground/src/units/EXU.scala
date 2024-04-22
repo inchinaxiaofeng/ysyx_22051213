@@ -8,6 +8,7 @@ import defs._
 import module.fu._
 import module.cache._
 import bus.cacheBus._
+import top.Settings
 
 class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	implicit val moduleName: String = this.name
