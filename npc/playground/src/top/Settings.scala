@@ -28,10 +28,14 @@ object DefaultSettings {
 		/* Simualtion Settings */
 		// If not set true when Elaborating, firtool will fail and exit with code 134
 		"IsChiselTest"				-> false,
+		// BasicInfo
+		"TraceBasicInfo"			-> true,
 		// Trace Func Unit
 		"TraceLSU"					-> false,
 		"TraceALU"					-> false,
 		"TraceMDU"					-> false,
+		// Trace Pipeline Level
+		"TraceEXU"					-> true,
 		// Trace Top IO
 		"TraceLoadStore"			-> false,
 		"TraceMMIO"					-> false,
