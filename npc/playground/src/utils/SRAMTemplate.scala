@@ -79,7 +79,7 @@ class SRAMFlushBus[T <: Data](private val gen: T, val way: Int = 1) extends Bund
 	}
 }
 
-class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boolean = false, holdRead: Boolean = false, singlePort: Boolean = false, flushSet: Boolean = false, flushPriority: Boolean = false, test: Boolean = false, str: String) extends Module {
+class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boolean = false, holdRead: Boolean = false, singlePort: Boolean = false, flushSet: Boolean = false, flushPriority: Boolean = false) extends Module {
 	implicit val moduleName: String = this.name
 	val io = IO(new Bundle {
 		val r = Flipped(new SRAMReadBus(gen, set, way))
@@ -100,7 +100,6 @@ class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boole
 		resetState := _resetState
 		resetSet := _resetSet
 		Debug(_resetState, "Resetting...\n")
-		Debug(test, "TESTTESTTESTTEST, %s\n", str)
 	}
 
 	val flushValid	= if (flushSet) io.flush.get.req.valid else false.B // Maybe Could use DontCare
@@ -141,16 +140,18 @@ class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boole
 	io.flush.foreach { flushIO =>
 		flushIO.req.ready := true.B
 	}
+
+	Debug("%d\n", io.r.req.ready)
 }
 
-class SRAMTemplateWithArbiter[T <: Data](nRead: Int, gen: T, set: Int, way: Int = 1, shouldReset: Boolean = false, flushSet: Boolean = false, flushPriority: Boolean = false, str: String) extends Module {
+class SRAMTemplateWithArbiter[T <: Data](nRead: Int, gen: T, set: Int, way: Int = 1, shouldReset: Boolean = false, flushSet: Boolean = false, flushPriority: Boolean = false) extends Module {
 	val io = IO(new Bundle {
 		val r = Flipped(Vec(nRead, new SRAMReadBus(gen, set, way)))
 		val w = Flipped(new SRAMWriteBus(gen, set, way))
 		val flush = if (flushSet) Some(Flipped(new SRAMFlushBus(gen, way))) else None
 	})
 
-	val ram = Module(new SRAMTemplate(gen, set, way, shouldReset, holdRead = false, singlePort = true, flushSet = flushSet, flushPriority = false), str = str)
+	val ram = Module(new SRAMTemplate(gen, set, way, shouldReset, holdRead = false, singlePort = true, flushSet = flushSet, flushPriority = false))
 	ram.io.w <> io.w
 
 	val readArb = Module(new Arbiter(chiselTypeOf(io.r(0).req.bits), nRead))
