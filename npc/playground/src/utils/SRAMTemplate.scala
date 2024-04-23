@@ -100,7 +100,7 @@ class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boole
 		resetState := _resetState
 		resetSet := _resetSet
 		Debug(_resetState, "Resetting...\n")
-		Debug(gen == chiselTypeOf(SRRIPCache), "FFFFF\n")
+		Debug(gen == chiselTypeOf(SRRIPMetaBundle), "FFFFF\n")
 	}
 
 	val flushValid	= if (flushSet) io.flush.get.req.valid else false.B // Maybe Could use DontCare
