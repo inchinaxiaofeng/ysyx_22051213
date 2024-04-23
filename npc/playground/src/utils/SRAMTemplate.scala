@@ -79,6 +79,7 @@ class SRAMFlushBus[T <: Data](private val gen: T, val way: Int = 1) extends Bund
 }
 
 class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boolean = false, holdRead: Boolean = false, singlePort: Boolean = false, flushSet: Boolean = false, flushPriority: Boolean = false) extends Module {
+	implicit val moduleName: String = this.name
 	val io = IO(new Bundle {
 		val r = Flipped(new SRAMReadBus(gen, set, way))
 		val w = Flipped(new SRAMWriteBus(gen, set, way))
