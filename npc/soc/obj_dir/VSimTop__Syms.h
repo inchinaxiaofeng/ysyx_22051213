@@ -29,6 +29,13 @@ class VSimTop__Syms final : public VerilatedSyms {
     // MODULE INSTANCE STATE
     VSimTop___024root              TOP;
 
+    // SCOPE NAMES
+    VerilatedScope __Vscope_SimTop__core__backend__exu__alu;
+    VerilatedScope __Vscope_SimTop__core__io_dmem_cache__s2;
+    VerilatedScope __Vscope_SimTop__core__io_dmem_cache__s3;
+    VerilatedScope __Vscope_SimTop__core__io_imem_cache__s2;
+    VerilatedScope __Vscope_SimTop__core__io_imem_cache__s3;
+
     // CONSTRUCTORS
     VSimTop__Syms(VerilatedContext* contextp, const char* namep, VSimTop* modelp);
     ~VSimTop__Syms();
