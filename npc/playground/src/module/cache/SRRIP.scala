@@ -15,9 +15,6 @@ sealed class SRRIPMetaBundle(ageBits: Int)(implicit cacheConfig: CacheConfig) ex
 
 	def apply(tag: UInt = 0.U, valid: Bool = false.B, dirty: Bool = false.B, rrpv: UInt = 0.U) = {
 		super.apply(tag = tag, valid = valid, dirty = dirty)
-//		this.tag := tag
-//		this.valid := valid
-//		this.dirty := dirty
 		this.rrpv := rrpv
 		this
 	}

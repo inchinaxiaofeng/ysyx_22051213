@@ -35,7 +35,7 @@ object DefaultSettings {
 		"TraceALU"					-> false,
 		"TraceMDU"					-> false,
 		// Trace Pipeline Level
-		"TraceEXU"					-> true,
+		"TraceEXU"					-> false,
 		// Trace Top IO
 		"TraceLoadStore"			-> false,
 		"TraceMMIO"					-> false,
