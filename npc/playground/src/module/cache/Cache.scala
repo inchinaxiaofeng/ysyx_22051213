@@ -219,7 +219,7 @@ object Cache {
 	def apply(in: CacheBus, mmio: Seq[CacheBus], flush: UInt, empty: Bool, enable: Boolean = true, swapPolicy: String = "SRRIP")(implicit cacheConfig: CacheConfig) = {
 		val cache = if (!enable) (Module(new Cache_fake))
 					else (swapPolicy match {
-						case "SRRIP"	=> Module(new SRRIPCache)
+						case "SRRIP"	=> (Module(new SRRIPCache))
 						case _			=> throw new IllegalArgumentException("Unsupported swap policy")
 					})
 //		val cache = Module(new Cache_fake)
