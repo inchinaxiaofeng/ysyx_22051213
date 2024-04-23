@@ -79,7 +79,7 @@ class SRAMFlushBus[T <: Data](private val gen: T, val way: Int = 1) extends Bund
 	}
 }
 
-class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boolean = false, holdRead: Boolean = false, singlePort: Boolean = false, flushSet: Boolean = false, flushPriority: Boolean = false) extends Module {
+class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boolean = false, holdRead: Boolean = false, singlePort: Boolean = false, flushSet: Boolean = false, flushPriority: Boolean = false, test: Boolean = fals, test: Boolean = false) extends Module {
 	implicit val moduleName: String = this.name
 	val io = IO(new Bundle {
 		val r = Flipped(new SRAMReadBus(gen, set, way))
@@ -100,7 +100,7 @@ class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boole
 		resetState := _resetState
 		resetSet := _resetSet
 		Debug(_resetState, "Resetting...\n")
-		Debug(gen == chiselTypeOf(new SRRIPMetaBundle), "FFFFF\n")
+		Debug(test, "TESTTESTTESTTEST\n")
 	}
 
 	val flushValid	= if (flushSet) io.flush.get.req.valid else false.B // Maybe Could use DontCare
