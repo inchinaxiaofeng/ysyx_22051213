@@ -349,7 +349,7 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 }
 
 class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO with HasSRRIPConst {
-	implicit val moduleName:String = cacheName
+	implicit val moduleName: String = this.name
 	val io = IO(new CacheIO)
 
 	// CPU pipeline
