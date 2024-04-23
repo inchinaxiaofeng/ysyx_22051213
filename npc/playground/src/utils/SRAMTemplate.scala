@@ -92,13 +92,13 @@ class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boole
 
 	// 用计数器，逐个刷新CacheSet
 	if (shouldReset) {
-		Debug(_resetState, "Resetting...\n")
 		val _resetState = RegInit(true.B)
 		val (_resetSet, resetFinish) = Counter(_resetState, set)
 		when (resetFinish) { _resetState := false.B }
 
 		resetState := _resetState
 		resetSet := _resetSet
+		Debug(_resetState, "Resetting...\n")
 	}
 
 	val flushValid	= if (flushSet) io.flush.get.req.valid else false.B // Maybe Could use DontCare
