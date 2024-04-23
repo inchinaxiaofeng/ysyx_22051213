@@ -353,8 +353,8 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	val s1 = Module(new SRRIPCacheStage1)
 	val s2 = Module(new SRRIPCacheStage2)
 	val s3 = Module(new SRRIPCacheStage3)
-	val metaArray = Module(new SRAMTemplateWithArbiter(nRead = 1, new SRRIPMetaBundle(ageBits = ageBits), set = Sets, way = Ways, shouldReset = true, flushSet = true, str = "Meta"))
-	val dataArray = Module(new SRAMTemplateWithArbiter(nRead = 2, new DataBundle, set = Sets * LineBeats, way = Ways, shouldReset = false, flushSet = false, str = "Data"))
+	val metaArray = Module(new SRAMTemplateWithArbiter(nRead = 1, new SRRIPMetaBundle(ageBits = ageBits), set = Sets, way = Ways, shouldReset = true, flushSet = true))
+	val dataArray = Module(new SRAMTemplateWithArbiter(nRead = 2, new DataBundle, set = Sets * LineBeats, way = Ways, shouldReset = false, flushSet = false))
 
 	if (cacheName == "icache") {
 		// flush icache when executing fence.i
