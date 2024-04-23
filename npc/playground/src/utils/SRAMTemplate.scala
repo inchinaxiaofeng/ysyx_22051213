@@ -2,6 +2,7 @@ package utils
 
 import chisel3._
 import chisel3.util._
+import module.cache
 
 class SRAMBundleA(val set: Int) extends Bundle {
 	val setIdx = Output(UInt(log2Up(set).W))
@@ -99,7 +100,7 @@ class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boole
 		resetState := _resetState
 		resetSet := _resetSet
 		Debug(_resetState, "Resetting...\n")
-		Debug(gen.chiselType == chiselTypeOf(new SRRIPCache), "FFFFF\n")
+		Debug(gen == chiselTypeOf(new SRRIPCache), "FFFFF\n")
 	}
 
 	val flushValid	= if (flushSet) io.flush.get.req.valid else false.B // Maybe Could use DontCare
