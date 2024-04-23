@@ -143,14 +143,14 @@ class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boole
 	}
 }
 
-class SRAMTemplateWithArbiter[T <: Data](nRead: Int, gen: T, set: Int, way: Int = 1, shouldReset: Boolean = false, flushSet: Boolean = false, flushPriority: Boolean = false) extends Module {
+class SRAMTemplateWithArbiter[T <: Data](nRead: Int, gen: T, set: Int, way: Int = 1, shouldReset: Boolean = false, flushSet: Boolean = false, flushPriority: Boolean = false, str: String) extends Module {
 	val io = IO(new Bundle {
 		val r = Flipped(Vec(nRead, new SRAMReadBus(gen, set, way)))
 		val w = Flipped(new SRAMWriteBus(gen, set, way))
 		val flush = if (flushSet) Some(Flipped(new SRAMFlushBus(gen, way))) else None
 	})
 
-	val ram = Module(new SRAMTemplate(gen, set, way, shouldReset, holdRead = false, singlePort = true, flushSet = flushSet, flushPriority = false))
+	val ram = Module(new SRAMTemplate(gen, set, way, shouldReset, holdRead = false, singlePort = true, flushSet = flushSet, flushPriority = false), str = str)
 	ram.io.w <> io.w
 
 	val readArb = Module(new Arbiter(chiselTypeOf(io.r(0).req.bits), nRead))
