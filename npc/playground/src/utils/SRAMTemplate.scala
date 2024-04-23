@@ -140,8 +140,6 @@ class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boole
 	io.flush.foreach { flushIO =>
 		flushIO.req.ready := true.B
 	}
-
-	Debug("%d\n", io.r.req.ready)
 }
 
 class SRAMTemplateWithArbiter[T <: Data](nRead: Int, gen: T, set: Int, way: Int = 1, shouldReset: Boolean = false, flushSet: Boolean = false, flushPriority: Boolean = false) extends Module {
@@ -151,8 +149,6 @@ class SRAMTemplateWithArbiter[T <: Data](nRead: Int, gen: T, set: Int, way: Int 
 		val w = Flipped(new SRAMWriteBus(gen, set, way))
 		val flush = if (flushSet) Some(Flipped(new SRAMFlushBus(gen, way))) else None
 	})
-
-	Debug("Cechi\n")
 
 	val ram = Module(new SRAMTemplate(gen, set, way, shouldReset, holdRead = false, singlePort = true, flushSet = flushSet, flushPriority = false))
 	ram.io.w <> io.w
