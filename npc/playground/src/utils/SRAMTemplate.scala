@@ -145,6 +145,7 @@ class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boole
 }
 
 class SRAMTemplateWithArbiter[T <: Data](nRead: Int, gen: T, set: Int, way: Int = 1, shouldReset: Boolean = false, flushSet: Boolean = false, flushPriority: Boolean = false) extends Module {
+	implicit val moduleName: String = this.name
 	val io = IO(new Bundle {
 		val r = Flipped(Vec(nRead, new SRAMReadBus(gen, set, way)))
 		val w = Flipped(new SRAMWriteBus(gen, set, way))
