@@ -402,7 +402,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 //	Debug("InReq(%d,%d) InResp(%d,%d)\n", io.in.req.valid, io.in.req.ready, io.in.resp.valid, io.in.resp.ready)
 //	Debug("{IN s1:(%d,%d), s2:(%d,%d), s3:(%d,%d)} {OUT s1:(%d,%d), s2:(%d,%d), s3:(%d,%d)}\n", s1.io.in.valid, s1.io.in.ready, s2.io.in.valid, s2.io.in.ready, s3.io.in.valid, s3.io.in.ready, s1.io.out.valid, s1.io.out.ready, s2.io.out.valid, s2.io.out.ready, s3.io.out.valid, s3.io.out.ready)
 	if (Settings.get("TraceCache")) {
-		Debug("Req @>%x---%x>[Cache] Resp @<%x---%x<[Cache]\n", io.in.req.valid, io.in.req.ready, io.in.resp.valid, io.in.resp.ready)
+		Debug("Req @>%x---%x>[Cache] Resp @<%x---%x<[Cache]\n", io.in.req.valid, io.in.req.ready, io.in.resp.ready, io.in.resp.valid)
 		Debug("@<%x---%x>[S1]<%x---%x>[S2]<%x---%x>[S3]<%x---%x>@\n", s1.io.in.valid, s1.io.in.ready, s1.io.out.valid, s2.io.in.ready, s2.io.out.valid, s3.io.in.ready, s3.io.out.valid, s3.io.out.ready)
 	}
 	when (s1.io.in.valid) { Debug(p"[${cacheName}.S1]: ${s1.io.in.bits}\n") }
