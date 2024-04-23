@@ -220,6 +220,7 @@ object Cache {
 		val cache = if (!enable) (Module(new Cache_fake))
 					else (swapPolicy match {
 						case "SRRIP"	=> Module(new SRRIPCache)
+						case _			=> throw new IllegalArgumentException("Unsupported swap policy")
 					})
 //		val cache = Module(new Cache_fake)
 		cache.io.flush := flush
