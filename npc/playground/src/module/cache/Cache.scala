@@ -217,11 +217,11 @@ class Cache_fake(implicit val cacheConfig: CacheConfig) extends CacheModule with
 
 object Cache {
 	def apply(in: CacheBus, mmio: Seq[CacheBus], flush: UInt, empty: Bool, enable: Boolean = true, swapPolicy: String = "SRRIP")(implicit cacheConfig: CacheConfig) = {
-//		val cache = if (!enable) (Module(new Cache_fake))
-//					else (swapPolicy match {
-//						case "SRRIP"	=> Module(new SRRIPCache)
-//					})
-		val cache = Module(new Cache_fake)
+		val cache = if (!enable) (Module(new Cache_fake))
+					else (swapPolicy match {
+						case "SRRIP"	=> Module(new SRRIPCache)
+					})
+//		val cache = Module(new Cache_fake)
 		cache.io.flush := flush
 		cache.io.in <> in
 		mmio(0) <> cache.io.mmio
