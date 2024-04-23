@@ -387,7 +387,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 		flushIO <> s3.io.flushBus
 	}
 
-	s2.io.metaReadResp		:= s1.io.metaReadBus.resp.data
+//	s2.io.metaReadResp		:= s1.io.metaReadBus.resp.data
 	s1.io.metaReadBus.resp.data := s2.io.metaReadResp
 	s2.io.dataReadResp		:= s1.io.dataReadBus.resp.data
 	s2.io.metaWriteBus		:= s3.io.metaWriteBus
