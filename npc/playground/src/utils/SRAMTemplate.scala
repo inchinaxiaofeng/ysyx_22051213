@@ -91,6 +91,7 @@ class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boole
 
 	// 用计数器，逐个刷新CacheSet
 	if (shouldReset) {
+		Info("Resetting...")
 		val _resetState = RegInit(true.B)
 		val (_resetSet, resetFinish) = Counter(_resetState, set)
 		when (resetFinish) { _resetState := false.B }

@@ -375,7 +375,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 
 	io.in.resp.valid := Mux(s3.io.out.valid/* && s3.io.out.bits.isPrefetch*/, false.B, s3.io.out.valid || s3.io.dataReadRespToL1)
 
-	metaArray.io.r(0) <> s1.io.metaReadBus
+	metaArray.io.r(0) <> s1.io.metaReadBus // Fixme: Ready is False
 	dataArray.io.r(0) <> s1.io.dataReadBus // Hit, return data directly
 	dataArray.io.r(1) <> s3.io.dataReadBus // Miss, and refill correct line at stage3
 
