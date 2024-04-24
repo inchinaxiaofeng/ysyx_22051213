@@ -4,7 +4,7 @@ import chisel3._
 import chisel3.util._
 import chisel3.util.experimental.BoringUtils
 
-//import bus.axi4.{AXI4, AXI4Lite, AXI4Lite_Arbiter}
+import bus.axi4.{AXI4, AXI4Lite, AXI4Lite_Arbiter}
 import module._
 import defs._
 import utils._

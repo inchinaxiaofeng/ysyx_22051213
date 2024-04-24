@@ -5,6 +5,7 @@ import chisel3.util._
 
 import defs._
 import utils._
+import bus.axi4._
 
 /* len = 0, Endless burst
  * resp
