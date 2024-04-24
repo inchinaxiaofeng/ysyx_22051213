@@ -70,7 +70,7 @@ VL_ATTR_COLD void VSimTop___024root___eval_settle(VSimTop___024root* vlSelf) {
 #ifdef VL_DEBUG
                 VSimTop___024root___dump_triggers__stl(vlSelf);
 #endif
-                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 7550, "", "Settle region did not converge.");
+                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 7712, "", "Settle region did not converge.");
             }
             vlSelf->__VstlIterCount = ((IData)(1U) 
                                        + vlSelf->__VstlIterCount);
@@ -3508,18 +3508,21 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__MMIO__DOT__state_load = 0;
     vlSelf->SimTop__DOT__MMIO__DOT__state_store = 0;
     vlSelf->SimTop__DOT__bridge__DOT__wen = 0;
+    vlSelf->SimTop__DOT__bridge__DOT__c = 0;
     vlSelf->SimTop__DOT__bridge_1__DOT___wSend_T = 0;
     vlSelf->SimTop__DOT__bridge_1__DOT__awAck = 0;
     vlSelf->SimTop__DOT__bridge_1__DOT___wSend_T_1 = 0;
     vlSelf->SimTop__DOT__bridge_1__DOT__wAck = 0;
     vlSelf->SimTop__DOT__bridge_1__DOT__wen = 0;
     vlSelf->SimTop__DOT__bridge_1__DOT___wSend_T_5 = 0;
+    vlSelf->SimTop__DOT__bridge_1__DOT__c = 0;
     vlSelf->SimTop__DOT__bridge_2__DOT___wSend_T = 0;
     vlSelf->SimTop__DOT__bridge_2__DOT__awAck = 0;
     vlSelf->SimTop__DOT__bridge_2__DOT___wSend_T_1 = 0;
     vlSelf->SimTop__DOT__bridge_2__DOT__wAck = 0;
     vlSelf->SimTop__DOT__bridge_2__DOT__wen = 0;
     vlSelf->SimTop__DOT__bridge_2__DOT___wSend_T_5 = 0;
+    vlSelf->SimTop__DOT__bridge_2__DOT__c = 0;
     vlSelf->__VdfgTmp_h1413d0ee__0 = 0;
     vlSelf->__Vdly__SimTop__DOT__core__DOT__dataBuffer_0_ctrl_rfSrcB = 0;
     vlSelf->__Vdly__SimTop__DOT__core__DOT__dataBuffer_0_ctrl_fuCtrl = 0;
