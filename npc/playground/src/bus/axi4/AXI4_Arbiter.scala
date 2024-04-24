@@ -55,7 +55,15 @@ class AXI4Lite_Arbiter extends MarCoreModule {
 				InstFetch.r.valid := false.B
 				InstFetch.r.bits.apply()
 				state := s_ls_exec
-			}.otherwise { Info("[DONT CARE <=X=> SRAM] idle ifvr%x,%x lsvr%x,%x\n", InstFetch.ar.valid, InstFetch.ar.ready, LoadStore.ar.valid, LoadStore.ar.ready) }
+			}.otherwise {
+				Info("[DONT CARE <=X=> SRAM] idle ifvr%x,%x lsvr%x,%x\n", InstFetch.ar.valid, InstFetch.ar.ready, LoadStore.ar.valid, LoadStore.ar.ready)
+				InstFetch.ar.ready := false.B
+				InstFetch.r.valid := false.B
+				InstrBits.r.bits.apply()
+				LoadStore.ar.ready := false.B
+				LoadStore.r.valid := false.B
+				LoadStore.r.bits.apply()
+			}
 		}
 
 		is (s_if_exec) {
