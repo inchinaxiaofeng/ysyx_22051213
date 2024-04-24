@@ -26,14 +26,14 @@ VSimTop__Syms::VSimTop__Syms(VerilatedContext* contextp, const char* namep, VSim
     // Setup scopes
     __Vscope_SimTop__MMIO__mem.configure(this, name(), "SimTop.MMIO.mem", "mem", -12, VerilatedScope::SCOPE_OTHER);
     __Vscope_SimTop__TP_SRAM__mem.configure(this, name(), "SimTop.TP_SRAM.mem", "mem", -12, VerilatedScope::SCOPE_OTHER);
+    __Vscope_SimTop__bridge.configure(this, name(), "SimTop.bridge", "bridge", -12, VerilatedScope::SCOPE_OTHER);
+    __Vscope_SimTop__bridge_1.configure(this, name(), "SimTop.bridge_1", "bridge_1", -12, VerilatedScope::SCOPE_OTHER);
+    __Vscope_SimTop__bridge_2.configure(this, name(), "SimTop.bridge_2", "bridge_2", -12, VerilatedScope::SCOPE_OTHER);
     __Vscope_SimTop__core__backend__exu__alu.configure(this, name(), "SimTop.core.backend.exu.alu", "alu", -12, VerilatedScope::SCOPE_OTHER);
     __Vscope_SimTop__core__io_dmem_cache__s2.configure(this, name(), "SimTop.core.io_dmem_cache.s2", "s2", -12, VerilatedScope::SCOPE_OTHER);
     __Vscope_SimTop__core__io_dmem_cache__s3.configure(this, name(), "SimTop.core.io_dmem_cache.s3", "s3", -12, VerilatedScope::SCOPE_OTHER);
     __Vscope_SimTop__core__io_imem_cache__s2.configure(this, name(), "SimTop.core.io_imem_cache.s2", "s2", -12, VerilatedScope::SCOPE_OTHER);
     __Vscope_SimTop__core__io_imem_cache__s3.configure(this, name(), "SimTop.core.io_imem_cache.s3", "s3", -12, VerilatedScope::SCOPE_OTHER);
-    __Vscope_SimTop__dmemCB2AXI4.configure(this, name(), "SimTop.dmemCB2AXI4", "dmemCB2AXI4", -12, VerilatedScope::SCOPE_OTHER);
-    __Vscope_SimTop__imemCB2AXI4.configure(this, name(), "SimTop.imemCB2AXI4", "imemCB2AXI4", -12, VerilatedScope::SCOPE_OTHER);
-    __Vscope_SimTop__mmioCB2AXI4.configure(this, name(), "SimTop.mmioCB2AXI4", "mmioCB2AXI4", -12, VerilatedScope::SCOPE_OTHER);
     // Setup export functions
     for (int __Vfinal = 0; __Vfinal < 2; ++__Vfinal) {
     }
