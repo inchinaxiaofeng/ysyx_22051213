@@ -10,6 +10,7 @@ import bus.cacheBus._
 import bus.axi4._
 
 class CacheBus2AXI4Converter[OT <: AXI4Lite](outType: OT, isFromCache: Boolean) extends Module {
+	implicit val moduleName: String = this.name
 	val io = IO(new Bundle {
 		val in = Flipped(new CacheBus)
 		val out = Flipped(Flipped(outType))
@@ -58,6 +59,7 @@ class CacheBus2AXI4Converter[OT <: AXI4Lite](outType: OT, isFromCache: Boolean) 
 	mem.resp.bits.resp	:= 0.U
 
 	axi.ar.valid := !mem.req.bits.write && mem.req.valid
+	Info("AXI ar valid = !write %x && req.valid %x\n", !mem.req.bits.write, mem.req.valid)
 	axi.aw.valid := mem.req.bits.write && !awAck && mem.req.valid
 	axi.w.valid  := mem.req.bits.write && !wAck && mem.req.valid
 	mem.req.ready := Mux(mem.req.bits.write, !wAck && axi.w.ready, axi.ar.ready)
