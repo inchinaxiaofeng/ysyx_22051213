@@ -16,7 +16,7 @@ class CacheBus2AXI4LiteConverter[OT <: AXI4Lite](outType: OT, isFromCache: Boole
 
 	val toAXI4Lite = !(io.in.req.valid && io.in.req.bits.len =/= 1.U) && (outType.getClass == classOf[AXI4Lite]).B
 	val toAXI4 = (outType.getClass == classOf[AXI4]).B
-	assert(toAXI4Lite && toAXI4)
+	assert(toAXI4Lite || toAXI4)
 
 	val (mem, axi) = (io.in, io.out)
 	val (ar, aw, w, r, b) = (axi.ar.bits, axi.aw.bits, axi.w.bits, axi.r.bits, axi.b.bits)
