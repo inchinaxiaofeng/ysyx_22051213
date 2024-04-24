@@ -52,6 +52,8 @@ class IFU_embedded extends MarCoreModule with HasResetVector {
 		userIO := pc
 	}
 
+	Info("Write %x\n", io.imem.req.bits.write)
+
 	io.out.bits := DontCare
 	io.out.bits.instr := io.imem.resp.bits.data
 
