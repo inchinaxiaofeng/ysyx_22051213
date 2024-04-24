@@ -267,6 +267,12 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 		is (s_idle) {
 			afterFirstRead := false.B
 			alreadyOutFire := false.B
+			when (hitReadBurst && io.out.ready) {
+				state := s_release
+				readBeatCnt.value := Mux(addr.wordIndex === (LineBeats - 1).U, 0.U, (addr.wordIndex + 1.U))
+			}.elsewhen ((miss || mmio) && !io.flush) {
+				state := Mux(mmio, s_mmioReq, Mux(!ro.B && meta.dirty, s_memWriteReq, s_memReadReq))
+			}
 			if (Settings.get("TraceCache")) Debug("s_idle\n")
 		}
 
