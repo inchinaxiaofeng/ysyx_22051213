@@ -5,6 +5,7 @@ import chisel3.util._
 
 import defs._
 import utils._
+import module.cache._
 import bus.cacheBus._
 import bus.axi4._
 
