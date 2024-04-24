@@ -18,9 +18,9 @@ class AXI4Lite_Arbiter extends MarCoreModule {
 	// "module part external" and
 	// "SoC/Simulation external"
 
-	InstFetch := DontCare
-	LoadStore := DontCare
-	Arbiter := DontCare
+	InstFetch	:= DontCare
+	LoadStore	:= DontCare
+	Arbiter		:= DontCare
 
 	LoadStore.aw	<> Arbiter.aw
 	LoadStore.w		<> Arbiter.w
