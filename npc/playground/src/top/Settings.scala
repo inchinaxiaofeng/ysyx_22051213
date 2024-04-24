@@ -37,8 +37,8 @@ object DefaultSettings {
 		// Trace Pipeline Level
 		"TraceEXU"					-> false,
 		// Trace Top IO
-		"TraceLoadStore"			-> false,
-		"TraceMMIO"					-> false,
+		"TraceLoadStore"			-> true,
+		"TraceMMIO"					-> true,
 		// Trace Cache
 		"TraceCache"				-> true,
 		// Difftest

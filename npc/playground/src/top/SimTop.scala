@@ -40,7 +40,7 @@ class SimTop extends Module {
 	core.io.imem.toAXI4Lite	<> arbiter.InstFetch
 	core.io.dmem.toAXI4Lite	<> arbiter.LoadStore
 	core.io.mmio.toAXI4Lite	<> MMIO.io
-	arbiter.Arbiter <> TP_SRAM.io
+	arbiter.Arbiter			<> TP_SRAM.io
 
 	if (Settings.get("DiffTestGPR")) {
 		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.regs(i)
