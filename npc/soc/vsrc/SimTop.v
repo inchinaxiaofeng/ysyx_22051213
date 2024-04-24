@@ -1064,7 +1064,6 @@ module CacheBusCrossbarNto1(	// @[<stdin>:1779:10]
   output [63:0] io_in_1_resp_bits_data,
   output        io_out_req_valid,
   output [31:0] io_out_req_bits_addr,
-  output [7:0]  io_out_req_bits_len,
   output [63:0] io_out_req_bits_data,
   output [7:0]  io_out_req_bits_strb,
   output        io_out_req_bits_write);
@@ -1156,7 +1155,6 @@ module CacheBusCrossbarNto1(	// @[<stdin>:1779:10]
   assign io_in_1_resp_valid = inflightSrc & io_out_resp_valid;	// @[<stdin>:1779:10, Crossbar.scala:24:34, :32:32, :33:80]
   assign io_in_1_resp_bits_data = io_out_resp_bits_data;	// @[<stdin>:1779:10]
   assign io_out_req_valid = _inputArb_io_out_valid & _T;	// @[<stdin>:1779:10, Crossbar.scala:21:30, :28:{43,53}]
-  assign io_out_req_bits_len = _inputArb_io_out_bits_len;	// @[<stdin>:1779:10, Crossbar.scala:21:30]
   assign io_out_req_bits_write = _inputArb_io_out_bits_write;	// @[<stdin>:1779:10, Crossbar.scala:21:30]
 endmodule
 
@@ -6578,7 +6576,6 @@ module Core(	// @[<stdin>:7828:10]
   output        io_dmem_req_bits_write,
                 io_mmio_req_valid,
   output [31:0] io_mmio_req_bits_addr,
-  output [7:0]  io_mmio_req_bits_len,
   output [63:0] io_mmio_req_bits_data,
   output [7:0]  io_mmio_req_bits_strb,
   output        io_mmio_req_bits_write,
@@ -6939,7 +6936,6 @@ module Core(	// @[<stdin>:7828:10]
     .io_in_1_resp_bits_data (_mmioXbar_io_in_1_resp_bits_data),
     .io_out_req_valid       (io_mmio_req_valid),
     .io_out_req_bits_addr   (io_mmio_req_bits_addr),
-    .io_out_req_bits_len    (io_mmio_req_bits_len),
     .io_out_req_bits_data   (io_mmio_req_bits_data),
     .io_out_req_bits_strb   (io_mmio_req_bits_strb),
     .io_out_req_bits_write  (io_mmio_req_bits_write)
@@ -7330,7 +7326,6 @@ module CacheBus2AXI4LiteConverter(	// @[<stdin>:8510:10, :8589:10, :8668:10]
                 reset,
                 io_in_req_valid,
   input  [31:0] io_in_req_bits_addr,
-  input  [7:0]  io_in_req_bits_len,
   input  [63:0] io_in_req_bits_data,
   input  [7:0]  io_in_req_bits_strb,
   input         io_in_req_bits_write,
@@ -7377,9 +7372,9 @@ module CacheBus2AXI4LiteConverter(	// @[<stdin>:8510:10, :8589:10, :8668:10]
   end // always @(posedge)
   `ifndef SYNTHESIS	// @[<stdin>:8510:10, :8589:10, :8668:10]
     always @(posedge clock) begin	// @[ToAXI4.scala:19:15]
-      if (~reset & io_in_req_valid & io_in_req_bits_len != 8'h1) begin	// @[ToAXI4.scala:17:66, :19:15]
+      if (~reset) begin	// @[ToAXI4.scala:19:15]
         if (`ASSERT_VERBOSE_COND_)	// @[ToAXI4.scala:19:15]
-          $error("Assertion failed\n    at ToAXI4.scala:19 assert(toAXI4Lite || toAXI4)\n");	// @[ToAXI4.scala:19:15]
+          $error("Assertion failed\n    at ToAXI4.scala:19 assert(toAXI4Lite && toAXI4)\n");	// @[ToAXI4.scala:19:15]
         if (`STOP_COND_)	// @[ToAXI4.scala:19:15]
           $fatal;	// @[ToAXI4.scala:19:15]
       end
@@ -7528,7 +7523,6 @@ module SimTop(	// @[<stdin>:8747:10]
   wire        _core_io_dmem_req_bits_write;	// @[SimTop.scala:29:26]
   wire        _core_io_mmio_req_valid;	// @[SimTop.scala:29:26]
   wire [31:0] _core_io_mmio_req_bits_addr;	// @[SimTop.scala:29:26]
-  wire [7:0]  _core_io_mmio_req_bits_len;	// @[SimTop.scala:29:26]
   wire [63:0] _core_io_mmio_req_bits_data;	// @[SimTop.scala:29:26]
   wire [7:0]  _core_io_mmio_req_bits_strb;	// @[SimTop.scala:29:26]
   wire        _core_io_mmio_req_bits_write;	// @[SimTop.scala:29:26]
@@ -7599,7 +7593,6 @@ module SimTop(	// @[<stdin>:8747:10]
     .io_dmem_req_bits_write                 (_core_io_dmem_req_bits_write),
     .io_mmio_req_valid                      (_core_io_mmio_req_valid),
     .io_mmio_req_bits_addr                  (_core_io_mmio_req_bits_addr),
-    .io_mmio_req_bits_len                   (_core_io_mmio_req_bits_len),
     .io_mmio_req_bits_data                  (_core_io_mmio_req_bits_data),
     .io_mmio_req_bits_strb                  (_core_io_mmio_req_bits_strb),
     .io_mmio_req_bits_write                 (_core_io_mmio_req_bits_write),
@@ -7718,7 +7711,6 @@ module SimTop(	// @[<stdin>:8747:10]
     .reset                 (reset),
     .io_in_req_valid       (_core_io_imem_req_valid),	// @[SimTop.scala:29:26]
     .io_in_req_bits_addr   (_core_io_imem_req_bits_addr),	// @[SimTop.scala:29:26]
-    .io_in_req_bits_len    (8'h4),	// @[SimTop.scala:34:33]
     .io_in_req_bits_data   (64'h0),	// @[SimTop.scala:34:33]
     .io_in_req_bits_strb   (8'hFF),	// @[SimTop.scala:34:33]
     .io_in_req_bits_write  (_core_io_imem_req_bits_write),	// @[SimTop.scala:29:26]
@@ -7745,7 +7737,6 @@ module SimTop(	// @[<stdin>:8747:10]
     .reset                 (reset),
     .io_in_req_valid       (_core_io_dmem_req_valid),	// @[SimTop.scala:29:26]
     .io_in_req_bits_addr   (_core_io_dmem_req_bits_addr),	// @[SimTop.scala:29:26]
-    .io_in_req_bits_len    (8'h4),	// @[SimTop.scala:34:33]
     .io_in_req_bits_data   (64'h0),	// @[SimTop.scala:34:33]
     .io_in_req_bits_strb   (8'hFF),	// @[SimTop.scala:34:33]
     .io_in_req_bits_write  (_core_io_dmem_req_bits_write),	// @[SimTop.scala:29:26]
@@ -7772,7 +7763,6 @@ module SimTop(	// @[<stdin>:8747:10]
     .reset                 (reset),
     .io_in_req_valid       (_core_io_mmio_req_valid),	// @[SimTop.scala:29:26]
     .io_in_req_bits_addr   (_core_io_mmio_req_bits_addr),	// @[SimTop.scala:29:26]
-    .io_in_req_bits_len    (_core_io_mmio_req_bits_len),	// @[SimTop.scala:29:26]
     .io_in_req_bits_data   (_core_io_mmio_req_bits_data),	// @[SimTop.scala:29:26]
     .io_in_req_bits_strb   (_core_io_mmio_req_bits_strb),	// @[SimTop.scala:29:26]
     .io_in_req_bits_write  (_core_io_mmio_req_bits_write),	// @[SimTop.scala:29:26]
