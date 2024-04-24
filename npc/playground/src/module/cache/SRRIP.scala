@@ -379,7 +379,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	io.in.resp	<> s3.io.out
 	s3.io.flush	:= io.flush(1)
 	io.mem		<> s3.io.mem // MEM请求计算完后，到达Stage3给出
-	Info("IO Write %x\n", io.mem.bits.write)
+	Info("IO Write %x\n", io.mem.req.bits.write)
 	io.mmio		<> s3.io.mmio // MMIO请求随动到Stage3
 	io.empty	:= !s2.io.in.valid && !s3.io.in.valid // s2没有有效输入，s3没有有效输入，当然Cache为空
 
