@@ -329,10 +329,11 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	io.out.bits.user.zip(req.user).map { case(o,i) => o := i }
 	io.out.bits.id.zip(req.id).map { case(o,i) => o := i }
 
-	io.out.valid := io.in.valid && Mux((req.len =/= 1.U) && (cacheLevel == 2).B,
-		Mux(req.write && (hit || !hit && state === s_wait_resp), true.B, (state === s_memReadResp && io.mem.resp.fire && !req.write)) || (respToL1Fire && respToL1Last && state === s_release),
-		Mux(hit, true.B, Mux(req.write || mmio, state === s_wait_resp, afterFirstRead && !alreadyOutFire))
-	)
+//	io.out.valid := io.in.valid && Mux((req.len =/= 1.U) && (cacheLevel == 2).B,
+//		Mux(req.write && (hit || !hit && state === s_wait_resp), true.B, (state === s_memReadResp && io.mem.resp.fire && !req.write)) || (respToL1Fire && respToL1Last && state === s_release),
+//		Mux(hit, true.B, Mux(req.write || mmio, state === s_wait_resp, afterFirstRead && !alreadyOutFire))
+//	)
+	io.out.valid := io.in.valid && Mux(hit, true.B, Mux(req.write || mmio, state === s_wait_resp, afterFirstRead && !alreadyOutFire))
 
 	// 在使用关键字优先技术时，s2和s3之间的流水线寄存器在处理完一个miss req之前不能被重写。使用io.isFinish来指req结束的时候。
 	io.isFinish := Mux(hit || req.write, io.out.fire, (state === s_wait_resp) && (io.out.fire || alreadyOutFire))
