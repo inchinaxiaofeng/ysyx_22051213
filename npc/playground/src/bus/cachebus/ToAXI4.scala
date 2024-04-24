@@ -8,7 +8,7 @@ import utils._
 import bus.cacheBus._
 import bus.axi4._
 
-class CacheBus2AXI4LiteConverter[OT <: AXI4Lite](outType: OT, isFromCache: Boolean) extends Module {
+class CacheBus2AXI4Converter[OT <: AXI4Lite](outType: OT, isFromCache: Boolean) extends Module {
 	val io = IO(new Bundle {
 		val in = Flipped(new CacheBus)
 		val out = Flipped(Flipped(outType))
@@ -64,4 +64,12 @@ class CacheBus2AXI4LiteConverter[OT <: AXI4Lite](outType: OT, isFromCache: Boole
 	axi.r.ready := mem.resp.ready
 	axi.b.ready := mem.resp.ready
 	mem.resp.valid := Mux(wen, axi.b.valid, axi.r.valid)
+}
+
+object CacheBus2AXI4Converter {
+	def apply[OT <: AXI4Lite](in: CacheBus, outType: OT, isFromCache: Boolean = false): OT = {
+		val bridge = Module(new CacheBus2AXI4Converter(outType, isFromCache))
+		bridge.io.in <> in
+		bridge.io.out
+	}
 }

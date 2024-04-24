@@ -30,13 +30,16 @@ class SimTop extends Module {
 	val arbiter = Module(new AXI4Lite_Arbiter())
 	val TP_SRAM = Module(new TP_SRAM())
 	val MMIO	= Module(new TP_SRAM())
-	val imemCB2AXI4 = Module(new CacheBus2AXI4LiteConverter(new AXI4Lite, true))
-	val dmemCB2AXI4 = Module(new CacheBus2AXI4LiteConverter(new AXI4Lite, true))
-	val mmioCB2AXI4 = Module(new CacheBus2AXI4LiteConverter(new AXI4Lite, false))
-
-	core.io.imem <> imemCB2AXI4.io.in; imemCB2AXI4.io.out <> arbiter.InstFetch
-	core.io.dmem <> dmemCB2AXI4.io.in; dmemCB2AXI4.io.out <> arbiter.LoadStore // Fixme: 这里出现了问题，SD时不能给出valid
-	core.io.mmio <> mmioCB2AXI4.io.in; mmioCB2AXI4.io.out <> MMIO.io
+//	val imemCB2AXI4 = Module(new CacheBus2AXI4LiteConverter(new AXI4Lite, true))
+//	val dmemCB2AXI4 = Module(new CacheBus2AXI4LiteConverter(new AXI4Lite, true))
+//	val mmioCB2AXI4 = Module(new CacheBus2AXI4LiteConverter(new AXI4Lite, false))
+//
+//	core.io.imem <> imemCB2AXI4.io.in; imemCB2AXI4.io.out <> arbiter.InstFetch
+//	core.io.dmem <> dmemCB2AXI4.io.in; dmemCB2AXI4.io.out <> arbiter.LoadStore // Fixme: 这里出现了问题，SD时不能给出valid
+//	core.io.mmio <> mmioCB2AXI4.io.in; mmioCB2AXI4.io.out <> MMIO.io
+	core.io.imem.toAXI4Lite(true)	<> arbiter.InstFetch
+	core.io.dmem.toAXI4Lite(true)	<> arbiter.LoadStore
+	core.io.mmio.toAXI4Lite(false)	<> MMIO.io
 
 	arbiter.Arbiter <> TP_SRAM.io
 

@@ -73,6 +73,9 @@ class CacheBus(val userBits: Int = 0, val idBits: Int = 0, val addrBits: Int = C
 	val req = Decoupled(new CacheBusReqBundle(userBits = userBits, idBits = idBits, addrBits = addrBits, dataBits = dataBits, lenBits = lenBits))
 	val resp = Flipped(Decoupled(new CacheBusRespBundle(userBits = userBits, idBits = idBits, addrBits = addrBits, dataBits = dataBits, respBits = respBits)))
 
+	def toAXI4Lite = CacheBus2AXI4Converter(this, new AXI4Lite, false)
+	def toAXI4(isFromCache: Boolean = false) = CacheBus2AXI4Converter(this, new AXI4, isFromCache)
+
 	def dump(name: String) = {
 		when (req.fire) { printf(p"${GTimer()}, [${name}] ${req.bits}\n") }
 		when (resp.fire) { printf(p"${GTimer()}, [${name}] ${resp.bits}\n") }
