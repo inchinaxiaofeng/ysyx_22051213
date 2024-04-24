@@ -402,8 +402,8 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 
 	if (Settings.get("TraceCache")) {
 		Debug("Req @<%x---%x>[S1]<%x---%x>[S2]<%x---%x>[S3]<%x---%x>@ Resp\n", s1.io.in.valid, s1.io.in.ready, s1.io.out.valid, s2.io.in.ready, s2.io.out.valid, s3.io.in.ready, s3.io.out.valid, s3.io.out.ready)
-		Debug("[Meta Read] [S1]<%x---%x>[SRAM]\n", s1.io.metaReadBus.req.valid, metaArray.io.r(0).req.ready)
-		Debug("[Data Read] [S1]<%x---%x>[SRAM] [S3]<%x---%x>[SRAM]\n", s1.io.dataReadBus.req.valid, dataArray.io.r(0).req.ready, s3.io.dataReadBus.req.valid, dataArray.io.r(1).req.ready)
+		Debug("[Meta Read] [S1]<%x---%x>[SRAM][S2 Read]\n", s1.io.metaReadBus.req.valid, metaArray.io.r(0).req.ready)
+		Debug("[Data Read] [S1]<%x---%x>[SRAM][S2 Read] [S3]<%x---%x>[SRAM][S2 Write]\n", s1.io.dataReadBus.req.valid, dataArray.io.r(0).req.ready, s3.io.dataReadBus.req.valid, dataArray.io.r(1).req.ready)
 		Debug("[Meta Write] [s3]<%x---%x>[SRAM]\n", s3.io.metaWriteBus.req.valid, metaArray.io.w.req.ready)
 		Debug("[Data Write] [s3]<%x---%x>[SRAM]\n", s3.io.dataWriteBus.req.valid, dataArray.io.w.req.ready)
 	}
