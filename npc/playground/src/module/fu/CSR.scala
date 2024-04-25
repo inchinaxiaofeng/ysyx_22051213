@@ -321,7 +321,6 @@ class CSR (implicit val p: MarCoreConfig) extends MarCoreModule with HasCSRConst
 		priviledgeMode := ModeM
 //		when(tvalWen) {mtval := 0.U}
 
-
 		mstatus := mstatusNew.asUInt
 	}
 	io.in.ready := true.B
