@@ -57,7 +57,7 @@ sealed class SRRIPCacheStage1(implicit val cacheConfig: CacheConfig) extends Cac
 	io.out.valid := io.in.valid && io.metaReadBus.req.ready && io.dataReadBus.req.ready
 	io.in.ready := (!io.in.valid || io.out.fire) && io.metaReadBus.req.ready && io.dataReadBus.req.ready
 
-	Debug("in.vr(%d,%d), out.vr(%d,%d), addr = %x, dataReadBus.req.valid = %d\n", io.in.valid, io.in.ready, io.out.valid, io.out.ready, io.in.bits.addr, io.dataReadBus.req.valid)
+//	Debug("in.vr(%d,%d), out.vr(%d,%d), addr = %x, dataReadBus.req.valid = %d\n", io.in.valid, io.in.ready, io.out.valid, io.out.ready, io.in.bits.addr, io.dataReadBus.req.valid)
 }
 
 sealed class Stage2IO(implicit val cacheConfig: CacheConfig) extends CacheBundle with HasSRRIPConst {
@@ -240,8 +240,7 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 							else Cat(req.addr(PAddrBits-1, 2), 0.U(2.W)))
 	// dirty block address
 	val waddr = Cat(meta.tag, addr.index, 0.U(OffsetBits.W))
-	io.mem.req.bits.apply(addr = Mux(state === s_memReadReq, raddr, waddr), size = (if (XLEN == 64) "b11".U else "b10".U), data = dataHitWay, strb = Fill(DataBytes, 1.U), write = state=/=s_memReadReq, last = writeBeatCnt.value===(LineBeats-1).U, len = LineBeats.U) // Fixme：raddr需要保持？
-	Info("Apply addr %x\n", Mux(state === s_memReadReq, raddr, waddr)) // 真正读取的时候，已经进入Resp了，此时的地址是错误的
+	io.mem.req.bits.apply(addr = Mux(state === s_memReadReq, raddr, waddr), size = (if (XLEN == 64) "b11".U else "b10".U), data = dataHitWay, strb = Fill(DataBytes, 1.U), write = state=/=s_memReadReq, last = writeBeatCnt.value===(LineBeats-1).U, len = LineBeats.U)
 
 	/* Mem通道握手信号 */
 	io.mem.resp.ready := true.B
@@ -414,7 +413,6 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 		Debug("[Data Read ] [S1]<%x---%x>[Array][S2 Read] [S3]<%x---%x>[SRAM][S2 Write]\n", s1.io.dataReadBus.req.valid, dataArray.io.r(0).req.ready, s3.io.dataReadBus.req.valid, dataArray.io.r(1).req.ready)
 		Debug("[Meta Write] [s3]<%x---%x>[Array]\n", s3.io.metaWriteBus.req.valid, metaArray.io.w.req.ready)
 		Debug("[Data Write] [s3]<%x---%x>[Array]\n", s3.io.dataWriteBus.req.valid, dataArray.io.w.req.ready)
-		Debug("Out")
 	}
 	when (s1.io.in.valid) { Debug(p"[${cacheName}.S1]: ${s1.io.in.bits}\n") }
 	when (s2.io.in.valid) { Debug(p"[${cacheName}.S2]: ${s2.io.in.bits.req}\n") }

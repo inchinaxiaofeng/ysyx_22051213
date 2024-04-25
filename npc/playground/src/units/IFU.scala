@@ -58,6 +58,7 @@ class IFU_embedded extends MarCoreModule with HasResetVector {
 	io.out.bits.pc := pc
 	io.out.bits.pnpc := pnpc
 	io.out.valid := io.imem.resp.valid && !io.flushVec(0)
+	Info("Valid %x\n", io.imem.resp.valid)
 
 	Debug(io.imem.resp.fire || io.imem.req.fire, magentaFG+"[IFI]"+resetColor+
 		" pc=%x redirect %x npc %x pc %x pnpc %x\n",
