@@ -207,14 +207,14 @@ class LSExecUnit extends MarCoreModule {
 	dmem.req.valid := valid && (state === s_idle) && !io.ioLoadAddrMisaligned && !io.ioStoreAddrMisaligned
 	dmem.resp.ready := true.B
 
-	io.out.valid := Mux(/*state =/= s_idle || */io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned, true.B, Mux(partialLoad, state === s_partialLoad, dmem.resp.fire && (state === s_wait_resp))) // Fixme 错误的过早给出
+	io.out.valid := Mux(/*state =/= s_idle || */io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned, true.B, Mux(partialLoad, state === s_partialLoad, dmem.resp.fire && (state === s_wait_resp)))
 	io.in.ready := state === s_idle
 
 	if (Settings.get("TraceLSU")) Debug(io.out.fire, "[LSU-EXECUNIT] state %x Resp %x lm %x sm %x\n", state, dmem.resp.fire, io.ioLoadAddrMisaligned, io.ioStoreAddrMisaligned)
 
 	val rdata = dmem.resp.bits.data
 	val rdataLatch = RegNext(rdata)
-	// Fixme 在这里，因为地址为0x800002b4，后三位的读取为100
+	// 在这里，因为地址为0x800002b4，后三位的读取为100
 	// 所以截取了(63, 32)，使得0x00000001成为了0x0000____
 //	val rdataSel64 = LookupTree(addrLatch(2, 0), List(
 //		"b000".U	-> rdataLatch(63, 0),

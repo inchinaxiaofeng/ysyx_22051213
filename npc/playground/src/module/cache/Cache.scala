@@ -58,7 +58,7 @@ trait HasCacheConst {
 		val tag = UInt(TagBits.W)
 		val index = UInt(IndexBits.W)
 		val wordIndex = UInt(WordIndexBits.W)
-		val byteOffset = UInt((if (XLEN == 64) 3 else 2).W) // Fixme
+		val byteOffset = UInt((if (XLEN == 64) 3 else 2).W)
 	}
 
 //	def CacheMetaArrayReadBus()  = new SRAMReadBus(new MetaBundle, set = Sets, way = Ways)
