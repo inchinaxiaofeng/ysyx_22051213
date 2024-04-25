@@ -52,6 +52,7 @@ class TP_SRAM extends MarCoreModule {
 	}
 
 	Info("[State] statels %x,%x\n", state_load, state_store)
+	Info("iWen %x iRen %x\n", mem.io.iWen, mem.io.iRen)
 
 	/* Just push the data to SRAM and use enable signal control */
 	mem.io.iReadAddr := io.ar.bits.addr
