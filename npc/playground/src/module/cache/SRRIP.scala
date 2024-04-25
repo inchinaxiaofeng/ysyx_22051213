@@ -341,7 +341,7 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 //		Mux(hit, true.B, Mux(req.write || mmio, state === s_wait_resp, afterFirstRead && !alreadyOutFire))
 //	)
 	io.out.valid := io.in.valid && Mux(hit, true.B, Mux(req.write || mmio, state === s_wait_resp, afterFirstRead && !alreadyOutFire)) // Fixme: 不能正确拉高
-	Debug("Check out valid %x afterFirstRead %x !alreadyOutFire\n", io.out.valid, afterFirstRead, !alreadyOutFire)
+	Debug("Check out valid %x afterFirstRead %x !alreadyOutFire %x\n", io.out.valid, afterFirstRead, !alreadyOutFire)
 
 	// 在使用关键字优先技术时，s2和s3之间的流水线寄存器在处理完一个miss req之前不能被重写。使用io.isFinish来指req结束的时候。
 	io.isFinish := Mux(hit || req.write, io.out.fire, (state === s_wait_resp) && (io.out.fire || alreadyOutFire))
