@@ -1791,7 +1791,7 @@ module CSR(	// @[<stdin>:2707:10]
                                                                 io_cfIn_exceptionVec_6 ? 4'h6 : {1'h0, io_cfIn_exceptionVec_4, 2'h0}};	// @[<stdin>:2707:10, CSR.scala:173:34, :243:115, :267:75, :272:52, :273:72, :274:76, :275:76, :279:{56,74}, :281:80, :284:47]
         mepc <= io_cfIn_pc;	// @[CSR.scala:175:34]
         mstatus <= {mstatus[63:13], priviledgeMode, mstatus[10:8], mstatus[3], mstatus[6:4], 1'h0,
-                                                                mstatus[2:0]};	// @[<stdin>:2707:10, CSR.scala:176:34, :213:37, :306:39, :312:59, :325:39]
+                                                                mstatus[2:0]};	// @[<stdin>:2707:10, CSR.scala:176:34, :213:37, :306:39, :312:59, :324:39]
         priviledgeMode <= 2'h3;	// @[CSR.scala:213:37]
       end
       else begin	// @[CSR.scala:287:64]
@@ -7715,29 +7715,18 @@ module SimTop(	// @[<stdin>:8834:10]
   wire [63:0] _core_io_difftest_instr;	// @[SimTop.scala:29:26]
   wire [63:0] _core_io_difftest_redirect_target;	// @[SimTop.scala:29:26]
   wire        _core_io_difftest_redirect_valid;	// @[SimTop.scala:29:26]
-  reg  [63:0] c;	// @[GTimer.scala:8:32]
-  reg         io_commit_REG;	// @[SimTop.scala:56:29]
-  reg  [63:0] io_instr_REG;	// @[SimTop.scala:57:28]
-  reg  [63:0] io_pc_REG;	// @[SimTop.scala:58:25]
+  reg         io_commit_REG;	// @[SimTop.scala:54:29]
+  reg  [63:0] io_instr_REG;	// @[SimTop.scala:55:28]
+  reg  [63:0] io_pc_REG;	// @[SimTop.scala:56:25]
   always @(posedge clock) begin
-    if (reset)
-      c <= 64'h0;	// @[GTimer.scala:8:32, ToAXI4.scala:73:36]
-    else
-      c <= c + 64'h1;	// @[GTimer.scala:8:32, :9:24]
-    io_commit_REG <= _core_io_difftest_commit_valid;	// @[SimTop.scala:29:26, :56:29]
-    io_instr_REG <= _core_io_difftest_instr;	// @[SimTop.scala:29:26, :57:28]
+    io_commit_REG <= _core_io_difftest_commit_valid;	// @[SimTop.scala:29:26, :54:29]
+    io_instr_REG <= _core_io_difftest_instr;	// @[SimTop.scala:29:26, :55:28]
     if (_core_io_difftest_redirect_valid)	// @[SimTop.scala:29:26]
-      io_pc_REG <= _core_io_difftest_redirect_target;	// @[SimTop.scala:29:26, :58:25]
+      io_pc_REG <= _core_io_difftest_redirect_target;	// @[SimTop.scala:29:26, :56:25]
     else	// @[SimTop.scala:29:26]
-      io_pc_REG <= _core_io_difftest_commit_bits_decode_cf_pnpc;	// @[SimTop.scala:29:26, :58:25]
+      io_pc_REG <= _core_io_difftest_commit_bits_decode_cf_pnpc;	// @[SimTop.scala:29:26, :56:25]
   end // always @(posedge)
   `ifndef SYNTHESIS	// @[<stdin>:8834:10]
-    always @(posedge clock) begin	// @[Debug.scala:34:43]
-      if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
-        $fwrite(32'h80000002, "[%d] SimTop: ", c);	// @[Debug.scala:34:43, GTimer.scala:8:32]
-      if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "MMIO (%x,%x) addr 0x%x SRAM (%x,%x) addr 0x%x\n", _bridge_2_io_out_ar_valid, _MMIO_io_ar_ready, 32'h1BC, _arbiter_Arbiter_ar_valid, _TP_SRAM_io_ar_ready, _arbiter_Arbiter_ar_bits_addr);	// @[Debug.scala:34:43, :35:31, SimTop.scala:30:29, :31:29, :32:33, ToAXI4.scala:73:36]
-    end // always @(posedge)
     `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:8834:10]
       `FIRRTL_BEFORE_INITIAL	// @[<stdin>:8834:10]
     `endif // FIRRTL_BEFORE_INITIAL
@@ -7746,8 +7735,6 @@ module SimTop(	// @[<stdin>:8834:10]
     logic [31:0] _RANDOM_2;	// @[<stdin>:8834:10]
     logic [31:0] _RANDOM_3;	// @[<stdin>:8834:10]
     logic [31:0] _RANDOM_4;	// @[<stdin>:8834:10]
-    logic [31:0] _RANDOM_5;	// @[<stdin>:8834:10]
-    logic [31:0] _RANDOM_6;	// @[<stdin>:8834:10]
     initial begin	// @[<stdin>:8834:10]
       `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:8834:10]
         `INIT_RANDOM_PROLOG_	// @[<stdin>:8834:10]
@@ -7758,12 +7745,9 @@ module SimTop(	// @[<stdin>:8834:10]
         _RANDOM_2 = `RANDOM;	// @[<stdin>:8834:10]
         _RANDOM_3 = `RANDOM;	// @[<stdin>:8834:10]
         _RANDOM_4 = `RANDOM;	// @[<stdin>:8834:10]
-        _RANDOM_5 = `RANDOM;	// @[<stdin>:8834:10]
-        _RANDOM_6 = `RANDOM;	// @[<stdin>:8834:10]
-        c = {_RANDOM_0, _RANDOM_1};	// @[GTimer.scala:8:32]
-        io_commit_REG = _RANDOM_2[0];	// @[SimTop.scala:56:29]
-        io_instr_REG = {_RANDOM_2[31:1], _RANDOM_3, _RANDOM_4[0]};	// @[SimTop.scala:56:29, :57:28]
-        io_pc_REG = {_RANDOM_4[31:1], _RANDOM_5, _RANDOM_6[0]};	// @[SimTop.scala:57:28, :58:25]
+        io_commit_REG = _RANDOM_0[0];	// @[SimTop.scala:54:29]
+        io_instr_REG = {_RANDOM_0[31:1], _RANDOM_1, _RANDOM_2[0]};	// @[SimTop.scala:54:29, :55:28]
+        io_pc_REG = {_RANDOM_2[31:1], _RANDOM_3, _RANDOM_4[0]};	// @[SimTop.scala:55:28, :56:25]
       `endif // RANDOMIZE_REG_INIT
     end // initial
     `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:8834:10]
@@ -7898,7 +7882,7 @@ module SimTop(	// @[<stdin>:8834:10]
     .io_w_bits_data  (_bridge_2_io_out_w_bits_data),	// @[ToAXI4.scala:73:36]
     .io_w_bits_strb  (_bridge_2_io_out_w_bits_strb),	// @[ToAXI4.scala:73:36]
     .io_ar_valid     (_bridge_2_io_out_ar_valid),	// @[ToAXI4.scala:73:36]
-    .io_ar_bits_addr (32'h1BC),	// @[SimTop.scala:32:33]
+    .io_ar_bits_addr (32'h1BC),	// @[SimTop.scala:38:30]
     .io_aw_ready     (_MMIO_io_aw_ready),
     .io_w_ready      (_MMIO_io_w_ready),
     .io_b_valid      (_MMIO_io_b_valid),
@@ -7984,9 +7968,9 @@ module SimTop(	// @[<stdin>:8834:10]
     .io_out_ar_valid       (_bridge_2_io_out_ar_valid),
     .io_out_ar_bits_addr   (_bridge_2_io_out_ar_bits_addr)
   );
-  assign io_commit = io_commit_REG;	// @[<stdin>:8834:10, SimTop.scala:56:29]
-  assign io_pc = io_pc_REG;	// @[<stdin>:8834:10, SimTop.scala:58:25]
-  assign io_instr = io_instr_REG;	// @[<stdin>:8834:10, SimTop.scala:57:28]
+  assign io_commit = io_commit_REG;	// @[<stdin>:8834:10, SimTop.scala:54:29]
+  assign io_pc = io_pc_REG;	// @[<stdin>:8834:10, SimTop.scala:56:25]
+  assign io_instr = io_instr_REG;	// @[<stdin>:8834:10, SimTop.scala:55:28]
   assign io_gpr_regs_0 = 64'h0;	// @[<stdin>:8834:10, ToAXI4.scala:73:36]
 endmodule
 

@@ -2923,7 +2923,6 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT___arbiter_InstFetch_r_valid = 0;
     vlSelf->SimTop__DOT___arbiter_LoadStore_ar_ready = 0;
     vlSelf->SimTop__DOT___arbiter_LoadStore_r_valid = 0;
-    vlSelf->SimTop__DOT__c = 0;
     vlSelf->SimTop__DOT__io_commit_REG = 0;
     vlSelf->SimTop__DOT__io_instr_REG = 0;
     vlSelf->SimTop__DOT__io_pc_REG = 0;
