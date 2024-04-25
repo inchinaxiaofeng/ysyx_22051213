@@ -7500,6 +7500,7 @@ module TP_SRAM_1(	// @[<stdin>:8528:10]
   input  [63:0] io_w_bits_data,
   input  [7:0]  io_w_bits_strb,
   input         io_ar_valid,
+  input  [31:0] io_ar_bits_addr,
   output        io_aw_ready,
                 io_w_ready,
                 io_b_valid,
@@ -7534,7 +7535,7 @@ module TP_SRAM_1(	// @[<stdin>:8528:10]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] TP_SRAM_1: ", c_1);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "iWen %x iRen %x iReadAddr %x\n", state_store, state_load, 32'h143);	// @[<stdin>:8528:10, Debug.scala:34:43, :35:31, TP_SRAM.scala:31:33, :32:34]
+        $fwrite(32'h80000002, "iWen %x iRen %x iReadAddr %x\n", state_store, state_load, io_ar_bits_addr);	// @[Debug.scala:34:43, :35:31, TP_SRAM.scala:31:33, :32:34]
     end // always @(posedge)
     `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:8528:10]
       `FIRRTL_BEFORE_INITIAL	// @[<stdin>:8528:10]
@@ -7567,7 +7568,7 @@ module TP_SRAM_1(	// @[<stdin>:8528:10]
   MEM mem (	// @[TP_SRAM.scala:28:25]
     .iRen       (state_load),	// @[TP_SRAM.scala:31:33]
     .iWen       (state_store),	// @[TP_SRAM.scala:32:34]
-    .iReadAddr  (32'h143),	// @[<stdin>:8528:10]
+    .iReadAddr  (io_ar_bits_addr),
     .iWriteAddr (io_aw_bits_addr),
     .iByteMask  (io_w_bits_strb),
     .iWriteData (io_w_bits_data),
@@ -7784,9 +7785,9 @@ module SimTop(	// @[<stdin>:8836:10]
   wire        _core_io_difftest_redirect_valid;	// @[SimTop.scala:29:26]
   reg  [63:0] c;	// @[GTimer.scala:8:32]
   reg  [63:0] c_1;	// @[GTimer.scala:8:32]
-  reg         io_commit_REG;	// @[SimTop.scala:64:29]
-  reg  [63:0] io_instr_REG;	// @[SimTop.scala:65:28]
-  reg  [63:0] io_pc_REG;	// @[SimTop.scala:66:25]
+  reg         io_commit_REG;	// @[SimTop.scala:65:29]
+  reg  [63:0] io_instr_REG;	// @[SimTop.scala:66:28]
+  reg  [63:0] io_pc_REG;	// @[SimTop.scala:67:25]
   always @(posedge clock) begin
     if (reset) begin
       c <= 64'h0;	// @[GTimer.scala:8:32, ToAXI4.scala:73:36]
@@ -7796,12 +7797,12 @@ module SimTop(	// @[<stdin>:8836:10]
       c <= c + 64'h1;	// @[GTimer.scala:8:32, :9:24]
       c_1 <= c_1 + 64'h1;	// @[GTimer.scala:8:32, :9:24]
     end
-    io_commit_REG <= _core_io_difftest_commit_valid;	// @[SimTop.scala:29:26, :64:29]
-    io_instr_REG <= _core_io_difftest_instr;	// @[SimTop.scala:29:26, :65:28]
+    io_commit_REG <= _core_io_difftest_commit_valid;	// @[SimTop.scala:29:26, :65:29]
+    io_instr_REG <= _core_io_difftest_instr;	// @[SimTop.scala:29:26, :66:28]
     if (_core_io_difftest_redirect_valid)	// @[SimTop.scala:29:26]
-      io_pc_REG <= _core_io_difftest_redirect_target;	// @[SimTop.scala:29:26, :66:25]
+      io_pc_REG <= _core_io_difftest_redirect_target;	// @[SimTop.scala:29:26, :67:25]
     else	// @[SimTop.scala:29:26]
-      io_pc_REG <= _core_io_difftest_commit_bits_decode_cf_pnpc;	// @[SimTop.scala:29:26, :66:25]
+      io_pc_REG <= _core_io_difftest_commit_bits_decode_cf_pnpc;	// @[SimTop.scala:29:26, :67:25]
   end // always @(posedge)
   `ifndef SYNTHESIS	// @[<stdin>:8836:10]
     always @(posedge clock) begin	// @[Debug.scala:34:43]
@@ -7812,7 +7813,7 @@ module SimTop(	// @[<stdin>:8836:10]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] SimTop: ", c_1);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "MMIO (%x,%x) addr 0x%x SRAM (%x,%x) addr 0x%x\n", _bridge_2_io_out_ar_valid, _MMIO_io_ar_ready, 32'h143, _arbiter_Arbiter_ar_valid, _TP_SRAM_io_ar_ready, _arbiter_Arbiter_ar_bits_addr);	// @[Debug.scala:34:43, :35:31, SimTop.scala:30:29, :31:29, :32:33, ToAXI4.scala:73:36]
+        $fwrite(32'h80000002, "MMIO (%x,%x) addr 0x%x SRAM (%x,%x) addr 0x%x\n", _bridge_2_io_out_ar_valid, _MMIO_io_ar_ready, _bridge_2_io_out_ar_bits_addr, _arbiter_Arbiter_ar_valid, _TP_SRAM_io_ar_ready, _arbiter_Arbiter_ar_bits_addr);	// @[Debug.scala:34:43, :35:31, SimTop.scala:30:29, :31:29, :32:33, ToAXI4.scala:73:36]
     end // always @(posedge)
     `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:8836:10]
       `FIRRTL_BEFORE_INITIAL	// @[<stdin>:8836:10]
@@ -7842,9 +7843,9 @@ module SimTop(	// @[<stdin>:8836:10]
         _RANDOM_8 = `RANDOM;	// @[<stdin>:8836:10]
         c = {_RANDOM_0, _RANDOM_1};	// @[GTimer.scala:8:32]
         c_1 = {_RANDOM_2, _RANDOM_3};	// @[GTimer.scala:8:32]
-        io_commit_REG = _RANDOM_4[0];	// @[SimTop.scala:64:29]
-        io_instr_REG = {_RANDOM_4[31:1], _RANDOM_5, _RANDOM_6[0]};	// @[SimTop.scala:64:29, :65:28]
-        io_pc_REG = {_RANDOM_6[31:1], _RANDOM_7, _RANDOM_8[0]};	// @[SimTop.scala:65:28, :66:25]
+        io_commit_REG = _RANDOM_4[0];	// @[SimTop.scala:65:29]
+        io_instr_REG = {_RANDOM_4[31:1], _RANDOM_5, _RANDOM_6[0]};	// @[SimTop.scala:65:29, :66:28]
+        io_pc_REG = {_RANDOM_6[31:1], _RANDOM_7, _RANDOM_8[0]};	// @[SimTop.scala:66:28, :67:25]
       `endif // RANDOMIZE_REG_INIT
     end // initial
     `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:8836:10]
@@ -7979,6 +7980,7 @@ module SimTop(	// @[<stdin>:8836:10]
     .io_w_bits_data  (_bridge_2_io_out_w_bits_data),	// @[ToAXI4.scala:73:36]
     .io_w_bits_strb  (_bridge_2_io_out_w_bits_strb),	// @[ToAXI4.scala:73:36]
     .io_ar_valid     (_bridge_2_io_out_ar_valid),	// @[ToAXI4.scala:73:36]
+    .io_ar_bits_addr (_bridge_2_io_out_ar_bits_addr),	// @[ToAXI4.scala:73:36]
     .io_aw_ready     (_MMIO_io_aw_ready),
     .io_w_ready      (_MMIO_io_w_ready),
     .io_b_valid      (_MMIO_io_b_valid),
@@ -8064,9 +8066,9 @@ module SimTop(	// @[<stdin>:8836:10]
     .io_out_ar_valid       (_bridge_2_io_out_ar_valid),
     .io_out_ar_bits_addr   (_bridge_2_io_out_ar_bits_addr)
   );
-  assign io_commit = io_commit_REG;	// @[<stdin>:8836:10, SimTop.scala:64:29]
-  assign io_pc = io_pc_REG;	// @[<stdin>:8836:10, SimTop.scala:66:25]
-  assign io_instr = io_instr_REG;	// @[<stdin>:8836:10, SimTop.scala:65:28]
+  assign io_commit = io_commit_REG;	// @[<stdin>:8836:10, SimTop.scala:65:29]
+  assign io_pc = io_pc_REG;	// @[<stdin>:8836:10, SimTop.scala:67:25]
+  assign io_instr = io_instr_REG;	// @[<stdin>:8836:10, SimTop.scala:66:28]
   assign io_gpr_regs_0 = 64'h0;	// @[<stdin>:8836:10, ToAXI4.scala:73:36]
 endmodule
 
