@@ -37,8 +37,6 @@ class SimTop extends Module {
 	arbiter.Arbiter			<> TP_SRAM.io
 	MMIO.io.ar.bits.addr := 444.U
 
-	Info("Check addr: %x\n", arbiter.Arbiter.ar.bits.addr)
-
 	if (Settings.get("DiffTestGPR")) {
 		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.regs(i)
 	} else {

@@ -19,7 +19,7 @@ class ISU(implicit val p: MarCoreConfig) extends MarCoreModule with HasRegFilePa
         val forward = Flipped(new ForwardIO)
 		val flush = Input(Bool())
 		val gpr = new RegsDiffIO(num = 32)
-		val difftest_commit_isu = Decoupled(new DecodeIO)
+//		val difftest_decode_isu = Decoupled(new DecodeIO)
     })
 
 	io.out.bits := DontCare
@@ -48,7 +48,6 @@ class ISU(implicit val p: MarCoreConfig) extends MarCoreModule with HasRegFilePa
 
 	val rf = new RegFile
 
-	// out 1
 	io.out.bits.data.srcA := Mux1H(List(
 		(io.in(0).bits.ctrl.srcAType === SrcType.pc) -> SignExt(io.in(0).bits.cf.pc, AddrBits),
 		srcAForwardNextCycle -> io.forward.wb.rfData,
@@ -68,7 +67,6 @@ class ISU(implicit val p: MarCoreConfig) extends MarCoreModule with HasRegFilePa
 	io.out.bits.ctrl.isSrcAForward := srcAForwardNextCycle
 	io.out.bits.ctrl.isSrcBForward := srcBForwardNextCycle
 	// retire: write rf
-	Info("Dest %x Data %x\n", io.wb.rfDest, io.wb.rfData)
 	when (io.wb.rfWen) { rf.write(io.wb.rfDest, io.wb.rfData) }
 
 	val wbClearMask = Mux(io.wb.rfWen && !isDepend(io.wb.rfDest, io.forward.wb.rfDest, forwardRfWen), sb.mask(io.wb.rfDest), 0.U(NRReg.W))
@@ -83,5 +81,5 @@ class ISU(implicit val p: MarCoreConfig) extends MarCoreModule with HasRegFilePa
 		for (i <- 0 until 32) io.gpr.regs(i) := rf.read(i.U)
 	}
 
-	io.difftest_commit_isu <> io.in
+//	io.difftest_decode_isu <> io.in(0)
 }
