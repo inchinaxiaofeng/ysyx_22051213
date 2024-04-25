@@ -374,8 +374,6 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 
 	s1.io.in <> io.in.req
 
-	Info("Check io.in.resp.v %x", io.in.resp.valid)
-
 	PipelineConnect(s1.io.out, s2.io.in, s2.io.out.fire, io.flush(0))
 	PipelineConnect(s2.io.out, s3.io.in, s3.io.isFinish, io.flush(1))
 	io.in.resp	<> s3.io.out
@@ -383,6 +381,8 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	io.mem		<> s3.io.mem // MEM请求计算完后，到达Stage3给出
 	io.mmio		<> s3.io.mmio // MMIO请求随动到Stage3
 	io.empty	:= !s2.io.in.valid && !s3.io.in.valid // s2没有有效输入，s3没有有效输入，当然Cache为空
+
+	Info("Check io.in.resp.v %x\n", io.in.resp.valid)
 
 	io.in.resp.valid := Mux(s3.io.out.valid/* && s3.io.out.bits.isPrefetch*/, false.B, s3.io.out.valid || s3.io.dataReadRespToL1)
 
