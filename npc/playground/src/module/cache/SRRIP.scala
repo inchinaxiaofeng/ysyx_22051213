@@ -340,7 +340,7 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 //		Mux(req.write && (hit || !hit && state === s_wait_resp), true.B, (state === s_memReadResp && io.mem.resp.fire && !req.write)) || (respToL1Fire && respToL1Last && state === s_release),
 //		Mux(hit, true.B, Mux(req.write || mmio, state === s_wait_resp, afterFirstRead && !alreadyOutFire))
 //	)
-	io.out.valid := io.in.valid && Mux(hit, true.B, Mux(req.write || mmio, state === s_wait_resp, afterFirstRead && !alreadyOutFire)) // Fixme: 不能正确拉高
+	io.out.valid := io.in.valid && Mux(hit, true.B, Mux(req.write || mmio, state === s_wait_resp, afterFirstRead && !alreadyOutFire)) // Fixme: 不能正确拉高，或拉高后不能正确work
 	Debug("Check out valid %x afterFirstRead %x !alreadyOutFire %x\n", io.out.valid, afterFirstRead, !alreadyOutFire)
 
 	// 在使用关键字优先技术时，s2和s3之间的流水线寄存器在处理完一个miss req之前不能被重写。使用io.isFinish来指req结束的时候。
@@ -382,7 +382,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	io.mmio		<> s3.io.mmio // MMIO请求随动到Stage3
 	io.empty	:= !s2.io.in.valid && !s3.io.in.valid // s2没有有效输入，s3没有有效输入，当然Cache为空
 
-	Info("Check io.in.resp.v %x\n", io.in.resp.valid)
+	Info("Check io.in.resp.v %x, s3.io.mem.v\n", io.in.resp.valid, s3.io.mem.valid)
 
 	io.in.resp.valid := Mux(s3.io.out.valid/* && s3.io.out.bits.isPrefetch*/, false.B, s3.io.out.valid || s3.io.dataReadRespToL1)
 
