@@ -374,6 +374,8 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 
 	s1.io.in <> io.in.req
 
+	Info("Check io.in.resp.v %x", io.in.resp.valid)
+
 	PipelineConnect(s1.io.out, s2.io.in, s2.io.out.fire, io.flush(0))
 	PipelineConnect(s2.io.out, s3.io.in, s3.io.isFinish, io.flush(1))
 	io.in.resp	<> s3.io.out
