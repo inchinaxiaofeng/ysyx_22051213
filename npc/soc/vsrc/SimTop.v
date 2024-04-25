@@ -7697,7 +7697,7 @@ module SimTop(	// @[<stdin>:8776:10]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] SimTop: ", c_1);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "MMIO (%x,%x) SRAM (%x,%x)\n", _bridge_2_io_out_ar_valid, _MMIO_io_ar_ready, _arbiter_Arbiter_ar_valid, _TP_SRAM_io_ar_ready);	// @[Debug.scala:34:43, :35:31, SimTop.scala:30:29, :31:29, :32:33, ToAXI4.scala:73:36]
+        $fwrite(32'h80000002, "MMIO (%x,%x) addr 0x%x SRAM (%x,%x) addr 0x%x\n", _bridge_2_io_out_ar_valid, _MMIO_io_ar_ready, _bridge_2_io_out_ar_bits_addr, _arbiter_Arbiter_ar_valid, _TP_SRAM_io_ar_ready, _arbiter_Arbiter_ar_bits_addr);	// @[Debug.scala:34:43, :35:31, SimTop.scala:30:29, :31:29, :32:33, ToAXI4.scala:73:36]
     end // always @(posedge)
     `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:8776:10]
       `FIRRTL_BEFORE_INITIAL	// @[<stdin>:8776:10]
