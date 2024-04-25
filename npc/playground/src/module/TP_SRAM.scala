@@ -56,6 +56,7 @@ class TP_SRAM extends MarCoreModule {
 
 	/* Just push the data to SRAM and use enable signal control */
 	mem.io.iReadAddr := io.ar.bits.addr
+	Info("Check Addr %x\n", io.ar.bits.addr)
 	mem.io.iWriteAddr := io.aw.bits.addr
 	mem.io.iWriteData := io.w.bits.data
 	mem.io.iByteMask := io.w.bits.strb
