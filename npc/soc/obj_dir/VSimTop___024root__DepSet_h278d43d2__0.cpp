@@ -102,24 +102,6 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__reqLast;
     __Vdly__SimTop__DOT__core__DOT__io_dmem_cache__DOT__reqLast 
         = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__reqLast;
-    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"[%20#] TP_SRAM: ",64,
-                   vlSelf->SimTop__DOT__TP_SRAM__DOT__c);
-    }
-    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"[State] statels %x,%x\n",
-                   1,vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load,
-                   1,(IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_store));
-    }
-    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"[%20#] TP_SRAM: ",64,
-                   vlSelf->SimTop__DOT__TP_SRAM__DOT__c_1);
-    }
-    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"iWen %x iRen %x iReadAddr 0000022b\n",
-                   1,vlSelf->SimTop__DOT__TP_SRAM__DOT__state_store,
-                   1,(IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load));
-    }
     vlSelf->__Vdly__SimTop__DOT__TP_SRAM__DOT__state_store 
         = vlSelf->SimTop__DOT__TP_SRAM__DOT__state_store;
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
@@ -309,6 +291,31 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         = vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__priviledgeMode;
     vlSelf->__Vdly__SimTop__DOT__core__DOT__dataBuffer_0_cf_pc 
         = vlSelf->SimTop__DOT__core__DOT__dataBuffer_0_cf_pc;
+    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
+        VL_FWRITEF(0x80000002U,"[%20#] TP_SRAM: ",64,
+                   vlSelf->SimTop__DOT__TP_SRAM__DOT__c);
+    }
+    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
+        VL_FWRITEF(0x80000002U,"[State] statels %x,%x\n",
+                   1,vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load,
+                   1,(IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_store));
+    }
+    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
+        VL_FWRITEF(0x80000002U,"[%20#] TP_SRAM: ",64,
+                   vlSelf->SimTop__DOT__TP_SRAM__DOT__c_1);
+    }
+    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
+        VL_FWRITEF(0x80000002U,"iWen %x iRen %x iReadAddr %x\n",
+                   1,vlSelf->SimTop__DOT__TP_SRAM__DOT__state_store,
+                   1,(IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load),
+                   32,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                        ? ((1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                            ? vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__reqAddr
+                            : vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__reqAddr)
+                        : ((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN)
+                            ? vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__reqAddr
+                            : vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__reqAddr)));
+    }
     if (VL_UNLIKELY((1U & (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT___alu_io_redirect_valid) 
                             | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT___csr_io_redirect_valid)) 
                            & (~ (IData)(vlSelf->reset)))))) {
@@ -374,7 +381,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    vlSelf->SimTop__DOT__c_1);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"MMIO (%x,%x) addr 0x000001bc SRAM (%x,%x) addr 0x0000022b\n",
+        VL_FWRITEF(0x80000002U,"MMIO (%x,%x) addr 0x000001bc SRAM (%x,%x) addr 0x%x\n",
                    1,((~ (IData)(vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_bits_write)) 
                       & (IData)(vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_valid)),
                    1,(1U & (~ (IData)(vlSelf->SimTop__DOT__MMIO__DOT__state_load))),
@@ -385,7 +392,14 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                        : ((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN)
                            ? (IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid)
                            : (1U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__state)))),
-                   1,(1U & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load))));
+                   1,(1U & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load))),
+                   32,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                        ? ((1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                            ? vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__reqAddr
+                            : vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__reqAddr)
+                        : ((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN)
+                            ? vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__reqAddr
+                            : vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__reqAddr)));
     }
     if (VL_UNLIKELY((1U & ((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___T_24) 
                            & (~ (IData)(vlSelf->reset)))))) {
@@ -1475,7 +1489,18 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
     if (vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load) {
         VSimTop___024root____Vdpiimwrap_SimTop__DOT__TP_SRAM__DOT__mem__DOT__vaddr_read_TOP(
                                                                                 (&(vlSymsp->__Vscope_SimTop__TP_SRAM__mem)), 
-                                                                                "/home/marinatoo/ysyx-workbench/npc/playground/resources/MEM.sv", 0x2cU, 0x22bULL, 8U, __Vfunc_SimTop__DOT__TP_SRAM__DOT__mem__DOT__vaddr_read__0__Vfuncout);
+                                                                                "/home/marinatoo/ysyx-workbench/npc/playground/resources/MEM.sv", 0x2cU, (QData)((IData)(
+                                                                                ((0U 
+                                                                                != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                                                                                 ? 
+                                                                                ((1U 
+                                                                                == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                                                                                 ? vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__reqAddr
+                                                                                 : vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__reqAddr)
+                                                                                 : 
+                                                                                ((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN)
+                                                                                 ? vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__reqAddr
+                                                                                 : vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__reqAddr)))), 8U, __Vfunc_SimTop__DOT__TP_SRAM__DOT__mem__DOT__vaddr_read__0__Vfuncout);
         vlSelf->SimTop__DOT___TP_SRAM_io_r_bits_data 
             = __Vfunc_SimTop__DOT__TP_SRAM__DOT__mem__DOT__vaddr_read__0__Vfuncout;
     } else {
