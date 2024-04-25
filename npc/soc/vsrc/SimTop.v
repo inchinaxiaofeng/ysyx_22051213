@@ -7500,7 +7500,6 @@ module TP_SRAM_1(	// @[<stdin>:8528:10]
   input  [63:0] io_w_bits_data,
   input  [7:0]  io_w_bits_strb,
   input         io_ar_valid,
-  input  [31:0] io_ar_bits_addr,
   output        io_aw_ready,
                 io_w_ready,
                 io_b_valid,
@@ -7535,7 +7534,7 @@ module TP_SRAM_1(	// @[<stdin>:8528:10]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] TP_SRAM_1: ", c_1);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "iWen %x iRen %x iReadAddr %x\n", state_store, state_load, io_ar_bits_addr);	// @[Debug.scala:34:43, :35:31, TP_SRAM.scala:31:33, :32:34]
+        $fwrite(32'h80000002, "iWen %x iRen %x iReadAddr %x\n", state_store, state_load, 32'h1BC);	// @[<stdin>:8528:10, Debug.scala:34:43, :35:31, TP_SRAM.scala:31:33, :32:34]
     end // always @(posedge)
     `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:8528:10]
       `FIRRTL_BEFORE_INITIAL	// @[<stdin>:8528:10]
@@ -7568,7 +7567,7 @@ module TP_SRAM_1(	// @[<stdin>:8528:10]
   MEM mem (	// @[TP_SRAM.scala:28:25]
     .iRen       (state_load),	// @[TP_SRAM.scala:31:33]
     .iWen       (state_store),	// @[TP_SRAM.scala:32:34]
-    .iReadAddr  (io_ar_bits_addr),
+    .iReadAddr  (32'h1BC),	// @[<stdin>:8528:10]
     .iWriteAddr (io_aw_bits_addr),
     .iByteMask  (io_w_bits_strb),
     .iWriteData (io_w_bits_data),
@@ -7813,7 +7812,7 @@ module SimTop(	// @[<stdin>:8836:10]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] SimTop: ", c_1);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "MMIO (%x,%x) addr 0x%x SRAM (%x,%x) addr 0x%x\n", _bridge_2_io_out_ar_valid, _MMIO_io_ar_ready, _bridge_2_io_out_ar_bits_addr, _arbiter_Arbiter_ar_valid, _TP_SRAM_io_ar_ready, _arbiter_Arbiter_ar_bits_addr);	// @[Debug.scala:34:43, :35:31, SimTop.scala:30:29, :31:29, :32:33, ToAXI4.scala:73:36]
+        $fwrite(32'h80000002, "MMIO (%x,%x) addr 0x%x SRAM (%x,%x) addr 0x%x\n", _bridge_2_io_out_ar_valid, _MMIO_io_ar_ready, 32'h1BC, _arbiter_Arbiter_ar_valid, _TP_SRAM_io_ar_ready, _arbiter_Arbiter_ar_bits_addr);	// @[Debug.scala:34:43, :35:31, SimTop.scala:30:29, :31:29, :32:33, ToAXI4.scala:73:36]
     end // always @(posedge)
     `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:8836:10]
       `FIRRTL_BEFORE_INITIAL	// @[<stdin>:8836:10]
@@ -7980,7 +7979,6 @@ module SimTop(	// @[<stdin>:8836:10]
     .io_w_bits_data  (_bridge_2_io_out_w_bits_data),	// @[ToAXI4.scala:73:36]
     .io_w_bits_strb  (_bridge_2_io_out_w_bits_strb),	// @[ToAXI4.scala:73:36]
     .io_ar_valid     (_bridge_2_io_out_ar_valid),	// @[ToAXI4.scala:73:36]
-    .io_ar_bits_addr (_bridge_2_io_out_ar_bits_addr),	// @[ToAXI4.scala:73:36]
     .io_aw_ready     (_MMIO_io_aw_ready),
     .io_w_ready      (_MMIO_io_w_ready),
     .io_b_valid      (_MMIO_io_b_valid),
