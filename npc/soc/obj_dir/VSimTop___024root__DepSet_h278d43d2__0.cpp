@@ -1658,7 +1658,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         VL_FWRITEF(0x80000002U,"[%20#] Core: ",64,vlSelf->SimTop__DOT__core__DOT__c_1);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"[Inst] Req(%1#,%1#)\t  addr 0x%x len   4 size 3 user 0 id 0; Resp(%1#,1) data 0x%x last 1 resp 0 user 0 id 0\n",
+        VL_FWRITEF(0x80000002U,"[Inst] Req(%1#,%1#)\t   addr 0x%x len   4 size 3 user 0 id 0; Resp(%1#,1) data 0x%x last 1 resp 0 user 0 id 0\n",
                    1,(1U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state)),
                    1,(IData)(vlSelf->SimTop__DOT___bridge_io_in_req_ready),
                    32,vlSelf->SimTop__DOT__core__DOT___io_imem_cache_io_mem_req_bits_addr,
