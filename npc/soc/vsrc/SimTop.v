@@ -7422,7 +7422,7 @@ module TP_SRAM(	// @[<stdin>:8423:10]
   reg         state_store;	// @[TP_SRAM.scala:32:34]
   reg  [63:0] c;	// @[GTimer.scala:8:32]
   reg  [63:0] c_1;	// @[GTimer.scala:8:32]
-  wire [31:0] _mem_io_iReadAddr_T_1 = io_ar_bits_addr - 32'h80000000;	// @[TP_SRAM.scala:58:45]
+  wire [31:0] _mem_io_iReadAddr_T_1 = io_ar_bits_addr + 32'h40000000;	// @[TP_SRAM.scala:58:45]
   always @(posedge clock) begin
     if (reset) begin
       state_load <= 1'h0;	// @[TP_SRAM.scala:31:33]
@@ -7535,7 +7535,7 @@ module TP_SRAM_1(	// @[<stdin>:8530:10]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] TP_SRAM_1: ", c_1);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "iWen %x iRen %x iReadAddr %x\n", state_store, state_load, 32'h800001BC);	// @[Debug.scala:34:43, :35:31, TP_SRAM.scala:31:33, :32:34, :58:45]
+        $fwrite(32'h80000002, "iWen %x iRen %x iReadAddr %x\n", state_store, state_load, 32'h400001BC);	// @[Debug.scala:34:43, :35:31, TP_SRAM.scala:31:33, :32:34, :58:45]
     end // always @(posedge)
     `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:8530:10]
       `FIRRTL_BEFORE_INITIAL	// @[<stdin>:8530:10]
@@ -7568,7 +7568,7 @@ module TP_SRAM_1(	// @[<stdin>:8530:10]
   MEM mem (	// @[TP_SRAM.scala:28:25]
     .iRen       (state_load),	// @[TP_SRAM.scala:31:33]
     .iWen       (state_store),	// @[TP_SRAM.scala:32:34]
-    .iReadAddr  (32'h800001BC),	// @[TP_SRAM.scala:58:45]
+    .iReadAddr  (32'h400001BC),	// @[TP_SRAM.scala:58:45]
     .iWriteAddr (io_aw_bits_addr),
     .iByteMask  (io_w_bits_strb),
     .iWriteData (io_w_bits_data),
