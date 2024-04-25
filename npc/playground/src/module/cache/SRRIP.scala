@@ -56,8 +56,6 @@ sealed class SRRIPCacheStage1(implicit val cacheConfig: CacheConfig) extends Cac
 	io.out.bits.req := io.in.bits
 	io.out.valid := io.in.valid && io.metaReadBus.req.ready && io.dataReadBus.req.ready
 	io.in.ready := (!io.in.valid || io.out.fire) && io.metaReadBus.req.ready && io.dataReadBus.req.ready
-
-//	Debug("in.vr(%d,%d), out.vr(%d,%d), addr = %x, dataReadBus.req.valid = %d\n", io.in.valid, io.in.ready, io.out.valid, io.out.ready, io.in.bits.addr, io.dataReadBus.req.valid)
 }
 
 sealed class Stage2IO(implicit val cacheConfig: CacheConfig) extends CacheBundle with HasSRRIPConst {
@@ -341,7 +339,6 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 //		Mux(hit, true.B, Mux(req.write || mmio, state === s_wait_resp, afterFirstRead && !alreadyOutFire))
 //	)
 	io.out.valid := io.in.valid && Mux(hit, true.B, Mux(req.write || mmio, state === s_wait_resp, afterFirstRead && !alreadyOutFire)) // Fixme: 不能正确拉高，或拉高后不能正确work
-	Debug("Check out valid %x afterFirstRead %x !alreadyOutFire %x\n", io.out.valid, afterFirstRead, !alreadyOutFire)
 
 	// 在使用关键字优先技术时，s2和s3之间的流水线寄存器在处理完一个miss req之前不能被重写。使用io.isFinish来指req结束的时候。
 	io.isFinish := Mux(hit || req.write, io.out.fire, (state === s_wait_resp) && (io.out.fire || alreadyOutFire))
@@ -416,8 +413,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 		Debug("Req @<%x---%x>[S1]<%x---%x>[S2]<%x---%x>[S3]<%x---%x>@ Resp\n", s1.io.in.valid, s1.io.in.ready, s1.io.out.valid, s2.io.in.ready, s2.io.out.valid, s3.io.in.ready, s3.io.out.valid, s3.io.out.ready)
 		Debug("[Meta Read ] [S1]<%x---%x>[Array][S2 Read]\n", s1.io.metaReadBus.req.valid, metaArray.io.r(0).req.ready)
 		Debug("[Data Read ] [S1]<%x---%x>[Array][S2 Read] [S3]<%x---%x>[SRAM][S2 Write]\n", s1.io.dataReadBus.req.valid, dataArray.io.r(0).req.ready, s3.io.dataReadBus.req.valid, dataArray.io.r(1).req.ready)
-		Debug("[Meta Write] [s3]<%x---%x>[Array]\n", s3.io.metaWriteBus.req.valid, metaArray.io.w.req.ready)
-		Debug("[Data Write] [s3]<%x---%x>[Array]\n", s3.io.dataWriteBus.req.valid, dataArray.io.w.req.ready)
+		Debug("[Meta Write] [s3]<%x---%x>[Array] [Data Write] [s3]<%x---%x>[Array]\n", s3.io.metaWriteBus.req.valid, metaArray.io.w.req.ready, s3.io.dataWriteBus.req.valid, dataArray.io.w.req.ready)
 	}
 	when (s1.io.in.valid) { Debug(p"[${cacheName}.S1]: ${s1.io.in.bits}\n") }
 	when (s2.io.in.valid) { Debug(p"[${cacheName}.S2]: ${s2.io.in.bits.req}\n") }
