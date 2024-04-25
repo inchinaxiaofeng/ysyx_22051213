@@ -40,9 +40,9 @@ class SimTop extends Module {
 	core.io.imem.toAXI4Lite	<> arbiter.InstFetch
 	core.io.dmem.toAXI4Lite	<> arbiter.LoadStore
 	core.io.mmio.toAXI4Lite	<> MMIO.io
+	arbiter.Arbiter			<> TP_SRAM.io
 	MMIO.io.ar.bits.addr := 444.U
 	TP_SRAM.io.ar.bits.addr := 555.U
-	arbiter.Arbiter			<> TP_SRAM.io
 
 	Info("Check addr: %x\n", arbiter.Arbiter.ar.bits.addr)
 
