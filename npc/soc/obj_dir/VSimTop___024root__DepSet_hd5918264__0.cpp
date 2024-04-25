@@ -121,6 +121,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__3(VSimTop___024root* vl
     VlWide<5>/*159:0*/ __Vtemp_h6296c0b1__0;
     VlWide<5>/*159:0*/ __Vtemp_h3f565da7__0;
     // Body
+    vlSelf->SimTop__DOT__TP_SRAM__DOT__counter = vlSelf->__Vdly__SimTop__DOT__TP_SRAM__DOT__counter;
     vlSelf->SimTop__DOT__arbiter__DOT___GEN = (1U & 
                                                ((~ (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_8)) 
                                                 | (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_1)));
@@ -128,6 +129,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__3(VSimTop___024root* vl
         = vlSelf->__Vdly__SimTop__DOT__TP_SRAM__DOT__state_store;
     vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load = vlSelf->__Vdly__SimTop__DOT__TP_SRAM__DOT__state_load;
     vlSelf->SimTop__DOT__arbiter__DOT__state = vlSelf->__Vdly__SimTop__DOT__arbiter__DOT__state;
+    vlSelf->SimTop__DOT__MMIO__DOT__counter = vlSelf->__Vdly__SimTop__DOT__MMIO__DOT__counter;
     vlSelf->SimTop__DOT__MMIO__DOT__state_load = vlSelf->__Vdly__SimTop__DOT__MMIO__DOT__state_load;
     vlSelf->SimTop__DOT__MMIO__DOT__state_store = vlSelf->__Vdly__SimTop__DOT__MMIO__DOT__state_store;
     vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_chosen 
@@ -1999,7 +2001,7 @@ void VSimTop___024root___eval(VSimTop___024root* vlSelf) {
 #ifdef VL_DEBUG
                     VSimTop___024root___dump_triggers__act(vlSelf);
 #endif
-                    VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 7665, "", "Active region did not converge.");
+                    VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 7675, "", "Active region did not converge.");
                 }
                 vlSelf->__VactIterCount = ((IData)(1U) 
                                            + vlSelf->__VactIterCount);
@@ -2014,7 +2016,7 @@ void VSimTop___024root___eval(VSimTop___024root* vlSelf) {
 #ifdef VL_DEBUG
                 VSimTop___024root___dump_triggers__nba(vlSelf);
 #endif
-                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 7665, "", "NBA region did not converge.");
+                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 7675, "", "NBA region did not converge.");
             }
             __VnbaIterCount = ((IData)(1U) + __VnbaIterCount);
             VSimTop___024root___eval_nba(vlSelf);
