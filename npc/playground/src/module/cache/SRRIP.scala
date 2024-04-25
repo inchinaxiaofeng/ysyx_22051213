@@ -382,7 +382,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	io.mmio		<> s3.io.mmio // MMIO请求随动到Stage3
 	io.empty	:= !s2.io.in.valid && !s3.io.in.valid // s2没有有效输入，s3没有有效输入，当然Cache为空
 
-	Info("Check io.in.resp.v %x, s3.io.mem.v\n", io.in.resp.valid, s3.io.mem.valid)
+	Info("Check io.in.resp.v %x, s3.io.out.v\n", io.in.resp.valid, s3.io.out.valid)
 
 	io.in.resp.valid := Mux(s3.io.out.valid/* && s3.io.out.bits.isPrefetch*/, false.B, s3.io.out.valid || s3.io.dataReadRespToL1)
 
