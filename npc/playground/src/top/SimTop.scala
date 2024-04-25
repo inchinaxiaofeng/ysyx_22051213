@@ -56,7 +56,7 @@ class SimTop extends Module {
 		for (i <- 0 until 4) io.csr.regs(i) := 0.U(64.W)
 	}
 
-	Debug("MMIO (%x,%x) SRAM (%x,%x)\n", MMIO.io.ar.valid, MMIO.io.ar.ready, SRAM.io.ar.valid, SRAM.io.ar.ready)
+	Debug("MMIO (%x,%x) SRAM (%x,%x)\n", MMIO.io.ar.valid, MMIO.io.ar.ready, TP_SRAM.io.ar.valid, TP_SRAM.io.ar.ready)
 
 	core.io.difftest_commit.ready := true.B
 
