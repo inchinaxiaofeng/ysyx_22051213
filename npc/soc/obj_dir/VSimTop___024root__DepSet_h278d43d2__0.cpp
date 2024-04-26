@@ -1302,13 +1302,18 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                             >> 5U)),3,(7U & (vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s2_io_in_bits_r_req_addr 
                                              >> 5U)));
     }
+    __Vdly__SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state 
+        = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state;
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
         VL_FWRITEF(0x80000002U,"[%20#] dcache: ",64,
                    vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__c);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"Resp Valid %x\n",1,
-                   vlSelf->SimTop__DOT__core__DOT___io_dmem_cache_io_in_resp_valid);
+        VL_FWRITEF(0x80000002U,"Resp Valid %x s3.io.out.valid %x s3.io.dataReadRespToL1 %x\n",
+                   1,vlSelf->SimTop__DOT__core__DOT___io_dmem_cache_io_in_resp_valid,
+                   1,(IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___s3_io_out_valid),
+                   1,((~ (IData)((0U != (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__state)))) 
+                      & (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__hitReadBurst)));
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
         VL_FWRITEF(0x80000002U,"[%20#] dcache: ",64,
@@ -1467,8 +1472,6 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    8,(IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_req_strb),
                    64,vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_req_data);
     }
-    __Vdly__SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state 
-        = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state;
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
         VL_FWRITEF(0x80000002U,"[DPQ] size 0 head %x tail %x enq %x deq %x\n",
                    1,vlSelf->SimTop__DOT__core__DOT__ringBufferHead,
@@ -1545,8 +1548,12 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__c);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"Resp Valid %x\n",1,
-                   vlSelf->SimTop__DOT__core__DOT___io_imem_cache_io_in_resp_valid);
+        VL_FWRITEF(0x80000002U,"Resp Valid %x s3.io.out.valid %x s3.io.dataReadRespToL1 %x\n",
+                   1,vlSelf->SimTop__DOT__core__DOT___io_imem_cache_io_in_resp_valid,
+                   1,(IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_out_valid),
+                   1,((IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__hitReadBurst) 
+                      & ((~ (IData)((0U != (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state)))) 
+                         & (IData)(vlSelf->SimTop__DOT__core__DOT___frontend_io_imem_resp_ready))));
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
         VL_FWRITEF(0x80000002U,"[%20#] icache: ",64,
