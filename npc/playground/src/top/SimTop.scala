@@ -35,7 +35,7 @@ class SimTop extends Module {
 	core.io.dmem.toAXI4Lite	<> arbiter.LoadStore
 	core.io.mmio.toAXI4Lite	<> MMIO.io
 	arbiter.Arbiter			<> TP_SRAM.io
-	MMIO.io.ar.bits.addr := 444.U
+//	MMIO.io.ar.bits.addr := 444.U
 
 	if (Settings.get("DiffTestGPR")) {
 		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.regs(i)

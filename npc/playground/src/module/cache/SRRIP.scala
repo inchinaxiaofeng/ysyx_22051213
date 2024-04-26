@@ -380,6 +380,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	io.empty	:= !s2.io.in.valid && !s3.io.in.valid // s2没有有效输入，s3没有有效输入，当然Cache为空
 
 	io.in.resp.valid := s3.io.out.valid || s3.io.dataReadRespToL1
+	Info("Resp Valid %x\n", io.in.resp.valid)
 	// Fixme: Here get Wrong
 
 	metaArray.io.r(0) <> s1.io.metaReadBus
