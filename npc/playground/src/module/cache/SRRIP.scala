@@ -347,6 +347,9 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	io.in.ready := io.out.ready && (state === s_idle && !hitReadBurst) && !miss
 	io.dataReadRespToL1 := hitReadBurst && (state === s_idle && io.out.ready || state === s_release && state2 === s2_dataOK)
 
+	Debug(hit, "[HIT]\n")
+	Debug(miss, "[MISS]\n")
+
 	assert(!(metaHitWriteBus.req.valid && metaRefillWriteBus.req.valid))
 	assert(!(dataHitWriteBus.req.valid && dataRefillWriteBus.req.valid))
 	assert(!(!ro.B && io.flush), "only allow to flush icache")
@@ -413,7 +416,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 		Debug("[Meta Read ] [S1]<%x---%x>[Array][S2 Read]\n", s1.io.metaReadBus.req.valid, metaArray.io.r(0).req.ready)
 		Debug("[Data Read ] [S1]<%x---%x>[Array][S2 Read] [S3]<%x---%x>[SRAM][S2 Write]\n", s1.io.dataReadBus.req.valid, dataArray.io.r(0).req.ready, s3.io.dataReadBus.req.valid, dataArray.io.r(1).req.ready)
 		Debug("[Meta Write] [s3]<%x---%x>[Array] [Data Write] [s3]<%x---%x>[Array]\n", s3.io.metaWriteBus.req.valid, metaArray.io.w.req.ready, s3.io.dataWriteBus.req.valid, dataArray.io.w.req.ready)
-		when (s1.io.dataReadBus.req.valid) { Debug("[HIT]\n") }.elsewhen ( !s1.io.dataReadBus.req.valid && s3.io.dataReadBus.req.valid) { Debug("[MISS]\n") }
+//		when (s1.io.dataReadBus.req.valid) { Debug("[HIT]\n") }.elsewhen ( !s1.io.dataReadBus.req.valid && s3.io.dataReadBus.req.valid) { Debug("[MISS]\n") }
 	}
 	when (s1.io.in.valid) { Debug(p"[${cacheName}.S1]: ${s1.io.in.bits}\n") }
 	when (s2.io.in.valid) { Debug(p"[${cacheName}.S2]: ${s2.io.in.bits.req}\n") }
