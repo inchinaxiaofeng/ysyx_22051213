@@ -328,7 +328,11 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	val metaFlushWriteBus = Wire(CacheMetaArrayFlushBus()).apply(valid = io.in.bits.crtMaxRRPV =/= maxRRPV, waymask = io.in.bits.flushWaymask, data = Wire(new SRRIPMetaBundle(ageBits = ageBits)).apply(rrpv = io.in.bits.crtMaxRRPV), cmd = FlushCmd.PLUS)
 	io.flushBus <> metaFlushWriteBus // Forwarding and Write to SRAM
 
-	io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand) >> addr(2, 0)
+	if (Settings.get("TmpSet")) {
+		io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand) >> req.addr(2, 0)
+	} else {
+		io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
+	}
 	io.out.bits.write := io.in.bits.req.write
 	io.out.bits.last := true.B
 	io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
