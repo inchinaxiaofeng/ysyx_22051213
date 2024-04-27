@@ -117,7 +117,7 @@ sealed class SRRIPCacheStage2(implicit val cacheConfig: CacheConfig) extends Cac
 
 	/* 驱动命中向量信号 */
 	val hitVec = VecInit(metaWay.map(m => m.valid && (m.tag === addr.tag) && io.in.valid)).asUInt
-	Debug("Hit Vec: \n", hitVec)
+	Debug("Hit Vec: %b\n", hitVec)
 	val victimWaymask = if (Ways > 1) (1.U << victimIdx) else "b1".U
 
 	/* 找到非法值行 */
