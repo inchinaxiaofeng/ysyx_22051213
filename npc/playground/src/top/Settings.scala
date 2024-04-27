@@ -41,6 +41,8 @@ object DefaultSettings {
 		"TraceMMIO"					-> true,
 		// Trace Cache
 		"TraceCache"				-> true,
+		// Tmp, should remove as quickly.
+		"TmpSet"					-> true,
 		// Difftest
 		"DiffTestGPR"				-> true,
 		"DiffTestCSR"				-> true
