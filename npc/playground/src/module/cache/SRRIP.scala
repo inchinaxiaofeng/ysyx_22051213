@@ -201,7 +201,6 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	val useForwardData = io.in.bits.isForwardData && io.in.bits.waymask === io.in.bits.forwardData.waymask.getOrElse("b1".U)
 	val dataReadArray = Mux1H(io.in.bits.waymask, io.in.bits.datas).data // Fixme:或许是Mask的问题，导致不能正确的读出对应的通道
 	Debug("Waymask: %b\n", io.in.bits.waymask)
-	Debug("Addr tag %x index %x waymask %x offset %x")
 	val dataRead = Mux(useForwardData, io.in.bits.forwardData.data.data, dataReadArray)
 	val wordMask = Mux(!ro.B && req.write, MaskExpend(req.strb), 0.U(DataBits.W)) // 得到供MaskData需要的以字为粒度的位掩码
 
