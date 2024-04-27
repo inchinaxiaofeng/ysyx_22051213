@@ -125,7 +125,7 @@ sealed class SRRIPCacheStage2(implicit val cacheConfig: CacheConfig) extends Cac
 	val refillInvalidWaymask = UIntToOH(PriorityEncoder(invalidVec), Ways)
 
 	/* 路掩码 */
-	val waymask = Mux(io.out.bits.hit, hitVec, Mux(hasInvalidWay, refillInvalidWaymask, victimWaymask))
+	val waymask = Mux(io.out.bits.hit, hitVec, Mux(hasInvalidWay, refillInvalidWaymask, victimWaymask)) // Fixme: HitVec
 	when (PopCount(waymask) > 1.U) {
 		metaWay.map(m => Debug("[ERROR] metaWay %x metat %x reqt %x\n", m.valid, m.tag, addr.tag))
 	}
