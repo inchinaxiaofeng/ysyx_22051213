@@ -7,7 +7,7 @@
 //}
 
 extern "C" word_t vaddr_read(vaddr_t addr, int len) {
-    int data = paddr_read(addr, len);
+    word_t data = paddr_read(addr, len);
     Log("addr %08x, data%08x", addr, data);
     return data;
 //    return paddr_read(addr, len);
