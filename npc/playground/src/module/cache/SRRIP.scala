@@ -333,6 +333,7 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	} else {
 		io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
 	}
+	Debug("Data %x\n", io.out.bits.data)
 	io.out.bits.write := io.in.bits.req.write
 	io.out.bits.last := true.B
 	io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
