@@ -118,8 +118,6 @@ sealed class SRRIPCacheStage2(implicit val cacheConfig: CacheConfig) extends Cac
 	/* 驱动命中向量信号 */
 	val hitVec = VecInit(metaWay.map(m => m.valid && (m.tag === addr.tag) && io.in.valid)).asUInt
 	Debug("Hit Vec: %b\n", hitVec)
-	metaWay.map(m => Debug("Tag: %x", m.tag))
-	Debug("\n")
 	val victimWaymask = if (Ways > 1) (1.U << victimIdx) else "b1".U
 
 	/* 找到非法值行 */
@@ -203,6 +201,7 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	val useForwardData = io.in.bits.isForwardData && io.in.bits.waymask === io.in.bits.forwardData.waymask.getOrElse("b1".U)
 	val dataReadArray = Mux1H(io.in.bits.waymask, io.in.bits.datas).data // Fixme:或许是Mask的问题，导致不能正确的读出对应的通道
 	Debug("Waymask: %b\n", io.in.bits.waymask)
+	Debug("Addr tag %x index %x waymask %x offset %x")
 	val dataRead = Mux(useForwardData, io.in.bits.forwardData.data.data, dataReadArray)
 	val wordMask = Mux(!ro.B && req.write, MaskExpend(req.strb), 0.U(DataBits.W)) // 得到供MaskData需要的以字为粒度的位掩码
 
@@ -420,7 +419,8 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 		Debug("[Meta Read ] [S1]<%x---%x>[Array][S2 Read]\n", s1.io.metaReadBus.req.valid, metaArray.io.r(0).req.ready)
 		Debug("[Data Read ] [S1]<%x---%x>[Array][S2 Read] [S3]<%x---%x>[SRAM][S2 Write]\n", s1.io.dataReadBus.req.valid, dataArray.io.r(0).req.ready, s3.io.dataReadBus.req.valid, dataArray.io.r(1).req.ready)
 		Debug("[Meta Write] [s3]<%x---%x>[Array] [Data Write] [s3]<%x---%x>[Array]\n", s3.io.metaWriteBus.req.valid, metaArray.io.w.req.ready, s3.io.dataWriteBus.req.valid, dataArray.io.w.req.ready)
-//		when (s1.io.dataReadBus.req.valid) { Debug("[HIT]\n") }.elsewhen ( !s1.io.dataReadBus.req.valid && s3.io.dataReadBus.req.valid) { Debug("[MISS]\n") }
+//		Debug("[Write\\Refill]: ")
+//		Debug("[Reference]: tag=")
 	}
 	when (s1.io.in.valid) { Debug(p"[${cacheName}.S1]: ${s1.io.in.bits}\n") }
 	when (s2.io.in.valid) { Debug(p"[${cacheName}.S2]: ${s2.io.in.bits.req}\n") }

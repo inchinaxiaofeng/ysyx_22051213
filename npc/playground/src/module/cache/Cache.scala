@@ -20,9 +20,8 @@ case class CacheConfig (
 
 	cacheSize: Int = 1, // Kbytes
 	ways: Int = 4,
-	lineSize: Int = 32,
-	beatSize: Int = 8,
-	cntBits: Int = 64 // timeCount(63) is overflow bit, if overflow, set all reg is 0
+	lineSize: Int = 32, // byte
+	beatSize: Int = 8, // byte Transfer width
 )
 
 trait HasCacheConst {
@@ -45,7 +44,7 @@ trait HasCacheConst {
 	val CacheSize = cacheConfig.cacheSize
 	val Ways = cacheConfig.ways
 	val LineSize = cacheConfig.lineSize // byte
-	val LineBeats = LineSize / cacheConfig.beatSize // Data Width 64
+	val LineBeats = LineSize / cacheConfig.beatSize // Data Width 64, the beats of trans whole line
 	val Sets = CacheSize * 1024 / LineSize / Ways
 	val OffsetBits = log2Up(LineSize)
 	val IndexBits = log2Up(Sets)
