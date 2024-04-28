@@ -352,42 +352,41 @@ module rf_combMem(	// @[RegisterFile.scala:15:21]
 endmodule
 
 module IFU_embedded(	// @[<stdin>:2:10]
-  input         clock,
-                reset,
-                io_imem_req_ready,
-                io_imem_resp_valid,
-  input  [63:0] io_imem_resp_bits_data,
-  input         io_out_ready,
-  input  [63:0] io_redirect_target,
-  input         io_redirect_valid,
-  output        io_imem_req_valid,
-  output [63:0] io_imem_req_bits_user,
-                io_imem_req_bits_addr,
-  output        io_imem_resp_ready,
-                io_out_valid,
-  output [63:0] io_out_bits_instr,
-                io_out_bits_pc,
-                io_out_bits_pnpc,
-  output [3:0]  io_flushVec);
+  input          clock,
+                 reset,
+                 io_imem_req_ready,
+                 io_imem_resp_valid,
+  input  [127:0] io_imem_resp_bits_user,
+  input  [63:0]  io_imem_resp_bits_data,
+  input          io_out_ready,
+  input  [63:0]  io_redirect_target,
+  input          io_redirect_valid,
+  output         io_imem_req_valid,
+  output [127:0] io_imem_req_bits_user,
+  output [63:0]  io_imem_req_bits_addr,
+  output         io_imem_resp_ready,
+                 io_out_valid,
+  output [63:0]  io_out_bits_instr,
+                 io_out_bits_pc,
+                 io_out_bits_pnpc,
+  output [3:0]   io_flushVec);
 
   reg  [63:0] pc;	// @[IFU.scala:28:25]
-  wire        _T_6 = io_imem_req_ready & io_out_ready;	// @[Decoupled.scala:52:35]
+  wire        _T_1 = io_imem_req_ready & io_out_ready;	// @[Decoupled.scala:52:35]
   wire [63:0] snpc = pc + 64'h4;	// @[IFU.scala:28:25, :30:23]
+  wire        _io_out_valid_T_2 = io_imem_resp_valid & ~io_redirect_valid;	// @[IFU.scala:63:{44,47}]
   reg  [63:0] c;	// @[GTimer.scala:8:32]
-  wire        _io_out_valid_T_2 = io_imem_resp_valid & ~io_redirect_valid;	// @[IFU.scala:61:{44,47}]
   reg  [63:0] c_1;	// @[GTimer.scala:8:32]
   reg  [63:0] c_2;	// @[GTimer.scala:8:32]
-  reg  [63:0] c_3;	// @[GTimer.scala:8:32]
   always @(posedge clock) begin
     if (reset) begin
       pc <= 64'h80000000;	// @[IFU.scala:28:25]
       c <= 64'h0;	// @[GTimer.scala:8:32, IFU.scala:41:17]
       c_1 <= 64'h0;	// @[GTimer.scala:8:32, IFU.scala:41:17]
       c_2 <= 64'h0;	// @[GTimer.scala:8:32, IFU.scala:41:17]
-      c_3 <= 64'h0;	// @[GTimer.scala:8:32, IFU.scala:41:17]
     end
     else begin
-      if (io_redirect_valid | _T_6) begin	// @[Decoupled.scala:52:35, IFU.scala:29:42]
+      if (io_redirect_valid | _T_1) begin	// @[Decoupled.scala:52:35, IFU.scala:29:42]
         if (io_redirect_valid)
           pc <= io_redirect_target;	// @[IFU.scala:28:25]
         else
@@ -396,27 +395,22 @@ module IFU_embedded(	// @[<stdin>:2:10]
       c <= c + 64'h1;	// @[GTimer.scala:8:32, :9:24]
       c_1 <= c_1 + 64'h1;	// @[GTimer.scala:8:32, :9:24]
       c_2 <= c_2 + 64'h1;	// @[GTimer.scala:8:32, :9:24]
-      c_3 <= c_3 + 64'h1;	// @[GTimer.scala:8:32, :9:24]
     end
   end // always @(posedge)
   `ifndef SYNTHESIS	// @[<stdin>:2:10]
     wire  [63:0] npc = io_redirect_valid ? io_redirect_target : snpc;	// @[IFU.scala:30:23, :34:22]
-    wire         _T_12 = io_out_ready & _io_out_valid_T_2;	// @[Decoupled.scala:52:35, IFU.scala:61:44]
+    wire         _T_7 = io_out_ready & _io_out_valid_T_2;	// @[Decoupled.scala:52:35, IFU.scala:63:44]
     always @(posedge clock) begin	// @[Debug.scala:34:43]
-      if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
+      if ((`PRINTF_COND_) & _T_1 & ~reset)	// @[Debug.scala:34:43, Decoupled.scala:52:35]
         $fwrite(32'h80000002, "[%d] IFU_embedded: ", c);	// @[Debug.scala:34:43, GTimer.scala:8:32]
-      if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "{{{{{{{{{{{{{{{{{{{{Instr: %x\n", io_imem_resp_bits_data);	// @[Debug.scala:34:43, :35:31]
-      if ((`PRINTF_COND_) & _T_6 & ~reset)	// @[Debug.scala:34:43, Decoupled.scala:52:35]
-        $fwrite(32'h80000002, "[%d] IFU_embedded: ", c_1);	// @[Debug.scala:34:43, GTimer.scala:8:32]
-      if ((`PRINTF_COND_) & _T_6 & ~reset)	// @[Debug.scala:34:43, :35:31, Decoupled.scala:52:35]
+      if ((`PRINTF_COND_) & _T_1 & ~reset)	// @[Debug.scala:34:43, :35:31, Decoupled.scala:52:35]
         $fwrite(32'h80000002, "[IFI] pc=%x redirect %x npc %x pc %x pnpc %x\n", pc, io_redirect_valid, npc, pc, npc);	// @[Debug.scala:34:43, :35:31, IFU.scala:28:25, :34:22]
-      if ((`PRINTF_COND_) & _T_12 & ~reset)	// @[Debug.scala:34:43, Decoupled.scala:52:35]
-        $fwrite(32'h80000002, "[%d] IFU_embedded: ", c_2);	// @[Debug.scala:34:43, GTimer.scala:8:32]
-      if ((`PRINTF_COND_) & _T_12 & ~reset)	// @[Debug.scala:34:43, :35:31, Decoupled.scala:52:35]
-        $fwrite(32'h80000002, "[IFO] pc=%x inst=%x npc=%x ipf %x\n", pc, io_imem_resp_bits_data, snpc, 1'h0);	// @[<stdin>:2:10, Debug.scala:34:43, :35:31, IFU.scala:28:25, :30:23]
+      if ((`PRINTF_COND_) & _T_7 & ~reset)	// @[Debug.scala:34:43, Decoupled.scala:52:35]
+        $fwrite(32'h80000002, "[%d] IFU_embedded: ", c_1);	// @[Debug.scala:34:43, GTimer.scala:8:32]
+      if ((`PRINTF_COND_) & _T_7 & ~reset)	// @[Debug.scala:34:43, :35:31, Decoupled.scala:52:35]
+        $fwrite(32'h80000002, "[IFO] pc=%x inst=%x npc=%x ipf %x\n", io_imem_resp_bits_user[127:64], io_imem_resp_bits_data, io_imem_resp_bits_user[63:0], 1'h0);	// @[<stdin>:2:10, Debug.scala:34:43, :35:31, IFU.scala:60:36, :61:38]
       if ((`PRINTF_COND_) & io_redirect_valid & ~reset)	// @[Debug.scala:34:43]
-        $fwrite(32'h80000002, "[%d] IFU_embedded: ", c_3);	// @[Debug.scala:34:43, GTimer.scala:8:32]
+        $fwrite(32'h80000002, "[%d] IFU_embedded: ", c_2);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & io_redirect_valid & ~reset)	// @[Debug.scala:34:43, :35:31]
         $fwrite(32'h80000002, "[Redirect] target 0x%x rtype %b\n", io_redirect_target, 1'h0);	// @[<stdin>:2:10, Debug.scala:34:43, :35:31]
     end // always @(posedge)
@@ -431,8 +425,6 @@ module IFU_embedded(	// @[<stdin>:2:10]
     logic [31:0] _RANDOM_5;	// @[<stdin>:2:10]
     logic [31:0] _RANDOM_6;	// @[<stdin>:2:10]
     logic [31:0] _RANDOM_7;	// @[<stdin>:2:10]
-    logic [31:0] _RANDOM_8;	// @[<stdin>:2:10]
-    logic [31:0] _RANDOM_9;	// @[<stdin>:2:10]
     initial begin	// @[<stdin>:2:10]
       `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:2:10]
         `INIT_RANDOM_PROLOG_	// @[<stdin>:2:10]
@@ -446,13 +438,10 @@ module IFU_embedded(	// @[<stdin>:2:10]
         _RANDOM_5 = `RANDOM;	// @[<stdin>:2:10]
         _RANDOM_6 = `RANDOM;	// @[<stdin>:2:10]
         _RANDOM_7 = `RANDOM;	// @[<stdin>:2:10]
-        _RANDOM_8 = `RANDOM;	// @[<stdin>:2:10]
-        _RANDOM_9 = `RANDOM;	// @[<stdin>:2:10]
         pc = {_RANDOM_0, _RANDOM_1};	// @[IFU.scala:28:25]
         c = {_RANDOM_2, _RANDOM_3};	// @[GTimer.scala:8:32]
         c_1 = {_RANDOM_4, _RANDOM_5};	// @[GTimer.scala:8:32]
         c_2 = {_RANDOM_6, _RANDOM_7};	// @[GTimer.scala:8:32]
-        c_3 = {_RANDOM_8, _RANDOM_9};	// @[GTimer.scala:8:32]
       `endif // RANDOMIZE_REG_INIT
     end // initial
     `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:2:10]
@@ -460,17 +449,17 @@ module IFU_embedded(	// @[<stdin>:2:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   assign io_imem_req_valid = io_out_ready;	// @[<stdin>:2:10]
-  assign io_imem_req_bits_user = pc;	// @[<stdin>:2:10, IFU.scala:28:25]
+  assign io_imem_req_bits_user = {64'h0, pc};	// @[<stdin>:2:10, IFU.scala:28:25, :41:17, :52:58]
   assign io_imem_req_bits_addr = pc;	// @[<stdin>:2:10, IFU.scala:28:25]
-  assign io_imem_resp_ready = io_out_ready | io_redirect_valid;	// @[<stdin>:2:10, IFU.scala:50:44]
-  assign io_out_valid = _io_out_valid_T_2;	// @[<stdin>:2:10, IFU.scala:61:44]
+  assign io_imem_resp_ready = io_out_ready | io_redirect_valid;	// @[<stdin>:2:10, IFU.scala:51:44]
+  assign io_out_valid = _io_out_valid_T_2;	// @[<stdin>:2:10, IFU.scala:63:44]
   assign io_out_bits_instr = io_imem_resp_bits_data;	// @[<stdin>:2:10]
-  assign io_out_bits_pc = pc;	// @[<stdin>:2:10, IFU.scala:28:25]
-  assign io_out_bits_pnpc = snpc;	// @[<stdin>:2:10, IFU.scala:30:23]
+  assign io_out_bits_pc = io_imem_resp_bits_user[127:64];	// @[<stdin>:2:10, IFU.scala:60:36]
+  assign io_out_bits_pnpc = io_imem_resp_bits_user[63:0];	// @[<stdin>:2:10, IFU.scala:61:38]
   assign io_flushVec = {4{io_redirect_valid}};	// @[<stdin>:2:10, IFU.scala:38:27]
 endmodule
 
-module Decoder(	// @[<stdin>:161:10, :850:10]
+module Decoder(	// @[<stdin>:149:10, :838:10]
   input         io_in_valid,
   input  [63:0] io_in_bits_instr,
                 io_in_bits_pc,
@@ -631,32 +620,32 @@ module Decoder(	// @[<stdin>:161:10, :850:10]
   wire        _T_17 = io_in_bits_instr[11:7] == 5'h5;	// @[IDU.scala:48:64, :77:61]
   wire        _T_12 = decodeList_2 == 7'h58;	// @[IDU.scala:78:48, Lookup.scala:34:39]
   wire [6:0]  _GEN_4 = (_T_16 | _T_17) & _T_12 ? 7'h5C : decodeList_2;	// @[IDU.scala:34:33, :77:{46,54,61}, :78:{38,48,65,91}, Lookup.scala:34:39]
-  assign io_in_ready = ~io_in_valid | io_out_ready & io_in_valid;	// @[<stdin>:161:10, :850:10, Decoupled.scala:52:35, IDU.scala:105:{24,37}]
-  assign io_out_valid = io_in_valid;	// @[<stdin>:161:10, :850:10]
-  assign io_out_bits_cf_instr = io_in_bits_instr;	// @[<stdin>:161:10, :850:10]
-  assign io_out_bits_cf_pc = io_in_bits_pc;	// @[<stdin>:161:10, :850:10]
-  assign io_out_bits_cf_pnpc = io_in_bits_pnpc;	// @[<stdin>:161:10, :850:10]
-  assign io_out_bits_cf_exceptionVec_2 = decodeList_0 == 3'h0 & io_in_valid;	// @[<stdin>:161:10, :850:10, IDU.scala:118:{65,89}, Lookup.scala:34:39]
-  assign io_out_bits_ctrl_srcAType = io_in_bits_instr[6:0] != 7'h37 & _srcAType_T_19;	// @[<stdin>:161:10, :850:10, IDU.scala:85:{41,47,54}, Mux.scala:27:73]
-  assign io_out_bits_ctrl_srcBType = _srcBType_T_19;	// @[<stdin>:161:10, :850:10, Mux.scala:27:73]
-  assign io_out_bits_ctrl_fuType = {1'h0, decodeList_1};	// @[<stdin>:161:10, :850:10, IDU.scala:33:33, Lookup.scala:34:39]
+  assign io_in_ready = ~io_in_valid | io_out_ready & io_in_valid;	// @[<stdin>:149:10, :838:10, Decoupled.scala:52:35, IDU.scala:105:{24,37}]
+  assign io_out_valid = io_in_valid;	// @[<stdin>:149:10, :838:10]
+  assign io_out_bits_cf_instr = io_in_bits_instr;	// @[<stdin>:149:10, :838:10]
+  assign io_out_bits_cf_pc = io_in_bits_pc;	// @[<stdin>:149:10, :838:10]
+  assign io_out_bits_cf_pnpc = io_in_bits_pnpc;	// @[<stdin>:149:10, :838:10]
+  assign io_out_bits_cf_exceptionVec_2 = decodeList_0 == 3'h0 & io_in_valid;	// @[<stdin>:149:10, :838:10, IDU.scala:118:{65,89}, Lookup.scala:34:39]
+  assign io_out_bits_ctrl_srcAType = io_in_bits_instr[6:0] != 7'h37 & _srcAType_T_19;	// @[<stdin>:149:10, :838:10, IDU.scala:85:{41,47,54}, Mux.scala:27:73]
+  assign io_out_bits_ctrl_srcBType = _srcBType_T_19;	// @[<stdin>:149:10, :838:10, Mux.scala:27:73]
+  assign io_out_bits_ctrl_fuType = {1'h0, decodeList_1};	// @[<stdin>:149:10, :838:10, IDU.scala:33:33, Lookup.scala:34:39]
   assign io_out_bits_ctrl_fuCtrl = decodeList_1 == 2'h0 ? (_T_12 ? (_T_16 | _T_17 ? 7'h5C : io_in_bits_instr[19:15] == 5'h1 |
-                io_in_bits_instr[19:15] == 5'h5 ? 7'h5E : _GEN_4) : _GEN_4) : decodeList_2;	// @[<stdin>:161:10, :850:10, IDU.scala:34:33, :48:34, :76:{22,38}, :77:{46,54,61}, :78:{48,65,91}, :79:47, :80:{47,73}, :81:{47,73}, Lookup.scala:34:39]
-  assign io_out_bits_ctrl_rfSrcA = _srcAType_T_19 ? 5'h0 : io_in_bits_instr[19:15];	// @[<stdin>:161:10, :850:10, IDU.scala:48:34, :56:39, Mux.scala:27:73]
-  assign io_out_bits_ctrl_rfSrcB = _srcBType_T_19 ? 5'h0 : io_in_bits_instr[24:20];	// @[<stdin>:161:10, :850:10, IDU.scala:48:49, :56:39, :57:39, Mux.scala:27:73]
-  assign io_out_bits_ctrl_rfWen = decodeList_0[2];	// @[<stdin>:161:10, :850:10, InstrDecode.scala:23:55, Lookup.scala:34:39]
-  assign io_out_bits_ctrl_rfDest = decodeList_0[2] ? io_in_bits_instr[11:7] : 5'h0;	// @[<stdin>:161:10, :850:10, IDU.scala:48:64, :56:39, :59:39, InstrDecode.scala:23:55, Lookup.scala:34:39]
+                io_in_bits_instr[19:15] == 5'h5 ? 7'h5E : _GEN_4) : _GEN_4) : decodeList_2;	// @[<stdin>:149:10, :838:10, IDU.scala:34:33, :48:34, :76:{22,38}, :77:{46,54,61}, :78:{48,65,91}, :79:47, :80:{47,73}, :81:{47,73}, Lookup.scala:34:39]
+  assign io_out_bits_ctrl_rfSrcA = _srcAType_T_19 ? 5'h0 : io_in_bits_instr[19:15];	// @[<stdin>:149:10, :838:10, IDU.scala:48:34, :56:39, Mux.scala:27:73]
+  assign io_out_bits_ctrl_rfSrcB = _srcBType_T_19 ? 5'h0 : io_in_bits_instr[24:20];	// @[<stdin>:149:10, :838:10, IDU.scala:48:49, :56:39, :57:39, Mux.scala:27:73]
+  assign io_out_bits_ctrl_rfWen = decodeList_0[2];	// @[<stdin>:149:10, :838:10, InstrDecode.scala:23:55, Lookup.scala:34:39]
+  assign io_out_bits_ctrl_rfDest = decodeList_0[2] ? io_in_bits_instr[11:7] : 5'h0;	// @[<stdin>:149:10, :838:10, IDU.scala:48:64, :56:39, :59:39, InstrDecode.scala:23:55, Lookup.scala:34:39]
   assign io_out_bits_data_imm = (_imm_T_37 ? {{52{io_in_bits_instr[31]}}, io_in_bits_instr[31:20]} : 64'h0) | (decodeList_0
                 == 3'h2 ? {{52{io_in_bits_instr[31]}}, io_in_bits_instr[31:25], io_in_bits_instr[11:7]} :
                 64'h0) | (decodeList_0 == 3'h1 ? {{52{io_in_bits_instr[31]}}, io_in_bits_instr[7],
                 io_in_bits_instr[30:25], io_in_bits_instr[11:8], 1'h0} : 64'h0) | (_imm_T_41 ?
                 {{32{io_in_bits_instr[31]}}, io_in_bits_instr[31:12], 12'h0} : 64'h0) | ((&decodeList_0) ?
                 {{44{io_in_bits_instr[31]}}, io_in_bits_instr[19:12], io_in_bits_instr[20],
-                io_in_bits_instr[30:21], 1'h0} : 64'h0);	// @[<stdin>:161:10, :850:10, BitUtils.scala:21:32, Bitwise.scala:77:12, Cat.scala:33:92, IDU.scala:48:64, :63:41, :64:45, :66:{45,56,66,81}, :67:45, :68:{56,71,82}, Lookup.scala:34:39, LookupTree.scala:8:38, Mux.scala:27:73]
-  assign io_isWFI = io_in_bits_instr[31:0] == 32'h10500073 & io_in_valid;	// @[<stdin>:161:10, :850:10, IDU.scala:121:{28,49}, Lookup.scala:31:38]
+                io_in_bits_instr[30:21], 1'h0} : 64'h0);	// @[<stdin>:149:10, :838:10, BitUtils.scala:21:32, Bitwise.scala:77:12, Cat.scala:33:92, IDU.scala:48:64, :63:41, :64:45, :66:{45,56,66,81}, :67:45, :68:{56,71,82}, Lookup.scala:34:39, LookupTree.scala:8:38, Mux.scala:27:73]
+  assign io_isWFI = io_in_bits_instr[31:0] == 32'h10500073 & io_in_valid;	// @[<stdin>:149:10, :838:10, IDU.scala:121:{28,49}, Lookup.scala:31:38]
 endmodule
 
-module IDU(	// @[<stdin>:1539:10]
+module IDU(	// @[<stdin>:1527:10]
   input         io_in_0_valid,
   input  [63:0] io_in_0_bits_instr,
                 io_in_0_bits_pc,
@@ -696,7 +685,7 @@ module IDU(	// @[<stdin>:1539:10]
   wire _decoder2_io_in_ready;	// @[IDU.scala:133:30]
   wire _decoder2_io_isWFI;	// @[IDU.scala:133:30]
   wire _decoder1_io_isWFI;	// @[IDU.scala:132:30]
-  wire _WIRE = _decoder1_io_isWFI | _decoder2_io_isWFI;	// @[<stdin>:1565:5, IDU.scala:132:30, :133:30, :150:66]
+  wire _WIRE = _decoder1_io_isWFI | _decoder2_io_isWFI;	// @[<stdin>:1553:5, IDU.scala:132:30, :133:30, :150:66]
   Decoder decoder1 (	// @[IDU.scala:132:30]
     .io_in_valid                   (io_in_0_valid),
     .io_in_bits_instr              (io_in_0_bits_instr),
@@ -721,10 +710,10 @@ module IDU(	// @[<stdin>:1539:10]
     .io_isWFI                      (_decoder1_io_isWFI)
   );
   Decoder decoder2 (	// @[IDU.scala:133:30]
-    .io_in_valid                   (1'h0),	// @[<stdin>:1539:10]
-    .io_in_bits_instr              (64'h0),	// @[<stdin>:1539:10]
-    .io_in_bits_pc                 (64'h0),	// @[<stdin>:1539:10]
-    .io_in_bits_pnpc               (64'h0),	// @[<stdin>:1539:10]
+    .io_in_valid                   (1'h0),	// @[<stdin>:1527:10]
+    .io_in_bits_instr              (64'h0),	// @[<stdin>:1527:10]
+    .io_in_bits_pc                 (64'h0),	// @[<stdin>:1527:10]
+    .io_in_bits_pnpc               (64'h0),	// @[<stdin>:1527:10]
     .io_out_ready                  (io_out_1_ready),
     .io_in_ready                   (_decoder2_io_in_ready),
     .io_out_valid                  (io_out_1_valid),
@@ -745,49 +734,50 @@ module IDU(	// @[<stdin>:1539:10]
   );
 endmodule
 
-module Frontend_embedded(	// @[<stdin>:1568:10]
-  input         clock,
-                reset,
-                io_imem_req_ready,
-                io_imem_resp_valid,
-  input  [63:0] io_imem_resp_bits_data,
-  input         io_out_0_ready,
-                io_out_1_ready,
-  input  [63:0] io_redirect_target,
-  input         io_redirect_valid,
-  output        io_imem_req_valid,
-  output [63:0] io_imem_req_bits_user,
-  output [31:0] io_imem_req_bits_addr,
-  output        io_imem_resp_ready,
-                io_out_0_valid,
-  output [63:0] io_out_0_bits_cf_instr,
-                io_out_0_bits_cf_pc,
-                io_out_0_bits_cf_pnpc,
-  output        io_out_0_bits_cf_exceptionVec_2,
-                io_out_0_bits_ctrl_srcAType,
-                io_out_0_bits_ctrl_srcBType,
-  output [2:0]  io_out_0_bits_ctrl_fuType,
-  output [6:0]  io_out_0_bits_ctrl_fuCtrl,
-  output [4:0]  io_out_0_bits_ctrl_rfSrcA,
-                io_out_0_bits_ctrl_rfSrcB,
-  output        io_out_0_bits_ctrl_rfWen,
-  output [4:0]  io_out_0_bits_ctrl_rfDest,
-  output [63:0] io_out_0_bits_data_imm,
-  output        io_out_1_valid,
-  output [63:0] io_out_1_bits_cf_instr,
-                io_out_1_bits_cf_pc,
-                io_out_1_bits_cf_pnpc,
-  output        io_out_1_bits_cf_exceptionVec_2,
-                io_out_1_bits_ctrl_srcAType,
-                io_out_1_bits_ctrl_srcBType,
-  output [2:0]  io_out_1_bits_ctrl_fuType,
-  output [6:0]  io_out_1_bits_ctrl_fuCtrl,
-  output [4:0]  io_out_1_bits_ctrl_rfSrcA,
-                io_out_1_bits_ctrl_rfSrcB,
-  output        io_out_1_bits_ctrl_rfWen,
-  output [4:0]  io_out_1_bits_ctrl_rfDest,
-  output [63:0] io_out_1_bits_data_imm,
-  output [3:0]  io_flushVec);
+module Frontend_embedded(	// @[<stdin>:1556:10]
+  input          clock,
+                 reset,
+                 io_imem_req_ready,
+                 io_imem_resp_valid,
+  input  [127:0] io_imem_resp_bits_user,
+  input  [63:0]  io_imem_resp_bits_data,
+  input          io_out_0_ready,
+                 io_out_1_ready,
+  input  [63:0]  io_redirect_target,
+  input          io_redirect_valid,
+  output         io_imem_req_valid,
+  output [127:0] io_imem_req_bits_user,
+  output [31:0]  io_imem_req_bits_addr,
+  output         io_imem_resp_ready,
+                 io_out_0_valid,
+  output [63:0]  io_out_0_bits_cf_instr,
+                 io_out_0_bits_cf_pc,
+                 io_out_0_bits_cf_pnpc,
+  output         io_out_0_bits_cf_exceptionVec_2,
+                 io_out_0_bits_ctrl_srcAType,
+                 io_out_0_bits_ctrl_srcBType,
+  output [2:0]   io_out_0_bits_ctrl_fuType,
+  output [6:0]   io_out_0_bits_ctrl_fuCtrl,
+  output [4:0]   io_out_0_bits_ctrl_rfSrcA,
+                 io_out_0_bits_ctrl_rfSrcB,
+  output         io_out_0_bits_ctrl_rfWen,
+  output [4:0]   io_out_0_bits_ctrl_rfDest,
+  output [63:0]  io_out_0_bits_data_imm,
+  output         io_out_1_valid,
+  output [63:0]  io_out_1_bits_cf_instr,
+                 io_out_1_bits_cf_pc,
+                 io_out_1_bits_cf_pnpc,
+  output         io_out_1_bits_cf_exceptionVec_2,
+                 io_out_1_bits_ctrl_srcAType,
+                 io_out_1_bits_ctrl_srcBType,
+  output [2:0]   io_out_1_bits_ctrl_fuType,
+  output [6:0]   io_out_1_bits_ctrl_fuCtrl,
+  output [4:0]   io_out_1_bits_ctrl_rfSrcA,
+                 io_out_1_bits_ctrl_rfSrcB,
+  output         io_out_1_bits_ctrl_rfWen,
+  output [4:0]   io_out_1_bits_ctrl_rfDest,
+  output [63:0]  io_out_1_bits_data_imm,
+  output [3:0]   io_flushVec);
 
   wire        _idu_io_in_0_ready;	// @[Frontend.scala:24:25]
   wire        _idu_io_out_0_valid;	// @[Frontend.scala:24:25]
@@ -809,11 +799,11 @@ module Frontend_embedded(	// @[<stdin>:1568:10]
   wire        _idu_io_in_0_bits_T = _ifu_io_out_valid & _idu_io_in_0_ready;	// @[Frontend.scala:23:25, :24:25, Pipeline.scala:12:26]
   always @(posedge clock) begin
     if (reset) begin
-      valid <= 1'h0;	// @[<stdin>:1568:10, Pipeline.scala:10:28]
-      c <= 64'h0;	// @[<stdin>:1568:10, GTimer.scala:8:32]
-      c_1 <= 64'h0;	// @[<stdin>:1568:10, GTimer.scala:8:32]
-      c_2 <= 64'h0;	// @[<stdin>:1568:10, GTimer.scala:8:32]
-      c_3 <= 64'h0;	// @[<stdin>:1568:10, GTimer.scala:8:32]
+      valid <= 1'h0;	// @[<stdin>:1556:10, Pipeline.scala:10:28]
+      c <= 64'h0;	// @[<stdin>:1556:10, GTimer.scala:8:32]
+      c_1 <= 64'h0;	// @[<stdin>:1556:10, GTimer.scala:8:32]
+      c_2 <= 64'h0;	// @[<stdin>:1556:10, GTimer.scala:8:32]
+      c_3 <= 64'h0;	// @[<stdin>:1556:10, GTimer.scala:8:32]
     end
     else begin
       valid <= ~(_ifu_io_flushVec[0]) & (_idu_io_in_0_bits_T | ~(io_out_0_ready & _idu_io_out_0_valid) &
@@ -829,7 +819,7 @@ module Frontend_embedded(	// @[<stdin>:1568:10]
       idu_io_in_0_bits_r_pnpc <= _ifu_io_out_bits_pnpc;	// @[Frontend.scala:23:25, Reg.scala:19:16]
     end
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:1568:10]
+  `ifndef SYNTHESIS	// @[<stdin>:1556:10]
     always @(posedge clock) begin	// @[Debug.scala:34:43]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] Frontend_embedded: ", c);	// @[Debug.scala:34:43, GTimer.scala:8:32]
@@ -838,7 +828,7 @@ module Frontend_embedded(	// @[<stdin>:1568:10]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] Frontend_embedded: ", c_1);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "flush = %b, {{{ [ifu]<%x--=%x%x>[idu]<%x%x== }}}\n", _ifu_io_flushVec, _ifu_io_out_valid, _idu_io_in_0_ready, 1'h0, _idu_io_out_0_valid, _idu_io_out_1_valid);	// @[<stdin>:1568:10, Debug.scala:34:43, :35:31, Frontend.scala:23:25, :24:25]
+        $fwrite(32'h80000002, "flush = %b, {{{ [ifu]<%x--=%x%x>[idu]<%x%x== }}}\n", _ifu_io_flushVec, _ifu_io_out_valid, _idu_io_in_0_ready, 1'h0, _idu_io_out_0_valid, _idu_io_out_1_valid);	// @[<stdin>:1556:10, Debug.scala:34:43, :35:31, Frontend.scala:23:25, :24:25]
       if ((`PRINTF_COND_) & _ifu_io_out_valid & ~reset)	// @[Debug.scala:34:43, Frontend.scala:23:25]
         $fwrite(32'h80000002, "[%d] Frontend_embedded: ", c_2);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & _ifu_io_out_valid & ~reset)	// @[Debug.scala:34:43, :35:31, Frontend.scala:23:25]
@@ -848,54 +838,54 @@ module Frontend_embedded(	// @[<stdin>:1568:10]
       if ((`PRINTF_COND_) & valid & ~reset)	// @[Debug.scala:34:43, :35:31, Pipeline.scala:10:28]
         $fwrite(32'h80000002, "IDU1: pc = 0x%x, instr = 0x%x, pnpc = 0x%x\n", idu_io_in_0_bits_r_pc, idu_io_in_0_bits_r_instr, idu_io_in_0_bits_r_pnpc);	// @[Debug.scala:34:43, :35:31, Reg.scala:19:16]
     end // always @(posedge)
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:1568:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:1568:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:1556:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:1556:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:1568:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:1568:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:1568:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:1568:10]
-    logic [31:0] _RANDOM_4;	// @[<stdin>:1568:10]
-    logic [31:0] _RANDOM_5;	// @[<stdin>:1568:10]
-    logic [31:0] _RANDOM_6;	// @[<stdin>:1568:10]
-    logic [31:0] _RANDOM_7;	// @[<stdin>:1568:10]
-    logic [31:0] _RANDOM_8;	// @[<stdin>:1568:10]
-    logic [31:0] _RANDOM_9;	// @[<stdin>:1568:10]
-    logic [31:0] _RANDOM_10;	// @[<stdin>:1568:10]
-    logic [31:0] _RANDOM_11;	// @[<stdin>:1568:10]
-    logic [31:0] _RANDOM_12;	// @[<stdin>:1568:10]
-    logic [31:0] _RANDOM_13;	// @[<stdin>:1568:10]
-    logic [31:0] _RANDOM_14;	// @[<stdin>:1568:10]
-    logic [31:0] _RANDOM_15;	// @[<stdin>:1568:10]
-    logic [31:0] _RANDOM_16;	// @[<stdin>:1568:10]
-    logic [31:0] _RANDOM_17;	// @[<stdin>:1568:10]
-    logic [31:0] _RANDOM_18;	// @[<stdin>:1568:10]
-    logic [31:0] _RANDOM_19;	// @[<stdin>:1568:10]
-    initial begin	// @[<stdin>:1568:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:1568:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:1568:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:1556:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:1556:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:1556:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:1556:10]
+    logic [31:0] _RANDOM_4;	// @[<stdin>:1556:10]
+    logic [31:0] _RANDOM_5;	// @[<stdin>:1556:10]
+    logic [31:0] _RANDOM_6;	// @[<stdin>:1556:10]
+    logic [31:0] _RANDOM_7;	// @[<stdin>:1556:10]
+    logic [31:0] _RANDOM_8;	// @[<stdin>:1556:10]
+    logic [31:0] _RANDOM_9;	// @[<stdin>:1556:10]
+    logic [31:0] _RANDOM_10;	// @[<stdin>:1556:10]
+    logic [31:0] _RANDOM_11;	// @[<stdin>:1556:10]
+    logic [31:0] _RANDOM_12;	// @[<stdin>:1556:10]
+    logic [31:0] _RANDOM_13;	// @[<stdin>:1556:10]
+    logic [31:0] _RANDOM_14;	// @[<stdin>:1556:10]
+    logic [31:0] _RANDOM_15;	// @[<stdin>:1556:10]
+    logic [31:0] _RANDOM_16;	// @[<stdin>:1556:10]
+    logic [31:0] _RANDOM_17;	// @[<stdin>:1556:10]
+    logic [31:0] _RANDOM_18;	// @[<stdin>:1556:10]
+    logic [31:0] _RANDOM_19;	// @[<stdin>:1556:10]
+    initial begin	// @[<stdin>:1556:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:1556:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:1556:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:1568:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:1568:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:1568:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:1568:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:1568:10]
-        _RANDOM_4 = `RANDOM;	// @[<stdin>:1568:10]
-        _RANDOM_5 = `RANDOM;	// @[<stdin>:1568:10]
-        _RANDOM_6 = `RANDOM;	// @[<stdin>:1568:10]
-        _RANDOM_7 = `RANDOM;	// @[<stdin>:1568:10]
-        _RANDOM_8 = `RANDOM;	// @[<stdin>:1568:10]
-        _RANDOM_9 = `RANDOM;	// @[<stdin>:1568:10]
-        _RANDOM_10 = `RANDOM;	// @[<stdin>:1568:10]
-        _RANDOM_11 = `RANDOM;	// @[<stdin>:1568:10]
-        _RANDOM_12 = `RANDOM;	// @[<stdin>:1568:10]
-        _RANDOM_13 = `RANDOM;	// @[<stdin>:1568:10]
-        _RANDOM_14 = `RANDOM;	// @[<stdin>:1568:10]
-        _RANDOM_15 = `RANDOM;	// @[<stdin>:1568:10]
-        _RANDOM_16 = `RANDOM;	// @[<stdin>:1568:10]
-        _RANDOM_17 = `RANDOM;	// @[<stdin>:1568:10]
-        _RANDOM_18 = `RANDOM;	// @[<stdin>:1568:10]
-        _RANDOM_19 = `RANDOM;	// @[<stdin>:1568:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:1556:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:1556:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:1556:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:1556:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:1556:10]
+        _RANDOM_4 = `RANDOM;	// @[<stdin>:1556:10]
+        _RANDOM_5 = `RANDOM;	// @[<stdin>:1556:10]
+        _RANDOM_6 = `RANDOM;	// @[<stdin>:1556:10]
+        _RANDOM_7 = `RANDOM;	// @[<stdin>:1556:10]
+        _RANDOM_8 = `RANDOM;	// @[<stdin>:1556:10]
+        _RANDOM_9 = `RANDOM;	// @[<stdin>:1556:10]
+        _RANDOM_10 = `RANDOM;	// @[<stdin>:1556:10]
+        _RANDOM_11 = `RANDOM;	// @[<stdin>:1556:10]
+        _RANDOM_12 = `RANDOM;	// @[<stdin>:1556:10]
+        _RANDOM_13 = `RANDOM;	// @[<stdin>:1556:10]
+        _RANDOM_14 = `RANDOM;	// @[<stdin>:1556:10]
+        _RANDOM_15 = `RANDOM;	// @[<stdin>:1556:10]
+        _RANDOM_16 = `RANDOM;	// @[<stdin>:1556:10]
+        _RANDOM_17 = `RANDOM;	// @[<stdin>:1556:10]
+        _RANDOM_18 = `RANDOM;	// @[<stdin>:1556:10]
+        _RANDOM_19 = `RANDOM;	// @[<stdin>:1556:10]
         valid = _RANDOM_0[0];	// @[Pipeline.scala:10:28]
         idu_io_in_0_bits_r_instr = {_RANDOM_0[31:1], _RANDOM_1, _RANDOM_2[0]};	// @[Pipeline.scala:10:28, Reg.scala:19:16]
         idu_io_in_0_bits_r_pc = {_RANDOM_2[31:1], _RANDOM_3, _RANDOM_4[0]};	// @[Reg.scala:19:16]
@@ -906,8 +896,8 @@ module Frontend_embedded(	// @[<stdin>:1568:10]
         c_3 = {_RANDOM_17[31:6], _RANDOM_18, _RANDOM_19[5:0]};	// @[GTimer.scala:8:32]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:1568:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:1568:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:1556:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:1556:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   IFU_embedded ifu (	// @[Frontend.scala:23:25]
@@ -915,6 +905,7 @@ module Frontend_embedded(	// @[<stdin>:1568:10]
     .reset                  (reset),
     .io_imem_req_ready      (io_imem_req_ready),
     .io_imem_resp_valid     (io_imem_resp_valid),
+    .io_imem_resp_bits_user (io_imem_resp_bits_user),
     .io_imem_resp_bits_data (io_imem_resp_bits_data),
     .io_out_ready           (_idu_io_in_0_ready),	// @[Frontend.scala:24:25]
     .io_redirect_target     (io_redirect_target),
@@ -966,13 +957,13 @@ module Frontend_embedded(	// @[<stdin>:1568:10]
     .io_out_1_bits_ctrl_rfDest       (io_out_1_bits_ctrl_rfDest),
     .io_out_1_bits_data_imm          (io_out_1_bits_data_imm)
   );
-  assign io_imem_req_bits_addr = _ifu_io_imem_req_bits_addr[31:0];	// @[<stdin>:1568:10, Frontend.scala:23:25, :34:17]
-  assign io_out_0_valid = _idu_io_out_0_valid;	// @[<stdin>:1568:10, Frontend.scala:24:25]
-  assign io_out_1_valid = _idu_io_out_1_valid;	// @[<stdin>:1568:10, Frontend.scala:24:25]
-  assign io_flushVec = _ifu_io_flushVec;	// @[<stdin>:1568:10, Frontend.scala:23:25]
+  assign io_imem_req_bits_addr = _ifu_io_imem_req_bits_addr[31:0];	// @[<stdin>:1556:10, Frontend.scala:23:25, :34:17]
+  assign io_out_0_valid = _idu_io_out_0_valid;	// @[<stdin>:1556:10, Frontend.scala:24:25]
+  assign io_out_1_valid = _idu_io_out_1_valid;	// @[<stdin>:1556:10, Frontend.scala:24:25]
+  assign io_flushVec = _ifu_io_flushVec;	// @[<stdin>:1556:10, Frontend.scala:23:25]
 endmodule
 
-module LockingArbiter(	// @[<stdin>:1753:10]
+module LockingArbiter(	// @[<stdin>:1741:10]
   input         clock,
                 reset,
                 io_in_0_valid,
@@ -1007,7 +998,7 @@ module LockingArbiter(	// @[<stdin>:1753:10]
   wire       _GEN_2 = _GEN & io_in_1_bits_write;	// @[Arbiter.scala:54:13, :55:16, :69:{18,30}]
   reg  [2:0] lockCount_value;	// @[Counter.scala:61:40]
   reg        lockIdx;	// @[Arbiter.scala:60:22]
-  assign _GEN = (|lockCount_value) ? lockIdx : ~io_in_0_valid;	// @[<stdin>:1759:12, Arbiter.scala:54:13, :60:22, :61:34, :69:{18,30}, :102:{26,35}, Counter.scala:61:40]
+  assign _GEN = (|lockCount_value) ? lockIdx : ~io_in_0_valid;	// @[<stdin>:1747:12, Arbiter.scala:54:13, :60:22, :61:34, :69:{18,30}, :102:{26,35}, Counter.scala:61:40]
   wire       _T_1 = io_out_ready & _GEN_0 & _GEN_2 & _GEN_1 != 8'h1;	// @[Arbiter.scala:55:16, :64:22, Crossbar.scala:20:74]
   always @(posedge clock) begin
     if (reset)
@@ -1017,41 +1008,41 @@ module LockingArbiter(	// @[<stdin>:1753:10]
     if (~_T_1 | (|lockCount_value)) begin	// @[Arbiter.scala:60:22, :61:34, :64:{22,36}, :65:15, Counter.scala:61:40]
     end
     else	// @[Arbiter.scala:60:22, :61:34, :64:{22,36}, :65:15, Counter.scala:61:40]
-      lockIdx <= ~io_in_0_valid;	// @[<stdin>:1759:12, Arbiter.scala:60:22, :102:{26,35}]
+      lockIdx <= ~io_in_0_valid;	// @[<stdin>:1747:12, Arbiter.scala:60:22, :102:{26,35}]
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:1753:10]
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:1753:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:1753:10]
+  `ifndef SYNTHESIS	// @[<stdin>:1741:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:1741:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:1741:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:1753:10]
-    initial begin	// @[<stdin>:1753:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:1753:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:1753:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:1741:10]
+    initial begin	// @[<stdin>:1741:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:1741:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:1741:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:1753:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:1753:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:1741:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:1741:10]
         lockCount_value = _RANDOM_0[2:0];	// @[Counter.scala:61:40]
         lockIdx = _RANDOM_0[3];	// @[Arbiter.scala:60:22, Counter.scala:61:40]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:1753:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:1753:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:1741:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:1741:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
-  assign io_in_0_ready = (~(|lockCount_value) | ~lockIdx) & io_out_ready;	// @[<stdin>:1753:10, Arbiter.scala:60:22, :61:34, :71:{22,39,56}, Counter.scala:61:40]
-  assign io_in_1_ready = ((|lockCount_value) ? lockIdx : ~io_in_0_valid) & io_out_ready;	// @[<stdin>:1753:10, Arbiter.scala:45:78, :60:22, :61:34, :71:{22,56}, Counter.scala:61:40]
-  assign io_out_valid = _GEN_0;	// @[<stdin>:1753:10, Arbiter.scala:55:16]
-  assign io_out_bits_addr = _GEN ? io_in_1_bits_addr : io_in_0_bits_addr;	// @[<stdin>:1753:10, Arbiter.scala:54:13, :55:16, :69:{18,30}]
-  assign io_out_bits_len = _GEN_1;	// @[<stdin>:1753:10, Arbiter.scala:55:16]
-  assign io_out_bits_size = _GEN ? io_in_1_bits_size : io_in_0_bits_size;	// @[<stdin>:1753:10, Arbiter.scala:54:13, :55:16, :69:{18,30}]
-  assign io_out_bits_data = _GEN ? io_in_1_bits_data : 64'h0;	// @[<stdin>:1753:10, Arbiter.scala:54:13, :55:16, :69:{18,30}]
-  assign io_out_bits_strb = _GEN ? io_in_1_bits_strb : 8'h0;	// @[<stdin>:1753:10, Arbiter.scala:54:13, :55:16, :69:{18,30}]
-  assign io_out_bits_last = _GEN ? io_in_1_bits_last : io_in_0_bits_last;	// @[<stdin>:1753:10, Arbiter.scala:54:13, :55:16, :69:{18,30}]
-  assign io_out_bits_write = _GEN_2;	// @[<stdin>:1753:10, Arbiter.scala:55:16]
-  assign io_chosen = _GEN;	// @[<stdin>:1753:10, Arbiter.scala:54:13, :69:{18,30}]
+  assign io_in_0_ready = (~(|lockCount_value) | ~lockIdx) & io_out_ready;	// @[<stdin>:1741:10, Arbiter.scala:60:22, :61:34, :71:{22,39,56}, Counter.scala:61:40]
+  assign io_in_1_ready = ((|lockCount_value) ? lockIdx : ~io_in_0_valid) & io_out_ready;	// @[<stdin>:1741:10, Arbiter.scala:45:78, :60:22, :61:34, :71:{22,56}, Counter.scala:61:40]
+  assign io_out_valid = _GEN_0;	// @[<stdin>:1741:10, Arbiter.scala:55:16]
+  assign io_out_bits_addr = _GEN ? io_in_1_bits_addr : io_in_0_bits_addr;	// @[<stdin>:1741:10, Arbiter.scala:54:13, :55:16, :69:{18,30}]
+  assign io_out_bits_len = _GEN_1;	// @[<stdin>:1741:10, Arbiter.scala:55:16]
+  assign io_out_bits_size = _GEN ? io_in_1_bits_size : io_in_0_bits_size;	// @[<stdin>:1741:10, Arbiter.scala:54:13, :55:16, :69:{18,30}]
+  assign io_out_bits_data = _GEN ? io_in_1_bits_data : 64'h0;	// @[<stdin>:1741:10, Arbiter.scala:54:13, :55:16, :69:{18,30}]
+  assign io_out_bits_strb = _GEN ? io_in_1_bits_strb : 8'h0;	// @[<stdin>:1741:10, Arbiter.scala:54:13, :55:16, :69:{18,30}]
+  assign io_out_bits_last = _GEN ? io_in_1_bits_last : io_in_0_bits_last;	// @[<stdin>:1741:10, Arbiter.scala:54:13, :55:16, :69:{18,30}]
+  assign io_out_bits_write = _GEN_2;	// @[<stdin>:1741:10, Arbiter.scala:55:16]
+  assign io_chosen = _GEN;	// @[<stdin>:1741:10, Arbiter.scala:54:13, :69:{18,30}]
 endmodule
 
-module CacheBusCrossbarNto1(	// @[<stdin>:1792:10]
+module CacheBusCrossbarNto1(	// @[<stdin>:1780:10]
   input         clock,
                 reset,
                 io_in_0_req_valid,
@@ -1099,7 +1090,7 @@ module CacheBusCrossbarNto1(	// @[<stdin>:1792:10]
   always @(posedge clock) begin
     if (reset) begin
       state <= 2'h0;	// @[Crossbar.scala:18:28]
-      inflightSrc <= 1'h0;	// @[<stdin>:1792:10, Crossbar.scala:24:34]
+      inflightSrc <= 1'h0;	// @[<stdin>:1780:10, Crossbar.scala:24:34]
     end
     else begin
       if (_T) begin	// @[Crossbar.scala:28:53]
@@ -1123,23 +1114,23 @@ module CacheBusCrossbarNto1(	// @[<stdin>:1792:10]
         inflightSrc <= _inputArb_io_chosen;	// @[Crossbar.scala:21:30, :24:34]
     end
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:1792:10]
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:1792:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:1792:10]
+  `ifndef SYNTHESIS	// @[<stdin>:1780:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:1780:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:1780:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:1792:10]
-    initial begin	// @[<stdin>:1792:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:1792:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:1792:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:1780:10]
+    initial begin	// @[<stdin>:1780:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:1780:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:1780:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:1792:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:1792:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:1780:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:1780:10]
         state = _RANDOM_0[1:0];	// @[Crossbar.scala:18:28]
         inflightSrc = _RANDOM_0[2];	// @[Crossbar.scala:18:28, :24:34]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:1792:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:1792:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:1780:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:1780:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   LockingArbiter inputArb (	// @[Crossbar.scala:21:30]
@@ -1171,17 +1162,17 @@ module CacheBusCrossbarNto1(	// @[<stdin>:1792:10]
     .io_out_bits_write  (_inputArb_io_out_bits_write),
     .io_chosen          (_inputArb_io_chosen)
   );
-  assign io_in_0_resp_valid = ~inflightSrc & io_out_resp_valid;	// @[<stdin>:1792:10, Crossbar.scala:24:34, :32:32, :33:80]
-  assign io_in_0_resp_bits_data = io_out_resp_bits_data;	// @[<stdin>:1792:10]
-  assign io_in_1_resp_valid = inflightSrc & io_out_resp_valid;	// @[<stdin>:1792:10, Crossbar.scala:24:34, :32:32, :33:80]
-  assign io_in_1_resp_bits_data = io_out_resp_bits_data;	// @[<stdin>:1792:10]
-  assign io_out_req_valid = _inputArb_io_out_valid & _T;	// @[<stdin>:1792:10, Crossbar.scala:21:30, :28:{43,53}]
-  assign io_out_req_bits_len = _inputArb_io_out_bits_len;	// @[<stdin>:1792:10, Crossbar.scala:21:30]
-  assign io_out_req_bits_last = _inputArb_io_out_bits_last;	// @[<stdin>:1792:10, Crossbar.scala:21:30]
-  assign io_out_req_bits_write = _inputArb_io_out_bits_write;	// @[<stdin>:1792:10, Crossbar.scala:21:30]
+  assign io_in_0_resp_valid = ~inflightSrc & io_out_resp_valid;	// @[<stdin>:1780:10, Crossbar.scala:24:34, :32:32, :33:80]
+  assign io_in_0_resp_bits_data = io_out_resp_bits_data;	// @[<stdin>:1780:10]
+  assign io_in_1_resp_valid = inflightSrc & io_out_resp_valid;	// @[<stdin>:1780:10, Crossbar.scala:24:34, :32:32, :33:80]
+  assign io_in_1_resp_bits_data = io_out_resp_bits_data;	// @[<stdin>:1780:10]
+  assign io_out_req_valid = _inputArb_io_out_valid & _T;	// @[<stdin>:1780:10, Crossbar.scala:21:30, :28:{43,53}]
+  assign io_out_req_bits_len = _inputArb_io_out_bits_len;	// @[<stdin>:1780:10, Crossbar.scala:21:30]
+  assign io_out_req_bits_last = _inputArb_io_out_bits_last;	// @[<stdin>:1780:10, Crossbar.scala:21:30]
+  assign io_out_req_bits_write = _inputArb_io_out_bits_write;	// @[<stdin>:1780:10, Crossbar.scala:21:30]
 endmodule
 
-module ISU(	// @[<stdin>:1850:10]
+module ISU(	// @[<stdin>:1838:10]
   input         clock,
                 reset,
                 io_in_0_valid,
@@ -1284,128 +1275,128 @@ module ISU(	// @[<stdin>:1850:10]
     else
       busy <= {busy[31:1] & ~(io_wb_rfWen & ~((|io_wb_rfDest) & io_wb_rfDest == io_forward_wb_rfDest &
                                                 forwardRfWen) ? _wbClearMask_T_6[31:1] : 31'h0) | (_io_in_0_ready_T_1 ?
-                                                _isuFireSetMask_T_1[31:1] : 31'h0), 1'h0};	// @[<stdin>:1850:10, Cat.scala:33:92, Decoupled.scala:52:35, ISU.scala:30:{75,94,106}, :32:48, :72:{30,43,46}, :73:33, RegisterFile.scala:27:27, :29:{45,52}, :35:{36,38,50}]
+                                                _isuFireSetMask_T_1[31:1] : 31'h0), 1'h0};	// @[<stdin>:1838:10, Cat.scala:33:92, Decoupled.scala:52:35, ISU.scala:30:{75,94,106}, :32:48, :72:{30,43,46}, :73:33, RegisterFile.scala:27:27, :29:{45,52}, :35:{36,38,50}]
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:1850:10]
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:1850:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:1850:10]
+  `ifndef SYNTHESIS	// @[<stdin>:1838:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:1838:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:1838:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:1850:10]
-    initial begin	// @[<stdin>:1850:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:1850:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:1850:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:1838:10]
+    initial begin	// @[<stdin>:1838:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:1838:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:1838:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:1850:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:1850:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:1838:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:1838:10]
         busy = _RANDOM_0;	// @[RegisterFile.scala:27:27]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:1850:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:1850:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:1838:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:1838:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   rf_combMem rf_ext (	// @[RegisterFile.scala:15:21]
     .R0_addr  (5'h0),	// @[RegisterFile.scala:16:63]
-    .R0_en    (1'h1),	// @[<stdin>:1850:10]
+    .R0_en    (1'h1),	// @[<stdin>:1838:10]
     .R0_clk   (clock),
     .R1_addr  (5'hA),	// @[RegisterFile.scala:16:63]
-    .R1_en    (1'h1),	// @[<stdin>:1850:10]
+    .R1_en    (1'h1),	// @[<stdin>:1838:10]
     .R1_clk   (clock),
     .R2_addr  (5'hB),	// @[RegisterFile.scala:16:63]
-    .R2_en    (1'h1),	// @[<stdin>:1850:10]
+    .R2_en    (1'h1),	// @[<stdin>:1838:10]
     .R2_clk   (clock),
     .R3_addr  (5'hC),	// @[RegisterFile.scala:16:63]
-    .R3_en    (1'h1),	// @[<stdin>:1850:10]
+    .R3_en    (1'h1),	// @[<stdin>:1838:10]
     .R3_clk   (clock),
     .R4_addr  (5'hD),	// @[RegisterFile.scala:16:63]
-    .R4_en    (1'h1),	// @[<stdin>:1850:10]
+    .R4_en    (1'h1),	// @[<stdin>:1838:10]
     .R4_clk   (clock),
     .R5_addr  (5'hE),	// @[RegisterFile.scala:16:63]
-    .R5_en    (1'h1),	// @[<stdin>:1850:10]
+    .R5_en    (1'h1),	// @[<stdin>:1838:10]
     .R5_clk   (clock),
     .R6_addr  (5'hF),	// @[RegisterFile.scala:16:63]
-    .R6_en    (1'h1),	// @[<stdin>:1850:10]
+    .R6_en    (1'h1),	// @[<stdin>:1838:10]
     .R6_clk   (clock),
     .R7_addr  (5'h10),	// @[RegisterFile.scala:16:47]
-    .R7_en    (1'h1),	// @[<stdin>:1850:10]
+    .R7_en    (1'h1),	// @[<stdin>:1838:10]
     .R7_clk   (clock),
     .R8_addr  (5'h11),	// @[RegisterFile.scala:16:47]
-    .R8_en    (1'h1),	// @[<stdin>:1850:10]
+    .R8_en    (1'h1),	// @[<stdin>:1838:10]
     .R8_clk   (clock),
     .R9_addr  (5'h12),	// @[RegisterFile.scala:16:47]
-    .R9_en    (1'h1),	// @[<stdin>:1850:10]
+    .R9_en    (1'h1),	// @[<stdin>:1838:10]
     .R9_clk   (clock),
     .R10_addr (5'h13),	// @[RegisterFile.scala:16:47]
-    .R10_en   (1'h1),	// @[<stdin>:1850:10]
+    .R10_en   (1'h1),	// @[<stdin>:1838:10]
     .R10_clk  (clock),
     .R11_addr (5'h1),	// @[RegisterFile.scala:16:63]
-    .R11_en   (1'h1),	// @[<stdin>:1850:10]
+    .R11_en   (1'h1),	// @[<stdin>:1838:10]
     .R11_clk  (clock),
     .R12_addr (5'h14),	// @[RegisterFile.scala:16:47]
-    .R12_en   (1'h1),	// @[<stdin>:1850:10]
+    .R12_en   (1'h1),	// @[<stdin>:1838:10]
     .R12_clk  (clock),
     .R13_addr (5'h15),	// @[RegisterFile.scala:16:47]
-    .R13_en   (1'h1),	// @[<stdin>:1850:10]
+    .R13_en   (1'h1),	// @[<stdin>:1838:10]
     .R13_clk  (clock),
     .R14_addr (5'h16),	// @[RegisterFile.scala:16:47]
-    .R14_en   (1'h1),	// @[<stdin>:1850:10]
+    .R14_en   (1'h1),	// @[<stdin>:1838:10]
     .R14_clk  (clock),
     .R15_addr (5'h17),	// @[RegisterFile.scala:16:47]
-    .R15_en   (1'h1),	// @[<stdin>:1850:10]
+    .R15_en   (1'h1),	// @[<stdin>:1838:10]
     .R15_clk  (clock),
     .R16_addr (5'h18),	// @[RegisterFile.scala:16:47]
-    .R16_en   (1'h1),	// @[<stdin>:1850:10]
+    .R16_en   (1'h1),	// @[<stdin>:1838:10]
     .R16_clk  (clock),
     .R17_addr (5'h19),	// @[RegisterFile.scala:16:47]
-    .R17_en   (1'h1),	// @[<stdin>:1850:10]
+    .R17_en   (1'h1),	// @[<stdin>:1838:10]
     .R17_clk  (clock),
     .R18_addr (5'h1A),	// @[RegisterFile.scala:16:47]
-    .R18_en   (1'h1),	// @[<stdin>:1850:10]
+    .R18_en   (1'h1),	// @[<stdin>:1838:10]
     .R18_clk  (clock),
     .R19_addr (5'h1B),	// @[RegisterFile.scala:16:47]
-    .R19_en   (1'h1),	// @[<stdin>:1850:10]
+    .R19_en   (1'h1),	// @[<stdin>:1838:10]
     .R19_clk  (clock),
     .R20_addr (5'h1C),	// @[RegisterFile.scala:16:47]
-    .R20_en   (1'h1),	// @[<stdin>:1850:10]
+    .R20_en   (1'h1),	// @[<stdin>:1838:10]
     .R20_clk  (clock),
     .R21_addr (5'h1D),	// @[RegisterFile.scala:16:47]
-    .R21_en   (1'h1),	// @[<stdin>:1850:10]
+    .R21_en   (1'h1),	// @[<stdin>:1838:10]
     .R21_clk  (clock),
     .R22_addr (5'h2),	// @[RegisterFile.scala:16:63]
-    .R22_en   (1'h1),	// @[<stdin>:1850:10]
+    .R22_en   (1'h1),	// @[<stdin>:1838:10]
     .R22_clk  (clock),
     .R23_addr (5'h1E),	// @[RegisterFile.scala:16:47]
-    .R23_en   (1'h1),	// @[<stdin>:1850:10]
+    .R23_en   (1'h1),	// @[<stdin>:1838:10]
     .R23_clk  (clock),
     .R24_addr (5'h1F),	// @[RegisterFile.scala:16:47]
-    .R24_en   (1'h1),	// @[<stdin>:1850:10]
+    .R24_en   (1'h1),	// @[<stdin>:1838:10]
     .R24_clk  (clock),
     .R25_addr (5'h3),	// @[RegisterFile.scala:16:63]
-    .R25_en   (1'h1),	// @[<stdin>:1850:10]
+    .R25_en   (1'h1),	// @[<stdin>:1838:10]
     .R25_clk  (clock),
     .R26_addr (5'h4),	// @[RegisterFile.scala:16:63]
-    .R26_en   (1'h1),	// @[<stdin>:1850:10]
+    .R26_en   (1'h1),	// @[<stdin>:1838:10]
     .R26_clk  (clock),
     .R27_addr (5'h5),	// @[RegisterFile.scala:16:63]
-    .R27_en   (1'h1),	// @[<stdin>:1850:10]
+    .R27_en   (1'h1),	// @[<stdin>:1838:10]
     .R27_clk  (clock),
     .R28_addr (5'h6),	// @[RegisterFile.scala:16:63]
-    .R28_en   (1'h1),	// @[<stdin>:1850:10]
+    .R28_en   (1'h1),	// @[<stdin>:1838:10]
     .R28_clk  (clock),
     .R29_addr (5'h7),	// @[RegisterFile.scala:16:63]
-    .R29_en   (1'h1),	// @[<stdin>:1850:10]
+    .R29_en   (1'h1),	// @[<stdin>:1838:10]
     .R29_clk  (clock),
     .R30_addr (5'h8),	// @[RegisterFile.scala:16:63]
-    .R30_en   (1'h1),	// @[<stdin>:1850:10]
+    .R30_en   (1'h1),	// @[<stdin>:1838:10]
     .R30_clk  (clock),
     .R31_addr (5'h9),	// @[RegisterFile.scala:16:63]
-    .R31_en   (1'h1),	// @[<stdin>:1850:10]
+    .R31_en   (1'h1),	// @[<stdin>:1838:10]
     .R31_clk  (clock),
     .R32_addr (io_in_0_bits_ctrl_rfSrcA),
-    .R32_en   (1'h1),	// @[<stdin>:1850:10]
+    .R32_en   (1'h1),	// @[<stdin>:1838:10]
     .R32_clk  (clock),
     .R33_addr (io_in_0_bits_ctrl_rfSrcB),
-    .R33_en   (1'h1),	// @[<stdin>:1850:10]
+    .R33_en   (1'h1),	// @[<stdin>:1838:10]
     .R33_clk  (clock),
     .W0_addr  (io_wb_rfDest),
     .W0_en    (io_wb_rfWen),
@@ -1446,28 +1437,28 @@ module ISU(	// @[<stdin>:1850:10]
     .R32_data (_rf_ext_R32_data),
     .R33_data (_rf_ext_R33_data)
   );
-  assign io_in_0_ready = ~io_in_0_valid | _io_in_0_ready_T_1;	// @[<stdin>:1850:10, Decoupled.scala:52:35, ISU.scala:77:{27,43}]
-  assign io_out_valid = _io_out_valid_T_1;	// @[<stdin>:1850:10, ISU.scala:47:53]
-  assign io_out_bits_cf_instr = io_in_0_bits_cf_instr;	// @[<stdin>:1850:10]
-  assign io_out_bits_cf_pc = io_in_0_bits_cf_pc;	// @[<stdin>:1850:10]
-  assign io_out_bits_cf_pnpc = io_in_0_bits_cf_pnpc;	// @[<stdin>:1850:10]
-  assign io_out_bits_cf_exceptionVec_2 = io_in_0_bits_cf_exceptionVec_2;	// @[<stdin>:1850:10]
-  assign io_out_bits_ctrl_fuType = io_in_0_bits_ctrl_fuType;	// @[<stdin>:1850:10]
-  assign io_out_bits_ctrl_fuCtrl = io_in_0_bits_ctrl_fuCtrl;	// @[<stdin>:1850:10]
-  assign io_out_bits_ctrl_rfWen = io_in_0_bits_ctrl_rfWen;	// @[<stdin>:1850:10]
-  assign io_out_bits_ctrl_rfDest = io_in_0_bits_ctrl_rfDest;	// @[<stdin>:1850:10]
+  assign io_in_0_ready = ~io_in_0_valid | _io_in_0_ready_T_1;	// @[<stdin>:1838:10, Decoupled.scala:52:35, ISU.scala:77:{27,43}]
+  assign io_out_valid = _io_out_valid_T_1;	// @[<stdin>:1838:10, ISU.scala:47:53]
+  assign io_out_bits_cf_instr = io_in_0_bits_cf_instr;	// @[<stdin>:1838:10]
+  assign io_out_bits_cf_pc = io_in_0_bits_cf_pc;	// @[<stdin>:1838:10]
+  assign io_out_bits_cf_pnpc = io_in_0_bits_cf_pnpc;	// @[<stdin>:1838:10]
+  assign io_out_bits_cf_exceptionVec_2 = io_in_0_bits_cf_exceptionVec_2;	// @[<stdin>:1838:10]
+  assign io_out_bits_ctrl_fuType = io_in_0_bits_ctrl_fuType;	// @[<stdin>:1838:10]
+  assign io_out_bits_ctrl_fuCtrl = io_in_0_bits_ctrl_fuCtrl;	// @[<stdin>:1838:10]
+  assign io_out_bits_ctrl_rfWen = io_in_0_bits_ctrl_rfWen;	// @[<stdin>:1838:10]
+  assign io_out_bits_ctrl_rfDest = io_in_0_bits_ctrl_rfDest;	// @[<stdin>:1838:10]
   assign io_out_bits_data_srcA = (io_in_0_bits_ctrl_srcAType ? io_in_0_bits_cf_pc : 64'h0) | (srcAForwardNextCycle ?
                 io_forward_wb_rfData : 64'h0) | (srcAForward & ~srcAForwardNextCycle ? io_wb_rfData :
                 64'h0) | (io_in_0_bits_ctrl_srcAType | srcAForwardNextCycle | srcAForward |
-                io_in_0_bits_ctrl_rfSrcA == 5'h0 ? 64'h0 : _rf_ext_R32_data);	// @[<stdin>:1850:10, ISU.scala:39:49, :41:40, :54:{30,33}, Mux.scala:27:73, RegisterFile.scala:15:21, :16:{47,63}]
+                io_in_0_bits_ctrl_rfSrcA == 5'h0 ? 64'h0 : _rf_ext_R32_data);	// @[<stdin>:1838:10, ISU.scala:39:49, :41:40, :54:{30,33}, Mux.scala:27:73, RegisterFile.scala:15:21, :16:{47,63}]
   assign io_out_bits_data_srcB = (io_in_0_bits_ctrl_srcBType ? io_in_0_bits_data_imm : 64'h0) | (srcBForwardNextCycle ?
                 io_forward_wb_rfData : 64'h0) | (srcBForward & ~srcBForwardNextCycle ? io_wb_rfData :
                 64'h0) | (io_in_0_bits_ctrl_srcBType | srcBForwardNextCycle | srcBForward |
-                io_in_0_bits_ctrl_rfSrcB == 5'h0 ? 64'h0 : _rf_ext_R33_data);	// @[<stdin>:1850:10, ISU.scala:40:49, :42:40, :60:{30,33}, Mux.scala:27:73, RegisterFile.scala:15:21, :16:{47,63}]
-  assign io_out_bits_data_imm = io_in_0_bits_data_imm;	// @[<stdin>:1850:10]
+                io_in_0_bits_ctrl_rfSrcB == 5'h0 ? 64'h0 : _rf_ext_R33_data);	// @[<stdin>:1838:10, ISU.scala:40:49, :42:40, :60:{30,33}, Mux.scala:27:73, RegisterFile.scala:15:21, :16:{47,63}]
+  assign io_out_bits_data_imm = io_in_0_bits_data_imm;	// @[<stdin>:1838:10]
 endmodule
 
-module ALU(	// @[<stdin>:2171:10]
+module ALU(	// @[<stdin>:2159:10]
   input         clock,
                 reset,
                 io_in_valid,
@@ -1483,12 +1474,12 @@ module ALU(	// @[<stdin>:2171:10]
   output        io_redirect_valid);
 
   wire [64:0]  adderRes = {1'h0, io_in_bits_srcA} + {1'h0, io_in_bits_srcB ^ {64{~(io_in_bits_ctrl[6])}}} + {64'h0,
-                ~(io_in_bits_ctrl[6])};	// @[<stdin>:2171:10, ALU.scala:49:37, :78:27, :79:{33,42,68}, Bitwise.scala:77:12]
+                ~(io_in_bits_ctrl[6])};	// @[<stdin>:2159:10, ALU.scala:49:37, :78:27, :79:{33,42,68}, Bitwise.scala:77:12]
   wire [63:0]  xorRes = io_in_bits_srcA ^ io_in_bits_srcB;	// @[ALU.scala:80:40]
   wire         slt = xorRes[63] ^ ~(adderRes[64]);	// @[ALU.scala:79:68, :80:40, :81:{35,44}, :82:{41,50}]
   wire [63:0]  shsrcA = io_in_bits_ctrl == 7'h2D ? {{32{io_in_bits_srcA[31]}}, io_in_bits_srcA[31:0]} :
                 io_in_bits_ctrl == 7'h25 ? {32'h0, io_in_bits_srcA[31:0]} : io_in_bits_srcA;	// @[ALU.scala:88:56, BitUtils.scala:21:32, Bitwise.scala:77:12, Cat.scala:33:92, Mux.scala:81:{58,61}]
-  wire [5:0]   shamt = io_in_bits_ctrl[5] ? {1'h0, io_in_bits_srcB[4:0]} : io_in_bits_srcB[5:0];	// @[<stdin>:2171:10, ALU.scala:51:40, :92:{24,53,81}]
+  wire [5:0]   shamt = io_in_bits_ctrl[5] ? {1'h0, io_in_bits_srcB[4:0]} : io_in_bits_srcB[5:0];	// @[<stdin>:2159:10, ALU.scala:51:40, :92:{24,53,81}]
   wire [126:0] _res_T_1 = {63'h0, shsrcA} << shamt;	// @[ALU.scala:92:24, :97:61, Cat.scala:33:92, Mux.scala:81:58]
   wire [63:0]  _GEN = {58'h0, shamt};	// @[ALU.scala:92:24, :101:60]
   wire [63:0]  _GEN_0 = io_in_bits_ctrl[3:0] == 4'hD ? $signed($signed(shsrcA) >>> _GEN) : io_in_bits_ctrl[3:0] ==
@@ -1509,15 +1500,15 @@ module ALU(	// @[<stdin>:2171:10]
       end
     end // always @(posedge)
   `endif // not def SYNTHESIS
-  assign io_out_valid = io_in_valid;	// @[<stdin>:2171:10]
+  assign io_out_valid = io_in_valid;	// @[<stdin>:2159:10]
   assign io_out_bits = io_in_bits_ctrl[4] ? ((&(io_cfIn_instr[1:0])) ? io_cfIn_pc + 64'h4 : io_cfIn_pc + 64'h2) :
-                io_in_bits_ctrl[5] ? {{32{_GEN_0[31]}}, _GEN_0[31:0]} : _GEN_0;	// @[<stdin>:2171:10, ALU.scala:51:40, :52:37, :107:{25,61}, :127:{35,42}, :130:{77,95}, :144:{27,38,77,114}, BitUtils.scala:21:32, Bitwise.scala:77:12, Mux.scala:81:58]
+                io_in_bits_ctrl[5] ? {{32{_GEN_0[31]}}, _GEN_0[31:0]} : _GEN_0;	// @[<stdin>:2159:10, ALU.scala:51:40, :52:37, :107:{25,61}, :127:{35,42}, :130:{77,95}, :144:{27,38,77,114}, BitUtils.scala:21:32, Bitwise.scala:77:12, Mux.scala:81:58]
   assign io_redirect_target = _io_redirect_target_T & ~(io_in_bits_ctrl[3]) ? ((&(io_cfIn_instr[1:0])) ? io_cfIn_pc +
-                64'h4 : io_cfIn_pc + 64'h2) : io_in_bits_ctrl[3] ? adderRes[63:0] : io_cfIn_pc + io_offset;	// @[<stdin>:2171:10, ALU.scala:53:{36,41}, :79:68, :125:{25,61}, :126:32, :127:{35,42}, :130:{34,42,58,77,95}]
-  assign io_redirect_valid = io_in_valid & io_in_bits_ctrl[4] & ~(_io_redirect_target_T & ~(io_in_bits_ctrl[3]));	// @[<stdin>:2171:10, ALU.scala:52:37, :53:{36,41}, :126:{31,32,39}, :132:45]
+                64'h4 : io_cfIn_pc + 64'h2) : io_in_bits_ctrl[3] ? adderRes[63:0] : io_cfIn_pc + io_offset;	// @[<stdin>:2159:10, ALU.scala:53:{36,41}, :79:68, :125:{25,61}, :126:32, :127:{35,42}, :130:{34,42,58,77,95}]
+  assign io_redirect_valid = io_in_valid & io_in_bits_ctrl[4] & ~(_io_redirect_target_T & ~(io_in_bits_ctrl[3]));	// @[<stdin>:2159:10, ALU.scala:52:37, :53:{36,41}, :126:{31,32,39}, :132:45]
 endmodule
 
-module LSExecUnit(	// @[<stdin>:2311:10]
+module LSExecUnit(	// @[<stdin>:2299:10]
   input         clock,
                 reset,
                 io_in_valid,
@@ -1576,54 +1567,54 @@ module LSExecUnit(	// @[<stdin>:2311:10]
       state <= casez_tmp;	// @[UnpipelinedLSU.scala:184:28, :186:24, :187:52]
     rdataLatch <= io_dmem_resp_bits_data;	// @[UnpipelinedLSU.scala:216:33]
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:2311:10]
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:2311:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:2311:10]
+  `ifndef SYNTHESIS	// @[<stdin>:2299:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:2299:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:2299:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:2311:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:2311:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:2311:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:2311:10]
-    logic [31:0] _RANDOM_4;	// @[<stdin>:2311:10]
-    initial begin	// @[<stdin>:2311:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:2311:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:2311:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:2299:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:2299:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:2299:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:2299:10]
+    logic [31:0] _RANDOM_4;	// @[<stdin>:2299:10]
+    initial begin	// @[<stdin>:2299:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:2299:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:2299:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:2311:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:2311:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:2311:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:2311:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:2311:10]
-        _RANDOM_4 = `RANDOM;	// @[<stdin>:2311:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:2299:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:2299:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:2299:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:2299:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:2299:10]
+        _RANDOM_4 = `RANDOM;	// @[<stdin>:2299:10]
         state = _RANDOM_2[1:0];	// @[UnpipelinedLSU.scala:184:28]
         rdataLatch = {_RANDOM_2[31:2], _RANDOM_3, _RANDOM_4[1:0]};	// @[UnpipelinedLSU.scala:184:28, :216:33]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:2311:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:2311:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:2299:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:2299:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   assign io_out_valid = _io_ioLoadAddrMisaligned_T_3 | _io_ioStoreAddrMisaligned_T_2 | (partialLoad ? state == 2'h2
-                : io_dmem_resp_valid & state == 2'h1);	// @[<stdin>:2311:10, UnpipelinedLSU.scala:181:36, :184:28, :187:60, :188:72, :210:{28,117,137,171,181}, :255:55, :256:54]
+                : io_dmem_resp_valid & state == 2'h1);	// @[<stdin>:2299:10, UnpipelinedLSU.scala:181:36, :184:28, :187:60, :188:72, :210:{28,117,137,171,181}, :255:55, :256:54]
   assign io_out_bits = partialLoad ? (io_in_bits_ctrl == 7'h0 ? {{56{rdataLatch[7]}}, rdataLatch[7:0]} : 64'h0) |
                 (io_in_bits_ctrl == 7'h1 ? {{48{rdataLatch[15]}}, rdataLatch[15:0]} : 64'h0) |
                 (io_in_bits_ctrl == 7'h2 ? {{32{rdataLatch[31]}}, rdataLatch[31:0]} : 64'h0) |
                 (io_in_bits_ctrl == 7'h4 ? {56'h0, rdataLatch[7:0]} : 64'h0) | (io_in_bits_ctrl == 7'h5 ?
                 {48'h0, rdataLatch[15:0]} : 64'h0) | (io_in_bits_ctrl == 7'h6 ? {32'h0, rdataLatch[31:0]} :
-                64'h0) : io_dmem_resp_bits_data;	// @[<stdin>:2311:10, BitUtils.scala:21:32, Bitwise.scala:77:12, Cat.scala:33:92, LookupTree.scala:8:38, Mux.scala:27:73, UnpipelinedLSU.scala:150:20, :181:36, :216:33, :237:66, :238:66, :239:66, :253:27]
-  assign io_dmem_req_valid = _io_dmem_req_valid_T_5;	// @[<stdin>:2311:10, UnpipelinedLSU.scala:207:83]
-  assign io_dmem_req_bits_addr = io_in_bits_srcA;	// @[<stdin>:2311:10]
-  assign io_dmem_req_bits_size = {1'h0, io_in_bits_ctrl[1:0]};	// @[<stdin>:2311:10, CacheBus.scala:52:27, UnpipelinedLSU.scala:179:32, :194:24]
+                64'h0) : io_dmem_resp_bits_data;	// @[<stdin>:2299:10, BitUtils.scala:21:32, Bitwise.scala:77:12, Cat.scala:33:92, LookupTree.scala:8:38, Mux.scala:27:73, UnpipelinedLSU.scala:150:20, :181:36, :216:33, :237:66, :238:66, :239:66, :253:27]
+  assign io_dmem_req_valid = _io_dmem_req_valid_T_5;	// @[<stdin>:2299:10, UnpipelinedLSU.scala:207:83]
+  assign io_dmem_req_bits_addr = io_in_bits_srcA;	// @[<stdin>:2299:10]
+  assign io_dmem_req_bits_size = {1'h0, io_in_bits_ctrl[1:0]};	// @[<stdin>:2299:10, CacheBus.scala:52:27, UnpipelinedLSU.scala:179:32, :194:24]
   assign io_dmem_req_bits_data = ((|(io_in_bits_ctrl[1:0])) ? 64'h0 : {2{{2{{2{io_wdata[7:0]}}}}}}) | (_reqWmask_T_1 ?
                 {2{{2{io_wdata[15:0]}}}} : 64'h0) | (_reqWmask_T_2 ? {2{io_wdata[31:0]}} : 64'h0) |
-                ((&(io_in_bits_ctrl[1:0])) ? io_wdata : 64'h0);	// @[<stdin>:2311:10, Cat.scala:33:92, LookupTree.scala:8:38, Mux.scala:27:73, UnpipelinedLSU.scala:155:48, :156:48, :157:48, :194:24]
-  assign io_dmem_req_bits_strb = reqWmask[7:0];	// @[<stdin>:2311:10, CacheBus.scala:54:27, UnpipelinedLSU.scala:150:20]
-  assign io_dmem_req_bits_write = isStore;	// @[<stdin>:2311:10, UnpipelinedLSU.scala:180:29]
-  assign io_ioLoadAddrMisaligned = _io_ioLoadAddrMisaligned_T_3;	// @[<stdin>:2311:10, UnpipelinedLSU.scala:255:55]
-  assign io_ioStoreAddrMisaligned = _io_ioStoreAddrMisaligned_T_2;	// @[<stdin>:2311:10, UnpipelinedLSU.scala:256:54]
+                ((&(io_in_bits_ctrl[1:0])) ? io_wdata : 64'h0);	// @[<stdin>:2299:10, Cat.scala:33:92, LookupTree.scala:8:38, Mux.scala:27:73, UnpipelinedLSU.scala:155:48, :156:48, :157:48, :194:24]
+  assign io_dmem_req_bits_strb = reqWmask[7:0];	// @[<stdin>:2299:10, CacheBus.scala:54:27, UnpipelinedLSU.scala:150:20]
+  assign io_dmem_req_bits_write = isStore;	// @[<stdin>:2299:10, UnpipelinedLSU.scala:180:29]
+  assign io_ioLoadAddrMisaligned = _io_ioLoadAddrMisaligned_T_3;	// @[<stdin>:2299:10, UnpipelinedLSU.scala:255:55]
+  assign io_ioStoreAddrMisaligned = _io_ioStoreAddrMisaligned_T_2;	// @[<stdin>:2299:10, UnpipelinedLSU.scala:256:54]
 endmodule
 
-module UnpipelinedLSU(	// @[<stdin>:2482:10]
+module UnpipelinedLSU(	// @[<stdin>:2470:10]
   input         clock,
                 reset,
                 io_in_valid,
@@ -1668,23 +1659,23 @@ module UnpipelinedLSU(	// @[<stdin>:2482:10]
   );
 endmodule
 
-module Multiplier(	// @[<stdin>:2580:10]
+module Multiplier(	// @[<stdin>:2568:10]
   input  [64:0]  io_in_bits_0,
                  io_in_bits_1,
   output [129:0] io_out_bits);
 
-  assign io_out_bits = {{65{io_in_bits_0[64]}}, io_in_bits_0} * {{65{io_in_bits_1[64]}}, io_in_bits_1};	// @[<stdin>:2580:10, MDU.scala:50:44]
+  assign io_out_bits = {{65{io_in_bits_0[64]}}, io_in_bits_0} * {{65{io_in_bits_1[64]}}, io_in_bits_1};	// @[<stdin>:2568:10, MDU.scala:50:44]
 endmodule
 
-module Divider(	// @[<stdin>:2593:10]
+module Divider(	// @[<stdin>:2581:10]
   input  [63:0]  io_in_bits_0,
                  io_in_bits_1,
   output [127:0] io_out_bits);
 
-  assign io_out_bits = {io_in_bits_0 % io_in_bits_1, io_in_bits_0 / io_in_bits_1};	// @[<stdin>:2593:10, Cat.scala:33:92, MDU.scala:62:34, :63:34]
+  assign io_out_bits = {io_in_bits_0 % io_in_bits_1, io_in_bits_0 / io_in_bits_1};	// @[<stdin>:2581:10, Cat.scala:33:92, MDU.scala:62:34, :63:34]
 endmodule
 
-module MDU(	// @[<stdin>:2606:10]
+module MDU(	// @[<stdin>:2594:10]
   input  [63:0] io_in_bits_srcA,
                 io_in_bits_srcB,
   input  [6:0]  io_in_bits_ctrl,
@@ -1716,10 +1707,10 @@ module MDU(	// @[<stdin>:2606:10]
                 : io_in_bits_srcB),	// @[BitUtils.scala:21:32, Bitwise.scala:77:12, Cat.scala:33:92, MDU.scala:35:45, :36:31, :109:44, :110:20, :111:34]
     .io_out_bits  (_div_io_out_bits)
   );
-  assign io_out_bits = io_in_bits_ctrl[3] ? {{32{res[31]}}, res[31:0]} : res;	// @[<stdin>:2606:10, BitUtils.scala:21:32, Bitwise.scala:77:12, Cat.scala:33:92, MDU.scala:36:31, :132:22, :133:{27,44}]
+  assign io_out_bits = io_in_bits_ctrl[3] ? {{32{res[31]}}, res[31:0]} : res;	// @[<stdin>:2594:10, BitUtils.scala:21:32, Bitwise.scala:77:12, Cat.scala:33:92, MDU.scala:36:31, :132:22, :133:{27,44}]
 endmodule
 
-module CSR(	// @[<stdin>:2720:10]
+module CSR(	// @[<stdin>:2708:10]
   input         clock,
                 reset,
                 io_in_valid,
@@ -1755,11 +1746,11 @@ module CSR(	// @[<stdin>:2720:10]
                 io_in_bits_srcA : 64'h0) | (io_in_bits_ctrl == 7'h3 ? _rdata_T_18 & ~io_in_bits_srcA :
                 64'h0) | (io_in_bits_ctrl == 7'h5 ? csri : 64'h0) | (_justRead_T_1 ? _rdata_T_18 | csri :
                 64'h0) | (io_in_bits_ctrl == 7'h7 ? _rdata_T_18 & {59'h7FFFFFFFFFFFFFF,
-                ~(io_cfIn_instr[19:15])} : 64'h0);	// @[<stdin>:2720:10, CSR.scala:232:41, :235:43, :236:{43,45}, :238:43, :239:{43,45}, Cat.scala:33:92, LookupTree.scala:8:38, Mux.scala:27:73]
+                ~(io_cfIn_instr[19:15])} : 64'h0);	// @[<stdin>:2708:10, CSR.scala:232:41, :235:43, :236:{43,45}, :238:43, :239:{43,45}, Cat.scala:33:92, LookupTree.scala:8:38, Mux.scala:27:73]
   wire        _wen_T_4 = io_in_valid & (|io_in_bits_ctrl) & (io_in_bits_srcB[11:0] != 12'h180 | _wdata_T_22[63:60]
-                == 4'h0 | _wdata_T_22[63:60] == 4'h8);	// @[<stdin>:2720:10, CSR.scala:230:24, :243:{44,66,93,115}, :246:{34,51,60,71}, Mux.scala:27:73]
+                == 4'h0 | _wdata_T_22[63:60] == 4'h8);	// @[<stdin>:2708:10, CSR.scala:230:24, :243:{44,66,93,115}, :246:{34,51,60,71}, Mux.scala:27:73]
   wire        isIllegalAccess = priviledgeMode < io_in_bits_srcB[9:8] | _wen_T_4 & (&(io_in_bits_srcB[11:10])) &
-                ~((_justRead_T | _justRead_T_1) & io_in_bits_srcA == 64'h0);	// @[<stdin>:2720:10, CSR.scala:213:37, :246:51, :247:{44,50}, :248:{46,72,80}, :249:{42,51,64,67}, :250:45, LookupTree.scala:8:38]
+                ~((_justRead_T | _justRead_T_1) & io_in_bits_srcA == 64'h0);	// @[<stdin>:2708:10, CSR.scala:213:37, :246:51, :247:{44,50}, :248:{46,72,80}, :249:{42,51,64,67}, :250:45, LookupTree.scala:8:38]
   wire        _resetSatp_T = io_in_bits_srcB[11:0] == 12'h180;	// @[CSR.scala:230:24, :246:60, LookupTree.scala:8:38]
   wire        _isIllegalAddr_illegalAddr_T_2 = io_in_bits_srcB[11:0] == 12'h342;	// @[CSR.scala:230:24, LookupTree.scala:8:38]
   wire        _isIllegalAddr_illegalAddr_T_4 = io_in_bits_srcB[11:0] == 12'h305;	// @[CSR.scala:230:24, LookupTree.scala:8:38]
@@ -1767,7 +1758,7 @@ module CSR(	// @[<stdin>:2720:10]
   wire        _isIllegalAddr_illegalAddr_T_8 = io_in_bits_srcB[11:0] == 12'h341;	// @[CSR.scala:230:24, LookupTree.scala:8:38]
   assign _rdata_T_18 = (_resetSatp_T ? satp : 64'h0) | (_isIllegalAddr_illegalAddr_T_2 ? mcause : 64'h0) |
                 (_isIllegalAddr_illegalAddr_T_4 ? mtvec : 64'h0) | (_isIllegalAddr_illegalAddr_T_6 ?
-                mstatus : 64'h0) | (_isIllegalAddr_illegalAddr_T_8 ? mepc : 64'h0);	// @[<stdin>:2720:10, CSR.scala:172:34, :173:34, :175:34, :176:34, :206:27, LookupTree.scala:8:38, Mux.scala:27:73]
+                mstatus : 64'h0) | (_isIllegalAddr_illegalAddr_T_8 ? mepc : 64'h0);	// @[<stdin>:2708:10, CSR.scala:172:34, :173:34, :175:34, :176:34, :206:27, LookupTree.scala:8:38, Mux.scala:27:73]
   wire        resetSatp = _resetSatp_T & _wen_T_4;	// @[CSR.scala:246:51, :254:41, LookupTree.scala:8:38]
   wire        _io_redirect_valid_T = io_in_bits_ctrl == 7'h0;	// @[CSR.scala:246:34, :259:52]
   wire        _isEcall_T_2 = io_in_bits_srcB[11:0] == 12'h0 & _io_redirect_valid_T;	// @[CSR.scala:230:24, :259:52, :260:{28,42}]
@@ -1784,11 +1775,11 @@ module CSR(	// @[<stdin>:2720:10]
   wire        _T_10 = _wen_T_4 & ~isIllegalAccess;	// @[CSR.scala:246:51, :250:45, :252:{57,60}]
   always @(posedge clock) begin
     if (reset) begin
-      mtvec <= 64'h0;	// @[<stdin>:2720:10, CSR.scala:172:34]
-      mcause <= 64'h0;	// @[<stdin>:2720:10, CSR.scala:173:34]
-      mepc <= 64'h0;	// @[<stdin>:2720:10, CSR.scala:175:34]
+      mtvec <= 64'h0;	// @[<stdin>:2708:10, CSR.scala:172:34]
+      mcause <= 64'h0;	// @[<stdin>:2708:10, CSR.scala:173:34]
+      mepc <= 64'h0;	// @[<stdin>:2708:10, CSR.scala:175:34]
       mstatus <= 64'hA00001800;	// @[CSR.scala:176:34]
-      satp <= 64'h0;	// @[<stdin>:2720:10, CSR.scala:206:27]
+      satp <= 64'h0;	// @[<stdin>:2708:10, CSR.scala:206:27]
       priviledgeMode <= 2'h3;	// @[CSR.scala:213:37]
     end
     else begin
@@ -1797,10 +1788,10 @@ module CSR(	// @[<stdin>:2720:10]
       if (raiseExceptionIntr) begin	// @[CSR.scala:287:64]
         mcause <= {60'h0, _csrExpectionVec_3_T ? 4'h3 : _exceptionNO_T_20 ? 4'h2 : _csrExpectionVec_8_T_2 ?
                                                                 4'h8 : _csrExpectionVec_9_T_2 ? 4'h9 : _csrExpectionVec_11_T_2 ? 4'hB :
-                                                                io_cfIn_exceptionVec_6 ? 4'h6 : {1'h0, io_cfIn_exceptionVec_4, 2'h0}};	// @[<stdin>:2720:10, CSR.scala:173:34, :243:115, :267:75, :272:52, :273:72, :274:76, :275:76, :279:{56,74}, :281:80, :284:47]
+                                                                io_cfIn_exceptionVec_6 ? 4'h6 : {1'h0, io_cfIn_exceptionVec_4, 2'h0}};	// @[<stdin>:2708:10, CSR.scala:173:34, :243:115, :267:75, :272:52, :273:72, :274:76, :275:76, :279:{56,74}, :281:80, :284:47]
         mepc <= io_cfIn_pc;	// @[CSR.scala:175:34]
         mstatus <= {mstatus[63:13], priviledgeMode, mstatus[10:8], mstatus[3], mstatus[6:4], 1'h0,
-                                                                mstatus[2:0]};	// @[<stdin>:2720:10, CSR.scala:176:34, :213:37, :306:39, :312:59, :324:39]
+                                                                mstatus[2:0]};	// @[<stdin>:2708:10, CSR.scala:176:34, :213:37, :306:39, :312:59, :324:39]
         priviledgeMode <= 2'h3;	// @[CSR.scala:213:37]
       end
       else begin	// @[CSR.scala:287:64]
@@ -1809,7 +1800,7 @@ module CSR(	// @[<stdin>:2720:10]
         if (_T_10 & _isIllegalAddr_illegalAddr_T_8)	// @[CSR.scala:252:57, LookupTree.scala:8:38, RegMap.scala:34:74]
           mepc <= _wdata_T_22;	// @[CSR.scala:175:34, Mux.scala:27:73]
         if (io_in_valid & io_in_bits_srcB[11:0] == 12'h302 & _io_redirect_valid_T) begin	// @[CSR.scala:230:24, :259:52, :261:27, :299:21]
-          mstatus <= {mstatus[63:13], 2'h0, mstatus[10:8], 1'h1, mstatus[6:4], mstatus[7], mstatus[2:0]};	// @[<stdin>:2720:10, CSR.scala:176:34, :279:74, :300:59, :306:39]
+          mstatus <= {mstatus[63:13], 2'h0, mstatus[10:8], 1'h1, mstatus[6:4], mstatus[7], mstatus[2:0]};	// @[<stdin>:2708:10, CSR.scala:176:34, :279:74, :300:59, :306:39]
           priviledgeMode <= mstatus[12:11];	// @[CSR.scala:176:34, :213:37, :300:59]
         end
         else if (_T_10 & _isIllegalAddr_illegalAddr_T_6)	// @[CSR.scala:230:24, :252:57, :259:52, :261:27, :299:21, LookupTree.scala:8:38, RegMap.scala:34:74]
@@ -1819,41 +1810,41 @@ module CSR(	// @[<stdin>:2720:10]
         satp <= _wdata_T_22;	// @[CSR.scala:206:27, Mux.scala:27:73]
     end
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:2720:10]
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:2720:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:2720:10]
+  `ifndef SYNTHESIS	// @[<stdin>:2708:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:2708:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:2708:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:2720:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:2720:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:2720:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:2720:10]
-    logic [31:0] _RANDOM_4;	// @[<stdin>:2720:10]
-    logic [31:0] _RANDOM_5;	// @[<stdin>:2720:10]
-    logic [31:0] _RANDOM_6;	// @[<stdin>:2720:10]
-    logic [31:0] _RANDOM_7;	// @[<stdin>:2720:10]
-    logic [31:0] _RANDOM_8;	// @[<stdin>:2720:10]
-    logic [31:0] _RANDOM_9;	// @[<stdin>:2720:10]
-    logic [31:0] _RANDOM_10;	// @[<stdin>:2720:10]
-    logic [31:0] _RANDOM_11;	// @[<stdin>:2720:10]
-    logic [31:0] _RANDOM_12;	// @[<stdin>:2720:10]
-    initial begin	// @[<stdin>:2720:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:2720:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:2720:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:2708:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:2708:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:2708:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:2708:10]
+    logic [31:0] _RANDOM_4;	// @[<stdin>:2708:10]
+    logic [31:0] _RANDOM_5;	// @[<stdin>:2708:10]
+    logic [31:0] _RANDOM_6;	// @[<stdin>:2708:10]
+    logic [31:0] _RANDOM_7;	// @[<stdin>:2708:10]
+    logic [31:0] _RANDOM_8;	// @[<stdin>:2708:10]
+    logic [31:0] _RANDOM_9;	// @[<stdin>:2708:10]
+    logic [31:0] _RANDOM_10;	// @[<stdin>:2708:10]
+    logic [31:0] _RANDOM_11;	// @[<stdin>:2708:10]
+    logic [31:0] _RANDOM_12;	// @[<stdin>:2708:10]
+    initial begin	// @[<stdin>:2708:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:2708:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:2708:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:2720:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:2720:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:2720:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:2720:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:2720:10]
-        _RANDOM_4 = `RANDOM;	// @[<stdin>:2720:10]
-        _RANDOM_5 = `RANDOM;	// @[<stdin>:2720:10]
-        _RANDOM_6 = `RANDOM;	// @[<stdin>:2720:10]
-        _RANDOM_7 = `RANDOM;	// @[<stdin>:2720:10]
-        _RANDOM_8 = `RANDOM;	// @[<stdin>:2720:10]
-        _RANDOM_9 = `RANDOM;	// @[<stdin>:2720:10]
-        _RANDOM_10 = `RANDOM;	// @[<stdin>:2720:10]
-        _RANDOM_11 = `RANDOM;	// @[<stdin>:2720:10]
-        _RANDOM_12 = `RANDOM;	// @[<stdin>:2720:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:2708:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:2708:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:2708:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:2708:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:2708:10]
+        _RANDOM_4 = `RANDOM;	// @[<stdin>:2708:10]
+        _RANDOM_5 = `RANDOM;	// @[<stdin>:2708:10]
+        _RANDOM_6 = `RANDOM;	// @[<stdin>:2708:10]
+        _RANDOM_7 = `RANDOM;	// @[<stdin>:2708:10]
+        _RANDOM_8 = `RANDOM;	// @[<stdin>:2708:10]
+        _RANDOM_9 = `RANDOM;	// @[<stdin>:2708:10]
+        _RANDOM_10 = `RANDOM;	// @[<stdin>:2708:10]
+        _RANDOM_11 = `RANDOM;	// @[<stdin>:2708:10]
+        _RANDOM_12 = `RANDOM;	// @[<stdin>:2708:10]
         mtvec = {_RANDOM_2, _RANDOM_3};	// @[CSR.scala:172:34]
         mcause = {_RANDOM_4, _RANDOM_5};	// @[CSR.scala:173:34]
         mepc = {_RANDOM_6, _RANDOM_7};	// @[CSR.scala:175:34]
@@ -1862,21 +1853,21 @@ module CSR(	// @[<stdin>:2720:10]
         priviledgeMode = _RANDOM_12[1:0];	// @[CSR.scala:213:37]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:2720:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:2720:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:2708:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:2708:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
-  assign io_out_bits = _rdata_T_18;	// @[<stdin>:2720:10, Mux.scala:27:73]
-  assign io_redirect_target = resetSatp ? io_cfIn_pc + 64'h4 : raiseExceptionIntr ? mtvec : mepc;	// @[<stdin>:2720:10, CSR.scala:172:34, :175:34, :254:41, :287:64, :292:{34,57,67}]
-  assign io_redirect_valid = io_in_valid & _io_redirect_valid_T | raiseExceptionIntr | resetSatp;	// @[<stdin>:2720:10, CSR.scala:254:41, :259:52, :287:64, :290:{37,84}]
-  assign io_wenFix = |_GEN;	// @[<stdin>:2720:10, CSR.scala:279:56, :280:48]
-  assign io_csr_regs_0 = mstatus;	// @[<stdin>:2720:10, CSR.scala:176:34]
-  assign io_csr_regs_1 = mtvec;	// @[<stdin>:2720:10, CSR.scala:172:34]
-  assign io_csr_regs_2 = mepc;	// @[<stdin>:2720:10, CSR.scala:175:34]
-  assign io_csr_regs_3 = mcause;	// @[<stdin>:2720:10, CSR.scala:173:34]
+  assign io_out_bits = _rdata_T_18;	// @[<stdin>:2708:10, Mux.scala:27:73]
+  assign io_redirect_target = resetSatp ? io_cfIn_pc + 64'h4 : raiseExceptionIntr ? mtvec : mepc;	// @[<stdin>:2708:10, CSR.scala:172:34, :175:34, :254:41, :287:64, :292:{34,57,67}]
+  assign io_redirect_valid = io_in_valid & _io_redirect_valid_T | raiseExceptionIntr | resetSatp;	// @[<stdin>:2708:10, CSR.scala:254:41, :259:52, :287:64, :290:{37,84}]
+  assign io_wenFix = |_GEN;	// @[<stdin>:2708:10, CSR.scala:279:56, :280:48]
+  assign io_csr_regs_0 = mstatus;	// @[<stdin>:2708:10, CSR.scala:176:34]
+  assign io_csr_regs_1 = mtvec;	// @[<stdin>:2708:10, CSR.scala:172:34]
+  assign io_csr_regs_2 = mepc;	// @[<stdin>:2708:10, CSR.scala:175:34]
+  assign io_csr_regs_3 = mcause;	// @[<stdin>:2708:10, CSR.scala:173:34]
 endmodule
 
-module EXU(	// @[<stdin>:3458:10]
+module EXU(	// @[<stdin>:3446:10]
   input         clock,
                 reset,
                 io_in_valid,
@@ -1947,15 +1938,15 @@ module EXU(	// @[<stdin>:3458:10]
   reg  [63:0] c_1;	// @[GTimer.scala:8:32]
   always @(posedge clock) begin
     if (reset) begin
-      c <= 64'h0;	// @[<stdin>:3458:10, GTimer.scala:8:32]
-      c_1 <= 64'h0;	// @[<stdin>:3458:10, GTimer.scala:8:32]
+      c <= 64'h0;	// @[<stdin>:3446:10, GTimer.scala:8:32]
+      c_1 <= 64'h0;	// @[<stdin>:3446:10, GTimer.scala:8:32]
     end
     else begin
       c <= c + 64'h1;	// @[GTimer.scala:8:32, :9:24]
       c_1 <= c_1 + 64'h1;	// @[GTimer.scala:8:32, :9:24]
     end
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:3458:10]
+  `ifndef SYNTHESIS	// @[<stdin>:3446:10]
     wire         _T_1 = _csr_io_redirect_valid | _alu_io_redirect_valid;	// @[EXU.scala:34:25, :58:25, :87:73]
     always @(posedge clock) begin	// @[Debug.scala:34:43]
       if ((`PRINTF_COND_) & _T_1 & ~reset)	// @[Debug.scala:34:43, EXU.scala:87:73]
@@ -1967,28 +1958,28 @@ module EXU(	// @[<stdin>:3458:10]
       if ((`PRINTF_COND_) & _io_out_valid_T_4 & ~reset)	// @[Debug.scala:34:43, :35:31, EXU.scala:89:37]
         $fwrite(32'h80000002, "[FIRE] FuType %x alu %x lsu %x mdu %x csr %x\n", io_in_bits_ctrl_fuType, _alu_io_out_bits, _lsu_io_out_bits, _mdu_io_out_bits, _csr_io_out_bits);	// @[Debug.scala:34:43, :35:31, EXU.scala:34:25, :43:25, :53:25, :58:25]
     end // always @(posedge)
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:3458:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:3458:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:3446:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:3446:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:3458:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:3458:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:3458:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:3458:10]
-    initial begin	// @[<stdin>:3458:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:3458:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:3458:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:3446:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:3446:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:3446:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:3446:10]
+    initial begin	// @[<stdin>:3446:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:3446:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:3446:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:3458:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:3458:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:3458:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:3458:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:3458:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:3446:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:3446:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:3446:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:3446:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:3446:10]
         c = {_RANDOM_0, _RANDOM_1};	// @[GTimer.scala:8:32]
         c_1 = {_RANDOM_2, _RANDOM_3};	// @[GTimer.scala:8:32]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:3458:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:3458:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:3446:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:3446:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   ALU alu (	// @[EXU.scala:34:25]
@@ -2056,30 +2047,30 @@ module EXU(	// @[<stdin>:3458:10]
     .io_csr_regs_2          (io_csr_regs_2),
     .io_csr_regs_3          (io_csr_regs_3)
   );
-  assign io_in_ready = ~io_in_valid | _io_out_valid_T_4;	// @[<stdin>:3458:10, EXU.scala:89:37, :102:{24,37}]
-  assign io_out_valid = _io_out_valid_T_4;	// @[<stdin>:3458:10, EXU.scala:89:37]
-  assign io_out_bits_decode_cf_instr = io_in_bits_cf_instr;	// @[<stdin>:3458:10]
-  assign io_out_bits_decode_cf_pc = io_in_bits_cf_pc;	// @[<stdin>:3458:10]
-  assign io_out_bits_decode_cf_pnpc = io_in_bits_cf_pnpc;	// @[<stdin>:3458:10]
-  assign io_out_bits_decode_cf_redirect_target = _csr_io_redirect_valid ? _csr_io_redirect_target : _alu_io_redirect_target;	// @[<stdin>:3458:10, EXU.scala:34:25, :58:25, :85:20]
-  assign io_out_bits_decode_cf_redirect_valid = _csr_io_redirect_valid ? _csr_io_redirect_valid : _alu_io_redirect_valid;	// @[<stdin>:3458:10, EXU.scala:34:25, :58:25, :85:20]
-  assign io_out_bits_decode_ctrl_fuType = io_in_bits_ctrl_fuType;	// @[<stdin>:3458:10]
+  assign io_in_ready = ~io_in_valid | _io_out_valid_T_4;	// @[<stdin>:3446:10, EXU.scala:89:37, :102:{24,37}]
+  assign io_out_valid = _io_out_valid_T_4;	// @[<stdin>:3446:10, EXU.scala:89:37]
+  assign io_out_bits_decode_cf_instr = io_in_bits_cf_instr;	// @[<stdin>:3446:10]
+  assign io_out_bits_decode_cf_pc = io_in_bits_cf_pc;	// @[<stdin>:3446:10]
+  assign io_out_bits_decode_cf_pnpc = io_in_bits_cf_pnpc;	// @[<stdin>:3446:10]
+  assign io_out_bits_decode_cf_redirect_target = _csr_io_redirect_valid ? _csr_io_redirect_target : _alu_io_redirect_target;	// @[<stdin>:3446:10, EXU.scala:34:25, :58:25, :85:20]
+  assign io_out_bits_decode_cf_redirect_valid = _csr_io_redirect_valid ? _csr_io_redirect_valid : _alu_io_redirect_valid;	// @[<stdin>:3446:10, EXU.scala:34:25, :58:25, :85:20]
+  assign io_out_bits_decode_ctrl_fuType = io_in_bits_ctrl_fuType;	// @[<stdin>:3446:10]
   assign io_out_bits_decode_ctrl_rfWen = io_in_bits_ctrl_rfWen & (~_lsu_io_ioLoadAddrMisaligned & ~_lsu_io_ioStoreAddrMisaligned |
-                ~_fuValids_1_T_3) & ~(_csr_io_wenFix & _fuValids_3_T_3);	// @[<stdin>:3458:10, EXU.scala:31:87, :43:25, :58:25, :76:{40,69,72,102,105,128,131,147}]
-  assign io_out_bits_decode_ctrl_rfDest = io_in_bits_ctrl_rfDest;	// @[<stdin>:3458:10]
-  assign io_out_bits_commits_0 = _alu_io_out_bits;	// @[<stdin>:3458:10, EXU.scala:34:25]
-  assign io_out_bits_commits_1 = _lsu_io_out_bits;	// @[<stdin>:3458:10, EXU.scala:43:25]
-  assign io_out_bits_commits_2 = _mdu_io_out_bits;	// @[<stdin>:3458:10, EXU.scala:53:25]
-  assign io_out_bits_commits_3 = _csr_io_out_bits;	// @[<stdin>:3458:10, EXU.scala:58:25]
-  assign io_dmem_req_bits_addr = _lsu_io_dmem_req_bits_addr[31:0];	// @[<stdin>:3458:10, EXU.scala:43:25, :49:17]
-  assign io_forward_valid = io_in_valid;	// @[<stdin>:3458:10]
-  assign io_forward_wb_rfWen = io_in_bits_ctrl_rfWen;	// @[<stdin>:3458:10]
-  assign io_forward_wb_rfDest = io_in_bits_ctrl_rfDest;	// @[<stdin>:3458:10]
-  assign io_forward_wb_rfData = _alu_io_out_valid ? _alu_io_out_bits : _lsu_io_out_bits;	// @[<stdin>:3458:10, EXU.scala:34:25, :43:25, :107:36]
-  assign io_forward_fuType = io_in_bits_ctrl_fuType;	// @[<stdin>:3458:10]
+                ~_fuValids_1_T_3) & ~(_csr_io_wenFix & _fuValids_3_T_3);	// @[<stdin>:3446:10, EXU.scala:31:87, :43:25, :58:25, :76:{40,69,72,102,105,128,131,147}]
+  assign io_out_bits_decode_ctrl_rfDest = io_in_bits_ctrl_rfDest;	// @[<stdin>:3446:10]
+  assign io_out_bits_commits_0 = _alu_io_out_bits;	// @[<stdin>:3446:10, EXU.scala:34:25]
+  assign io_out_bits_commits_1 = _lsu_io_out_bits;	// @[<stdin>:3446:10, EXU.scala:43:25]
+  assign io_out_bits_commits_2 = _mdu_io_out_bits;	// @[<stdin>:3446:10, EXU.scala:53:25]
+  assign io_out_bits_commits_3 = _csr_io_out_bits;	// @[<stdin>:3446:10, EXU.scala:58:25]
+  assign io_dmem_req_bits_addr = _lsu_io_dmem_req_bits_addr[31:0];	// @[<stdin>:3446:10, EXU.scala:43:25, :49:17]
+  assign io_forward_valid = io_in_valid;	// @[<stdin>:3446:10]
+  assign io_forward_wb_rfWen = io_in_bits_ctrl_rfWen;	// @[<stdin>:3446:10]
+  assign io_forward_wb_rfDest = io_in_bits_ctrl_rfDest;	// @[<stdin>:3446:10]
+  assign io_forward_wb_rfData = _alu_io_out_valid ? _alu_io_out_bits : _lsu_io_out_bits;	// @[<stdin>:3446:10, EXU.scala:34:25, :43:25, :107:36]
+  assign io_forward_fuType = io_in_bits_ctrl_fuType;	// @[<stdin>:3446:10]
 endmodule
 
-module WBU(	// @[<stdin>:3748:10]
+module WBU(	// @[<stdin>:3736:10]
   input         clock,
                 reset,
                 io_in_valid,
@@ -2120,7 +2111,7 @@ module WBU(	// @[<stdin>:3748:10]
       3'b011:
         casez_tmp = io_in_bits_commits_3;	// @[WBU.scala:22:22]
       3'b100:
-        casez_tmp = 64'h0;	// @[<stdin>:3748:10, WBU.scala:22:22]
+        casez_tmp = 64'h0;	// @[<stdin>:3736:10, WBU.scala:22:22]
       default:
         casez_tmp = 64'bx;	// @[WBU.scala:22:22]
     endcase	// @[WBU.scala:22:22]
@@ -2132,49 +2123,49 @@ module WBU(	// @[<stdin>:3748:10]
   reg  [63:0] c;	// @[GTimer.scala:8:32]
   always @(posedge clock) begin
     if (reset)
-      c <= 64'h0;	// @[<stdin>:3748:10, GTimer.scala:8:32]
+      c <= 64'h0;	// @[<stdin>:3736:10, GTimer.scala:8:32]
     else
       c <= c + 64'h1;	// @[GTimer.scala:8:32, :9:24]
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:3748:10]
+  `ifndef SYNTHESIS	// @[<stdin>:3736:10]
     always @(posedge clock) begin	// @[Debug.scala:34:43]
       if ((`PRINTF_COND_) & io_in_valid & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] WBU: ", c);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & io_in_valid & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "[COMMIT] pc = 0x%x inst %x wen %x wdst %x wdata %x mmio %x intrNO %x\n", io_in_bits_decode_cf_pc, io_in_bits_decode_cf_instr, _io_wb_rfWen_T, io_in_bits_decode_ctrl_rfDest, _GEN_0, 1'h0, 64'h0);	// @[<stdin>:3748:10, Debug.scala:34:43, :35:31, WBU.scala:20:53, :22:22]
+        $fwrite(32'h80000002, "[COMMIT] pc = 0x%x inst %x wen %x wdst %x wdata %x mmio %x intrNO %x\n", io_in_bits_decode_cf_pc, io_in_bits_decode_cf_instr, _io_wb_rfWen_T, io_in_bits_decode_ctrl_rfDest, _GEN_0, 1'h0, 64'h0);	// @[<stdin>:3736:10, Debug.scala:34:43, :35:31, WBU.scala:20:53, :22:22]
     end // always @(posedge)
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:3748:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:3748:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:3736:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:3736:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:3748:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:3748:10]
-    initial begin	// @[<stdin>:3748:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:3748:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:3748:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:3736:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:3736:10]
+    initial begin	// @[<stdin>:3736:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:3736:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:3736:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:3748:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:3748:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:3748:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:3736:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:3736:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:3736:10]
         c = {_RANDOM_0, _RANDOM_1};	// @[GTimer.scala:8:32]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:3748:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:3748:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:3736:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:3736:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
-  assign io_wb_rfWen = _io_wb_rfWen_T;	// @[<stdin>:3748:10, WBU.scala:20:53]
-  assign io_wb_rfDest = io_in_bits_decode_ctrl_rfDest;	// @[<stdin>:3748:10]
-  assign io_wb_rfData = _GEN_0;	// @[<stdin>:3748:10, WBU.scala:22:22]
-  assign io_redirect_target = io_in_bits_decode_cf_redirect_target;	// @[<stdin>:3748:10]
-  assign io_redirect_valid = _io_difftest_redirect_valid_T;	// @[<stdin>:3748:10, WBU.scala:28:66]
-  assign io_difftest_commit_valid = io_in_valid;	// @[<stdin>:3748:10]
-  assign io_difftest_commit_bits_decode_cf_pnpc = io_in_bits_decode_cf_pnpc;	// @[<stdin>:3748:10]
-  assign io_difftest_instr = io_in_bits_decode_cf_instr;	// @[<stdin>:3748:10]
-  assign io_difftest_redirect_target = io_in_bits_decode_cf_redirect_target;	// @[<stdin>:3748:10]
-  assign io_difftest_redirect_valid = _io_difftest_redirect_valid_T;	// @[<stdin>:3748:10, WBU.scala:28:66]
+  assign io_wb_rfWen = _io_wb_rfWen_T;	// @[<stdin>:3736:10, WBU.scala:20:53]
+  assign io_wb_rfDest = io_in_bits_decode_ctrl_rfDest;	// @[<stdin>:3736:10]
+  assign io_wb_rfData = _GEN_0;	// @[<stdin>:3736:10, WBU.scala:22:22]
+  assign io_redirect_target = io_in_bits_decode_cf_redirect_target;	// @[<stdin>:3736:10]
+  assign io_redirect_valid = _io_difftest_redirect_valid_T;	// @[<stdin>:3736:10, WBU.scala:28:66]
+  assign io_difftest_commit_valid = io_in_valid;	// @[<stdin>:3736:10]
+  assign io_difftest_commit_bits_decode_cf_pnpc = io_in_bits_decode_cf_pnpc;	// @[<stdin>:3736:10]
+  assign io_difftest_instr = io_in_bits_decode_cf_instr;	// @[<stdin>:3736:10]
+  assign io_difftest_redirect_target = io_in_bits_decode_cf_redirect_target;	// @[<stdin>:3736:10]
+  assign io_difftest_redirect_valid = _io_difftest_redirect_valid_T;	// @[<stdin>:3736:10, WBU.scala:28:66]
 endmodule
 
-module Backend_inorder(	// @[<stdin>:3784:10]
+module Backend_inorder(	// @[<stdin>:3772:10]
   input         clock,
                 reset,
                 io_in_0_valid,
@@ -2311,10 +2302,10 @@ module Backend_inorder(	// @[<stdin>:3784:10]
   wire        _exu_io_in_bits_T = _isu_io_out_valid & _exu_io_in_ready;	// @[Backend.scala:27:25, :28:25, Pipeline.scala:12:26]
   always @(posedge clock) begin
     if (reset) begin
-      valid <= 1'h0;	// @[<stdin>:3784:10, Pipeline.scala:10:28]
-      valid_1 <= 1'h0;	// @[<stdin>:3784:10, Pipeline.scala:10:28]
-      c <= 64'h0;	// @[<stdin>:3784:10, GTimer.scala:8:32]
-      c_1 <= 64'h0;	// @[<stdin>:3784:10, GTimer.scala:8:32]
+      valid <= 1'h0;	// @[<stdin>:3772:10, Pipeline.scala:10:28]
+      valid_1 <= 1'h0;	// @[<stdin>:3772:10, Pipeline.scala:10:28]
+      c <= 64'h0;	// @[<stdin>:3772:10, GTimer.scala:8:32]
+      c_1 <= 64'h0;	// @[<stdin>:3772:10, GTimer.scala:8:32]
     end
     else begin
       valid <= ~(io_flush[0]) & (_exu_io_in_bits_T | ~_exu_io_out_valid & valid);	// @[Backend.scala:28:25, :31:73, Pipeline.scala:10:28, :11:{29,37}, :12:{26,42,50}, :13:{24,32}]
@@ -2350,7 +2341,7 @@ module Backend_inorder(	// @[<stdin>:3784:10]
       wbu_io_in_bits_r_commits_3 <= _exu_io_out_bits_commits_3;	// @[Backend.scala:28:25, Reg.scala:19:16]
     end
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:3784:10]
+  `ifndef SYNTHESIS	// @[<stdin>:3772:10]
     always @(posedge clock) begin	// @[Debug.scala:34:43]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] Backend_inorder: ", c);	// @[Debug.scala:34:43, GTimer.scala:8:32]
@@ -2359,122 +2350,122 @@ module Backend_inorder(	// @[<stdin>:3784:10]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] Backend_inorder: ", c_1);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "flush = %b, {{{ ==%x%x>[isu]<%x---%x>[exu]<%x---%x>[wbu] }}}\n", io_flush, _isu_io_in_0_ready, 1'h0, _isu_io_out_valid, _exu_io_in_ready, _exu_io_out_valid, 1'h1);	// @[<stdin>:3784:10, Backend.scala:27:25, :28:25, Debug.scala:34:43, :35:31]
+        $fwrite(32'h80000002, "flush = %b, {{{ ==%x%x>[isu]<%x---%x>[exu]<%x---%x>[wbu] }}}\n", io_flush, _isu_io_in_0_ready, 1'h0, _isu_io_out_valid, _exu_io_in_ready, _exu_io_out_valid, 1'h1);	// @[<stdin>:3772:10, Backend.scala:27:25, :28:25, Debug.scala:34:43, :35:31]
     end // always @(posedge)
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:3784:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:3784:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:3772:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:3772:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_4;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_5;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_6;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_7;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_8;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_9;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_10;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_11;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_12;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_13;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_14;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_15;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_16;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_17;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_18;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_19;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_20;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_21;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_22;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_23;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_24;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_25;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_26;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_27;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_28;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_29;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_30;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_31;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_32;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_33;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_34;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_35;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_36;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_37;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_38;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_39;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_40;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_41;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_42;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_43;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_44;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_45;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_46;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_47;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_48;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_49;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_50;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_51;	// @[<stdin>:3784:10]
-    logic [31:0] _RANDOM_52;	// @[<stdin>:3784:10]
-    initial begin	// @[<stdin>:3784:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:3784:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:3784:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_4;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_5;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_6;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_7;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_8;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_9;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_10;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_11;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_12;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_13;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_14;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_15;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_16;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_17;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_18;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_19;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_20;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_21;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_22;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_23;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_24;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_25;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_26;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_27;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_28;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_29;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_30;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_31;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_32;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_33;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_34;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_35;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_36;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_37;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_38;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_39;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_40;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_41;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_42;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_43;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_44;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_45;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_46;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_47;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_48;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_49;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_50;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_51;	// @[<stdin>:3772:10]
+    logic [31:0] _RANDOM_52;	// @[<stdin>:3772:10]
+    initial begin	// @[<stdin>:3772:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:3772:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:3772:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:3784:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_4 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_5 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_6 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_7 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_8 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_9 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_10 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_11 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_12 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_13 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_14 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_15 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_16 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_17 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_18 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_19 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_20 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_21 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_22 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_23 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_24 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_25 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_26 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_27 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_28 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_29 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_30 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_31 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_32 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_33 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_34 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_35 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_36 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_37 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_38 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_39 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_40 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_41 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_42 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_43 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_44 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_45 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_46 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_47 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_48 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_49 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_50 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_51 = `RANDOM;	// @[<stdin>:3784:10]
-        _RANDOM_52 = `RANDOM;	// @[<stdin>:3784:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:3772:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_4 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_5 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_6 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_7 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_8 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_9 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_10 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_11 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_12 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_13 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_14 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_15 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_16 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_17 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_18 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_19 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_20 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_21 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_22 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_23 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_24 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_25 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_26 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_27 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_28 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_29 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_30 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_31 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_32 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_33 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_34 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_35 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_36 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_37 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_38 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_39 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_40 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_41 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_42 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_43 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_44 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_45 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_46 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_47 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_48 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_49 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_50 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_51 = `RANDOM;	// @[<stdin>:3772:10]
+        _RANDOM_52 = `RANDOM;	// @[<stdin>:3772:10]
         valid = _RANDOM_0[0];	// @[Pipeline.scala:10:28]
         exu_io_in_bits_r_cf_instr = {_RANDOM_0[31:1], _RANDOM_1, _RANDOM_2[0]};	// @[Pipeline.scala:10:28, Reg.scala:19:16]
         exu_io_in_bits_r_cf_pc = {_RANDOM_2[31:1], _RANDOM_3, _RANDOM_4[0]};	// @[Reg.scala:19:16]
@@ -2504,8 +2495,8 @@ module Backend_inorder(	// @[<stdin>:3784:10]
         c_1 = {_RANDOM_50[31:15], _RANDOM_51, _RANDOM_52[14:0]};	// @[GTimer.scala:8:32]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:3784:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:3784:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:3772:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:3772:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   ISU isu (	// @[Backend.scala:27:25]
@@ -2656,10 +2647,10 @@ module Backend_inorder(	// @[<stdin>:3784:10]
     .io_difftest_redirect_target            (io_difftest_redirect_target),
     .io_difftest_redirect_valid             (io_difftest_redirect_valid)
   );
-  assign io_in_0_ready = _isu_io_in_0_ready;	// @[<stdin>:3784:10, Backend.scala:27:25]
+  assign io_in_0_ready = _isu_io_in_0_ready;	// @[<stdin>:3772:10, Backend.scala:27:25]
 endmodule
 
-module SRRIPCacheStage1(	// @[<stdin>:4001:10]
+module SRRIPCacheStage1(	// @[<stdin>:3989:10]
   input         clock,
                 reset,
                 io_in_valid,
@@ -2714,7 +2705,7 @@ module SRRIPCacheStage1(	// @[<stdin>:4001:10]
     else
       c <= c + 64'h1;	// @[GTimer.scala:8:32, :9:24]
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:4001:10]
+  `ifndef SYNTHESIS	// @[<stdin>:3989:10]
     wire         _T_1 = _io_in_ready_T_4 & io_in_valid;	// @[Decoupled.scala:52:35, SRRIP.scala:58:82]
     always @(posedge clock) begin	// @[Debug.scala:34:43]
       if ((`PRINTF_COND_) & _T_1 & ~reset)	// @[Debug.scala:34:43, Decoupled.scala:52:35]
@@ -2722,39 +2713,39 @@ module SRRIPCacheStage1(	// @[<stdin>:4001:10]
       if ((`PRINTF_COND_) & _T_1 & ~reset)	// @[Debug.scala:34:43, :35:31, Decoupled.scala:52:35]
         $fwrite(32'h80000002, "[L1$] Cache stage 1, addr in: %x, user: %x, id: %x\n", io_in_bits_addr, 12'hBED, 12'hBED);	// @[Debug.scala:34:43, :35:31]
     end // always @(posedge)
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:4001:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:4001:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:3989:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:3989:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:4001:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:4001:10]
-    initial begin	// @[<stdin>:4001:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:4001:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:4001:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:3989:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:3989:10]
+    initial begin	// @[<stdin>:3989:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:3989:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:3989:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:4001:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:4001:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:4001:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:3989:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:3989:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:3989:10]
         c = {_RANDOM_0, _RANDOM_1};	// @[GTimer.scala:8:32]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:4001:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:4001:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:3989:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:3989:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
-  assign io_in_ready = _io_in_ready_T_4;	// @[<stdin>:4001:10, SRRIP.scala:58:82]
-  assign io_out_valid = _io_out_valid_T_1;	// @[<stdin>:4001:10, SRRIP.scala:57:65]
-  assign io_out_bits_req_addr = io_in_bits_addr;	// @[<stdin>:4001:10]
-  assign io_out_bits_req_size = io_in_bits_size;	// @[<stdin>:4001:10]
-  assign io_out_bits_req_data = io_in_bits_data;	// @[<stdin>:4001:10]
-  assign io_out_bits_req_strb = io_in_bits_strb;	// @[<stdin>:4001:10]
-  assign io_out_bits_req_write = io_in_bits_write;	// @[<stdin>:4001:10]
-  assign io_metaReadBus_req_valid = readBusValid;	// @[<stdin>:4001:10, SRRIP.scala:52:40]
-  assign io_metaReadBus_req_bits_setIdx = io_in_bits_addr[7:5];	// @[<stdin>:4001:10, Cache.scala:68:51]
-  assign io_dataReadBus_req_valid = readBusValid;	// @[<stdin>:4001:10, SRRIP.scala:52:40]
-  assign io_dataReadBus_req_bits_setIdx = io_in_bits_addr[7:3];	// @[<stdin>:4001:10, Cat.scala:33:92]
+  assign io_in_ready = _io_in_ready_T_4;	// @[<stdin>:3989:10, SRRIP.scala:58:82]
+  assign io_out_valid = _io_out_valid_T_1;	// @[<stdin>:3989:10, SRRIP.scala:57:65]
+  assign io_out_bits_req_addr = io_in_bits_addr;	// @[<stdin>:3989:10]
+  assign io_out_bits_req_size = io_in_bits_size;	// @[<stdin>:3989:10]
+  assign io_out_bits_req_data = io_in_bits_data;	// @[<stdin>:3989:10]
+  assign io_out_bits_req_strb = io_in_bits_strb;	// @[<stdin>:3989:10]
+  assign io_out_bits_req_write = io_in_bits_write;	// @[<stdin>:3989:10]
+  assign io_metaReadBus_req_valid = readBusValid;	// @[<stdin>:3989:10, SRRIP.scala:52:40]
+  assign io_metaReadBus_req_bits_setIdx = io_in_bits_addr[7:5];	// @[<stdin>:3989:10, Cache.scala:68:51]
+  assign io_dataReadBus_req_valid = readBusValid;	// @[<stdin>:3989:10, SRRIP.scala:52:40]
+  assign io_dataReadBus_req_bits_setIdx = io_in_bits_addr[7:3];	// @[<stdin>:3989:10, Cat.scala:33:92]
 endmodule
 
-module SRRIPCacheStage2(	// @[<stdin>:4072:10]
+module SRRIPCacheStage2(	// @[<stdin>:4060:10]
   input         clock,
                 reset,
                 io_in_valid,
@@ -2874,7 +2865,7 @@ module SRRIPCacheStage2(	// @[<stdin>:4072:10]
                 ~_metaWay_1_T_1_valid, ~_metaWay_0_T_1_valid}) ? 4'h1 << (_metaWay_0_T_1_valid ?
                 (_metaWay_1_T_1_valid ? {1'h1, _metaWay_2_T_1_valid} : 2'h1) : 2'h0) : 4'h1 <<
                 (_metaWay_0_T_1_rrpv == victimLine_rrpv ? 2'h0 : _metaWay_1_T_1_rrpv == victimLine_rrpv ?
-                2'h1 : {1'h1, _metaWay_2_T_1_rrpv != victimLine_rrpv});	// @[<stdin>:4072:10, Mux.scala:47:70, OneHot.scala:64:12, SRRIP.scala:94:30, :95:{43,93}, :108:34, :114:58, :116:{43,51}, :119:96, :121:48, :124:{51,62}, :125:40, :129:{26,55}, :139:40]
+                2'h1 : {1'h1, _metaWay_2_T_1_rrpv != victimLine_rrpv});	// @[<stdin>:4060:10, Mux.scala:47:70, OneHot.scala:64:12, SRRIP.scala:94:30, :95:{43,93}, :108:34, :114:58, :116:{43,51}, :119:96, :121:48, :124:{51,62}, :125:40, :129:{26,55}, :139:40]
   reg  [63:0] c_1;	// @[GTimer.scala:8:32]
   reg  [63:0] c_2;	// @[GTimer.scala:8:32]
   reg  [63:0] c_3;	// @[GTimer.scala:8:32]
@@ -2932,7 +2923,7 @@ module SRRIPCacheStage2(	// @[<stdin>:4072:10]
       forwardDataReg_waymask <= io_dataWriteBus_req_bits_waymask;	// @[Reg.scala:19:16]
     end
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:4072:10]
+  `ifndef SYNTHESIS	// @[<stdin>:4060:10]
     wire  [1:0]  _GEN = {1'h0, waymask[0]};	// @[Bitwise.scala:51:90, :53:100, SRRIP.scala:92:39, :129:26]
     wire  [1:0]  _GEN_0 = {1'h0, waymask[1]};	// @[Bitwise.scala:51:90, :53:100, SRRIP.scala:92:39, :129:26]
     wire  [1:0]  _GEN_1 = {1'h0, waymask[2]};	// @[Bitwise.scala:51:90, :53:100, SRRIP.scala:92:39, :129:26]
@@ -2980,54 +2971,54 @@ module SRRIPCacheStage2(	// @[<stdin>:4072:10]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
         $fwrite(32'h80000002, "[isFM:%d isFMreg:%d metawreq:%x widx:%x ridx:%x\n", isForwardMeta, isForwardMetaReg, io_metaWriteBus_req_valid, io_metaWriteBus_req_bits_setIdx, io_in_bits_req_addr[7:5]);	// @[Cache.scala:68:51, Debug.scala:34:43, :35:31, SRRIP.scala:91:70, :92:39]
     end // always @(posedge)
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:4072:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:4072:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:4060:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:4060:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:4072:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:4072:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:4072:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:4072:10]
-    logic [31:0] _RANDOM_4;	// @[<stdin>:4072:10]
-    logic [31:0] _RANDOM_5;	// @[<stdin>:4072:10]
-    logic [31:0] _RANDOM_6;	// @[<stdin>:4072:10]
-    logic [31:0] _RANDOM_7;	// @[<stdin>:4072:10]
-    logic [31:0] _RANDOM_8;	// @[<stdin>:4072:10]
-    logic [31:0] _RANDOM_9;	// @[<stdin>:4072:10]
-    logic [31:0] _RANDOM_10;	// @[<stdin>:4072:10]
-    logic [31:0] _RANDOM_11;	// @[<stdin>:4072:10]
-    logic [31:0] _RANDOM_12;	// @[<stdin>:4072:10]
-    logic [31:0] _RANDOM_13;	// @[<stdin>:4072:10]
-    logic [31:0] _RANDOM_14;	// @[<stdin>:4072:10]
-    logic [31:0] _RANDOM_15;	// @[<stdin>:4072:10]
-    logic [31:0] _RANDOM_16;	// @[<stdin>:4072:10]
-    logic [31:0] _RANDOM_17;	// @[<stdin>:4072:10]
-    logic [31:0] _RANDOM_18;	// @[<stdin>:4072:10]
-    logic [31:0] _RANDOM_19;	// @[<stdin>:4072:10]
-    initial begin	// @[<stdin>:4072:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:4072:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:4072:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:4060:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:4060:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:4060:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:4060:10]
+    logic [31:0] _RANDOM_4;	// @[<stdin>:4060:10]
+    logic [31:0] _RANDOM_5;	// @[<stdin>:4060:10]
+    logic [31:0] _RANDOM_6;	// @[<stdin>:4060:10]
+    logic [31:0] _RANDOM_7;	// @[<stdin>:4060:10]
+    logic [31:0] _RANDOM_8;	// @[<stdin>:4060:10]
+    logic [31:0] _RANDOM_9;	// @[<stdin>:4060:10]
+    logic [31:0] _RANDOM_10;	// @[<stdin>:4060:10]
+    logic [31:0] _RANDOM_11;	// @[<stdin>:4060:10]
+    logic [31:0] _RANDOM_12;	// @[<stdin>:4060:10]
+    logic [31:0] _RANDOM_13;	// @[<stdin>:4060:10]
+    logic [31:0] _RANDOM_14;	// @[<stdin>:4060:10]
+    logic [31:0] _RANDOM_15;	// @[<stdin>:4060:10]
+    logic [31:0] _RANDOM_16;	// @[<stdin>:4060:10]
+    logic [31:0] _RANDOM_17;	// @[<stdin>:4060:10]
+    logic [31:0] _RANDOM_18;	// @[<stdin>:4060:10]
+    logic [31:0] _RANDOM_19;	// @[<stdin>:4060:10]
+    initial begin	// @[<stdin>:4060:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:4060:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:4060:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:4072:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:4072:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:4072:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:4072:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:4072:10]
-        _RANDOM_4 = `RANDOM;	// @[<stdin>:4072:10]
-        _RANDOM_5 = `RANDOM;	// @[<stdin>:4072:10]
-        _RANDOM_6 = `RANDOM;	// @[<stdin>:4072:10]
-        _RANDOM_7 = `RANDOM;	// @[<stdin>:4072:10]
-        _RANDOM_8 = `RANDOM;	// @[<stdin>:4072:10]
-        _RANDOM_9 = `RANDOM;	// @[<stdin>:4072:10]
-        _RANDOM_10 = `RANDOM;	// @[<stdin>:4072:10]
-        _RANDOM_11 = `RANDOM;	// @[<stdin>:4072:10]
-        _RANDOM_12 = `RANDOM;	// @[<stdin>:4072:10]
-        _RANDOM_13 = `RANDOM;	// @[<stdin>:4072:10]
-        _RANDOM_14 = `RANDOM;	// @[<stdin>:4072:10]
-        _RANDOM_15 = `RANDOM;	// @[<stdin>:4072:10]
-        _RANDOM_16 = `RANDOM;	// @[<stdin>:4072:10]
-        _RANDOM_17 = `RANDOM;	// @[<stdin>:4072:10]
-        _RANDOM_18 = `RANDOM;	// @[<stdin>:4072:10]
-        _RANDOM_19 = `RANDOM;	// @[<stdin>:4072:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:4060:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:4060:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:4060:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:4060:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:4060:10]
+        _RANDOM_4 = `RANDOM;	// @[<stdin>:4060:10]
+        _RANDOM_5 = `RANDOM;	// @[<stdin>:4060:10]
+        _RANDOM_6 = `RANDOM;	// @[<stdin>:4060:10]
+        _RANDOM_7 = `RANDOM;	// @[<stdin>:4060:10]
+        _RANDOM_8 = `RANDOM;	// @[<stdin>:4060:10]
+        _RANDOM_9 = `RANDOM;	// @[<stdin>:4060:10]
+        _RANDOM_10 = `RANDOM;	// @[<stdin>:4060:10]
+        _RANDOM_11 = `RANDOM;	// @[<stdin>:4060:10]
+        _RANDOM_12 = `RANDOM;	// @[<stdin>:4060:10]
+        _RANDOM_13 = `RANDOM;	// @[<stdin>:4060:10]
+        _RANDOM_14 = `RANDOM;	// @[<stdin>:4060:10]
+        _RANDOM_15 = `RANDOM;	// @[<stdin>:4060:10]
+        _RANDOM_16 = `RANDOM;	// @[<stdin>:4060:10]
+        _RANDOM_17 = `RANDOM;	// @[<stdin>:4060:10]
+        _RANDOM_18 = `RANDOM;	// @[<stdin>:4060:10]
+        _RANDOM_19 = `RANDOM;	// @[<stdin>:4060:10]
         isForwardMetaReg = _RANDOM_0[0];	// @[SRRIP.scala:92:39]
         forwardRRPVBiosReg = _RANDOM_0[2:1];	// @[SRRIP.scala:92:39, :93:41]
         forwardMetaReg_data_tag = _RANDOM_0[29:6];	// @[Reg.scala:19:16, SRRIP.scala:92:39]
@@ -3048,43 +3039,43 @@ module SRRIPCacheStage2(	// @[<stdin>:4072:10]
         c_7 = {_RANDOM_17[31:16], _RANDOM_18, _RANDOM_19[15:0]};	// @[GTimer.scala:8:32]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:4072:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:4072:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:4060:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:4060:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
-  assign io_in_ready = _io_in_ready_T_2;	// @[<stdin>:4072:10, SRRIP.scala:155:37]
-  assign io_out_valid = io_in_valid;	// @[<stdin>:4072:10]
-  assign io_out_bits_req_addr = io_in_bits_req_addr;	// @[<stdin>:4072:10]
-  assign io_out_bits_req_len = io_in_bits_req_len;	// @[<stdin>:4072:10]
-  assign io_out_bits_req_size = io_in_bits_req_size;	// @[<stdin>:4072:10]
-  assign io_out_bits_req_data = io_in_bits_req_data;	// @[<stdin>:4072:10]
-  assign io_out_bits_req_strb = io_in_bits_req_strb;	// @[<stdin>:4072:10]
-  assign io_out_bits_req_last = io_in_bits_req_last;	// @[<stdin>:4072:10]
-  assign io_out_bits_req_write = io_in_bits_req_write;	// @[<stdin>:4072:10]
-  assign io_out_bits_metas_0_tag = _metaWay_0_T_1_tag;	// @[<stdin>:4072:10, SRRIP.scala:108:34]
-  assign io_out_bits_metas_0_dirty = _metaWay_0_T ? forwardMeta_data_dirty : io_metaReadResp_0_dirty;	// @[<stdin>:4072:10, SRRIP.scala:101:30, :108:{34,51}]
-  assign io_out_bits_metas_1_tag = _metaWay_1_T_1_tag;	// @[<stdin>:4072:10, SRRIP.scala:108:34]
-  assign io_out_bits_metas_1_dirty = _metaWay_1_T ? forwardMeta_data_dirty : io_metaReadResp_1_dirty;	// @[<stdin>:4072:10, SRRIP.scala:101:30, :108:{34,51}]
-  assign io_out_bits_metas_2_tag = _metaWay_2_T_1_tag;	// @[<stdin>:4072:10, SRRIP.scala:108:34]
-  assign io_out_bits_metas_2_dirty = _metaWay_2_T ? forwardMeta_data_dirty : io_metaReadResp_2_dirty;	// @[<stdin>:4072:10, SRRIP.scala:101:30, :108:{34,51}]
-  assign io_out_bits_metas_3_tag = _metaWay_3_T_1_tag;	// @[<stdin>:4072:10, SRRIP.scala:108:34]
-  assign io_out_bits_metas_3_dirty = _metaWay_3_T ? forwardMeta_data_dirty : io_metaReadResp_3_dirty;	// @[<stdin>:4072:10, SRRIP.scala:101:30, :108:{34,51}]
-  assign io_out_bits_datas_0_data = io_dataReadResp_0_data;	// @[<stdin>:4072:10]
-  assign io_out_bits_datas_1_data = io_dataReadResp_1_data;	// @[<stdin>:4072:10]
-  assign io_out_bits_datas_2_data = io_dataReadResp_2_data;	// @[<stdin>:4072:10]
-  assign io_out_bits_datas_3_data = io_dataReadResp_3_data;	// @[<stdin>:4072:10]
-  assign io_out_bits_hit = _io_out_bits_hit_T_1;	// @[<stdin>:4072:10, SRRIP.scala:139:40]
-  assign io_out_bits_waymask = waymask;	// @[<stdin>:4072:10, SRRIP.scala:129:26]
-  assign io_out_bits_mmio = io_in_bits_req_addr[31:28] == 4'h3 | io_in_bits_req_addr[31:30] == 2'h1;	// @[<stdin>:4072:10, MarCore.scala:93:{23,56}, :94:21, SRRIP.scala:116:43]
-  assign io_out_bits_isForwardData = isForwardDataReg | isForwardData;	// @[<stdin>:4072:10, SRRIP.scala:145:41, :146:39, :150:55]
-  assign io_out_bits_forwardData_data_data = isForwardData ? io_dataWriteBus_req_bits_data_data : forwardDataReg_data_data;	// @[<stdin>:4072:10, Reg.scala:19:16, SRRIP.scala:145:41, :151:39]
-  assign io_out_bits_forwardData_waymask = isForwardData ? io_dataWriteBus_req_bits_waymask : forwardDataReg_waymask;	// @[<stdin>:4072:10, Reg.scala:19:16, SRRIP.scala:145:41, :151:39]
-  assign io_out_bits_crtMaxRRPV = victimLine_rrpv;	// @[<stdin>:4072:10, SRRIP.scala:114:58]
+  assign io_in_ready = _io_in_ready_T_2;	// @[<stdin>:4060:10, SRRIP.scala:155:37]
+  assign io_out_valid = io_in_valid;	// @[<stdin>:4060:10]
+  assign io_out_bits_req_addr = io_in_bits_req_addr;	// @[<stdin>:4060:10]
+  assign io_out_bits_req_len = io_in_bits_req_len;	// @[<stdin>:4060:10]
+  assign io_out_bits_req_size = io_in_bits_req_size;	// @[<stdin>:4060:10]
+  assign io_out_bits_req_data = io_in_bits_req_data;	// @[<stdin>:4060:10]
+  assign io_out_bits_req_strb = io_in_bits_req_strb;	// @[<stdin>:4060:10]
+  assign io_out_bits_req_last = io_in_bits_req_last;	// @[<stdin>:4060:10]
+  assign io_out_bits_req_write = io_in_bits_req_write;	// @[<stdin>:4060:10]
+  assign io_out_bits_metas_0_tag = _metaWay_0_T_1_tag;	// @[<stdin>:4060:10, SRRIP.scala:108:34]
+  assign io_out_bits_metas_0_dirty = _metaWay_0_T ? forwardMeta_data_dirty : io_metaReadResp_0_dirty;	// @[<stdin>:4060:10, SRRIP.scala:101:30, :108:{34,51}]
+  assign io_out_bits_metas_1_tag = _metaWay_1_T_1_tag;	// @[<stdin>:4060:10, SRRIP.scala:108:34]
+  assign io_out_bits_metas_1_dirty = _metaWay_1_T ? forwardMeta_data_dirty : io_metaReadResp_1_dirty;	// @[<stdin>:4060:10, SRRIP.scala:101:30, :108:{34,51}]
+  assign io_out_bits_metas_2_tag = _metaWay_2_T_1_tag;	// @[<stdin>:4060:10, SRRIP.scala:108:34]
+  assign io_out_bits_metas_2_dirty = _metaWay_2_T ? forwardMeta_data_dirty : io_metaReadResp_2_dirty;	// @[<stdin>:4060:10, SRRIP.scala:101:30, :108:{34,51}]
+  assign io_out_bits_metas_3_tag = _metaWay_3_T_1_tag;	// @[<stdin>:4060:10, SRRIP.scala:108:34]
+  assign io_out_bits_metas_3_dirty = _metaWay_3_T ? forwardMeta_data_dirty : io_metaReadResp_3_dirty;	// @[<stdin>:4060:10, SRRIP.scala:101:30, :108:{34,51}]
+  assign io_out_bits_datas_0_data = io_dataReadResp_0_data;	// @[<stdin>:4060:10]
+  assign io_out_bits_datas_1_data = io_dataReadResp_1_data;	// @[<stdin>:4060:10]
+  assign io_out_bits_datas_2_data = io_dataReadResp_2_data;	// @[<stdin>:4060:10]
+  assign io_out_bits_datas_3_data = io_dataReadResp_3_data;	// @[<stdin>:4060:10]
+  assign io_out_bits_hit = _io_out_bits_hit_T_1;	// @[<stdin>:4060:10, SRRIP.scala:139:40]
+  assign io_out_bits_waymask = waymask;	// @[<stdin>:4060:10, SRRIP.scala:129:26]
+  assign io_out_bits_mmio = io_in_bits_req_addr[31:28] == 4'h3 | io_in_bits_req_addr[31:30] == 2'h1;	// @[<stdin>:4060:10, MarCore.scala:93:{23,56}, :94:21, SRRIP.scala:116:43]
+  assign io_out_bits_isForwardData = isForwardDataReg | isForwardData;	// @[<stdin>:4060:10, SRRIP.scala:145:41, :146:39, :150:55]
+  assign io_out_bits_forwardData_data_data = isForwardData ? io_dataWriteBus_req_bits_data_data : forwardDataReg_data_data;	// @[<stdin>:4060:10, Reg.scala:19:16, SRRIP.scala:145:41, :151:39]
+  assign io_out_bits_forwardData_waymask = isForwardData ? io_dataWriteBus_req_bits_waymask : forwardDataReg_waymask;	// @[<stdin>:4060:10, Reg.scala:19:16, SRRIP.scala:145:41, :151:39]
+  assign io_out_bits_crtMaxRRPV = victimLine_rrpv;	// @[<stdin>:4060:10, SRRIP.scala:114:58]
   assign io_out_bits_flushWaymask = {_metaWay_3_T_1_valid, _metaWay_2_T_1_valid, _metaWay_1_T_1_valid, _metaWay_0_T_1_valid} &
-                ~waymask;	// @[<stdin>:4072:10, SRRIP.scala:108:34, :124:62, :129:26, :138:{50,52}]
+                ~waymask;	// @[<stdin>:4060:10, SRRIP.scala:108:34, :124:62, :129:26, :138:{50,52}]
 endmodule
 
-module Arbiter(	// @[<stdin>:4463:10, :6460:10]
+module Arbiter(	// @[<stdin>:4451:10, :6448:10]
   input         io_in_0_valid,
   input  [2:0]  io_in_0_bits_setIdx,
   input  [23:0] io_in_0_bits_data_tag,
@@ -3102,15 +3093,15 @@ module Arbiter(	// @[<stdin>:4463:10, :6460:10]
   output [1:0]  io_out_bits_data_rrpv,
   output [3:0]  io_out_bits_waymask);
 
-  assign io_out_valid = io_in_0_valid | io_in_1_valid;	// @[<stdin>:4463:10, :6460:10, Arbiter.scala:147:31]
-  assign io_out_bits_setIdx = io_in_0_valid ? io_in_0_bits_setIdx : io_in_1_bits_setIdx;	// @[<stdin>:4463:10, :6460:10, Arbiter.scala:136:15, :138:26, :140:19]
-  assign io_out_bits_data_tag = io_in_0_valid ? io_in_0_bits_data_tag : io_in_1_bits_data_tag;	// @[<stdin>:4463:10, :6460:10, Arbiter.scala:136:15, :138:26, :140:19]
-  assign io_out_bits_data_dirty = io_in_0_valid ? io_in_0_bits_data_dirty : io_in_1_bits_data_dirty;	// @[<stdin>:4463:10, :6460:10, Arbiter.scala:136:15, :138:26, :140:19]
-  assign io_out_bits_data_rrpv = {~io_in_0_valid, 1'h0};	// @[<stdin>:4463:10, :6460:10, Arbiter.scala:136:15, :138:26, :140:19]
-  assign io_out_bits_waymask = io_in_0_valid ? io_in_0_bits_waymask : io_in_1_bits_waymask;	// @[<stdin>:4463:10, :6460:10, Arbiter.scala:136:15, :138:26, :140:19]
+  assign io_out_valid = io_in_0_valid | io_in_1_valid;	// @[<stdin>:4451:10, :6448:10, Arbiter.scala:147:31]
+  assign io_out_bits_setIdx = io_in_0_valid ? io_in_0_bits_setIdx : io_in_1_bits_setIdx;	// @[<stdin>:4451:10, :6448:10, Arbiter.scala:136:15, :138:26, :140:19]
+  assign io_out_bits_data_tag = io_in_0_valid ? io_in_0_bits_data_tag : io_in_1_bits_data_tag;	// @[<stdin>:4451:10, :6448:10, Arbiter.scala:136:15, :138:26, :140:19]
+  assign io_out_bits_data_dirty = io_in_0_valid ? io_in_0_bits_data_dirty : io_in_1_bits_data_dirty;	// @[<stdin>:4451:10, :6448:10, Arbiter.scala:136:15, :138:26, :140:19]
+  assign io_out_bits_data_rrpv = {~io_in_0_valid, 1'h0};	// @[<stdin>:4451:10, :6448:10, Arbiter.scala:136:15, :138:26, :140:19]
+  assign io_out_bits_waymask = io_in_0_valid ? io_in_0_bits_waymask : io_in_1_bits_waymask;	// @[<stdin>:4451:10, :6448:10, Arbiter.scala:136:15, :138:26, :140:19]
 endmodule
 
-module Arbiter_1(	// @[<stdin>:4482:10, :6479:10]
+module Arbiter_1(	// @[<stdin>:4470:10, :6467:10]
   input         io_in_0_valid,
   input  [4:0]  io_in_0_bits_setIdx,
   input  [63:0] io_in_0_bits_data_data,
@@ -3124,13 +3115,13 @@ module Arbiter_1(	// @[<stdin>:4482:10, :6479:10]
   output [63:0] io_out_bits_data_data,
   output [3:0]  io_out_bits_waymask);
 
-  assign io_out_valid = io_in_0_valid | io_in_1_valid;	// @[<stdin>:4482:10, :6479:10, Arbiter.scala:147:31]
-  assign io_out_bits_setIdx = io_in_0_valid ? io_in_0_bits_setIdx : io_in_1_bits_setIdx;	// @[<stdin>:4482:10, :6479:10, Arbiter.scala:136:15, :138:26, :140:19]
-  assign io_out_bits_data_data = io_in_0_valid ? io_in_0_bits_data_data : io_in_1_bits_data_data;	// @[<stdin>:4482:10, :6479:10, Arbiter.scala:136:15, :138:26, :140:19]
-  assign io_out_bits_waymask = io_in_0_valid ? io_in_0_bits_waymask : io_in_1_bits_waymask;	// @[<stdin>:4482:10, :6479:10, Arbiter.scala:136:15, :138:26, :140:19]
+  assign io_out_valid = io_in_0_valid | io_in_1_valid;	// @[<stdin>:4470:10, :6467:10, Arbiter.scala:147:31]
+  assign io_out_bits_setIdx = io_in_0_valid ? io_in_0_bits_setIdx : io_in_1_bits_setIdx;	// @[<stdin>:4470:10, :6467:10, Arbiter.scala:136:15, :138:26, :140:19]
+  assign io_out_bits_data_data = io_in_0_valid ? io_in_0_bits_data_data : io_in_1_bits_data_data;	// @[<stdin>:4470:10, :6467:10, Arbiter.scala:136:15, :138:26, :140:19]
+  assign io_out_bits_waymask = io_in_0_valid ? io_in_0_bits_waymask : io_in_1_bits_waymask;	// @[<stdin>:4470:10, :6467:10, Arbiter.scala:136:15, :138:26, :140:19]
 endmodule
 
-module SRRIPCacheStage3(	// @[<stdin>:4501:10]
+module SRRIPCacheStage3(	// @[<stdin>:4489:10]
   input         clock,
                 reset,
                 io_in_valid,
@@ -3213,17 +3204,17 @@ module SRRIPCacheStage3(	// @[<stdin>:4501:10]
   wire [23:0] _meta_T_31 = (io_in_bits_waymask[0] ? io_in_bits_metas_0_tag : 24'h0) | (io_in_bits_waymask[1] ?
                 io_in_bits_metas_1_tag : 24'h0) | (io_in_bits_waymask[2] ? io_in_bits_metas_2_tag : 24'h0)
                 | (io_in_bits_waymask[3] ? io_in_bits_metas_3_tag : 24'h0);	// @[Mux.scala:27:73, :29:36]
-  wire        _WIRE = io_in_valid & io_in_bits_mmio;	// @[<stdin>:4585:5, SRRIP.scala:189:39]
+  wire        _WIRE = io_in_valid & io_in_bits_mmio;	// @[<stdin>:4573:5, SRRIP.scala:189:39]
   reg  [63:0] c;	// @[GTimer.scala:8:32]
   wire [63:0] dataRead = io_in_bits_isForwardData & io_in_bits_waymask == io_in_bits_forwardData_waymask ?
                 io_in_bits_forwardData_data_data : (io_in_bits_waymask[0] ? io_in_bits_datas_0_data :
                 64'h0) | (io_in_bits_waymask[1] ? io_in_bits_datas_1_data : 64'h0) | (io_in_bits_waymask[2]
                 ? io_in_bits_datas_2_data : 64'h0) | (io_in_bits_waymask[3] ? io_in_bits_datas_3_data :
-                64'h0);	// @[<stdin>:4501:10, Mux.scala:27:73, :29:36, SRRIP.scala:201:{55,77}, :204:27]
+                64'h0);	// @[<stdin>:4489:10, Mux.scala:27:73, :29:36, SRRIP.scala:201:{55,77}, :204:27]
   wire [63:0] _wordMask_T_26 = {{8{io_in_bits_req_strb[7]}}, {8{io_in_bits_req_strb[6]}}, {8{io_in_bits_req_strb[5]}},
                 {8{io_in_bits_req_strb[4]}}, {8{io_in_bits_req_strb[3]}}, {8{io_in_bits_req_strb[2]}},
                 {8{io_in_bits_req_strb[1]}}, {8{io_in_bits_req_strb[0]}}};	// @[BitUtils.scala:7:36, Bitwise.scala:77:12, Cat.scala:33:92]
-  wire [63:0] wordMask = io_in_bits_req_write ? _wordMask_T_26 : 64'h0;	// @[<stdin>:4501:10, Cat.scala:33:92, SRRIP.scala:205:27]
+  wire [63:0] wordMask = io_in_bits_req_write ? _wordMask_T_26 : 64'h0;	// @[<stdin>:4489:10, Cat.scala:33:92, SRRIP.scala:205:27]
   reg  [1:0]  writeL2BeatCnt_value;	// @[Counter.scala:61:40]
   wire        hitWrite = hit & io_in_bits_req_write;	// @[SRRIP.scala:190:39, :212:28]
   reg  [3:0]  state;	// @[SRRIP.scala:217:28]
@@ -3254,14 +3245,14 @@ module SRRIPCacheStage3(	// @[<stdin>:4501:10]
   reg  [63:0] c_8;	// @[GTimer.scala:8:32]
   wire        _T_97 = state == 4'h7;	// @[SRRIP.scala:217:28, :233:25, :266:24, :299:{62,70}]
   reg  [63:0] c_9;	// @[GTimer.scala:8:32]
-  wire [63:0] _dataRefill_T = readingFirst & io_in_bits_req_write ? _wordMask_T_26 : 64'h0;	// @[<stdin>:4501:10, Cat.scala:33:92, SRRIP.scala:258:64, :314:71]
+  wire [63:0] _dataRefill_T = readingFirst & io_in_bits_req_write ? _wordMask_T_26 : 64'h0;	// @[<stdin>:4489:10, Cat.scala:33:92, SRRIP.scala:258:64, :314:71]
   wire        dataRefillWriteBus_x18 = _metaRefillWriteBus_T & io_mem_resp_valid;	// @[SRRIP.scala:258:74, :315:105]
   wire        _metaRefillWriteBus_T_5 = _metaRefillWriteBus_T & io_mem_resp_valid & ~io_mem_resp_bits_write;	// @[SRRIP.scala:258:74, :321:{150,153}]
   wire [63:0] _io_out_bits_data_T_3 = (hit ? dataRead : inRdataRegDemand) >> {58'h0, io_in_bits_req_addr[2:0], 3'h0};	// @[Cat.scala:33:92, Reg.scala:19:16, SRRIP.scala:190:39, :204:27, :332:{40,74,85}]
   reg  [63:0] c_10;	// @[GTimer.scala:8:32]
   wire        _io_isFinish_T_2 = state == 4'h7;	// @[SRRIP.scala:217:28, :233:25, :299:{62,70}, :349:86]
   wire        _io_out_valid_T_6 = io_in_valid & (hit | (io_in_bits_req_write | _WIRE ? _io_isFinish_T_2 : afterFirstRead &
-                ~alreadyOutFire));	// @[<stdin>:4585:5, Reg.scala:35:20, SRRIP.scala:190:39, :256:37, :349:{37,43,60,71,86,118,121}]
+                ~alreadyOutFire));	// @[<stdin>:4573:5, Reg.scala:35:20, SRRIP.scala:190:39, :256:37, :349:{37,43,60,71,86,118,121}]
   reg  [63:0] c_11;	// @[GTimer.scala:8:32]
   reg  [63:0] c_12;	// @[GTimer.scala:8:32]
   reg  [63:0] c_13;	// @[GTimer.scala:8:32]
@@ -3269,27 +3260,27 @@ module SRRIPCacheStage3(	// @[<stdin>:4501:10]
   wire        _T_83 = io_mem_req_ready & _T_65;	// @[Decoupled.scala:52:35, SRRIP.scala:243:48]
   always @(posedge clock) begin
     if (reset) begin
-      c <= 64'h0;	// @[<stdin>:4501:10, GTimer.scala:8:32]
+      c <= 64'h0;	// @[<stdin>:4489:10, GTimer.scala:8:32]
       writeL2BeatCnt_value <= 2'h0;	// @[Counter.scala:61:40]
       state <= 4'h0;	// @[SRRIP.scala:217:28]
       readBeatCnt_value <= 2'h0;	// @[Counter.scala:61:40]
       writeBeatCnt_value <= 2'h0;	// @[Counter.scala:61:40]
-      afterFirstRead <= 1'h0;	// @[<stdin>:4501:10, SRRIP.scala:256:37]
-      alreadyOutFire <= 1'h0;	// @[<stdin>:4501:10, Reg.scala:35:20]
+      afterFirstRead <= 1'h0;	// @[<stdin>:4489:10, SRRIP.scala:256:37]
+      alreadyOutFire <= 1'h0;	// @[<stdin>:4489:10, Reg.scala:35:20]
       releaseLast_c_value <= 2'h0;	// @[Counter.scala:61:40]
-      c_1 <= 64'h0;	// @[<stdin>:4501:10, GTimer.scala:8:32]
-      c_2 <= 64'h0;	// @[<stdin>:4501:10, GTimer.scala:8:32]
-      c_3 <= 64'h0;	// @[<stdin>:4501:10, GTimer.scala:8:32]
-      c_4 <= 64'h0;	// @[<stdin>:4501:10, GTimer.scala:8:32]
-      c_5 <= 64'h0;	// @[<stdin>:4501:10, GTimer.scala:8:32]
-      c_6 <= 64'h0;	// @[<stdin>:4501:10, GTimer.scala:8:32]
-      c_7 <= 64'h0;	// @[<stdin>:4501:10, GTimer.scala:8:32]
-      c_8 <= 64'h0;	// @[<stdin>:4501:10, GTimer.scala:8:32]
-      c_9 <= 64'h0;	// @[<stdin>:4501:10, GTimer.scala:8:32]
-      c_10 <= 64'h0;	// @[<stdin>:4501:10, GTimer.scala:8:32]
-      c_11 <= 64'h0;	// @[<stdin>:4501:10, GTimer.scala:8:32]
-      c_12 <= 64'h0;	// @[<stdin>:4501:10, GTimer.scala:8:32]
-      c_13 <= 64'h0;	// @[<stdin>:4501:10, GTimer.scala:8:32]
+      c_1 <= 64'h0;	// @[<stdin>:4489:10, GTimer.scala:8:32]
+      c_2 <= 64'h0;	// @[<stdin>:4489:10, GTimer.scala:8:32]
+      c_3 <= 64'h0;	// @[<stdin>:4489:10, GTimer.scala:8:32]
+      c_4 <= 64'h0;	// @[<stdin>:4489:10, GTimer.scala:8:32]
+      c_5 <= 64'h0;	// @[<stdin>:4489:10, GTimer.scala:8:32]
+      c_6 <= 64'h0;	// @[<stdin>:4489:10, GTimer.scala:8:32]
+      c_7 <= 64'h0;	// @[<stdin>:4489:10, GTimer.scala:8:32]
+      c_8 <= 64'h0;	// @[<stdin>:4489:10, GTimer.scala:8:32]
+      c_9 <= 64'h0;	// @[<stdin>:4489:10, GTimer.scala:8:32]
+      c_10 <= 64'h0;	// @[<stdin>:4489:10, GTimer.scala:8:32]
+      c_11 <= 64'h0;	// @[<stdin>:4489:10, GTimer.scala:8:32]
+      c_12 <= 64'h0;	// @[<stdin>:4489:10, GTimer.scala:8:32]
+      c_13 <= 64'h0;	// @[<stdin>:4489:10, GTimer.scala:8:32]
     end
     else begin
       c <= c + 64'h1;	// @[GTimer.scala:8:32, :9:24]
@@ -3314,9 +3305,9 @@ module SRRIPCacheStage3(	// @[<stdin>:4501:10]
             state <= 4'h1;	// @[SRRIP.scala:217:28, :243:48]
         end
         else if (_io_dataReadRespToL1_T_2) begin	// @[SRRIP.scala:229:72, :252:37, :259:116]
-          if (_io_dataReadRespToL1_T_2 & (&releaseLast_c_value))	// @[<stdin>:4818:17, Counter.scala:61:40, :73:24, :118:{16,23}, SRRIP.scala:229:72]
+          if (_io_dataReadRespToL1_T_2 & (&releaseLast_c_value))	// @[<stdin>:4806:17, Counter.scala:61:40, :73:24, :118:{16,23}, SRRIP.scala:229:72]
             state <= 4'h0;	// @[SRRIP.scala:217:28]
-          else if (_T_27)	// @[<stdin>:4818:17, Counter.scala:61:40, :73:24, :118:{16,23}, Decoupled.scala:52:35, SRRIP.scala:229:72]
+          else if (_T_27)	// @[<stdin>:4806:17, Counter.scala:61:40, :73:24, :118:{16,23}, Decoupled.scala:52:35, SRRIP.scala:229:72]
             state <= 4'h1;	// @[SRRIP.scala:217:28, :243:48]
         end
         else if (_T_65) begin	// @[SRRIP.scala:229:72, :243:48, :252:37, :259:116]
@@ -3361,13 +3352,13 @@ module SRRIPCacheStage3(	// @[<stdin>:4501:10]
         else	// @[SRRIP.scala:188:44, :272:73]
           readBeatCnt_value <= io_in_bits_req_addr[4:3] + 2'h1;	// @[Counter.scala:61:40, :77:24, SRRIP.scala:188:44, :272:117]
       end
-      else if (miss | _WIRE) begin	// @[<stdin>:4585:5, SRRIP.scala:191:39, :192:46, :217:28, :264:43, :273:43]
-        if (_WIRE)	// @[<stdin>:4585:5, SRRIP.scala:189:39]
+      else if (miss | _WIRE) begin	// @[<stdin>:4573:5, SRRIP.scala:191:39, :192:46, :217:28, :264:43, :273:43]
+        if (_WIRE)	// @[<stdin>:4573:5, SRRIP.scala:189:39]
           state <= 4'h5;	// @[SRRIP.scala:217:28, :252:37]
-        else	// @[<stdin>:4585:5, SRRIP.scala:189:39]
-          state <= {2'h0, _meta_T_17, 1'h1};	// @[<stdin>:4501:10, Counter.scala:61:40, Mux.scala:27:73, SRRIP.scala:217:28, :274:66]
+        else	// @[<stdin>:4573:5, SRRIP.scala:189:39]
+          state <= {2'h0, _meta_T_17, 1'h1};	// @[<stdin>:4489:10, Counter.scala:61:40, Mux.scala:27:73, SRRIP.scala:217:28, :274:66]
       end
-      else if (_T_27)	// @[<stdin>:4585:5, Decoupled.scala:52:35, SRRIP.scala:191:39, :192:46, :217:28, :264:43, :273:43]
+      else if (_T_27)	// @[<stdin>:4573:5, Decoupled.scala:52:35, SRRIP.scala:191:39, :192:46, :217:28, :264:43, :273:43]
         state <= 4'h1;	// @[SRRIP.scala:217:28, :243:48]
       if (~(|state) | _T_43 | _T_50 | _io_dataReadRespToL1_T_2 | _T_65 | _metaRefillWriteBus_T |
                                                 ~(_T_81 & _T_83)) begin	// @[Counter.scala:61:40, Decoupled.scala:52:35, SRRIP.scala:208:60, :217:28, :229:{45,72}, :243:48, :252:37, :258:74, :259:116, :264:43, :266:24, :305:48]
@@ -3393,14 +3384,14 @@ module SRRIPCacheStage3(	// @[<stdin>:4501:10]
       c_12 <= c_12 + 64'h1;	// @[GTimer.scala:8:32, :9:24]
       c_13 <= c_13 + 64'h1;	// @[GTimer.scala:8:32, :9:24]
     end
-    if (_WIRE ? _T_50 : readingFirst) begin	// @[<stdin>:4585:5, SRRIP.scala:258:64, :259:{103,116}]
-      if (_WIRE)	// @[<stdin>:4585:5, SRRIP.scala:189:39]
+    if (_WIRE ? _T_50 : readingFirst) begin	// @[<stdin>:4573:5, SRRIP.scala:258:64, :259:{103,116}]
+      if (_WIRE)	// @[<stdin>:4573:5, SRRIP.scala:189:39]
         inRdataRegDemand <= io_mmio_resp_bits_data;	// @[Reg.scala:19:16]
-      else	// @[<stdin>:4585:5, SRRIP.scala:189:39]
+      else	// @[<stdin>:4573:5, SRRIP.scala:189:39]
         inRdataRegDemand <= io_mem_resp_bits_data;	// @[Reg.scala:19:16]
     end
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:4501:10]
+  `ifndef SYNTHESIS	// @[<stdin>:4489:10]
     wire         _GEN = (|state) & _T_43 & _T_44;	// @[Decoupled.scala:52:35, SRRIP.scala:217:28, :252:37, :264:43, :279:58]
     wire         _GEN_0 = (|state) & ~_T_43;	// @[SRRIP.scala:217:28, :252:37, :264:43, :266:24]
     wire         _GEN_1 = _GEN_0 & _T_50 & io_mmio_resp_valid;	// @[SRRIP.scala:259:116, :266:24, :280:60]
@@ -3416,7 +3407,7 @@ module SRRIPCacheStage3(	// @[<stdin>:4501:10]
     wire         _GEN_11 = _GEN_10 & _T_90;	// @[SRRIP.scala:266:24]
     wire         _GEN_12 = _GEN_10 & ~_T_90 & _T_97;	// @[SRRIP.scala:266:24]
     always @(posedge clock) begin	// @[SRRIP.scala:194:15]
-      if (~reset & _WIRE & hit) begin	// @[<stdin>:4585:5, SRRIP.scala:190:39, :194:15]
+      if (~reset & _WIRE & hit) begin	// @[<stdin>:4573:5, SRRIP.scala:190:39, :194:15]
         if (`ASSERT_VERBOSE_COND_)	// @[SRRIP.scala:194:15]
           $error("Assertion failed: MMIO request should not hit in cache\n    at SRRIP.scala:194 assert(!(mmio && hit), \"MMIO request should not hit in cache\")\n");	// @[SRRIP.scala:194:15]
         if (`STOP_COND_)	// @[SRRIP.scala:194:15]
@@ -3491,92 +3482,92 @@ module SRRIPCacheStage3(	// @[<stdin>:4501:10]
           $fatal;	// @[SRRIP.scala:362:15]
       end
     end // always @(posedge)
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:4501:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:4501:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:4489:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:4489:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_4;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_5;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_6;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_7;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_8;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_9;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_10;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_11;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_12;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_13;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_14;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_15;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_16;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_17;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_18;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_19;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_20;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_21;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_22;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_23;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_24;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_25;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_26;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_27;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_28;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_29;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_30;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_31;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_32;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_33;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_34;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_35;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_36;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_37;	// @[<stdin>:4501:10]
-    logic [31:0] _RANDOM_38;	// @[<stdin>:4501:10]
-    initial begin	// @[<stdin>:4501:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:4501:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:4501:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_4;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_5;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_6;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_7;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_8;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_9;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_10;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_11;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_12;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_13;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_14;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_15;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_16;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_17;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_18;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_19;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_20;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_21;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_22;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_23;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_24;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_25;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_26;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_27;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_28;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_29;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_30;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_31;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_32;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_33;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_34;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_35;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_36;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_37;	// @[<stdin>:4489:10]
+    logic [31:0] _RANDOM_38;	// @[<stdin>:4489:10]
+    initial begin	// @[<stdin>:4489:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:4489:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:4489:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:4501:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_4 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_5 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_6 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_7 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_8 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_9 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_10 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_11 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_12 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_13 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_14 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_15 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_16 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_17 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_18 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_19 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_20 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_21 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_22 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_23 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_24 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_25 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_26 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_27 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_28 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_29 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_30 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_31 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_32 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_33 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_34 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_35 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_36 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_37 = `RANDOM;	// @[<stdin>:4501:10]
-        _RANDOM_38 = `RANDOM;	// @[<stdin>:4501:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:4489:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_4 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_5 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_6 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_7 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_8 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_9 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_10 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_11 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_12 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_13 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_14 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_15 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_16 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_17 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_18 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_19 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_20 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_21 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_22 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_23 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_24 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_25 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_26 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_27 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_28 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_29 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_30 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_31 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_32 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_33 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_34 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_35 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_36 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_37 = `RANDOM;	// @[<stdin>:4489:10]
+        _RANDOM_38 = `RANDOM;	// @[<stdin>:4489:10]
         c = {_RANDOM_0, _RANDOM_1};	// @[GTimer.scala:8:32]
         writeL2BeatCnt_value = _RANDOM_2[1:0];	// @[Counter.scala:61:40]
         state = _RANDOM_2[5:2];	// @[Counter.scala:61:40, SRRIP.scala:217:28]
@@ -3601,8 +3592,8 @@ module SRRIPCacheStage3(	// @[<stdin>:4501:10]
         c_13 = {_RANDOM_36[31:19], _RANDOM_37, _RANDOM_38[18:0]};	// @[GTimer.scala:8:32]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:4501:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:4501:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:4489:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:4489:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   Arbiter metaWriteArb (	// @[SRRIP.scala:183:34]
@@ -3638,34 +3629,34 @@ module SRRIPCacheStage3(	// @[<stdin>:4501:10]
     .io_out_bits_data_data  (io_dataWriteBus_req_bits_data_data),
     .io_out_bits_waymask    (io_dataWriteBus_req_bits_waymask)
   );
-  assign io_in_ready = ~(|state) & ~hitReadBurst & ~miss;	// @[<stdin>:4501:10, SRRIP.scala:191:39, :192:46, :217:28, :264:43, :355:{61,76,79}]
-  assign io_out_valid = _io_out_valid_T_6;	// @[<stdin>:4501:10, SRRIP.scala:349:37]
-  assign io_out_bits_data = _io_out_bits_data_T_3;	// @[<stdin>:4501:10, SRRIP.scala:332:74]
+  assign io_in_ready = ~(|state) & ~hitReadBurst & ~miss;	// @[<stdin>:4489:10, SRRIP.scala:191:39, :192:46, :217:28, :264:43, :355:{61,76,79}]
+  assign io_out_valid = _io_out_valid_T_6;	// @[<stdin>:4489:10, SRRIP.scala:349:37]
+  assign io_out_bits_data = _io_out_bits_data_T_3;	// @[<stdin>:4489:10, SRRIP.scala:332:74]
   assign io_isFinish = hit | io_in_bits_req_write ? _io_out_valid_T_6 : _io_isFinish_T_2 & (_io_out_valid_T_6 |
-                alreadyOutFire);	// @[<stdin>:4501:10, Reg.scala:35:20, SRRIP.scala:190:39, :349:{37,86}, :353:{27,32,83,99}]
-  assign io_dataReadBus_req_valid = _T_20;	// @[<stdin>:4501:10, SRRIP.scala:229:63]
+                alreadyOutFire);	// @[<stdin>:4489:10, Reg.scala:35:20, SRRIP.scala:190:39, :349:{37,86}, :353:{27,32,83,99}]
+  assign io_dataReadBus_req_valid = _T_20;	// @[<stdin>:4489:10, SRRIP.scala:229:63]
   assign io_dataReadBus_req_bits_setIdx = {io_in_bits_req_addr[7:5], _io_dataReadRespToL1_T_2 ? readBeatCnt_value :
-                writeBeatCnt_value};	// @[<stdin>:4501:10, Cat.scala:33:92, Counter.scala:61:40, SRRIP.scala:188:44, :229:{72,140}]
-  assign io_mem_req_valid = _T_65;	// @[<stdin>:4501:10, SRRIP.scala:243:48]
-  assign io_mem_req_bits_addr = _T_65 ? {io_in_bits_req_addr[31:3], 3'h0} : {_meta_T_31, io_in_bits_req_addr[7:5], 5'h0};	// @[<stdin>:4501:10, Cat.scala:33:92, Mux.scala:27:73, SRRIP.scala:188:44, :239:50, :243:{41,48}]
-  assign io_mem_req_bits_last = &writeBeatCnt_value;	// @[<stdin>:4501:10, Counter.scala:61:40, SRRIP.scala:243:231]
-  assign io_mem_req_bits_write = state != 4'h1;	// @[<stdin>:4501:10, SRRIP.scala:217:28, :243:{48,189}]
-  assign io_mmio_req_valid = _T_43;	// @[<stdin>:4501:10, SRRIP.scala:252:37]
-  assign io_mmio_req_bits_addr = io_in_bits_req_addr;	// @[<stdin>:4501:10]
-  assign io_mmio_req_bits_len = io_in_bits_req_len;	// @[<stdin>:4501:10]
-  assign io_mmio_req_bits_size = io_in_bits_req_size;	// @[<stdin>:4501:10]
-  assign io_mmio_req_bits_data = io_in_bits_req_data;	// @[<stdin>:4501:10]
-  assign io_mmio_req_bits_strb = io_in_bits_req_strb;	// @[<stdin>:4501:10]
-  assign io_mmio_req_bits_last = io_in_bits_req_last;	// @[<stdin>:4501:10]
-  assign io_mmio_req_bits_write = io_in_bits_req_write;	// @[<stdin>:4501:10]
-  assign io_flushBus_req_valid = io_in_bits_crtMaxRRPV != 2'h3;	// @[<stdin>:4501:10, Counter.scala:73:24, SRRIP.scala:328:100]
-  assign io_flushBus_req_bits_data_rrpv = io_in_bits_crtMaxRRPV;	// @[<stdin>:4501:10]
-  assign io_flushBus_req_bits_waymask = io_in_bits_flushWaymask;	// @[<stdin>:4501:10]
-  assign io_dataReadRespToL1 = hitReadBurst & ~(|state);	// @[<stdin>:4501:10, SRRIP.scala:192:46, :217:28, :264:43, :356:45]
-  assign io_forwardRRPVBios = 2'h3 - io_in_bits_crtMaxRRPV;	// @[<stdin>:4501:10, Counter.scala:73:24, SRRIP.scala:326:39]
+                writeBeatCnt_value};	// @[<stdin>:4489:10, Cat.scala:33:92, Counter.scala:61:40, SRRIP.scala:188:44, :229:{72,140}]
+  assign io_mem_req_valid = _T_65;	// @[<stdin>:4489:10, SRRIP.scala:243:48]
+  assign io_mem_req_bits_addr = _T_65 ? {io_in_bits_req_addr[31:3], 3'h0} : {_meta_T_31, io_in_bits_req_addr[7:5], 5'h0};	// @[<stdin>:4489:10, Cat.scala:33:92, Mux.scala:27:73, SRRIP.scala:188:44, :239:50, :243:{41,48}]
+  assign io_mem_req_bits_last = &writeBeatCnt_value;	// @[<stdin>:4489:10, Counter.scala:61:40, SRRIP.scala:243:231]
+  assign io_mem_req_bits_write = state != 4'h1;	// @[<stdin>:4489:10, SRRIP.scala:217:28, :243:{48,189}]
+  assign io_mmio_req_valid = _T_43;	// @[<stdin>:4489:10, SRRIP.scala:252:37]
+  assign io_mmio_req_bits_addr = io_in_bits_req_addr;	// @[<stdin>:4489:10]
+  assign io_mmio_req_bits_len = io_in_bits_req_len;	// @[<stdin>:4489:10]
+  assign io_mmio_req_bits_size = io_in_bits_req_size;	// @[<stdin>:4489:10]
+  assign io_mmio_req_bits_data = io_in_bits_req_data;	// @[<stdin>:4489:10]
+  assign io_mmio_req_bits_strb = io_in_bits_req_strb;	// @[<stdin>:4489:10]
+  assign io_mmio_req_bits_last = io_in_bits_req_last;	// @[<stdin>:4489:10]
+  assign io_mmio_req_bits_write = io_in_bits_req_write;	// @[<stdin>:4489:10]
+  assign io_flushBus_req_valid = io_in_bits_crtMaxRRPV != 2'h3;	// @[<stdin>:4489:10, Counter.scala:73:24, SRRIP.scala:328:100]
+  assign io_flushBus_req_bits_data_rrpv = io_in_bits_crtMaxRRPV;	// @[<stdin>:4489:10]
+  assign io_flushBus_req_bits_waymask = io_in_bits_flushWaymask;	// @[<stdin>:4489:10]
+  assign io_dataReadRespToL1 = hitReadBurst & ~(|state);	// @[<stdin>:4489:10, SRRIP.scala:192:46, :217:28, :264:43, :356:45]
+  assign io_forwardRRPVBios = 2'h3 - io_in_bits_crtMaxRRPV;	// @[<stdin>:4489:10, Counter.scala:73:24, SRRIP.scala:326:39]
 endmodule
 
-module SRAMTemplate(	// @[<stdin>:5278:10]
+module SRAMTemplate(	// @[<stdin>:5266:10]
   input         clock,
                 reset,
                 io_r_req_valid,
@@ -3714,7 +3705,7 @@ module SRAMTemplate(	// @[<stdin>:5278:10]
   wire        realRen = io_r_req_valid & ~wen;	// @[SRAMTemplate.scala:110:63, :111:{44,47}]
   wire [2:0]  setIdx = _T ? _resetSet : io_w_req_bits_setIdx;	// @[Counter.scala:61:40, SRAMTemplate.scala:96:42, :113:25]
   wire [27:0] wdataword = _T ? 28'h0 : {io_w_req_bits_data_tag, 1'h1, io_w_req_bits_data_dirty,
-                io_w_req_bits_data_rrpv};	// @[<stdin>:5278:10, SRAMTemplate.scala:96:42, :122:{30,55,86}]
+                io_w_req_bits_data_rrpv};	// @[<stdin>:5266:10, SRAMTemplate.scala:96:42, :122:{30,55,86}]
   wire [3:0]  w_waymask = _T ? 4'hF : io_w_req_bits_waymask;	// @[Bitwise.scala:77:12, SRAMTemplate.scala:96:42, :123:30]
   wire [3:0]  combWaymask = io_flush_req_bits_waymask | w_waymask;	// @[SRAMTemplate.scala:123:30, :132:37]
   assign _T_6 = wen | io_flush_req_valid & ~_T;	// @[SRAMTemplate.scala:96:42, :110:{63,89,92}, :133:19]
@@ -3724,45 +3715,45 @@ module SRAMTemplate(	// @[<stdin>:5278:10]
   assign _T_10 = combWaymask[3];	// @[SRAMTemplate.scala:132:37, :133:71]
   always @(posedge clock) begin
     if (reset) begin
-      _T <= 1'h1;	// @[<stdin>:5278:10, SRAMTemplate.scala:96:42]
+      _T <= 1'h1;	// @[<stdin>:5266:10, SRAMTemplate.scala:96:42]
       _resetSet <= 3'h0;	// @[Counter.scala:61:40]
       c <= 64'h0;	// @[GTimer.scala:8:32]
     end
     else begin
-      _T <= ~(_T & (&_resetSet)) & _T;	// @[<stdin>:5293:17, Counter.scala:61:40, :73:24, :118:{16,23}, SRAMTemplate.scala:96:42, :98:{36,50}]
+      _T <= ~(_T & (&_resetSet)) & _T;	// @[<stdin>:5281:17, Counter.scala:61:40, :73:24, :118:{16,23}, SRAMTemplate.scala:96:42, :98:{36,50}]
       if (_T)	// @[SRAMTemplate.scala:96:42]
         _resetSet <= _resetSet + 3'h1;	// @[Counter.scala:61:40, :77:24]
       c <= c + 64'h1;	// @[GTimer.scala:8:32, :9:24]
     end
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:5278:10]
+  `ifndef SYNTHESIS	// @[<stdin>:5266:10]
     always @(posedge clock) begin	// @[Debug.scala:34:43]
       if ((`PRINTF_COND_) & _T & ~reset)	// @[Debug.scala:34:43, SRAMTemplate.scala:96:42]
         $fwrite(32'h80000002, "[%d] SRAMTemplate: ", c);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & _T & ~reset)	// @[Debug.scala:34:43, :35:31, SRAMTemplate.scala:96:42]
         $fwrite(32'h80000002, "Resetting...\n");	// @[Debug.scala:34:43, :35:31]
     end // always @(posedge)
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5278:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5278:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5266:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5266:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:5278:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:5278:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:5278:10]
-    initial begin	// @[<stdin>:5278:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5278:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:5278:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:5266:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:5266:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:5266:10]
+    initial begin	// @[<stdin>:5266:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5266:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:5266:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5278:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:5278:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:5278:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:5278:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5266:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:5266:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:5266:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:5266:10]
         _T = _RANDOM_0[0];	// @[SRAMTemplate.scala:96:42]
         _resetSet = _RANDOM_0[3:1];	// @[Counter.scala:61:40, SRAMTemplate.scala:96:42]
         c = {_RANDOM_0[31:4], _RANDOM_1, _RANDOM_2[3:0]};	// @[GTimer.scala:8:32, SRAMTemplate.scala:96:42]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5278:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5278:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5266:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5266:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   array_0_combMem array_0_ext (	// @[SRAMTemplate.scala:91:32]
@@ -3805,26 +3796,26 @@ module SRAMTemplate(	// @[<stdin>:5278:10]
     .W0_data (~(io_flush_req_bits_waymask[3]) | w_waymask[3] ? wdataword : flushData),	// @[SRAMTemplate.scala:107:68, :122:30, :123:30, :131:{60,61,71,75,88}]
     .R0_data (_array_3_ext_R0_data)
   );
-  assign io_r_req_ready = ~_T & ~wen;	// @[<stdin>:5278:10, SRAMTemplate.scala:96:42, :110:{63,92}, :111:47, :138:39]
-  assign io_r_resp_data_0_tag = _array_0_ext_R0_data[27:4];	// @[<stdin>:5278:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_0_valid = _array_0_ext_R0_data[3];	// @[<stdin>:5278:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_0_dirty = _array_0_ext_R0_data[2];	// @[<stdin>:5278:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_0_rrpv = _array_0_ext_R0_data[1:0];	// @[<stdin>:5278:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_1_tag = _array_1_ext_R0_data[27:4];	// @[<stdin>:5278:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_1_valid = _array_1_ext_R0_data[3];	// @[<stdin>:5278:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_1_dirty = _array_1_ext_R0_data[2];	// @[<stdin>:5278:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_1_rrpv = _array_1_ext_R0_data[1:0];	// @[<stdin>:5278:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_2_tag = _array_2_ext_R0_data[27:4];	// @[<stdin>:5278:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_2_valid = _array_2_ext_R0_data[3];	// @[<stdin>:5278:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_2_dirty = _array_2_ext_R0_data[2];	// @[<stdin>:5278:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_2_rrpv = _array_2_ext_R0_data[1:0];	// @[<stdin>:5278:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_3_tag = _array_3_ext_R0_data[27:4];	// @[<stdin>:5278:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_3_valid = _array_3_ext_R0_data[3];	// @[<stdin>:5278:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_3_dirty = _array_3_ext_R0_data[2];	// @[<stdin>:5278:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_3_rrpv = _array_3_ext_R0_data[1:0];	// @[<stdin>:5278:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_req_ready = ~_T & ~wen;	// @[<stdin>:5266:10, SRAMTemplate.scala:96:42, :110:{63,92}, :111:47, :138:39]
+  assign io_r_resp_data_0_tag = _array_0_ext_R0_data[27:4];	// @[<stdin>:5266:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_0_valid = _array_0_ext_R0_data[3];	// @[<stdin>:5266:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_0_dirty = _array_0_ext_R0_data[2];	// @[<stdin>:5266:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_0_rrpv = _array_0_ext_R0_data[1:0];	// @[<stdin>:5266:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_1_tag = _array_1_ext_R0_data[27:4];	// @[<stdin>:5266:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_1_valid = _array_1_ext_R0_data[3];	// @[<stdin>:5266:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_1_dirty = _array_1_ext_R0_data[2];	// @[<stdin>:5266:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_1_rrpv = _array_1_ext_R0_data[1:0];	// @[<stdin>:5266:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_2_tag = _array_2_ext_R0_data[27:4];	// @[<stdin>:5266:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_2_valid = _array_2_ext_R0_data[3];	// @[<stdin>:5266:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_2_dirty = _array_2_ext_R0_data[2];	// @[<stdin>:5266:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_2_rrpv = _array_2_ext_R0_data[1:0];	// @[<stdin>:5266:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_3_tag = _array_3_ext_R0_data[27:4];	// @[<stdin>:5266:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_3_valid = _array_3_ext_R0_data[3];	// @[<stdin>:5266:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_3_dirty = _array_3_ext_R0_data[2];	// @[<stdin>:5266:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_3_rrpv = _array_3_ext_R0_data[1:0];	// @[<stdin>:5266:10, SRAMTemplate.scala:91:32, :136:95]
 endmodule
 
-module Arbiter_2(	// @[<stdin>:5466:10, :7468:10]
+module Arbiter_2(	// @[<stdin>:5454:10, :7456:10]
   input        io_in_0_valid,
   input  [2:0] io_in_0_bits_setIdx,
   input        io_out_ready,
@@ -3832,12 +3823,12 @@ module Arbiter_2(	// @[<stdin>:5466:10, :7468:10]
                io_out_valid,
   output [2:0] io_out_bits_setIdx);
 
-  assign io_in_0_ready = io_out_ready;	// @[<stdin>:5466:10, :7468:10]
-  assign io_out_valid = io_in_0_valid;	// @[<stdin>:5466:10, :7468:10]
-  assign io_out_bits_setIdx = io_in_0_bits_setIdx;	// @[<stdin>:5466:10, :7468:10]
+  assign io_in_0_ready = io_out_ready;	// @[<stdin>:5454:10, :7456:10]
+  assign io_out_valid = io_in_0_valid;	// @[<stdin>:5454:10, :7456:10]
+  assign io_out_bits_setIdx = io_in_0_bits_setIdx;	// @[<stdin>:5454:10, :7456:10]
 endmodule
 
-module SRAMTemplateWithArbiter(	// @[<stdin>:5479:10]
+module SRAMTemplateWithArbiter(	// @[<stdin>:5467:10]
   input         clock,
                 reset,
                 io_r_0_req_valid,
@@ -3909,21 +3900,21 @@ module SRAMTemplateWithArbiter(	// @[<stdin>:5479:10]
   always @(posedge clock) begin
     REG <= _readArb_io_in_0_ready & io_r_0_req_valid;	// @[Decoupled.scala:52:35, SRAMTemplate.scala:156:29, :166:70]
     if (reset) begin
-      r_0_tag <= 24'h0;	// @[<stdin>:5479:10, Reg.scala:35:20]
-      r_0_valid <= 1'h0;	// @[<stdin>:5479:10, Reg.scala:35:20]
-      r_0_dirty <= 1'h0;	// @[<stdin>:5479:10, Reg.scala:35:20]
+      r_0_tag <= 24'h0;	// @[<stdin>:5467:10, Reg.scala:35:20]
+      r_0_valid <= 1'h0;	// @[<stdin>:5467:10, Reg.scala:35:20]
+      r_0_dirty <= 1'h0;	// @[<stdin>:5467:10, Reg.scala:35:20]
       r_0_rrpv <= 2'h0;	// @[Hold.scala:7:87, Reg.scala:35:20]
-      r_1_tag <= 24'h0;	// @[<stdin>:5479:10, Reg.scala:35:20]
-      r_1_valid <= 1'h0;	// @[<stdin>:5479:10, Reg.scala:35:20]
-      r_1_dirty <= 1'h0;	// @[<stdin>:5479:10, Reg.scala:35:20]
+      r_1_tag <= 24'h0;	// @[<stdin>:5467:10, Reg.scala:35:20]
+      r_1_valid <= 1'h0;	// @[<stdin>:5467:10, Reg.scala:35:20]
+      r_1_dirty <= 1'h0;	// @[<stdin>:5467:10, Reg.scala:35:20]
       r_1_rrpv <= 2'h0;	// @[Hold.scala:7:87, Reg.scala:35:20]
-      r_2_tag <= 24'h0;	// @[<stdin>:5479:10, Reg.scala:35:20]
-      r_2_valid <= 1'h0;	// @[<stdin>:5479:10, Reg.scala:35:20]
-      r_2_dirty <= 1'h0;	// @[<stdin>:5479:10, Reg.scala:35:20]
+      r_2_tag <= 24'h0;	// @[<stdin>:5467:10, Reg.scala:35:20]
+      r_2_valid <= 1'h0;	// @[<stdin>:5467:10, Reg.scala:35:20]
+      r_2_dirty <= 1'h0;	// @[<stdin>:5467:10, Reg.scala:35:20]
       r_2_rrpv <= 2'h0;	// @[Hold.scala:7:87, Reg.scala:35:20]
-      r_3_tag <= 24'h0;	// @[<stdin>:5479:10, Reg.scala:35:20]
-      r_3_valid <= 1'h0;	// @[<stdin>:5479:10, Reg.scala:35:20]
-      r_3_dirty <= 1'h0;	// @[<stdin>:5479:10, Reg.scala:35:20]
+      r_3_tag <= 24'h0;	// @[<stdin>:5467:10, Reg.scala:35:20]
+      r_3_valid <= 1'h0;	// @[<stdin>:5467:10, Reg.scala:35:20]
+      r_3_dirty <= 1'h0;	// @[<stdin>:5467:10, Reg.scala:35:20]
       r_3_rrpv <= 2'h0;	// @[Hold.scala:7:87, Reg.scala:35:20]
     end
     else if (REG) begin	// @[SRAMTemplate.scala:166:70]
@@ -3945,23 +3936,23 @@ module SRAMTemplateWithArbiter(	// @[<stdin>:5479:10]
       r_3_rrpv <= _ram_io_r_resp_data_3_rrpv;	// @[Reg.scala:35:20, SRAMTemplate.scala:153:25]
     end
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:5479:10]
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5479:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5479:10]
+  `ifndef SYNTHESIS	// @[<stdin>:5467:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5467:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5467:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:5479:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:5479:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:5479:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:5479:10]
-    initial begin	// @[<stdin>:5479:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5479:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:5479:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:5467:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:5467:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:5467:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:5467:10]
+    initial begin	// @[<stdin>:5467:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5467:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:5467:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5479:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:5479:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:5479:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:5479:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:5479:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5467:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:5467:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:5467:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:5467:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:5467:10]
         REG = _RANDOM_0[0];	// @[SRAMTemplate.scala:166:70]
         r_0_tag = _RANDOM_0[24:1];	// @[Reg.scala:35:20, SRAMTemplate.scala:166:70]
         r_0_valid = _RANDOM_0[25];	// @[Reg.scala:35:20, SRAMTemplate.scala:166:70]
@@ -3981,8 +3972,8 @@ module SRAMTemplateWithArbiter(	// @[<stdin>:5479:10]
         r_3_rrpv = _RANDOM_3[16:15];	// @[Reg.scala:35:20]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5479:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5479:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5467:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5467:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   SRAMTemplate ram (	// @[SRAMTemplate.scala:153:25]
@@ -4025,26 +4016,26 @@ module SRAMTemplateWithArbiter(	// @[<stdin>:5479:10]
     .io_out_valid        (_readArb_io_out_valid),
     .io_out_bits_setIdx  (_readArb_io_out_bits_setIdx)
   );
-  assign io_r_0_req_ready = _readArb_io_in_0_ready;	// @[<stdin>:5479:10, SRAMTemplate.scala:156:29]
-  assign io_r_0_resp_data_0_tag = REG ? _ram_io_r_resp_data_0_tag : r_0_tag;	// @[<stdin>:5479:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_0_valid = REG ? _ram_io_r_resp_data_0_valid : r_0_valid;	// @[<stdin>:5479:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_0_dirty = REG ? _ram_io_r_resp_data_0_dirty : r_0_dirty;	// @[<stdin>:5479:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_0_rrpv = REG ? _ram_io_r_resp_data_0_rrpv : r_0_rrpv;	// @[<stdin>:5479:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_1_tag = REG ? _ram_io_r_resp_data_1_tag : r_1_tag;	// @[<stdin>:5479:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_1_valid = REG ? _ram_io_r_resp_data_1_valid : r_1_valid;	// @[<stdin>:5479:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_1_dirty = REG ? _ram_io_r_resp_data_1_dirty : r_1_dirty;	// @[<stdin>:5479:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_1_rrpv = REG ? _ram_io_r_resp_data_1_rrpv : r_1_rrpv;	// @[<stdin>:5479:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_2_tag = REG ? _ram_io_r_resp_data_2_tag : r_2_tag;	// @[<stdin>:5479:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_2_valid = REG ? _ram_io_r_resp_data_2_valid : r_2_valid;	// @[<stdin>:5479:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_2_dirty = REG ? _ram_io_r_resp_data_2_dirty : r_2_dirty;	// @[<stdin>:5479:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_2_rrpv = REG ? _ram_io_r_resp_data_2_rrpv : r_2_rrpv;	// @[<stdin>:5479:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_3_tag = REG ? _ram_io_r_resp_data_3_tag : r_3_tag;	// @[<stdin>:5479:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_3_valid = REG ? _ram_io_r_resp_data_3_valid : r_3_valid;	// @[<stdin>:5479:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_3_dirty = REG ? _ram_io_r_resp_data_3_dirty : r_3_dirty;	// @[<stdin>:5479:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_3_rrpv = REG ? _ram_io_r_resp_data_3_rrpv : r_3_rrpv;	// @[<stdin>:5479:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_req_ready = _readArb_io_in_0_ready;	// @[<stdin>:5467:10, SRAMTemplate.scala:156:29]
+  assign io_r_0_resp_data_0_tag = REG ? _ram_io_r_resp_data_0_tag : r_0_tag;	// @[<stdin>:5467:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_0_valid = REG ? _ram_io_r_resp_data_0_valid : r_0_valid;	// @[<stdin>:5467:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_0_dirty = REG ? _ram_io_r_resp_data_0_dirty : r_0_dirty;	// @[<stdin>:5467:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_0_rrpv = REG ? _ram_io_r_resp_data_0_rrpv : r_0_rrpv;	// @[<stdin>:5467:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_1_tag = REG ? _ram_io_r_resp_data_1_tag : r_1_tag;	// @[<stdin>:5467:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_1_valid = REG ? _ram_io_r_resp_data_1_valid : r_1_valid;	// @[<stdin>:5467:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_1_dirty = REG ? _ram_io_r_resp_data_1_dirty : r_1_dirty;	// @[<stdin>:5467:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_1_rrpv = REG ? _ram_io_r_resp_data_1_rrpv : r_1_rrpv;	// @[<stdin>:5467:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_2_tag = REG ? _ram_io_r_resp_data_2_tag : r_2_tag;	// @[<stdin>:5467:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_2_valid = REG ? _ram_io_r_resp_data_2_valid : r_2_valid;	// @[<stdin>:5467:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_2_dirty = REG ? _ram_io_r_resp_data_2_dirty : r_2_dirty;	// @[<stdin>:5467:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_2_rrpv = REG ? _ram_io_r_resp_data_2_rrpv : r_2_rrpv;	// @[<stdin>:5467:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_3_tag = REG ? _ram_io_r_resp_data_3_tag : r_3_tag;	// @[<stdin>:5467:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_3_valid = REG ? _ram_io_r_resp_data_3_valid : r_3_valid;	// @[<stdin>:5467:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_3_dirty = REG ? _ram_io_r_resp_data_3_dirty : r_3_dirty;	// @[<stdin>:5467:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_3_rrpv = REG ? _ram_io_r_resp_data_3_rrpv : r_3_rrpv;	// @[<stdin>:5467:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
 endmodule
 
-module SRAMTemplate_1(	// @[<stdin>:5522:10, :7524:10]
+module SRAMTemplate_1(	// @[<stdin>:5510:10, :7512:10]
   input         clock,
                 io_r_req_valid,
   input  [4:0]  io_r_req_bits_setIdx,
@@ -4107,10 +4098,10 @@ module SRAMTemplate_1(	// @[<stdin>:5522:10, :7524:10]
     .W0_data (io_w_req_bits_data_data),
     .R0_data (io_r_resp_data_3_data)
   );
-  assign io_r_req_ready = ~io_w_req_valid;	// @[<stdin>:5522:10, :7524:10, SRAMTemplate.scala:111:47]
+  assign io_r_req_ready = ~io_w_req_valid;	// @[<stdin>:5510:10, :7512:10, SRAMTemplate.scala:111:47]
 endmodule
 
-module Arbiter_3(	// @[<stdin>:5641:10, :7643:10]
+module Arbiter_3(	// @[<stdin>:5629:10, :7631:10]
   input        io_in_0_valid,
   input  [4:0] io_in_0_bits_setIdx,
   input        io_in_1_valid,
@@ -4121,13 +4112,13 @@ module Arbiter_3(	// @[<stdin>:5641:10, :7643:10]
                io_out_valid,
   output [4:0] io_out_bits_setIdx);
 
-  assign io_in_0_ready = io_out_ready;	// @[<stdin>:5641:10, :7643:10]
-  assign io_in_1_ready = ~io_in_0_valid & io_out_ready;	// @[<stdin>:5641:10, :7643:10, Arbiter.scala:45:78, :146:19]
-  assign io_out_valid = io_in_0_valid | io_in_1_valid;	// @[<stdin>:5641:10, :7643:10, Arbiter.scala:147:31]
-  assign io_out_bits_setIdx = io_in_0_valid ? io_in_0_bits_setIdx : io_in_1_bits_setIdx;	// @[<stdin>:5641:10, :7643:10, Arbiter.scala:136:15, :138:26, :140:19]
+  assign io_in_0_ready = io_out_ready;	// @[<stdin>:5629:10, :7631:10]
+  assign io_in_1_ready = ~io_in_0_valid & io_out_ready;	// @[<stdin>:5629:10, :7631:10, Arbiter.scala:45:78, :146:19]
+  assign io_out_valid = io_in_0_valid | io_in_1_valid;	// @[<stdin>:5629:10, :7631:10, Arbiter.scala:147:31]
+  assign io_out_bits_setIdx = io_in_0_valid ? io_in_0_bits_setIdx : io_in_1_bits_setIdx;	// @[<stdin>:5629:10, :7631:10, Arbiter.scala:136:15, :138:26, :140:19]
 endmodule
 
-module SRAMTemplateWithArbiter_1(	// @[<stdin>:5660:10, :7662:10]
+module SRAMTemplateWithArbiter_1(	// @[<stdin>:5648:10, :7650:10]
   input         clock,
                 reset,
                 io_r_0_req_valid,
@@ -4173,33 +4164,33 @@ module SRAMTemplateWithArbiter_1(	// @[<stdin>:5660:10, :7662:10]
       r_3_data <= _ram_io_r_resp_data_3_data;	// @[Reg.scala:35:20, SRAMTemplate.scala:153:25]
     end
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:5660:10, :7662:10]
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5660:10, :7662:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5660:10, :7662:10]
+  `ifndef SYNTHESIS	// @[<stdin>:5648:10, :7650:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5648:10, :7650:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5648:10, :7650:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:5660:10, :7662:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:5660:10, :7662:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:5660:10, :7662:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:5660:10, :7662:10]
-    logic [31:0] _RANDOM_4;	// @[<stdin>:5660:10, :7662:10]
-    logic [31:0] _RANDOM_5;	// @[<stdin>:5660:10, :7662:10]
-    logic [31:0] _RANDOM_6;	// @[<stdin>:5660:10, :7662:10]
-    logic [31:0] _RANDOM_7;	// @[<stdin>:5660:10, :7662:10]
-    logic [31:0] _RANDOM_8;	// @[<stdin>:5660:10, :7662:10]
-    initial begin	// @[<stdin>:5660:10, :7662:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5660:10, :7662:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:5660:10, :7662:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:5648:10, :7650:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:5648:10, :7650:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:5648:10, :7650:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:5648:10, :7650:10]
+    logic [31:0] _RANDOM_4;	// @[<stdin>:5648:10, :7650:10]
+    logic [31:0] _RANDOM_5;	// @[<stdin>:5648:10, :7650:10]
+    logic [31:0] _RANDOM_6;	// @[<stdin>:5648:10, :7650:10]
+    logic [31:0] _RANDOM_7;	// @[<stdin>:5648:10, :7650:10]
+    logic [31:0] _RANDOM_8;	// @[<stdin>:5648:10, :7650:10]
+    initial begin	// @[<stdin>:5648:10, :7650:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5648:10, :7650:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:5648:10, :7650:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5660:10, :7662:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:5660:10, :7662:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:5660:10, :7662:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:5660:10, :7662:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:5660:10, :7662:10]
-        _RANDOM_4 = `RANDOM;	// @[<stdin>:5660:10, :7662:10]
-        _RANDOM_5 = `RANDOM;	// @[<stdin>:5660:10, :7662:10]
-        _RANDOM_6 = `RANDOM;	// @[<stdin>:5660:10, :7662:10]
-        _RANDOM_7 = `RANDOM;	// @[<stdin>:5660:10, :7662:10]
-        _RANDOM_8 = `RANDOM;	// @[<stdin>:5660:10, :7662:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5648:10, :7650:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:5648:10, :7650:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:5648:10, :7650:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:5648:10, :7650:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:5648:10, :7650:10]
+        _RANDOM_4 = `RANDOM;	// @[<stdin>:5648:10, :7650:10]
+        _RANDOM_5 = `RANDOM;	// @[<stdin>:5648:10, :7650:10]
+        _RANDOM_6 = `RANDOM;	// @[<stdin>:5648:10, :7650:10]
+        _RANDOM_7 = `RANDOM;	// @[<stdin>:5648:10, :7650:10]
+        _RANDOM_8 = `RANDOM;	// @[<stdin>:5648:10, :7650:10]
         REG = _RANDOM_0[0];	// @[SRAMTemplate.scala:166:70]
         r_0_data = {_RANDOM_0[31:1], _RANDOM_1, _RANDOM_2[0]};	// @[Reg.scala:35:20, SRAMTemplate.scala:166:70]
         r_1_data = {_RANDOM_2[31:1], _RANDOM_3, _RANDOM_4[0]};	// @[Reg.scala:35:20]
@@ -4207,8 +4198,8 @@ module SRAMTemplateWithArbiter_1(	// @[<stdin>:5660:10, :7662:10]
         r_3_data = {_RANDOM_6[31:1], _RANDOM_7, _RANDOM_8[0]};	// @[Reg.scala:35:20]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5660:10, :7662:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5660:10, :7662:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5648:10, :7650:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5648:10, :7650:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   SRAMTemplate_1 ram (	// @[SRAMTemplate.scala:153:25]
@@ -4236,14 +4227,14 @@ module SRAMTemplateWithArbiter_1(	// @[<stdin>:5660:10, :7662:10]
     .io_out_valid        (_readArb_io_out_valid),
     .io_out_bits_setIdx  (_readArb_io_out_bits_setIdx)
   );
-  assign io_r_0_req_ready = _readArb_io_in_0_ready;	// @[<stdin>:5660:10, :7662:10, SRAMTemplate.scala:156:29]
-  assign io_r_0_resp_data_0_data = REG ? _ram_io_r_resp_data_0_data : r_0_data;	// @[<stdin>:5660:10, :7662:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_1_data = REG ? _ram_io_r_resp_data_1_data : r_1_data;	// @[<stdin>:5660:10, :7662:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_2_data = REG ? _ram_io_r_resp_data_2_data : r_2_data;	// @[<stdin>:5660:10, :7662:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_3_data = REG ? _ram_io_r_resp_data_3_data : r_3_data;	// @[<stdin>:5660:10, :7662:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_req_ready = _readArb_io_in_0_ready;	// @[<stdin>:5648:10, :7650:10, SRAMTemplate.scala:156:29]
+  assign io_r_0_resp_data_0_data = REG ? _ram_io_r_resp_data_0_data : r_0_data;	// @[<stdin>:5648:10, :7650:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_1_data = REG ? _ram_io_r_resp_data_1_data : r_1_data;	// @[<stdin>:5648:10, :7650:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_2_data = REG ? _ram_io_r_resp_data_2_data : r_2_data;	// @[<stdin>:5648:10, :7650:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_3_data = REG ? _ram_io_r_resp_data_3_data : r_3_data;	// @[<stdin>:5648:10, :7650:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
 endmodule
 
-module SRRIPCache(	// @[<stdin>:5706:10]
+module SRRIPCache(	// @[<stdin>:5694:10]
   input         clock,
                 reset,
                 io_in_req_valid,
@@ -4407,16 +4398,16 @@ module SRRIPCache(	// @[<stdin>:5706:10]
   wire        _s3_io_in_bits_T = _s2_io_out_valid & _s3_io_in_ready;	// @[Pipeline.scala:12:26, SRRIP.scala:372:24, :373:24]
   always @(posedge clock) begin
     if (reset) begin
-      valid <= 1'h0;	// @[<stdin>:5706:10, Pipeline.scala:10:28]
-      valid_1 <= 1'h0;	// @[<stdin>:5706:10, Pipeline.scala:10:28]
-      c <= 64'h0;	// @[<stdin>:5706:10, GTimer.scala:8:32]
-      c_1 <= 64'h0;	// @[<stdin>:5706:10, GTimer.scala:8:32]
-      c_2 <= 64'h0;	// @[<stdin>:5706:10, GTimer.scala:8:32]
-      c_3 <= 64'h0;	// @[<stdin>:5706:10, GTimer.scala:8:32]
-      c_4 <= 64'h0;	// @[<stdin>:5706:10, GTimer.scala:8:32]
-      c_5 <= 64'h0;	// @[<stdin>:5706:10, GTimer.scala:8:32]
-      c_6 <= 64'h0;	// @[<stdin>:5706:10, GTimer.scala:8:32]
-      c_7 <= 64'h0;	// @[<stdin>:5706:10, GTimer.scala:8:32]
+      valid <= 1'h0;	// @[<stdin>:5694:10, Pipeline.scala:10:28]
+      valid_1 <= 1'h0;	// @[<stdin>:5694:10, Pipeline.scala:10:28]
+      c <= 64'h0;	// @[<stdin>:5694:10, GTimer.scala:8:32]
+      c_1 <= 64'h0;	// @[<stdin>:5694:10, GTimer.scala:8:32]
+      c_2 <= 64'h0;	// @[<stdin>:5694:10, GTimer.scala:8:32]
+      c_3 <= 64'h0;	// @[<stdin>:5694:10, GTimer.scala:8:32]
+      c_4 <= 64'h0;	// @[<stdin>:5694:10, GTimer.scala:8:32]
+      c_5 <= 64'h0;	// @[<stdin>:5694:10, GTimer.scala:8:32]
+      c_6 <= 64'h0;	// @[<stdin>:5694:10, GTimer.scala:8:32]
+      c_7 <= 64'h0;	// @[<stdin>:5694:10, GTimer.scala:8:32]
     end
     else begin
       valid <= _s2_io_in_bits_T | ~(_s3_io_in_ready & _s2_io_out_valid) & valid;	// @[Decoupled.scala:52:35, Pipeline.scala:10:28, :11:{29,37}, :12:{26,42,50}, SRRIP.scala:372:24, :373:24]
@@ -4432,7 +4423,7 @@ module SRRIPCache(	// @[<stdin>:5706:10]
     end
     if (_s2_io_in_bits_T) begin	// @[Pipeline.scala:12:26]
       s2_io_in_bits_r_req_addr <= _s1_io_out_bits_req_addr;	// @[Reg.scala:19:16, SRRIP.scala:371:24]
-      s2_io_in_bits_r_req_len <= 8'h1;	// @[<stdin>:5706:10, Reg.scala:19:16]
+      s2_io_in_bits_r_req_len <= 8'h1;	// @[<stdin>:5694:10, Reg.scala:19:16]
       s2_io_in_bits_r_req_size <= _s1_io_out_bits_req_size;	// @[Reg.scala:19:16, SRRIP.scala:371:24]
       s2_io_in_bits_r_req_data <= _s1_io_out_bits_req_data;	// @[Reg.scala:19:16, SRRIP.scala:371:24]
       s2_io_in_bits_r_req_strb <= _s1_io_out_bits_req_strb;	// @[Reg.scala:19:16, SRRIP.scala:371:24]
@@ -4469,7 +4460,7 @@ module SRRIPCache(	// @[<stdin>:5706:10]
       s3_io_in_bits_r_flushWaymask <= _s2_io_out_bits_flushWaymask;	// @[Reg.scala:19:16, SRRIP.scala:372:24]
     end
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:5706:10]
+  `ifndef SYNTHESIS	// @[<stdin>:5694:10]
     always @(posedge clock) begin	// @[Debug.scala:34:43]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] dcache: ", c);	// @[Debug.scala:34:43, GTimer.scala:8:32]
@@ -4478,7 +4469,7 @@ module SRRIPCache(	// @[<stdin>:5706:10]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] dcache: ", c_1);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "Req @<%x---%x>[S1]<%x---%x>[S2]<%x---%x>[S3]<%x---%x>@ Resp\n", io_in_req_valid, _s1_io_in_ready, _s1_io_out_valid, _s2_io_in_ready, _s2_io_out_valid, _s3_io_in_ready, _s3_io_out_valid, 1'h1);	// @[<stdin>:5706:10, Debug.scala:34:43, :35:31, SRRIP.scala:371:24, :372:24, :373:24]
+        $fwrite(32'h80000002, "Req @<%x---%x>[S1]<%x---%x>[S2]<%x---%x>[S3]<%x---%x>@ Resp\n", io_in_req_valid, _s1_io_in_ready, _s1_io_out_valid, _s2_io_in_ready, _s2_io_out_valid, _s3_io_in_ready, _s3_io_out_valid, 1'h1);	// @[<stdin>:5694:10, Debug.scala:34:43, :35:31, SRRIP.scala:371:24, :372:24, :373:24]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] dcache: ", c_2);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
@@ -4490,11 +4481,11 @@ module SRRIPCache(	// @[<stdin>:5706:10]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] dcache: ", c_4);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "[Meta Write] [s3]<%x---%x>[Array] [Data Write] [s3]<%x---%x>[Array]\n", _s3_io_metaWriteBus_req_valid, 1'h1, _s3_io_dataWriteBus_req_valid, 1'h1);	// @[<stdin>:5706:10, Debug.scala:34:43, :35:31, SRRIP.scala:373:24]
+        $fwrite(32'h80000002, "[Meta Write] [s3]<%x---%x>[Array] [Data Write] [s3]<%x---%x>[Array]\n", _s3_io_metaWriteBus_req_valid, 1'h1, _s3_io_dataWriteBus_req_valid, 1'h1);	// @[<stdin>:5694:10, Debug.scala:34:43, :35:31, SRRIP.scala:373:24]
       if ((`PRINTF_COND_) & io_in_req_valid & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] dcache: ", c_5);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & io_in_req_valid & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "[dcache.S1]: addr = 0x%x, len = %d, write = %d, strb = 0x%x, data = 0x%x\n", io_in_req_bits_addr, 8'h1, io_in_req_bits_write, io_in_req_bits_strb, io_in_req_bits_data);	// @[<stdin>:5706:10, Debug.scala:34:43, :35:31]
+        $fwrite(32'h80000002, "[dcache.S1]: addr = 0x%x, len = %d, write = %d, strb = 0x%x, data = 0x%x\n", io_in_req_bits_addr, 8'h1, io_in_req_bits_write, io_in_req_bits_strb, io_in_req_bits_data);	// @[<stdin>:5694:10, Debug.scala:34:43, :35:31]
       if ((`PRINTF_COND_) & valid & ~reset)	// @[Debug.scala:34:43, Pipeline.scala:10:28]
         $fwrite(32'h80000002, "[%d] dcache: ", c_6);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & valid & ~reset)	// @[Debug.scala:34:43, :35:31, Pipeline.scala:10:28]
@@ -4504,90 +4495,90 @@ module SRRIPCache(	// @[<stdin>:5706:10]
       if ((`PRINTF_COND_) & valid_1 & ~reset)	// @[Debug.scala:34:43, :35:31, Pipeline.scala:10:28]
         $fwrite(32'h80000002, "[dcache.S3]: addr = 0x%x, len = %d, write = %d, strb = 0x%x, data = 0x%x\n", s3_io_in_bits_r_req_addr, s3_io_in_bits_r_req_len, s3_io_in_bits_r_req_write, s3_io_in_bits_r_req_strb, s3_io_in_bits_r_req_data);	// @[Debug.scala:34:43, :35:31, Reg.scala:19:16]
     end // always @(posedge)
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5706:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5706:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5694:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5694:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_4;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_5;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_6;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_7;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_8;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_9;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_10;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_11;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_12;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_13;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_14;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_15;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_16;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_17;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_18;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_19;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_20;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_21;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_22;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_23;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_24;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_25;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_26;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_27;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_28;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_29;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_30;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_31;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_32;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_33;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_34;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_35;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_36;	// @[<stdin>:5706:10]
-    logic [31:0] _RANDOM_37;	// @[<stdin>:5706:10]
-    initial begin	// @[<stdin>:5706:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5706:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:5706:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_4;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_5;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_6;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_7;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_8;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_9;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_10;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_11;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_12;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_13;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_14;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_15;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_16;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_17;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_18;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_19;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_20;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_21;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_22;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_23;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_24;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_25;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_26;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_27;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_28;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_29;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_30;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_31;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_32;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_33;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_34;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_35;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_36;	// @[<stdin>:5694:10]
+    logic [31:0] _RANDOM_37;	// @[<stdin>:5694:10]
+    initial begin	// @[<stdin>:5694:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5694:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:5694:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5706:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_4 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_5 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_6 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_7 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_8 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_9 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_10 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_11 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_12 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_13 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_14 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_15 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_16 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_17 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_18 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_19 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_20 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_21 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_22 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_23 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_24 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_25 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_26 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_27 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_28 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_29 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_30 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_31 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_32 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_33 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_34 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_35 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_36 = `RANDOM;	// @[<stdin>:5706:10]
-        _RANDOM_37 = `RANDOM;	// @[<stdin>:5706:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5694:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_4 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_5 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_6 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_7 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_8 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_9 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_10 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_11 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_12 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_13 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_14 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_15 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_16 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_17 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_18 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_19 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_20 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_21 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_22 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_23 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_24 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_25 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_26 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_27 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_28 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_29 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_30 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_31 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_32 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_33 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_34 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_35 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_36 = `RANDOM;	// @[<stdin>:5694:10]
+        _RANDOM_37 = `RANDOM;	// @[<stdin>:5694:10]
         valid = _RANDOM_0[0];	// @[Pipeline.scala:10:28]
         s2_io_in_bits_r_req_addr = {_RANDOM_0[31:1], _RANDOM_1[0]};	// @[Pipeline.scala:10:28, Reg.scala:19:16]
         s2_io_in_bits_r_req_len = _RANDOM_1[8:1];	// @[Reg.scala:19:16]
@@ -4634,8 +4625,8 @@ module SRRIPCache(	// @[<stdin>:5706:10]
         c_7 = {_RANDOM_35[31:18], _RANDOM_36, _RANDOM_37[17:0]};	// @[GTimer.scala:8:32]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5706:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5706:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5694:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5694:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   SRRIPCacheStage1 s1 (	// @[SRRIP.scala:371:24]
@@ -4878,46 +4869,47 @@ module SRRIPCache(	// @[<stdin>:5706:10]
     .io_r_0_resp_data_3_data (_dataArray_io_r_0_resp_data_3_data),
     .io_r_1_req_ready        (_dataArray_io_r_1_req_ready)
   );
-  assign io_in_req_ready = _s1_io_in_ready;	// @[<stdin>:5706:10, SRRIP.scala:371:24]
-  assign io_in_resp_valid = _io_in_resp_valid_T;	// @[<stdin>:5706:10, SRRIP.scala:394:45]
+  assign io_in_req_ready = _s1_io_in_ready;	// @[<stdin>:5694:10, SRRIP.scala:371:24]
+  assign io_in_resp_valid = _io_in_resp_valid_T;	// @[<stdin>:5694:10, SRRIP.scala:394:45]
 endmodule
 
-module SRRIPCacheStage1_1(	// @[<stdin>:5988:10]
-  input         clock,
-                reset,
-                io_in_valid,
-  input  [63:0] io_in_bits_user,
-  input  [31:0] io_in_bits_addr,
-  input         io_out_ready,
-                io_metaReadBus_req_ready,
-  input  [23:0] io_metaReadBus_resp_data_0_tag,
-  input         io_metaReadBus_resp_data_0_valid,
-                io_metaReadBus_resp_data_0_dirty,
-  input  [1:0]  io_metaReadBus_resp_data_0_rrpv,
-  input  [23:0] io_metaReadBus_resp_data_1_tag,
-  input         io_metaReadBus_resp_data_1_valid,
-                io_metaReadBus_resp_data_1_dirty,
-  input  [1:0]  io_metaReadBus_resp_data_1_rrpv,
-  input  [23:0] io_metaReadBus_resp_data_2_tag,
-  input         io_metaReadBus_resp_data_2_valid,
-                io_metaReadBus_resp_data_2_dirty,
-  input  [1:0]  io_metaReadBus_resp_data_2_rrpv,
-  input  [23:0] io_metaReadBus_resp_data_3_tag,
-  input         io_metaReadBus_resp_data_3_valid,
-                io_metaReadBus_resp_data_3_dirty,
-  input  [1:0]  io_metaReadBus_resp_data_3_rrpv,
-  input         io_dataReadBus_req_ready,
-  input  [63:0] io_dataReadBus_resp_data_0_data,
-                io_dataReadBus_resp_data_1_data,
-                io_dataReadBus_resp_data_2_data,
-                io_dataReadBus_resp_data_3_data,
-  output        io_in_ready,
-                io_out_valid,
-  output [31:0] io_out_bits_req_addr,
-  output        io_metaReadBus_req_valid,
-  output [2:0]  io_metaReadBus_req_bits_setIdx,
-  output        io_dataReadBus_req_valid,
-  output [4:0]  io_dataReadBus_req_bits_setIdx);
+module SRRIPCacheStage1_1(	// @[<stdin>:5976:10]
+  input          clock,
+                 reset,
+                 io_in_valid,
+  input  [127:0] io_in_bits_user,
+  input  [31:0]  io_in_bits_addr,
+  input          io_out_ready,
+                 io_metaReadBus_req_ready,
+  input  [23:0]  io_metaReadBus_resp_data_0_tag,
+  input          io_metaReadBus_resp_data_0_valid,
+                 io_metaReadBus_resp_data_0_dirty,
+  input  [1:0]   io_metaReadBus_resp_data_0_rrpv,
+  input  [23:0]  io_metaReadBus_resp_data_1_tag,
+  input          io_metaReadBus_resp_data_1_valid,
+                 io_metaReadBus_resp_data_1_dirty,
+  input  [1:0]   io_metaReadBus_resp_data_1_rrpv,
+  input  [23:0]  io_metaReadBus_resp_data_2_tag,
+  input          io_metaReadBus_resp_data_2_valid,
+                 io_metaReadBus_resp_data_2_dirty,
+  input  [1:0]   io_metaReadBus_resp_data_2_rrpv,
+  input  [23:0]  io_metaReadBus_resp_data_3_tag,
+  input          io_metaReadBus_resp_data_3_valid,
+                 io_metaReadBus_resp_data_3_dirty,
+  input  [1:0]   io_metaReadBus_resp_data_3_rrpv,
+  input          io_dataReadBus_req_ready,
+  input  [63:0]  io_dataReadBus_resp_data_0_data,
+                 io_dataReadBus_resp_data_1_data,
+                 io_dataReadBus_resp_data_2_data,
+                 io_dataReadBus_resp_data_3_data,
+  output         io_in_ready,
+                 io_out_valid,
+  output [127:0] io_out_bits_req_user,
+  output [31:0]  io_out_bits_req_addr,
+  output         io_metaReadBus_req_valid,
+  output [2:0]   io_metaReadBus_req_bits_setIdx,
+  output         io_dataReadBus_req_valid,
+  output [4:0]   io_dataReadBus_req_bits_setIdx);
 
   reg  [63:0] c;	// @[GTimer.scala:8:32]
   wire        readBusValid = io_in_valid & io_out_ready;	// @[SRRIP.scala:52:40]
@@ -4926,11 +4918,11 @@ module SRRIPCacheStage1_1(	// @[<stdin>:5988:10]
                 io_dataReadBus_req_ready;	// @[Decoupled.scala:52:35, SRRIP.scala:57:65, :58:{25,38,82}]
   always @(posedge clock) begin
     if (reset)
-      c <= 64'h0;	// @[<stdin>:5988:10, GTimer.scala:8:32]
+      c <= 64'h0;	// @[<stdin>:5976:10, GTimer.scala:8:32]
     else
       c <= c + 64'h1;	// @[GTimer.scala:8:32, :9:24]
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:5988:10]
+  `ifndef SYNTHESIS	// @[<stdin>:5976:10]
     wire         _T_6 = _io_in_ready_T_4 & io_in_valid;	// @[Decoupled.scala:52:35, SRRIP.scala:58:82]
     always @(posedge clock) begin	// @[Debug.scala:34:43]
       if ((`PRINTF_COND_) & _T_6 & ~reset)	// @[Debug.scala:34:43, Decoupled.scala:52:35]
@@ -4938,100 +4930,103 @@ module SRRIPCacheStage1_1(	// @[<stdin>:5988:10]
       if ((`PRINTF_COND_) & _T_6 & ~reset)	// @[Debug.scala:34:43, :35:31, Decoupled.scala:52:35]
         $fwrite(32'h80000002, "[L1$] Cache stage 1, addr in: %x, user: %x, id: %x\n", io_in_bits_addr, io_in_bits_user, 12'hBED);	// @[Debug.scala:34:43, :35:31]
     end // always @(posedge)
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5988:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5988:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:5976:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:5976:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:5988:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:5988:10]
-    initial begin	// @[<stdin>:5988:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5988:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:5988:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:5976:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:5976:10]
+    initial begin	// @[<stdin>:5976:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:5976:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:5976:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5988:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:5988:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:5988:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:5976:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:5976:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:5976:10]
         c = {_RANDOM_0, _RANDOM_1};	// @[GTimer.scala:8:32]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5988:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5988:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:5976:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:5976:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
-  assign io_in_ready = _io_in_ready_T_4;	// @[<stdin>:5988:10, SRRIP.scala:58:82]
-  assign io_out_valid = _io_out_valid_T_1;	// @[<stdin>:5988:10, SRRIP.scala:57:65]
-  assign io_out_bits_req_addr = io_in_bits_addr;	// @[<stdin>:5988:10]
-  assign io_metaReadBus_req_valid = readBusValid;	// @[<stdin>:5988:10, SRRIP.scala:52:40]
-  assign io_metaReadBus_req_bits_setIdx = io_in_bits_addr[7:5];	// @[<stdin>:5988:10, Cache.scala:68:51]
-  assign io_dataReadBus_req_valid = readBusValid;	// @[<stdin>:5988:10, SRRIP.scala:52:40]
-  assign io_dataReadBus_req_bits_setIdx = io_in_bits_addr[7:3];	// @[<stdin>:5988:10, Cat.scala:33:92]
+  assign io_in_ready = _io_in_ready_T_4;	// @[<stdin>:5976:10, SRRIP.scala:58:82]
+  assign io_out_valid = _io_out_valid_T_1;	// @[<stdin>:5976:10, SRRIP.scala:57:65]
+  assign io_out_bits_req_user = io_in_bits_user;	// @[<stdin>:5976:10]
+  assign io_out_bits_req_addr = io_in_bits_addr;	// @[<stdin>:5976:10]
+  assign io_metaReadBus_req_valid = readBusValid;	// @[<stdin>:5976:10, SRRIP.scala:52:40]
+  assign io_metaReadBus_req_bits_setIdx = io_in_bits_addr[7:5];	// @[<stdin>:5976:10, Cache.scala:68:51]
+  assign io_dataReadBus_req_valid = readBusValid;	// @[<stdin>:5976:10, SRRIP.scala:52:40]
+  assign io_dataReadBus_req_bits_setIdx = io_in_bits_addr[7:3];	// @[<stdin>:5976:10, Cat.scala:33:92]
 endmodule
 
-module SRRIPCacheStage2_1(	// @[<stdin>:6069:10]
-  input         clock,
-                reset,
-                io_in_valid,
-  input  [31:0] io_in_bits_req_addr,
-  input  [7:0]  io_in_bits_req_len,
-  input  [2:0]  io_in_bits_req_size,
-  input         io_in_bits_req_last,
-                io_out_ready,
-  input  [23:0] io_metaReadResp_0_tag,
-  input         io_metaReadResp_0_valid,
-                io_metaReadResp_0_dirty,
-  input  [1:0]  io_metaReadResp_0_rrpv,
-  input  [23:0] io_metaReadResp_1_tag,
-  input         io_metaReadResp_1_valid,
-                io_metaReadResp_1_dirty,
-  input  [1:0]  io_metaReadResp_1_rrpv,
-  input  [23:0] io_metaReadResp_2_tag,
-  input         io_metaReadResp_2_valid,
-                io_metaReadResp_2_dirty,
-  input  [1:0]  io_metaReadResp_2_rrpv,
-  input  [23:0] io_metaReadResp_3_tag,
-  input         io_metaReadResp_3_valid,
-                io_metaReadResp_3_dirty,
-  input  [1:0]  io_metaReadResp_3_rrpv,
-  input  [63:0] io_dataReadResp_0_data,
-                io_dataReadResp_1_data,
-                io_dataReadResp_2_data,
-                io_dataReadResp_3_data,
-  input         io_metaWriteBus_req_valid,
-  input  [2:0]  io_metaWriteBus_req_bits_setIdx,
-  input  [23:0] io_metaWriteBus_req_bits_data_tag,
-  input         io_metaWriteBus_req_bits_data_dirty,
-  input  [1:0]  io_metaWriteBus_req_bits_data_rrpv,
-  input  [3:0]  io_metaWriteBus_req_bits_waymask,
-  input         io_dataWriteBus_req_valid,
-  input  [4:0]  io_dataWriteBus_req_bits_setIdx,
-  input  [63:0] io_dataWriteBus_req_bits_data_data,
-  input  [3:0]  io_dataWriteBus_req_bits_waymask,
-  input  [1:0]  io_forwardRRPVBios,
-  output        io_in_ready,
-                io_out_valid,
-  output [31:0] io_out_bits_req_addr,
-  output [7:0]  io_out_bits_req_len,
-  output [2:0]  io_out_bits_req_size,
-  output        io_out_bits_req_last,
-  output [23:0] io_out_bits_metas_0_tag,
-  output        io_out_bits_metas_0_dirty,
-  output [23:0] io_out_bits_metas_1_tag,
-  output        io_out_bits_metas_1_dirty,
-  output [23:0] io_out_bits_metas_2_tag,
-  output        io_out_bits_metas_2_dirty,
-  output [23:0] io_out_bits_metas_3_tag,
-  output        io_out_bits_metas_3_dirty,
-  output [63:0] io_out_bits_datas_0_data,
-                io_out_bits_datas_1_data,
-                io_out_bits_datas_2_data,
-                io_out_bits_datas_3_data,
-  output        io_out_bits_hit,
-  output [3:0]  io_out_bits_waymask,
-  output        io_out_bits_mmio,
-                io_out_bits_isForwardData,
-  output [63:0] io_out_bits_forwardData_data_data,
-  output [3:0]  io_out_bits_forwardData_waymask,
-  output [1:0]  io_out_bits_crtMaxRRPV,
-  output [3:0]  io_out_bits_flushWaymask);
+module SRRIPCacheStage2_1(	// @[<stdin>:6057:10]
+  input          clock,
+                 reset,
+                 io_in_valid,
+  input  [127:0] io_in_bits_req_user,
+  input  [31:0]  io_in_bits_req_addr,
+  input  [7:0]   io_in_bits_req_len,
+  input  [2:0]   io_in_bits_req_size,
+  input          io_in_bits_req_last,
+                 io_out_ready,
+  input  [23:0]  io_metaReadResp_0_tag,
+  input          io_metaReadResp_0_valid,
+                 io_metaReadResp_0_dirty,
+  input  [1:0]   io_metaReadResp_0_rrpv,
+  input  [23:0]  io_metaReadResp_1_tag,
+  input          io_metaReadResp_1_valid,
+                 io_metaReadResp_1_dirty,
+  input  [1:0]   io_metaReadResp_1_rrpv,
+  input  [23:0]  io_metaReadResp_2_tag,
+  input          io_metaReadResp_2_valid,
+                 io_metaReadResp_2_dirty,
+  input  [1:0]   io_metaReadResp_2_rrpv,
+  input  [23:0]  io_metaReadResp_3_tag,
+  input          io_metaReadResp_3_valid,
+                 io_metaReadResp_3_dirty,
+  input  [1:0]   io_metaReadResp_3_rrpv,
+  input  [63:0]  io_dataReadResp_0_data,
+                 io_dataReadResp_1_data,
+                 io_dataReadResp_2_data,
+                 io_dataReadResp_3_data,
+  input          io_metaWriteBus_req_valid,
+  input  [2:0]   io_metaWriteBus_req_bits_setIdx,
+  input  [23:0]  io_metaWriteBus_req_bits_data_tag,
+  input          io_metaWriteBus_req_bits_data_dirty,
+  input  [1:0]   io_metaWriteBus_req_bits_data_rrpv,
+  input  [3:0]   io_metaWriteBus_req_bits_waymask,
+  input          io_dataWriteBus_req_valid,
+  input  [4:0]   io_dataWriteBus_req_bits_setIdx,
+  input  [63:0]  io_dataWriteBus_req_bits_data_data,
+  input  [3:0]   io_dataWriteBus_req_bits_waymask,
+  input  [1:0]   io_forwardRRPVBios,
+  output         io_in_ready,
+                 io_out_valid,
+  output [127:0] io_out_bits_req_user,
+  output [31:0]  io_out_bits_req_addr,
+  output [7:0]   io_out_bits_req_len,
+  output [2:0]   io_out_bits_req_size,
+  output         io_out_bits_req_last,
+  output [23:0]  io_out_bits_metas_0_tag,
+  output         io_out_bits_metas_0_dirty,
+  output [23:0]  io_out_bits_metas_1_tag,
+  output         io_out_bits_metas_1_dirty,
+  output [23:0]  io_out_bits_metas_2_tag,
+  output         io_out_bits_metas_2_dirty,
+  output [23:0]  io_out_bits_metas_3_tag,
+  output         io_out_bits_metas_3_dirty,
+  output [63:0]  io_out_bits_datas_0_data,
+                 io_out_bits_datas_1_data,
+                 io_out_bits_datas_2_data,
+                 io_out_bits_datas_3_data,
+  output         io_out_bits_hit,
+  output [3:0]   io_out_bits_waymask,
+  output         io_out_bits_mmio,
+                 io_out_bits_isForwardData,
+  output [63:0]  io_out_bits_forwardData_data_data,
+  output [3:0]   io_out_bits_forwardData_waymask,
+  output [1:0]   io_out_bits_crtMaxRRPV,
+  output [3:0]   io_out_bits_flushWaymask);
 
   wire        _io_in_ready_T_2;	// @[SRRIP.scala:155:37]
   wire        _io_out_bits_hit_T_1;	// @[SRRIP.scala:139:40]
@@ -5080,7 +5075,7 @@ module SRRIPCacheStage2_1(	// @[<stdin>:6069:10]
                 ~_metaWay_1_T_1_valid, ~_metaWay_0_T_1_valid}) ? 4'h1 << (_metaWay_0_T_1_valid ?
                 (_metaWay_1_T_1_valid ? {1'h1, _metaWay_2_T_1_valid} : 2'h1) : 2'h0) : 4'h1 <<
                 (_metaWay_0_T_1_rrpv == victimLine_rrpv ? 2'h0 : _metaWay_1_T_1_rrpv == victimLine_rrpv ?
-                2'h1 : {1'h1, _metaWay_2_T_1_rrpv != victimLine_rrpv});	// @[<stdin>:6069:10, Mux.scala:47:70, OneHot.scala:64:12, SRRIP.scala:94:30, :95:{43,93}, :108:34, :114:58, :116:{43,51}, :119:96, :121:48, :124:{51,62}, :125:40, :129:{26,55}, :139:40]
+                2'h1 : {1'h1, _metaWay_2_T_1_rrpv != victimLine_rrpv});	// @[<stdin>:6057:10, Mux.scala:47:70, OneHot.scala:64:12, SRRIP.scala:94:30, :95:{43,93}, :108:34, :114:58, :116:{43,51}, :119:96, :121:48, :124:{51,62}, :125:40, :129:{26,55}, :139:40]
   reg  [63:0] c_1;	// @[GTimer.scala:8:32]
   reg  [63:0] c_2;	// @[GTimer.scala:8:32]
   reg  [63:0] c_3;	// @[GTimer.scala:8:32]
@@ -5098,17 +5093,17 @@ module SRRIPCacheStage2_1(	// @[<stdin>:6069:10]
   wire        _T_2 = _T_74 | ~io_in_valid;	// @[Decoupled.scala:52:35, SRRIP.scala:95:{26,29}]
   always @(posedge clock) begin
     if (reset) begin
-      isForwardMetaReg <= 1'h0;	// @[<stdin>:6069:10, SRRIP.scala:92:39]
+      isForwardMetaReg <= 1'h0;	// @[<stdin>:6057:10, SRRIP.scala:92:39]
       forwardRRPVBiosReg <= 2'h0;	// @[SRRIP.scala:93:41, :94:30, :95:{43,93}]
-      c <= 64'h0;	// @[<stdin>:6069:10, GTimer.scala:8:32]
-      c_1 <= 64'h0;	// @[<stdin>:6069:10, GTimer.scala:8:32]
-      c_2 <= 64'h0;	// @[<stdin>:6069:10, GTimer.scala:8:32]
-      c_3 <= 64'h0;	// @[<stdin>:6069:10, GTimer.scala:8:32]
-      c_4 <= 64'h0;	// @[<stdin>:6069:10, GTimer.scala:8:32]
-      c_5 <= 64'h0;	// @[<stdin>:6069:10, GTimer.scala:8:32]
-      isForwardDataReg <= 1'h0;	// @[<stdin>:6069:10, SRRIP.scala:146:39]
-      c_6 <= 64'h0;	// @[<stdin>:6069:10, GTimer.scala:8:32]
-      c_7 <= 64'h0;	// @[<stdin>:6069:10, GTimer.scala:8:32]
+      c <= 64'h0;	// @[<stdin>:6057:10, GTimer.scala:8:32]
+      c_1 <= 64'h0;	// @[<stdin>:6057:10, GTimer.scala:8:32]
+      c_2 <= 64'h0;	// @[<stdin>:6057:10, GTimer.scala:8:32]
+      c_3 <= 64'h0;	// @[<stdin>:6057:10, GTimer.scala:8:32]
+      c_4 <= 64'h0;	// @[<stdin>:6057:10, GTimer.scala:8:32]
+      c_5 <= 64'h0;	// @[<stdin>:6057:10, GTimer.scala:8:32]
+      isForwardDataReg <= 1'h0;	// @[<stdin>:6057:10, SRRIP.scala:146:39]
+      c_6 <= 64'h0;	// @[<stdin>:6057:10, GTimer.scala:8:32]
+      c_7 <= 64'h0;	// @[<stdin>:6057:10, GTimer.scala:8:32]
     end
     else begin
       isForwardMetaReg <= ~_T_2 & (isForwardMeta | isForwardMetaReg);	// @[SRRIP.scala:91:70, :92:39, :94:{30,49}, :95:{26,43,62}]
@@ -5138,14 +5133,14 @@ module SRRIPCacheStage2_1(	// @[<stdin>:6069:10]
       forwardDataReg_waymask <= io_dataWriteBus_req_bits_waymask;	// @[Reg.scala:19:16]
     end
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:6069:10]
-    wire  [1:0]  _GEN = {1'h0, waymask[0]};	// @[<stdin>:6069:10, Bitwise.scala:51:90, :53:100, SRRIP.scala:129:26]
-    wire  [1:0]  _GEN_0 = {1'h0, waymask[1]};	// @[<stdin>:6069:10, Bitwise.scala:51:90, :53:100, SRRIP.scala:129:26]
-    wire  [1:0]  _GEN_1 = {1'h0, waymask[2]};	// @[<stdin>:6069:10, Bitwise.scala:51:90, :53:100, SRRIP.scala:129:26]
-    wire  [1:0]  _GEN_2 = {1'h0, waymask[3]};	// @[<stdin>:6069:10, Bitwise.scala:51:90, :53:100, SRRIP.scala:129:26]
-    wire  [2:0]  _T_17 = {1'h0, _GEN + _GEN_0} + {1'h0, _GEN_1 + _GEN_2};	// @[<stdin>:6069:10, Bitwise.scala:51:90]
-    wire  [2:0]  _T_48 = {1'h0, _GEN + _GEN_0} + {1'h0, _GEN_1 + _GEN_2};	// @[<stdin>:6069:10, Bitwise.scala:51:90]
-    wire  [2:0]  _T_64 = {1'h0, _GEN + _GEN_0} + {1'h0, _GEN_1 + _GEN_2};	// @[<stdin>:6069:10, Bitwise.scala:51:90]
+  `ifndef SYNTHESIS	// @[<stdin>:6057:10]
+    wire  [1:0]  _GEN = {1'h0, waymask[0]};	// @[<stdin>:6057:10, Bitwise.scala:51:90, :53:100, SRRIP.scala:129:26]
+    wire  [1:0]  _GEN_0 = {1'h0, waymask[1]};	// @[<stdin>:6057:10, Bitwise.scala:51:90, :53:100, SRRIP.scala:129:26]
+    wire  [1:0]  _GEN_1 = {1'h0, waymask[2]};	// @[<stdin>:6057:10, Bitwise.scala:51:90, :53:100, SRRIP.scala:129:26]
+    wire  [1:0]  _GEN_2 = {1'h0, waymask[3]};	// @[<stdin>:6057:10, Bitwise.scala:51:90, :53:100, SRRIP.scala:129:26]
+    wire  [2:0]  _T_17 = {1'h0, _GEN + _GEN_0} + {1'h0, _GEN_1 + _GEN_2};	// @[<stdin>:6057:10, Bitwise.scala:51:90]
+    wire  [2:0]  _T_48 = {1'h0, _GEN + _GEN_0} + {1'h0, _GEN_1 + _GEN_2};	// @[<stdin>:6057:10, Bitwise.scala:51:90]
+    wire  [2:0]  _T_64 = {1'h0, _GEN + _GEN_0} + {1'h0, _GEN_1 + _GEN_2};	// @[<stdin>:6057:10, Bitwise.scala:51:90]
     always @(posedge clock) begin	// @[Debug.scala:34:43]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] icache: ", c);	// @[Debug.scala:34:43, GTimer.scala:8:32]
@@ -5186,54 +5181,54 @@ module SRRIPCacheStage2_1(	// @[<stdin>:6069:10]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
         $fwrite(32'h80000002, "[isFM:%d isFMreg:%d metawreq:%x widx:%x ridx:%x\n", isForwardMeta, isForwardMetaReg, io_metaWriteBus_req_valid, io_metaWriteBus_req_bits_setIdx, io_in_bits_req_addr[7:5]);	// @[Cache.scala:68:51, Debug.scala:34:43, :35:31, SRRIP.scala:91:70, :92:39]
     end // always @(posedge)
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:6069:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:6069:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:6057:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:6057:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:6069:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:6069:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:6069:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:6069:10]
-    logic [31:0] _RANDOM_4;	// @[<stdin>:6069:10]
-    logic [31:0] _RANDOM_5;	// @[<stdin>:6069:10]
-    logic [31:0] _RANDOM_6;	// @[<stdin>:6069:10]
-    logic [31:0] _RANDOM_7;	// @[<stdin>:6069:10]
-    logic [31:0] _RANDOM_8;	// @[<stdin>:6069:10]
-    logic [31:0] _RANDOM_9;	// @[<stdin>:6069:10]
-    logic [31:0] _RANDOM_10;	// @[<stdin>:6069:10]
-    logic [31:0] _RANDOM_11;	// @[<stdin>:6069:10]
-    logic [31:0] _RANDOM_12;	// @[<stdin>:6069:10]
-    logic [31:0] _RANDOM_13;	// @[<stdin>:6069:10]
-    logic [31:0] _RANDOM_14;	// @[<stdin>:6069:10]
-    logic [31:0] _RANDOM_15;	// @[<stdin>:6069:10]
-    logic [31:0] _RANDOM_16;	// @[<stdin>:6069:10]
-    logic [31:0] _RANDOM_17;	// @[<stdin>:6069:10]
-    logic [31:0] _RANDOM_18;	// @[<stdin>:6069:10]
-    logic [31:0] _RANDOM_19;	// @[<stdin>:6069:10]
-    initial begin	// @[<stdin>:6069:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:6069:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:6069:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:6057:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:6057:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:6057:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:6057:10]
+    logic [31:0] _RANDOM_4;	// @[<stdin>:6057:10]
+    logic [31:0] _RANDOM_5;	// @[<stdin>:6057:10]
+    logic [31:0] _RANDOM_6;	// @[<stdin>:6057:10]
+    logic [31:0] _RANDOM_7;	// @[<stdin>:6057:10]
+    logic [31:0] _RANDOM_8;	// @[<stdin>:6057:10]
+    logic [31:0] _RANDOM_9;	// @[<stdin>:6057:10]
+    logic [31:0] _RANDOM_10;	// @[<stdin>:6057:10]
+    logic [31:0] _RANDOM_11;	// @[<stdin>:6057:10]
+    logic [31:0] _RANDOM_12;	// @[<stdin>:6057:10]
+    logic [31:0] _RANDOM_13;	// @[<stdin>:6057:10]
+    logic [31:0] _RANDOM_14;	// @[<stdin>:6057:10]
+    logic [31:0] _RANDOM_15;	// @[<stdin>:6057:10]
+    logic [31:0] _RANDOM_16;	// @[<stdin>:6057:10]
+    logic [31:0] _RANDOM_17;	// @[<stdin>:6057:10]
+    logic [31:0] _RANDOM_18;	// @[<stdin>:6057:10]
+    logic [31:0] _RANDOM_19;	// @[<stdin>:6057:10]
+    initial begin	// @[<stdin>:6057:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:6057:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:6057:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:6069:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:6069:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:6069:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:6069:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:6069:10]
-        _RANDOM_4 = `RANDOM;	// @[<stdin>:6069:10]
-        _RANDOM_5 = `RANDOM;	// @[<stdin>:6069:10]
-        _RANDOM_6 = `RANDOM;	// @[<stdin>:6069:10]
-        _RANDOM_7 = `RANDOM;	// @[<stdin>:6069:10]
-        _RANDOM_8 = `RANDOM;	// @[<stdin>:6069:10]
-        _RANDOM_9 = `RANDOM;	// @[<stdin>:6069:10]
-        _RANDOM_10 = `RANDOM;	// @[<stdin>:6069:10]
-        _RANDOM_11 = `RANDOM;	// @[<stdin>:6069:10]
-        _RANDOM_12 = `RANDOM;	// @[<stdin>:6069:10]
-        _RANDOM_13 = `RANDOM;	// @[<stdin>:6069:10]
-        _RANDOM_14 = `RANDOM;	// @[<stdin>:6069:10]
-        _RANDOM_15 = `RANDOM;	// @[<stdin>:6069:10]
-        _RANDOM_16 = `RANDOM;	// @[<stdin>:6069:10]
-        _RANDOM_17 = `RANDOM;	// @[<stdin>:6069:10]
-        _RANDOM_18 = `RANDOM;	// @[<stdin>:6069:10]
-        _RANDOM_19 = `RANDOM;	// @[<stdin>:6069:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:6057:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:6057:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:6057:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:6057:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:6057:10]
+        _RANDOM_4 = `RANDOM;	// @[<stdin>:6057:10]
+        _RANDOM_5 = `RANDOM;	// @[<stdin>:6057:10]
+        _RANDOM_6 = `RANDOM;	// @[<stdin>:6057:10]
+        _RANDOM_7 = `RANDOM;	// @[<stdin>:6057:10]
+        _RANDOM_8 = `RANDOM;	// @[<stdin>:6057:10]
+        _RANDOM_9 = `RANDOM;	// @[<stdin>:6057:10]
+        _RANDOM_10 = `RANDOM;	// @[<stdin>:6057:10]
+        _RANDOM_11 = `RANDOM;	// @[<stdin>:6057:10]
+        _RANDOM_12 = `RANDOM;	// @[<stdin>:6057:10]
+        _RANDOM_13 = `RANDOM;	// @[<stdin>:6057:10]
+        _RANDOM_14 = `RANDOM;	// @[<stdin>:6057:10]
+        _RANDOM_15 = `RANDOM;	// @[<stdin>:6057:10]
+        _RANDOM_16 = `RANDOM;	// @[<stdin>:6057:10]
+        _RANDOM_17 = `RANDOM;	// @[<stdin>:6057:10]
+        _RANDOM_18 = `RANDOM;	// @[<stdin>:6057:10]
+        _RANDOM_19 = `RANDOM;	// @[<stdin>:6057:10]
         isForwardMetaReg = _RANDOM_0[0];	// @[SRRIP.scala:92:39]
         forwardRRPVBiosReg = _RANDOM_0[2:1];	// @[SRRIP.scala:92:39, :93:41]
         forwardMetaReg_data_tag = _RANDOM_0[29:6];	// @[Reg.scala:19:16, SRRIP.scala:92:39]
@@ -5254,106 +5249,109 @@ module SRRIPCacheStage2_1(	// @[<stdin>:6069:10]
         c_7 = {_RANDOM_17[31:16], _RANDOM_18, _RANDOM_19[15:0]};	// @[GTimer.scala:8:32]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:6069:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:6069:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:6057:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:6057:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
-  assign io_in_ready = _io_in_ready_T_2;	// @[<stdin>:6069:10, SRRIP.scala:155:37]
-  assign io_out_valid = io_in_valid;	// @[<stdin>:6069:10]
-  assign io_out_bits_req_addr = io_in_bits_req_addr;	// @[<stdin>:6069:10]
-  assign io_out_bits_req_len = io_in_bits_req_len;	// @[<stdin>:6069:10]
-  assign io_out_bits_req_size = io_in_bits_req_size;	// @[<stdin>:6069:10]
-  assign io_out_bits_req_last = io_in_bits_req_last;	// @[<stdin>:6069:10]
-  assign io_out_bits_metas_0_tag = _metaWay_0_T_1_tag;	// @[<stdin>:6069:10, SRRIP.scala:108:34]
-  assign io_out_bits_metas_0_dirty = _metaWay_0_T ? forwardMeta_data_dirty : io_metaReadResp_0_dirty;	// @[<stdin>:6069:10, SRRIP.scala:101:30, :108:{34,51}]
-  assign io_out_bits_metas_1_tag = _metaWay_1_T_1_tag;	// @[<stdin>:6069:10, SRRIP.scala:108:34]
-  assign io_out_bits_metas_1_dirty = _metaWay_1_T ? forwardMeta_data_dirty : io_metaReadResp_1_dirty;	// @[<stdin>:6069:10, SRRIP.scala:101:30, :108:{34,51}]
-  assign io_out_bits_metas_2_tag = _metaWay_2_T_1_tag;	// @[<stdin>:6069:10, SRRIP.scala:108:34]
-  assign io_out_bits_metas_2_dirty = _metaWay_2_T ? forwardMeta_data_dirty : io_metaReadResp_2_dirty;	// @[<stdin>:6069:10, SRRIP.scala:101:30, :108:{34,51}]
-  assign io_out_bits_metas_3_tag = _metaWay_3_T_1_tag;	// @[<stdin>:6069:10, SRRIP.scala:108:34]
-  assign io_out_bits_metas_3_dirty = _metaWay_3_T ? forwardMeta_data_dirty : io_metaReadResp_3_dirty;	// @[<stdin>:6069:10, SRRIP.scala:101:30, :108:{34,51}]
-  assign io_out_bits_datas_0_data = io_dataReadResp_0_data;	// @[<stdin>:6069:10]
-  assign io_out_bits_datas_1_data = io_dataReadResp_1_data;	// @[<stdin>:6069:10]
-  assign io_out_bits_datas_2_data = io_dataReadResp_2_data;	// @[<stdin>:6069:10]
-  assign io_out_bits_datas_3_data = io_dataReadResp_3_data;	// @[<stdin>:6069:10]
-  assign io_out_bits_hit = _io_out_bits_hit_T_1;	// @[<stdin>:6069:10, SRRIP.scala:139:40]
-  assign io_out_bits_waymask = waymask;	// @[<stdin>:6069:10, SRRIP.scala:129:26]
-  assign io_out_bits_mmio = io_in_bits_req_addr[31:28] == 4'h3 | io_in_bits_req_addr[31:30] == 2'h1;	// @[<stdin>:6069:10, MarCore.scala:93:{23,56}, :94:21, SRRIP.scala:116:43]
-  assign io_out_bits_isForwardData = isForwardDataReg | isForwardData;	// @[<stdin>:6069:10, SRRIP.scala:145:41, :146:39, :150:55]
-  assign io_out_bits_forwardData_data_data = isForwardData ? io_dataWriteBus_req_bits_data_data : forwardDataReg_data_data;	// @[<stdin>:6069:10, Reg.scala:19:16, SRRIP.scala:145:41, :151:39]
-  assign io_out_bits_forwardData_waymask = isForwardData ? io_dataWriteBus_req_bits_waymask : forwardDataReg_waymask;	// @[<stdin>:6069:10, Reg.scala:19:16, SRRIP.scala:145:41, :151:39]
-  assign io_out_bits_crtMaxRRPV = victimLine_rrpv;	// @[<stdin>:6069:10, SRRIP.scala:114:58]
+  assign io_in_ready = _io_in_ready_T_2;	// @[<stdin>:6057:10, SRRIP.scala:155:37]
+  assign io_out_valid = io_in_valid;	// @[<stdin>:6057:10]
+  assign io_out_bits_req_user = io_in_bits_req_user;	// @[<stdin>:6057:10]
+  assign io_out_bits_req_addr = io_in_bits_req_addr;	// @[<stdin>:6057:10]
+  assign io_out_bits_req_len = io_in_bits_req_len;	// @[<stdin>:6057:10]
+  assign io_out_bits_req_size = io_in_bits_req_size;	// @[<stdin>:6057:10]
+  assign io_out_bits_req_last = io_in_bits_req_last;	// @[<stdin>:6057:10]
+  assign io_out_bits_metas_0_tag = _metaWay_0_T_1_tag;	// @[<stdin>:6057:10, SRRIP.scala:108:34]
+  assign io_out_bits_metas_0_dirty = _metaWay_0_T ? forwardMeta_data_dirty : io_metaReadResp_0_dirty;	// @[<stdin>:6057:10, SRRIP.scala:101:30, :108:{34,51}]
+  assign io_out_bits_metas_1_tag = _metaWay_1_T_1_tag;	// @[<stdin>:6057:10, SRRIP.scala:108:34]
+  assign io_out_bits_metas_1_dirty = _metaWay_1_T ? forwardMeta_data_dirty : io_metaReadResp_1_dirty;	// @[<stdin>:6057:10, SRRIP.scala:101:30, :108:{34,51}]
+  assign io_out_bits_metas_2_tag = _metaWay_2_T_1_tag;	// @[<stdin>:6057:10, SRRIP.scala:108:34]
+  assign io_out_bits_metas_2_dirty = _metaWay_2_T ? forwardMeta_data_dirty : io_metaReadResp_2_dirty;	// @[<stdin>:6057:10, SRRIP.scala:101:30, :108:{34,51}]
+  assign io_out_bits_metas_3_tag = _metaWay_3_T_1_tag;	// @[<stdin>:6057:10, SRRIP.scala:108:34]
+  assign io_out_bits_metas_3_dirty = _metaWay_3_T ? forwardMeta_data_dirty : io_metaReadResp_3_dirty;	// @[<stdin>:6057:10, SRRIP.scala:101:30, :108:{34,51}]
+  assign io_out_bits_datas_0_data = io_dataReadResp_0_data;	// @[<stdin>:6057:10]
+  assign io_out_bits_datas_1_data = io_dataReadResp_1_data;	// @[<stdin>:6057:10]
+  assign io_out_bits_datas_2_data = io_dataReadResp_2_data;	// @[<stdin>:6057:10]
+  assign io_out_bits_datas_3_data = io_dataReadResp_3_data;	// @[<stdin>:6057:10]
+  assign io_out_bits_hit = _io_out_bits_hit_T_1;	// @[<stdin>:6057:10, SRRIP.scala:139:40]
+  assign io_out_bits_waymask = waymask;	// @[<stdin>:6057:10, SRRIP.scala:129:26]
+  assign io_out_bits_mmio = io_in_bits_req_addr[31:28] == 4'h3 | io_in_bits_req_addr[31:30] == 2'h1;	// @[<stdin>:6057:10, MarCore.scala:93:{23,56}, :94:21, SRRIP.scala:116:43]
+  assign io_out_bits_isForwardData = isForwardDataReg | isForwardData;	// @[<stdin>:6057:10, SRRIP.scala:145:41, :146:39, :150:55]
+  assign io_out_bits_forwardData_data_data = isForwardData ? io_dataWriteBus_req_bits_data_data : forwardDataReg_data_data;	// @[<stdin>:6057:10, Reg.scala:19:16, SRRIP.scala:145:41, :151:39]
+  assign io_out_bits_forwardData_waymask = isForwardData ? io_dataWriteBus_req_bits_waymask : forwardDataReg_waymask;	// @[<stdin>:6057:10, Reg.scala:19:16, SRRIP.scala:145:41, :151:39]
+  assign io_out_bits_crtMaxRRPV = victimLine_rrpv;	// @[<stdin>:6057:10, SRRIP.scala:114:58]
   assign io_out_bits_flushWaymask = {_metaWay_3_T_1_valid, _metaWay_2_T_1_valid, _metaWay_1_T_1_valid, _metaWay_0_T_1_valid} &
-                ~waymask;	// @[<stdin>:6069:10, SRRIP.scala:108:34, :124:62, :129:26, :138:{50,52}]
+                ~waymask;	// @[<stdin>:6057:10, SRRIP.scala:108:34, :124:62, :129:26, :138:{50,52}]
 endmodule
 
-module SRRIPCacheStage3_1(	// @[<stdin>:6498:10]
-  input         clock,
-                reset,
-                io_in_valid,
-  input  [31:0] io_in_bits_req_addr,
-  input  [7:0]  io_in_bits_req_len,
-  input  [2:0]  io_in_bits_req_size,
-  input         io_in_bits_req_last,
-  input  [23:0] io_in_bits_metas_0_tag,
-  input         io_in_bits_metas_0_dirty,
-  input  [23:0] io_in_bits_metas_1_tag,
-  input         io_in_bits_metas_1_dirty,
-  input  [23:0] io_in_bits_metas_2_tag,
-  input         io_in_bits_metas_2_dirty,
-  input  [23:0] io_in_bits_metas_3_tag,
-  input         io_in_bits_metas_3_dirty,
-  input  [63:0] io_in_bits_datas_0_data,
-                io_in_bits_datas_1_data,
-                io_in_bits_datas_2_data,
-                io_in_bits_datas_3_data,
-  input         io_in_bits_hit,
-  input  [3:0]  io_in_bits_waymask,
-  input         io_in_bits_mmio,
-                io_in_bits_isForwardData,
-  input  [63:0] io_in_bits_forwardData_data_data,
-  input  [3:0]  io_in_bits_forwardData_waymask,
-  input  [1:0]  io_in_bits_crtMaxRRPV,
-  input  [3:0]  io_in_bits_flushWaymask,
-  input         io_out_ready,
-                io_flush,
-                io_dataReadBus_req_ready,
-                io_mem_req_ready,
-                io_mem_resp_valid,
-  input  [63:0] io_mem_resp_bits_data,
-  input         io_mem_resp_bits_write,
-                io_mmio_req_ready,
-                io_mmio_resp_valid,
-  input  [63:0] io_mmio_resp_bits_data,
-  output        io_in_ready,
-                io_out_valid,
-  output [63:0] io_out_bits_data,
-  output        io_isFinish,
-                io_dataReadBus_req_valid,
-  output [4:0]  io_dataReadBus_req_bits_setIdx,
-  output        io_dataWriteBus_req_valid,
-  output [4:0]  io_dataWriteBus_req_bits_setIdx,
-  output [63:0] io_dataWriteBus_req_bits_data_data,
-  output [3:0]  io_dataWriteBus_req_bits_waymask,
-  output        io_metaWriteBus_req_valid,
-  output [2:0]  io_metaWriteBus_req_bits_setIdx,
-  output [23:0] io_metaWriteBus_req_bits_data_tag,
-  output        io_metaWriteBus_req_bits_data_dirty,
-  output [1:0]  io_metaWriteBus_req_bits_data_rrpv,
-  output [3:0]  io_metaWriteBus_req_bits_waymask,
-  output        io_mem_req_valid,
-  output [31:0] io_mem_req_bits_addr,
-  output        io_mem_req_bits_write,
-                io_mmio_req_valid,
-  output [31:0] io_mmio_req_bits_addr,
-  output [7:0]  io_mmio_req_bits_len,
-  output [2:0]  io_mmio_req_bits_size,
-  output        io_mmio_req_bits_last,
-                io_flushBus_req_valid,
-  output [1:0]  io_flushBus_req_bits_data_rrpv,
-  output [3:0]  io_flushBus_req_bits_waymask,
-  output        io_dataReadRespToL1,
-  output [1:0]  io_forwardRRPVBios);
+module SRRIPCacheStage3_1(	// @[<stdin>:6486:10]
+  input          clock,
+                 reset,
+                 io_in_valid,
+  input  [127:0] io_in_bits_req_user,
+  input  [31:0]  io_in_bits_req_addr,
+  input  [7:0]   io_in_bits_req_len,
+  input  [2:0]   io_in_bits_req_size,
+  input          io_in_bits_req_last,
+  input  [23:0]  io_in_bits_metas_0_tag,
+  input          io_in_bits_metas_0_dirty,
+  input  [23:0]  io_in_bits_metas_1_tag,
+  input          io_in_bits_metas_1_dirty,
+  input  [23:0]  io_in_bits_metas_2_tag,
+  input          io_in_bits_metas_2_dirty,
+  input  [23:0]  io_in_bits_metas_3_tag,
+  input          io_in_bits_metas_3_dirty,
+  input  [63:0]  io_in_bits_datas_0_data,
+                 io_in_bits_datas_1_data,
+                 io_in_bits_datas_2_data,
+                 io_in_bits_datas_3_data,
+  input          io_in_bits_hit,
+  input  [3:0]   io_in_bits_waymask,
+  input          io_in_bits_mmio,
+                 io_in_bits_isForwardData,
+  input  [63:0]  io_in_bits_forwardData_data_data,
+  input  [3:0]   io_in_bits_forwardData_waymask,
+  input  [1:0]   io_in_bits_crtMaxRRPV,
+  input  [3:0]   io_in_bits_flushWaymask,
+  input          io_out_ready,
+                 io_flush,
+                 io_dataReadBus_req_ready,
+                 io_mem_req_ready,
+                 io_mem_resp_valid,
+  input  [63:0]  io_mem_resp_bits_data,
+  input          io_mem_resp_bits_write,
+                 io_mmio_req_ready,
+                 io_mmio_resp_valid,
+  input  [63:0]  io_mmio_resp_bits_data,
+  output         io_in_ready,
+                 io_out_valid,
+  output [127:0] io_out_bits_user,
+  output [63:0]  io_out_bits_data,
+  output         io_isFinish,
+                 io_dataReadBus_req_valid,
+  output [4:0]   io_dataReadBus_req_bits_setIdx,
+  output         io_dataWriteBus_req_valid,
+  output [4:0]   io_dataWriteBus_req_bits_setIdx,
+  output [63:0]  io_dataWriteBus_req_bits_data_data,
+  output [3:0]   io_dataWriteBus_req_bits_waymask,
+  output         io_metaWriteBus_req_valid,
+  output [2:0]   io_metaWriteBus_req_bits_setIdx,
+  output [23:0]  io_metaWriteBus_req_bits_data_tag,
+  output         io_metaWriteBus_req_bits_data_dirty,
+  output [1:0]   io_metaWriteBus_req_bits_data_rrpv,
+  output [3:0]   io_metaWriteBus_req_bits_waymask,
+  output         io_mem_req_valid,
+  output [31:0]  io_mem_req_bits_addr,
+  output         io_mem_req_bits_write,
+                 io_mmio_req_valid,
+  output [31:0]  io_mmio_req_bits_addr,
+  output [7:0]   io_mmio_req_bits_len,
+  output [2:0]   io_mmio_req_bits_size,
+  output         io_mmio_req_bits_last,
+                 io_flushBus_req_valid,
+  output [1:0]   io_flushBus_req_bits_data_rrpv,
+  output [3:0]   io_flushBus_req_bits_waymask,
+  output         io_dataReadRespToL1,
+  output [1:0]   io_forwardRRPVBios);
 
   wire        _io_out_valid_T_6;	// @[SRRIP.scala:349:37]
   wire        mmio = io_in_valid & io_in_bits_mmio;	// @[SRRIP.scala:189:39]
@@ -5368,7 +5366,7 @@ module SRRIPCacheStage3_1(	// @[<stdin>:6498:10]
                 io_in_bits_forwardData_data_data : (io_in_bits_waymask[0] ? io_in_bits_datas_0_data :
                 64'h0) | (io_in_bits_waymask[1] ? io_in_bits_datas_1_data : 64'h0) | (io_in_bits_waymask[2]
                 ? io_in_bits_datas_2_data : 64'h0) | (io_in_bits_waymask[3] ? io_in_bits_datas_3_data :
-                64'h0);	// @[<stdin>:6498:10, Mux.scala:27:73, :29:36, SRRIP.scala:201:{55,77}, :204:27]
+                64'h0);	// @[<stdin>:6486:10, Mux.scala:27:73, :29:36, SRRIP.scala:201:{55,77}, :204:27]
   wire        _io_isFinish_T_3 = io_out_ready & _io_out_valid_T_6;	// @[Decoupled.scala:52:35, SRRIP.scala:349:37]
   reg  [3:0]  state;	// @[SRRIP.scala:217:28]
   reg         needFlush;	// @[SRRIP.scala:218:32]
@@ -5410,27 +5408,27 @@ module SRRIPCacheStage3_1(	// @[<stdin>:6498:10]
   wire        _T_83 = io_mem_req_ready & _T_65;	// @[Decoupled.scala:52:35, SRRIP.scala:243:48]
   always @(posedge clock) begin
     if (reset) begin
-      c <= 64'h0;	// @[<stdin>:6498:10, GTimer.scala:8:32]
+      c <= 64'h0;	// @[<stdin>:6486:10, GTimer.scala:8:32]
       state <= 4'h0;	// @[SRRIP.scala:217:28]
-      needFlush <= 1'h0;	// @[<stdin>:6498:10, SRRIP.scala:218:32]
+      needFlush <= 1'h0;	// @[<stdin>:6486:10, SRRIP.scala:218:32]
       readBeatCnt_value <= 2'h0;	// @[Counter.scala:61:40]
       writeBeatCnt_value <= 2'h0;	// @[Counter.scala:61:40]
-      afterFirstRead <= 1'h0;	// @[<stdin>:6498:10, SRRIP.scala:256:37]
-      alreadyOutFire <= 1'h0;	// @[<stdin>:6498:10, Reg.scala:35:20]
+      afterFirstRead <= 1'h0;	// @[<stdin>:6486:10, SRRIP.scala:256:37]
+      alreadyOutFire <= 1'h0;	// @[<stdin>:6486:10, Reg.scala:35:20]
       releaseLast_c_value <= 2'h0;	// @[Counter.scala:61:40]
-      c_1 <= 64'h0;	// @[<stdin>:6498:10, GTimer.scala:8:32]
-      c_2 <= 64'h0;	// @[<stdin>:6498:10, GTimer.scala:8:32]
-      c_3 <= 64'h0;	// @[<stdin>:6498:10, GTimer.scala:8:32]
-      c_4 <= 64'h0;	// @[<stdin>:6498:10, GTimer.scala:8:32]
-      c_5 <= 64'h0;	// @[<stdin>:6498:10, GTimer.scala:8:32]
-      c_6 <= 64'h0;	// @[<stdin>:6498:10, GTimer.scala:8:32]
-      c_7 <= 64'h0;	// @[<stdin>:6498:10, GTimer.scala:8:32]
-      c_8 <= 64'h0;	// @[<stdin>:6498:10, GTimer.scala:8:32]
-      c_9 <= 64'h0;	// @[<stdin>:6498:10, GTimer.scala:8:32]
-      c_10 <= 64'h0;	// @[<stdin>:6498:10, GTimer.scala:8:32]
-      c_11 <= 64'h0;	// @[<stdin>:6498:10, GTimer.scala:8:32]
-      c_12 <= 64'h0;	// @[<stdin>:6498:10, GTimer.scala:8:32]
-      c_13 <= 64'h0;	// @[<stdin>:6498:10, GTimer.scala:8:32]
+      c_1 <= 64'h0;	// @[<stdin>:6486:10, GTimer.scala:8:32]
+      c_2 <= 64'h0;	// @[<stdin>:6486:10, GTimer.scala:8:32]
+      c_3 <= 64'h0;	// @[<stdin>:6486:10, GTimer.scala:8:32]
+      c_4 <= 64'h0;	// @[<stdin>:6486:10, GTimer.scala:8:32]
+      c_5 <= 64'h0;	// @[<stdin>:6486:10, GTimer.scala:8:32]
+      c_6 <= 64'h0;	// @[<stdin>:6486:10, GTimer.scala:8:32]
+      c_7 <= 64'h0;	// @[<stdin>:6486:10, GTimer.scala:8:32]
+      c_8 <= 64'h0;	// @[<stdin>:6486:10, GTimer.scala:8:32]
+      c_9 <= 64'h0;	// @[<stdin>:6486:10, GTimer.scala:8:32]
+      c_10 <= 64'h0;	// @[<stdin>:6486:10, GTimer.scala:8:32]
+      c_11 <= 64'h0;	// @[<stdin>:6486:10, GTimer.scala:8:32]
+      c_12 <= 64'h0;	// @[<stdin>:6486:10, GTimer.scala:8:32]
+      c_13 <= 64'h0;	// @[<stdin>:6486:10, GTimer.scala:8:32]
     end
     else begin
       c <= c + 64'h1;	// @[GTimer.scala:8:32, :9:24]
@@ -5448,9 +5446,9 @@ module SRRIPCacheStage3_1(	// @[<stdin>:6498:10]
             state <= 4'h1;	// @[SRRIP.scala:217:28, :243:48]
         end
         else if (_io_dataReadRespToL1_T_2) begin	// @[SRRIP.scala:229:72, :252:37, :259:116]
-          if (_io_dataReadRespToL1_T_2 & (&releaseLast_c_value))	// @[<stdin>:6819:17, Counter.scala:61:40, :73:24, :118:{16,23}, SRRIP.scala:229:72]
+          if (_io_dataReadRespToL1_T_2 & (&releaseLast_c_value))	// @[<stdin>:6807:17, Counter.scala:61:40, :73:24, :118:{16,23}, SRRIP.scala:229:72]
             state <= 4'h0;	// @[SRRIP.scala:217:28]
-          else if (_T_27)	// @[<stdin>:6819:17, Counter.scala:61:40, :73:24, :118:{16,23}, Decoupled.scala:52:35, SRRIP.scala:229:72]
+          else if (_T_27)	// @[<stdin>:6807:17, Counter.scala:61:40, :73:24, :118:{16,23}, Decoupled.scala:52:35, SRRIP.scala:229:72]
             state <= 4'h1;	// @[SRRIP.scala:217:28, :243:48]
         end
         else if (_T_65) begin	// @[SRRIP.scala:229:72, :243:48, :252:37, :259:116]
@@ -5496,7 +5494,7 @@ module SRRIPCacheStage3_1(	// @[<stdin>:6498:10]
           readBeatCnt_value <= io_in_bits_req_addr[4:3] + 2'h1;	// @[Counter.scala:61:40, :77:24, SRRIP.scala:188:44, :272:117]
       end
       else if ((miss | mmio) & ~io_flush)	// @[SRRIP.scala:189:39, :191:39, :192:46, :217:28, :263:41, :264:43, :273:{43,52,55}]
-        state <= {1'h0, mmio, 2'h1};	// @[<stdin>:6498:10, Counter.scala:77:24, SRRIP.scala:189:39, :217:28, :274:45]
+        state <= {1'h0, mmio, 2'h1};	// @[<stdin>:6486:10, Counter.scala:77:24, SRRIP.scala:189:39, :217:28, :274:45]
       else if (_T_27)	// @[Decoupled.scala:52:35, SRRIP.scala:189:39, :191:39, :192:46, :217:28, :263:41, :264:43, :273:{43,52,55}]
         state <= 4'h1;	// @[SRRIP.scala:217:28, :243:48]
       needFlush <= ~(_io_isFinish_T_3 & needFlush) & (io_flush & (|state) | needFlush);	// @[Decoupled.scala:52:35, SRRIP.scala:217:28, :218:32, :220:{24,34,47,59}, :221:{27,41,53}]
@@ -5531,7 +5529,7 @@ module SRRIPCacheStage3_1(	// @[<stdin>:6498:10]
         inRdataRegDemand <= io_mem_resp_bits_data;	// @[Reg.scala:19:16]
     end
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:6498:10]
+  `ifndef SYNTHESIS	// @[<stdin>:6486:10]
     wire         _GEN = (|state) & _T_43 & _T_44;	// @[Decoupled.scala:52:35, SRRIP.scala:217:28, :252:37, :264:43, :279:58]
     wire         _GEN_0 = (|state) & ~_T_43;	// @[SRRIP.scala:217:28, :252:37, :264:43, :266:24]
     wire         _GEN_1 = _GEN_0 & _T_50 & io_mmio_resp_valid;	// @[SRRIP.scala:259:116, :266:24, :280:60]
@@ -5616,92 +5614,92 @@ module SRRIPCacheStage3_1(	// @[<stdin>:6498:10]
           $fatal;	// @[SRRIP.scala:361:15]
       end
     end // always @(posedge)
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:6498:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:6498:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:6486:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:6486:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_4;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_5;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_6;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_7;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_8;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_9;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_10;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_11;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_12;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_13;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_14;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_15;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_16;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_17;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_18;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_19;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_20;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_21;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_22;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_23;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_24;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_25;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_26;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_27;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_28;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_29;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_30;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_31;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_32;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_33;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_34;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_35;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_36;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_37;	// @[<stdin>:6498:10]
-    logic [31:0] _RANDOM_38;	// @[<stdin>:6498:10]
-    initial begin	// @[<stdin>:6498:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:6498:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:6498:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_4;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_5;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_6;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_7;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_8;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_9;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_10;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_11;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_12;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_13;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_14;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_15;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_16;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_17;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_18;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_19;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_20;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_21;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_22;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_23;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_24;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_25;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_26;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_27;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_28;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_29;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_30;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_31;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_32;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_33;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_34;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_35;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_36;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_37;	// @[<stdin>:6486:10]
+    logic [31:0] _RANDOM_38;	// @[<stdin>:6486:10]
+    initial begin	// @[<stdin>:6486:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:6486:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:6486:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:6498:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_4 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_5 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_6 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_7 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_8 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_9 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_10 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_11 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_12 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_13 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_14 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_15 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_16 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_17 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_18 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_19 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_20 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_21 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_22 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_23 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_24 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_25 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_26 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_27 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_28 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_29 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_30 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_31 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_32 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_33 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_34 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_35 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_36 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_37 = `RANDOM;	// @[<stdin>:6498:10]
-        _RANDOM_38 = `RANDOM;	// @[<stdin>:6498:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:6486:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_4 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_5 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_6 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_7 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_8 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_9 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_10 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_11 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_12 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_13 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_14 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_15 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_16 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_17 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_18 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_19 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_20 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_21 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_22 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_23 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_24 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_25 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_26 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_27 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_28 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_29 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_30 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_31 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_32 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_33 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_34 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_35 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_36 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_37 = `RANDOM;	// @[<stdin>:6486:10]
+        _RANDOM_38 = `RANDOM;	// @[<stdin>:6486:10]
         c = {_RANDOM_0, _RANDOM_1};	// @[GTimer.scala:8:32]
         state = _RANDOM_2[5:2];	// @[SRRIP.scala:217:28]
         needFlush = _RANDOM_2[6];	// @[SRRIP.scala:217:28, :218:32]
@@ -5726,8 +5724,8 @@ module SRRIPCacheStage3_1(	// @[<stdin>:6498:10]
         c_13 = {_RANDOM_36[31:19], _RANDOM_37, _RANDOM_38[18:0]};	// @[GTimer.scala:8:32]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:6498:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:6498:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:6486:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:6486:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   Arbiter metaWriteArb (	// @[SRRIP.scala:183:34]
@@ -5741,7 +5739,7 @@ module SRRIPCacheStage3_1(	// @[<stdin>:6498:10]
     .io_in_1_valid           (_metaRefillWriteBus_T_5),	// @[SRRIP.scala:321:150]
     .io_in_1_bits_setIdx     (io_in_bits_req_addr[7:5]),	// @[Cache.scala:68:51]
     .io_in_1_bits_data_tag   (io_in_bits_req_addr[31:8]),	// @[SRRIP.scala:188:44]
-    .io_in_1_bits_data_dirty (1'h0),	// @[<stdin>:6498:10]
+    .io_in_1_bits_data_dirty (1'h0),	// @[<stdin>:6486:10]
     .io_in_1_bits_waymask    (io_in_bits_waymask),
     .io_out_valid            (io_metaWriteBus_req_valid),
     .io_out_bits_setIdx      (io_metaWriteBus_req_bits_setIdx),
@@ -5751,7 +5749,7 @@ module SRRIPCacheStage3_1(	// @[<stdin>:6498:10]
     .io_out_bits_waymask     (io_metaWriteBus_req_bits_waymask)
   );
   Arbiter_1 dataWriteArb (	// @[SRRIP.scala:184:34]
-    .io_in_0_valid          (1'h0),	// @[<stdin>:6498:10]
+    .io_in_0_valid          (1'h0),	// @[<stdin>:6486:10]
     .io_in_0_bits_setIdx    (io_in_bits_req_addr[7:3]),	// @[Cat.scala:33:92]
     .io_in_0_bits_data_data (dataRead),	// @[SRRIP.scala:204:27]
     .io_in_0_bits_waymask   (io_in_bits_waymask),
@@ -5764,29 +5762,30 @@ module SRRIPCacheStage3_1(	// @[<stdin>:6498:10]
     .io_out_bits_data_data  (io_dataWriteBus_req_bits_data_data),
     .io_out_bits_waymask    (io_dataWriteBus_req_bits_waymask)
   );
-  assign io_in_ready = io_out_ready & ~(|state) & ~hitReadBurst & ~miss;	// @[<stdin>:6498:10, SRRIP.scala:191:39, :192:46, :217:28, :264:43, :355:{61,76,79}]
-  assign io_out_valid = _io_out_valid_T_6;	// @[<stdin>:6498:10, SRRIP.scala:349:37]
-  assign io_out_bits_data = _io_out_bits_data_T_3;	// @[<stdin>:6498:10, SRRIP.scala:332:74]
-  assign io_isFinish = hit ? _io_isFinish_T_3 : _io_isFinish_T_2 & (_io_isFinish_T_3 | alreadyOutFire);	// @[<stdin>:6498:10, Decoupled.scala:52:35, Reg.scala:35:20, SRRIP.scala:190:39, :349:86, :353:{27,83,99}]
-  assign io_dataReadBus_req_valid = _T_20;	// @[<stdin>:6498:10, SRRIP.scala:229:63]
+  assign io_in_ready = io_out_ready & ~(|state) & ~hitReadBurst & ~miss;	// @[<stdin>:6486:10, SRRIP.scala:191:39, :192:46, :217:28, :264:43, :355:{61,76,79}]
+  assign io_out_valid = _io_out_valid_T_6;	// @[<stdin>:6486:10, SRRIP.scala:349:37]
+  assign io_out_bits_user = io_in_bits_req_user;	// @[<stdin>:6486:10]
+  assign io_out_bits_data = _io_out_bits_data_T_3;	// @[<stdin>:6486:10, SRRIP.scala:332:74]
+  assign io_isFinish = hit ? _io_isFinish_T_3 : _io_isFinish_T_2 & (_io_isFinish_T_3 | alreadyOutFire);	// @[<stdin>:6486:10, Decoupled.scala:52:35, Reg.scala:35:20, SRRIP.scala:190:39, :349:86, :353:{27,83,99}]
+  assign io_dataReadBus_req_valid = _T_20;	// @[<stdin>:6486:10, SRRIP.scala:229:63]
   assign io_dataReadBus_req_bits_setIdx = {io_in_bits_req_addr[7:5], _io_dataReadRespToL1_T_2 ? readBeatCnt_value :
-                writeBeatCnt_value};	// @[<stdin>:6498:10, Cat.scala:33:92, Counter.scala:61:40, SRRIP.scala:188:44, :229:{72,140}]
-  assign io_mem_req_valid = _T_65;	// @[<stdin>:6498:10, SRRIP.scala:243:48]
-  assign io_mem_req_bits_addr = _T_65 ? {io_in_bits_req_addr[31:3], 3'h0} : {_meta_T_31, io_in_bits_req_addr[7:5], 5'h0};	// @[<stdin>:6498:10, Cat.scala:33:92, Mux.scala:27:73, SRRIP.scala:188:44, :239:50, :243:{41,48}]
-  assign io_mem_req_bits_write = state != 4'h1;	// @[<stdin>:6498:10, SRRIP.scala:217:28, :243:{48,189}]
-  assign io_mmio_req_valid = _T_43;	// @[<stdin>:6498:10, SRRIP.scala:252:37]
-  assign io_mmio_req_bits_addr = io_in_bits_req_addr;	// @[<stdin>:6498:10]
-  assign io_mmio_req_bits_len = io_in_bits_req_len;	// @[<stdin>:6498:10]
-  assign io_mmio_req_bits_size = io_in_bits_req_size;	// @[<stdin>:6498:10]
-  assign io_mmio_req_bits_last = io_in_bits_req_last;	// @[<stdin>:6498:10]
-  assign io_flushBus_req_valid = io_in_bits_crtMaxRRPV != 2'h3;	// @[<stdin>:6498:10, Counter.scala:73:24, SRRIP.scala:328:100]
-  assign io_flushBus_req_bits_data_rrpv = io_in_bits_crtMaxRRPV;	// @[<stdin>:6498:10]
-  assign io_flushBus_req_bits_waymask = io_in_bits_flushWaymask;	// @[<stdin>:6498:10]
-  assign io_dataReadRespToL1 = hitReadBurst & ~(|state) & io_out_ready;	// @[<stdin>:6498:10, SRRIP.scala:192:46, :217:28, :264:43, :356:45]
-  assign io_forwardRRPVBios = 2'h3 - io_in_bits_crtMaxRRPV;	// @[<stdin>:6498:10, Counter.scala:73:24, SRRIP.scala:326:39]
+                writeBeatCnt_value};	// @[<stdin>:6486:10, Cat.scala:33:92, Counter.scala:61:40, SRRIP.scala:188:44, :229:{72,140}]
+  assign io_mem_req_valid = _T_65;	// @[<stdin>:6486:10, SRRIP.scala:243:48]
+  assign io_mem_req_bits_addr = _T_65 ? {io_in_bits_req_addr[31:3], 3'h0} : {_meta_T_31, io_in_bits_req_addr[7:5], 5'h0};	// @[<stdin>:6486:10, Cat.scala:33:92, Mux.scala:27:73, SRRIP.scala:188:44, :239:50, :243:{41,48}]
+  assign io_mem_req_bits_write = state != 4'h1;	// @[<stdin>:6486:10, SRRIP.scala:217:28, :243:{48,189}]
+  assign io_mmio_req_valid = _T_43;	// @[<stdin>:6486:10, SRRIP.scala:252:37]
+  assign io_mmio_req_bits_addr = io_in_bits_req_addr;	// @[<stdin>:6486:10]
+  assign io_mmio_req_bits_len = io_in_bits_req_len;	// @[<stdin>:6486:10]
+  assign io_mmio_req_bits_size = io_in_bits_req_size;	// @[<stdin>:6486:10]
+  assign io_mmio_req_bits_last = io_in_bits_req_last;	// @[<stdin>:6486:10]
+  assign io_flushBus_req_valid = io_in_bits_crtMaxRRPV != 2'h3;	// @[<stdin>:6486:10, Counter.scala:73:24, SRRIP.scala:328:100]
+  assign io_flushBus_req_bits_data_rrpv = io_in_bits_crtMaxRRPV;	// @[<stdin>:6486:10]
+  assign io_flushBus_req_bits_waymask = io_in_bits_flushWaymask;	// @[<stdin>:6486:10]
+  assign io_dataReadRespToL1 = hitReadBurst & ~(|state) & io_out_ready;	// @[<stdin>:6486:10, SRRIP.scala:192:46, :217:28, :264:43, :356:45]
+  assign io_forwardRRPVBios = 2'h3 - io_in_bits_crtMaxRRPV;	// @[<stdin>:6486:10, Counter.scala:73:24, SRRIP.scala:326:39]
 endmodule
 
-module SRAMTemplate_2(	// @[<stdin>:7280:10]
+module SRAMTemplate_2(	// @[<stdin>:7268:10]
   input         clock,
                 reset,
                 io_r_req_valid,
@@ -5835,7 +5834,7 @@ module SRAMTemplate_2(	// @[<stdin>:7280:10]
   wire        realRen = io_r_req_valid & ~wen;	// @[SRAMTemplate.scala:110:63, :111:{44,47}]
   wire [2:0]  setIdx = _T ? _resetSet : io_w_req_bits_setIdx;	// @[Counter.scala:61:40, SRAMTemplate.scala:96:42, :113:25]
   wire [27:0] wdataword = _T ? 28'h0 : {io_w_req_bits_data_tag, 1'h1, io_w_req_bits_data_dirty,
-                io_w_req_bits_data_rrpv};	// @[<stdin>:7280:10, SRAMTemplate.scala:96:42, :122:{30,55,86}]
+                io_w_req_bits_data_rrpv};	// @[<stdin>:7268:10, SRAMTemplate.scala:96:42, :122:{30,55,86}]
   wire [3:0]  w_waymask = _T ? 4'hF : io_w_req_bits_waymask;	// @[Bitwise.scala:77:12, SRAMTemplate.scala:96:42, :123:30]
   wire [3:0]  combWaymask = io_flush_req_bits_waymask | w_waymask;	// @[SRAMTemplate.scala:123:30, :132:37]
   assign _T_6 = wen | io_flush_req_valid & ~_T;	// @[SRAMTemplate.scala:96:42, :110:{63,89,92}, :133:19]
@@ -5845,45 +5844,45 @@ module SRAMTemplate_2(	// @[<stdin>:7280:10]
   assign _T_10 = combWaymask[3];	// @[SRAMTemplate.scala:132:37, :133:71]
   always @(posedge clock) begin
     if (reset) begin
-      _T <= 1'h1;	// @[<stdin>:7280:10, SRAMTemplate.scala:96:42]
+      _T <= 1'h1;	// @[<stdin>:7268:10, SRAMTemplate.scala:96:42]
       _resetSet <= 3'h0;	// @[Counter.scala:61:40]
       c <= 64'h0;	// @[GTimer.scala:8:32]
     end
     else begin
-      _T <= ~(_T & (&_resetSet)) & _T;	// @[<stdin>:7295:17, Counter.scala:61:40, :73:24, :118:{16,23}, SRAMTemplate.scala:96:42, :98:{36,50}]
+      _T <= ~(_T & (&_resetSet)) & _T;	// @[<stdin>:7283:17, Counter.scala:61:40, :73:24, :118:{16,23}, SRAMTemplate.scala:96:42, :98:{36,50}]
       if (_T)	// @[SRAMTemplate.scala:96:42]
         _resetSet <= _resetSet + 3'h1;	// @[Counter.scala:61:40, :77:24]
       c <= c + 64'h1;	// @[GTimer.scala:8:32, :9:24]
     end
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:7280:10]
+  `ifndef SYNTHESIS	// @[<stdin>:7268:10]
     always @(posedge clock) begin	// @[Debug.scala:34:43]
       if ((`PRINTF_COND_) & _T & ~reset)	// @[Debug.scala:34:43, SRAMTemplate.scala:96:42]
         $fwrite(32'h80000002, "[%d] SRAMTemplate_2: ", c);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & _T & ~reset)	// @[Debug.scala:34:43, :35:31, SRAMTemplate.scala:96:42]
         $fwrite(32'h80000002, "Resetting...\n");	// @[Debug.scala:34:43, :35:31]
     end // always @(posedge)
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:7280:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:7280:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:7268:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:7268:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:7280:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:7280:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:7280:10]
-    initial begin	// @[<stdin>:7280:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:7280:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:7280:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:7268:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:7268:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:7268:10]
+    initial begin	// @[<stdin>:7268:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:7268:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:7268:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:7280:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:7280:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:7280:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:7280:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:7268:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:7268:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:7268:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:7268:10]
         _T = _RANDOM_0[0];	// @[SRAMTemplate.scala:96:42]
         _resetSet = _RANDOM_0[3:1];	// @[Counter.scala:61:40, SRAMTemplate.scala:96:42]
         c = {_RANDOM_0[31:4], _RANDOM_1, _RANDOM_2[3:0]};	// @[GTimer.scala:8:32, SRAMTemplate.scala:96:42]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:7280:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:7280:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:7268:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:7268:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   array_0_combMem array_0_ext (	// @[SRAMTemplate.scala:91:32]
@@ -5926,26 +5925,26 @@ module SRAMTemplate_2(	// @[<stdin>:7280:10]
     .W0_data (~(io_flush_req_bits_waymask[3]) | w_waymask[3] ? wdataword : flushData),	// @[SRAMTemplate.scala:107:68, :122:30, :123:30, :131:{60,61,71,75,88}]
     .R0_data (_array_3_ext_R0_data)
   );
-  assign io_r_req_ready = ~_T & ~wen;	// @[<stdin>:7280:10, SRAMTemplate.scala:96:42, :110:{63,92}, :111:47, :138:39]
-  assign io_r_resp_data_0_tag = _array_0_ext_R0_data[27:4];	// @[<stdin>:7280:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_0_valid = _array_0_ext_R0_data[3];	// @[<stdin>:7280:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_0_dirty = _array_0_ext_R0_data[2];	// @[<stdin>:7280:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_0_rrpv = _array_0_ext_R0_data[1:0];	// @[<stdin>:7280:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_1_tag = _array_1_ext_R0_data[27:4];	// @[<stdin>:7280:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_1_valid = _array_1_ext_R0_data[3];	// @[<stdin>:7280:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_1_dirty = _array_1_ext_R0_data[2];	// @[<stdin>:7280:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_1_rrpv = _array_1_ext_R0_data[1:0];	// @[<stdin>:7280:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_2_tag = _array_2_ext_R0_data[27:4];	// @[<stdin>:7280:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_2_valid = _array_2_ext_R0_data[3];	// @[<stdin>:7280:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_2_dirty = _array_2_ext_R0_data[2];	// @[<stdin>:7280:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_2_rrpv = _array_2_ext_R0_data[1:0];	// @[<stdin>:7280:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_3_tag = _array_3_ext_R0_data[27:4];	// @[<stdin>:7280:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_3_valid = _array_3_ext_R0_data[3];	// @[<stdin>:7280:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_3_dirty = _array_3_ext_R0_data[2];	// @[<stdin>:7280:10, SRAMTemplate.scala:91:32, :136:95]
-  assign io_r_resp_data_3_rrpv = _array_3_ext_R0_data[1:0];	// @[<stdin>:7280:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_req_ready = ~_T & ~wen;	// @[<stdin>:7268:10, SRAMTemplate.scala:96:42, :110:{63,92}, :111:47, :138:39]
+  assign io_r_resp_data_0_tag = _array_0_ext_R0_data[27:4];	// @[<stdin>:7268:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_0_valid = _array_0_ext_R0_data[3];	// @[<stdin>:7268:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_0_dirty = _array_0_ext_R0_data[2];	// @[<stdin>:7268:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_0_rrpv = _array_0_ext_R0_data[1:0];	// @[<stdin>:7268:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_1_tag = _array_1_ext_R0_data[27:4];	// @[<stdin>:7268:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_1_valid = _array_1_ext_R0_data[3];	// @[<stdin>:7268:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_1_dirty = _array_1_ext_R0_data[2];	// @[<stdin>:7268:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_1_rrpv = _array_1_ext_R0_data[1:0];	// @[<stdin>:7268:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_2_tag = _array_2_ext_R0_data[27:4];	// @[<stdin>:7268:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_2_valid = _array_2_ext_R0_data[3];	// @[<stdin>:7268:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_2_dirty = _array_2_ext_R0_data[2];	// @[<stdin>:7268:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_2_rrpv = _array_2_ext_R0_data[1:0];	// @[<stdin>:7268:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_3_tag = _array_3_ext_R0_data[27:4];	// @[<stdin>:7268:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_3_valid = _array_3_ext_R0_data[3];	// @[<stdin>:7268:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_3_dirty = _array_3_ext_R0_data[2];	// @[<stdin>:7268:10, SRAMTemplate.scala:91:32, :136:95]
+  assign io_r_resp_data_3_rrpv = _array_3_ext_R0_data[1:0];	// @[<stdin>:7268:10, SRAMTemplate.scala:91:32, :136:95]
 endmodule
 
-module SRAMTemplateWithArbiter_2(	// @[<stdin>:7481:10]
+module SRAMTemplateWithArbiter_2(	// @[<stdin>:7469:10]
   input         clock,
                 reset,
                 io_r_0_req_valid,
@@ -6017,21 +6016,21 @@ module SRAMTemplateWithArbiter_2(	// @[<stdin>:7481:10]
   always @(posedge clock) begin
     REG <= _readArb_io_in_0_ready & io_r_0_req_valid;	// @[Decoupled.scala:52:35, SRAMTemplate.scala:156:29, :166:70]
     if (reset) begin
-      r_0_tag <= 24'h0;	// @[<stdin>:7481:10, Reg.scala:35:20]
-      r_0_valid <= 1'h0;	// @[<stdin>:7481:10, Reg.scala:35:20]
-      r_0_dirty <= 1'h0;	// @[<stdin>:7481:10, Reg.scala:35:20]
+      r_0_tag <= 24'h0;	// @[<stdin>:7469:10, Reg.scala:35:20]
+      r_0_valid <= 1'h0;	// @[<stdin>:7469:10, Reg.scala:35:20]
+      r_0_dirty <= 1'h0;	// @[<stdin>:7469:10, Reg.scala:35:20]
       r_0_rrpv <= 2'h0;	// @[Hold.scala:7:87, Reg.scala:35:20]
-      r_1_tag <= 24'h0;	// @[<stdin>:7481:10, Reg.scala:35:20]
-      r_1_valid <= 1'h0;	// @[<stdin>:7481:10, Reg.scala:35:20]
-      r_1_dirty <= 1'h0;	// @[<stdin>:7481:10, Reg.scala:35:20]
+      r_1_tag <= 24'h0;	// @[<stdin>:7469:10, Reg.scala:35:20]
+      r_1_valid <= 1'h0;	// @[<stdin>:7469:10, Reg.scala:35:20]
+      r_1_dirty <= 1'h0;	// @[<stdin>:7469:10, Reg.scala:35:20]
       r_1_rrpv <= 2'h0;	// @[Hold.scala:7:87, Reg.scala:35:20]
-      r_2_tag <= 24'h0;	// @[<stdin>:7481:10, Reg.scala:35:20]
-      r_2_valid <= 1'h0;	// @[<stdin>:7481:10, Reg.scala:35:20]
-      r_2_dirty <= 1'h0;	// @[<stdin>:7481:10, Reg.scala:35:20]
+      r_2_tag <= 24'h0;	// @[<stdin>:7469:10, Reg.scala:35:20]
+      r_2_valid <= 1'h0;	// @[<stdin>:7469:10, Reg.scala:35:20]
+      r_2_dirty <= 1'h0;	// @[<stdin>:7469:10, Reg.scala:35:20]
       r_2_rrpv <= 2'h0;	// @[Hold.scala:7:87, Reg.scala:35:20]
-      r_3_tag <= 24'h0;	// @[<stdin>:7481:10, Reg.scala:35:20]
-      r_3_valid <= 1'h0;	// @[<stdin>:7481:10, Reg.scala:35:20]
-      r_3_dirty <= 1'h0;	// @[<stdin>:7481:10, Reg.scala:35:20]
+      r_3_tag <= 24'h0;	// @[<stdin>:7469:10, Reg.scala:35:20]
+      r_3_valid <= 1'h0;	// @[<stdin>:7469:10, Reg.scala:35:20]
+      r_3_dirty <= 1'h0;	// @[<stdin>:7469:10, Reg.scala:35:20]
       r_3_rrpv <= 2'h0;	// @[Hold.scala:7:87, Reg.scala:35:20]
     end
     else if (REG) begin	// @[SRAMTemplate.scala:166:70]
@@ -6053,23 +6052,23 @@ module SRAMTemplateWithArbiter_2(	// @[<stdin>:7481:10]
       r_3_rrpv <= _ram_io_r_resp_data_3_rrpv;	// @[Reg.scala:35:20, SRAMTemplate.scala:153:25]
     end
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:7481:10]
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:7481:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:7481:10]
+  `ifndef SYNTHESIS	// @[<stdin>:7469:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:7469:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:7469:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:7481:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:7481:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:7481:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:7481:10]
-    initial begin	// @[<stdin>:7481:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:7481:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:7481:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:7469:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:7469:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:7469:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:7469:10]
+    initial begin	// @[<stdin>:7469:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:7469:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:7469:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:7481:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:7481:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:7481:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:7481:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:7481:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:7469:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:7469:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:7469:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:7469:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:7469:10]
         REG = _RANDOM_0[0];	// @[SRAMTemplate.scala:166:70]
         r_0_tag = _RANDOM_0[24:1];	// @[Reg.scala:35:20, SRAMTemplate.scala:166:70]
         r_0_valid = _RANDOM_0[25];	// @[Reg.scala:35:20, SRAMTemplate.scala:166:70]
@@ -6089,8 +6088,8 @@ module SRAMTemplateWithArbiter_2(	// @[<stdin>:7481:10]
         r_3_rrpv = _RANDOM_3[16:15];	// @[Reg.scala:35:20]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:7481:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:7481:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:7469:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:7469:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   SRAMTemplate_2 ram (	// @[SRAMTemplate.scala:153:25]
@@ -6133,181 +6132,186 @@ module SRAMTemplateWithArbiter_2(	// @[<stdin>:7481:10]
     .io_out_valid        (_readArb_io_out_valid),
     .io_out_bits_setIdx  (_readArb_io_out_bits_setIdx)
   );
-  assign io_r_0_req_ready = _readArb_io_in_0_ready;	// @[<stdin>:7481:10, SRAMTemplate.scala:156:29]
-  assign io_r_0_resp_data_0_tag = REG ? _ram_io_r_resp_data_0_tag : r_0_tag;	// @[<stdin>:7481:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_0_valid = REG ? _ram_io_r_resp_data_0_valid : r_0_valid;	// @[<stdin>:7481:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_0_dirty = REG ? _ram_io_r_resp_data_0_dirty : r_0_dirty;	// @[<stdin>:7481:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_0_rrpv = REG ? _ram_io_r_resp_data_0_rrpv : r_0_rrpv;	// @[<stdin>:7481:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_1_tag = REG ? _ram_io_r_resp_data_1_tag : r_1_tag;	// @[<stdin>:7481:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_1_valid = REG ? _ram_io_r_resp_data_1_valid : r_1_valid;	// @[<stdin>:7481:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_1_dirty = REG ? _ram_io_r_resp_data_1_dirty : r_1_dirty;	// @[<stdin>:7481:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_1_rrpv = REG ? _ram_io_r_resp_data_1_rrpv : r_1_rrpv;	// @[<stdin>:7481:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_2_tag = REG ? _ram_io_r_resp_data_2_tag : r_2_tag;	// @[<stdin>:7481:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_2_valid = REG ? _ram_io_r_resp_data_2_valid : r_2_valid;	// @[<stdin>:7481:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_2_dirty = REG ? _ram_io_r_resp_data_2_dirty : r_2_dirty;	// @[<stdin>:7481:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_2_rrpv = REG ? _ram_io_r_resp_data_2_rrpv : r_2_rrpv;	// @[<stdin>:7481:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_3_tag = REG ? _ram_io_r_resp_data_3_tag : r_3_tag;	// @[<stdin>:7481:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_3_valid = REG ? _ram_io_r_resp_data_3_valid : r_3_valid;	// @[<stdin>:7481:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_3_dirty = REG ? _ram_io_r_resp_data_3_dirty : r_3_dirty;	// @[<stdin>:7481:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
-  assign io_r_0_resp_data_3_rrpv = REG ? _ram_io_r_resp_data_3_rrpv : r_3_rrpv;	// @[<stdin>:7481:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_req_ready = _readArb_io_in_0_ready;	// @[<stdin>:7469:10, SRAMTemplate.scala:156:29]
+  assign io_r_0_resp_data_0_tag = REG ? _ram_io_r_resp_data_0_tag : r_0_tag;	// @[<stdin>:7469:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_0_valid = REG ? _ram_io_r_resp_data_0_valid : r_0_valid;	// @[<stdin>:7469:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_0_dirty = REG ? _ram_io_r_resp_data_0_dirty : r_0_dirty;	// @[<stdin>:7469:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_0_rrpv = REG ? _ram_io_r_resp_data_0_rrpv : r_0_rrpv;	// @[<stdin>:7469:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_1_tag = REG ? _ram_io_r_resp_data_1_tag : r_1_tag;	// @[<stdin>:7469:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_1_valid = REG ? _ram_io_r_resp_data_1_valid : r_1_valid;	// @[<stdin>:7469:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_1_dirty = REG ? _ram_io_r_resp_data_1_dirty : r_1_dirty;	// @[<stdin>:7469:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_1_rrpv = REG ? _ram_io_r_resp_data_1_rrpv : r_1_rrpv;	// @[<stdin>:7469:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_2_tag = REG ? _ram_io_r_resp_data_2_tag : r_2_tag;	// @[<stdin>:7469:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_2_valid = REG ? _ram_io_r_resp_data_2_valid : r_2_valid;	// @[<stdin>:7469:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_2_dirty = REG ? _ram_io_r_resp_data_2_dirty : r_2_dirty;	// @[<stdin>:7469:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_2_rrpv = REG ? _ram_io_r_resp_data_2_rrpv : r_2_rrpv;	// @[<stdin>:7469:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_3_tag = REG ? _ram_io_r_resp_data_3_tag : r_3_tag;	// @[<stdin>:7469:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_3_valid = REG ? _ram_io_r_resp_data_3_valid : r_3_valid;	// @[<stdin>:7469:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_3_dirty = REG ? _ram_io_r_resp_data_3_dirty : r_3_dirty;	// @[<stdin>:7469:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
+  assign io_r_0_resp_data_3_rrpv = REG ? _ram_io_r_resp_data_3_rrpv : r_3_rrpv;	// @[<stdin>:7469:10, Hold.scala:7:54, Reg.scala:35:20, SRAMTemplate.scala:153:25, :166:70]
 endmodule
 
-module SRRIPCache_1(	// @[<stdin>:7708:10]
-  input         clock,
-                reset,
-                io_in_req_valid,
-  input  [63:0] io_in_req_bits_user,
-  input  [31:0] io_in_req_bits_addr,
-  input         io_in_resp_ready,
-  input  [1:0]  io_flush,
-  input         io_mem_req_ready,
-                io_mem_resp_valid,
-  input  [63:0] io_mem_resp_bits_data,
-  input         io_mem_resp_bits_write,
-                io_mmio_req_ready,
-                io_mmio_resp_valid,
-  input  [63:0] io_mmio_resp_bits_data,
-  output        io_in_req_ready,
-                io_in_resp_valid,
-  output [63:0] io_in_resp_bits_data,
-  output        io_mem_req_valid,
-  output [31:0] io_mem_req_bits_addr,
-  output        io_mem_req_bits_write,
-                io_mmio_req_valid,
-  output [31:0] io_mmio_req_bits_addr,
-  output [7:0]  io_mmio_req_bits_len,
-  output [2:0]  io_mmio_req_bits_size,
-  output        io_mmio_req_bits_last);
+module SRRIPCache_1(	// @[<stdin>:7696:10]
+  input          clock,
+                 reset,
+                 io_in_req_valid,
+  input  [127:0] io_in_req_bits_user,
+  input  [31:0]  io_in_req_bits_addr,
+  input          io_in_resp_ready,
+  input  [1:0]   io_flush,
+  input          io_mem_req_ready,
+                 io_mem_resp_valid,
+  input  [63:0]  io_mem_resp_bits_data,
+  input          io_mem_resp_bits_write,
+                 io_mmio_req_ready,
+                 io_mmio_resp_valid,
+  input  [63:0]  io_mmio_resp_bits_data,
+  output         io_in_req_ready,
+                 io_in_resp_valid,
+  output [127:0] io_in_resp_bits_user,
+  output [63:0]  io_in_resp_bits_data,
+  output         io_mem_req_valid,
+  output [31:0]  io_mem_req_bits_addr,
+  output         io_mem_req_bits_write,
+                 io_mmio_req_valid,
+  output [31:0]  io_mmio_req_bits_addr,
+  output [7:0]   io_mmio_req_bits_len,
+  output [2:0]   io_mmio_req_bits_size,
+  output         io_mmio_req_bits_last);
 
-  wire        _dataArray_io_r_0_req_ready;	// @[SRRIP.scala:375:31]
-  wire [63:0] _dataArray_io_r_0_resp_data_0_data;	// @[SRRIP.scala:375:31]
-  wire [63:0] _dataArray_io_r_0_resp_data_1_data;	// @[SRRIP.scala:375:31]
-  wire [63:0] _dataArray_io_r_0_resp_data_2_data;	// @[SRRIP.scala:375:31]
-  wire [63:0] _dataArray_io_r_0_resp_data_3_data;	// @[SRRIP.scala:375:31]
-  wire        _dataArray_io_r_1_req_ready;	// @[SRRIP.scala:375:31]
-  wire        _metaArray_io_r_0_req_ready;	// @[SRRIP.scala:374:31]
-  wire [23:0] _metaArray_io_r_0_resp_data_0_tag;	// @[SRRIP.scala:374:31]
-  wire        _metaArray_io_r_0_resp_data_0_valid;	// @[SRRIP.scala:374:31]
-  wire        _metaArray_io_r_0_resp_data_0_dirty;	// @[SRRIP.scala:374:31]
-  wire [1:0]  _metaArray_io_r_0_resp_data_0_rrpv;	// @[SRRIP.scala:374:31]
-  wire [23:0] _metaArray_io_r_0_resp_data_1_tag;	// @[SRRIP.scala:374:31]
-  wire        _metaArray_io_r_0_resp_data_1_valid;	// @[SRRIP.scala:374:31]
-  wire        _metaArray_io_r_0_resp_data_1_dirty;	// @[SRRIP.scala:374:31]
-  wire [1:0]  _metaArray_io_r_0_resp_data_1_rrpv;	// @[SRRIP.scala:374:31]
-  wire [23:0] _metaArray_io_r_0_resp_data_2_tag;	// @[SRRIP.scala:374:31]
-  wire        _metaArray_io_r_0_resp_data_2_valid;	// @[SRRIP.scala:374:31]
-  wire        _metaArray_io_r_0_resp_data_2_dirty;	// @[SRRIP.scala:374:31]
-  wire [1:0]  _metaArray_io_r_0_resp_data_2_rrpv;	// @[SRRIP.scala:374:31]
-  wire [23:0] _metaArray_io_r_0_resp_data_3_tag;	// @[SRRIP.scala:374:31]
-  wire        _metaArray_io_r_0_resp_data_3_valid;	// @[SRRIP.scala:374:31]
-  wire        _metaArray_io_r_0_resp_data_3_dirty;	// @[SRRIP.scala:374:31]
-  wire [1:0]  _metaArray_io_r_0_resp_data_3_rrpv;	// @[SRRIP.scala:374:31]
-  wire        _s3_io_in_ready;	// @[SRRIP.scala:373:24]
-  wire        _s3_io_out_valid;	// @[SRRIP.scala:373:24]
-  wire        _s3_io_isFinish;	// @[SRRIP.scala:373:24]
-  wire        _s3_io_dataReadBus_req_valid;	// @[SRRIP.scala:373:24]
-  wire [4:0]  _s3_io_dataReadBus_req_bits_setIdx;	// @[SRRIP.scala:373:24]
-  wire        _s3_io_dataWriteBus_req_valid;	// @[SRRIP.scala:373:24]
-  wire [4:0]  _s3_io_dataWriteBus_req_bits_setIdx;	// @[SRRIP.scala:373:24]
-  wire [63:0] _s3_io_dataWriteBus_req_bits_data_data;	// @[SRRIP.scala:373:24]
-  wire [3:0]  _s3_io_dataWriteBus_req_bits_waymask;	// @[SRRIP.scala:373:24]
-  wire        _s3_io_metaWriteBus_req_valid;	// @[SRRIP.scala:373:24]
-  wire [2:0]  _s3_io_metaWriteBus_req_bits_setIdx;	// @[SRRIP.scala:373:24]
-  wire [23:0] _s3_io_metaWriteBus_req_bits_data_tag;	// @[SRRIP.scala:373:24]
-  wire        _s3_io_metaWriteBus_req_bits_data_dirty;	// @[SRRIP.scala:373:24]
-  wire [1:0]  _s3_io_metaWriteBus_req_bits_data_rrpv;	// @[SRRIP.scala:373:24]
-  wire [3:0]  _s3_io_metaWriteBus_req_bits_waymask;	// @[SRRIP.scala:373:24]
-  wire        _s3_io_flushBus_req_valid;	// @[SRRIP.scala:373:24]
-  wire [1:0]  _s3_io_flushBus_req_bits_data_rrpv;	// @[SRRIP.scala:373:24]
-  wire [3:0]  _s3_io_flushBus_req_bits_waymask;	// @[SRRIP.scala:373:24]
-  wire        _s3_io_dataReadRespToL1;	// @[SRRIP.scala:373:24]
-  wire [1:0]  _s3_io_forwardRRPVBios;	// @[SRRIP.scala:373:24]
-  wire        _s2_io_in_ready;	// @[SRRIP.scala:372:24]
-  wire        _s2_io_out_valid;	// @[SRRIP.scala:372:24]
-  wire [31:0] _s2_io_out_bits_req_addr;	// @[SRRIP.scala:372:24]
-  wire [7:0]  _s2_io_out_bits_req_len;	// @[SRRIP.scala:372:24]
-  wire [2:0]  _s2_io_out_bits_req_size;	// @[SRRIP.scala:372:24]
-  wire        _s2_io_out_bits_req_last;	// @[SRRIP.scala:372:24]
-  wire [23:0] _s2_io_out_bits_metas_0_tag;	// @[SRRIP.scala:372:24]
-  wire        _s2_io_out_bits_metas_0_dirty;	// @[SRRIP.scala:372:24]
-  wire [23:0] _s2_io_out_bits_metas_1_tag;	// @[SRRIP.scala:372:24]
-  wire        _s2_io_out_bits_metas_1_dirty;	// @[SRRIP.scala:372:24]
-  wire [23:0] _s2_io_out_bits_metas_2_tag;	// @[SRRIP.scala:372:24]
-  wire        _s2_io_out_bits_metas_2_dirty;	// @[SRRIP.scala:372:24]
-  wire [23:0] _s2_io_out_bits_metas_3_tag;	// @[SRRIP.scala:372:24]
-  wire        _s2_io_out_bits_metas_3_dirty;	// @[SRRIP.scala:372:24]
-  wire [63:0] _s2_io_out_bits_datas_0_data;	// @[SRRIP.scala:372:24]
-  wire [63:0] _s2_io_out_bits_datas_1_data;	// @[SRRIP.scala:372:24]
-  wire [63:0] _s2_io_out_bits_datas_2_data;	// @[SRRIP.scala:372:24]
-  wire [63:0] _s2_io_out_bits_datas_3_data;	// @[SRRIP.scala:372:24]
-  wire        _s2_io_out_bits_hit;	// @[SRRIP.scala:372:24]
-  wire [3:0]  _s2_io_out_bits_waymask;	// @[SRRIP.scala:372:24]
-  wire        _s2_io_out_bits_mmio;	// @[SRRIP.scala:372:24]
-  wire        _s2_io_out_bits_isForwardData;	// @[SRRIP.scala:372:24]
-  wire [63:0] _s2_io_out_bits_forwardData_data_data;	// @[SRRIP.scala:372:24]
-  wire [3:0]  _s2_io_out_bits_forwardData_waymask;	// @[SRRIP.scala:372:24]
-  wire [1:0]  _s2_io_out_bits_crtMaxRRPV;	// @[SRRIP.scala:372:24]
-  wire [3:0]  _s2_io_out_bits_flushWaymask;	// @[SRRIP.scala:372:24]
-  wire        _s1_io_in_ready;	// @[SRRIP.scala:371:24]
-  wire        _s1_io_out_valid;	// @[SRRIP.scala:371:24]
-  wire [31:0] _s1_io_out_bits_req_addr;	// @[SRRIP.scala:371:24]
-  wire        _s1_io_metaReadBus_req_valid;	// @[SRRIP.scala:371:24]
-  wire [2:0]  _s1_io_metaReadBus_req_bits_setIdx;	// @[SRRIP.scala:371:24]
-  wire        _s1_io_dataReadBus_req_valid;	// @[SRRIP.scala:371:24]
-  wire [4:0]  _s1_io_dataReadBus_req_bits_setIdx;	// @[SRRIP.scala:371:24]
-  reg         valid;	// @[Pipeline.scala:10:28]
-  reg  [31:0] s2_io_in_bits_r_req_addr;	// @[Reg.scala:19:16]
-  reg  [7:0]  s2_io_in_bits_r_req_len;	// @[Reg.scala:19:16]
-  reg  [2:0]  s2_io_in_bits_r_req_size;	// @[Reg.scala:19:16]
-  reg         s2_io_in_bits_r_req_last;	// @[Reg.scala:19:16]
-  reg         valid_1;	// @[Pipeline.scala:10:28]
-  reg  [31:0] s3_io_in_bits_r_req_addr;	// @[Reg.scala:19:16]
-  reg  [7:0]  s3_io_in_bits_r_req_len;	// @[Reg.scala:19:16]
-  reg  [2:0]  s3_io_in_bits_r_req_size;	// @[Reg.scala:19:16]
-  reg         s3_io_in_bits_r_req_last;	// @[Reg.scala:19:16]
-  reg  [23:0] s3_io_in_bits_r_metas_0_tag;	// @[Reg.scala:19:16]
-  reg         s3_io_in_bits_r_metas_0_dirty;	// @[Reg.scala:19:16]
-  reg  [23:0] s3_io_in_bits_r_metas_1_tag;	// @[Reg.scala:19:16]
-  reg         s3_io_in_bits_r_metas_1_dirty;	// @[Reg.scala:19:16]
-  reg  [23:0] s3_io_in_bits_r_metas_2_tag;	// @[Reg.scala:19:16]
-  reg         s3_io_in_bits_r_metas_2_dirty;	// @[Reg.scala:19:16]
-  reg  [23:0] s3_io_in_bits_r_metas_3_tag;	// @[Reg.scala:19:16]
-  reg         s3_io_in_bits_r_metas_3_dirty;	// @[Reg.scala:19:16]
-  reg  [63:0] s3_io_in_bits_r_datas_0_data;	// @[Reg.scala:19:16]
-  reg  [63:0] s3_io_in_bits_r_datas_1_data;	// @[Reg.scala:19:16]
-  reg  [63:0] s3_io_in_bits_r_datas_2_data;	// @[Reg.scala:19:16]
-  reg  [63:0] s3_io_in_bits_r_datas_3_data;	// @[Reg.scala:19:16]
-  reg         s3_io_in_bits_r_hit;	// @[Reg.scala:19:16]
-  reg  [3:0]  s3_io_in_bits_r_waymask;	// @[Reg.scala:19:16]
-  reg         s3_io_in_bits_r_mmio;	// @[Reg.scala:19:16]
-  reg         s3_io_in_bits_r_isForwardData;	// @[Reg.scala:19:16]
-  reg  [63:0] s3_io_in_bits_r_forwardData_data_data;	// @[Reg.scala:19:16]
-  reg  [3:0]  s3_io_in_bits_r_forwardData_waymask;	// @[Reg.scala:19:16]
-  reg  [1:0]  s3_io_in_bits_r_crtMaxRRPV;	// @[Reg.scala:19:16]
-  reg  [3:0]  s3_io_in_bits_r_flushWaymask;	// @[Reg.scala:19:16]
-  wire        _io_in_resp_valid_T = _s3_io_out_valid | _s3_io_dataReadRespToL1;	// @[SRRIP.scala:373:24, :394:45]
-  reg  [63:0] c;	// @[GTimer.scala:8:32]
-  reg  [63:0] c_1;	// @[GTimer.scala:8:32]
-  reg  [63:0] c_2;	// @[GTimer.scala:8:32]
-  reg  [63:0] c_3;	// @[GTimer.scala:8:32]
-  reg  [63:0] c_4;	// @[GTimer.scala:8:32]
-  reg  [63:0] c_5;	// @[GTimer.scala:8:32]
-  reg  [63:0] c_6;	// @[GTimer.scala:8:32]
-  reg  [63:0] c_7;	// @[GTimer.scala:8:32]
-  wire        _s2_io_in_bits_T = _s1_io_out_valid & _s2_io_in_ready;	// @[Pipeline.scala:12:26, SRRIP.scala:371:24, :372:24]
-  wire        _s3_io_in_bits_T = _s2_io_out_valid & _s3_io_in_ready;	// @[Pipeline.scala:12:26, SRRIP.scala:372:24, :373:24]
+  wire         _dataArray_io_r_0_req_ready;	// @[SRRIP.scala:375:31]
+  wire [63:0]  _dataArray_io_r_0_resp_data_0_data;	// @[SRRIP.scala:375:31]
+  wire [63:0]  _dataArray_io_r_0_resp_data_1_data;	// @[SRRIP.scala:375:31]
+  wire [63:0]  _dataArray_io_r_0_resp_data_2_data;	// @[SRRIP.scala:375:31]
+  wire [63:0]  _dataArray_io_r_0_resp_data_3_data;	// @[SRRIP.scala:375:31]
+  wire         _dataArray_io_r_1_req_ready;	// @[SRRIP.scala:375:31]
+  wire         _metaArray_io_r_0_req_ready;	// @[SRRIP.scala:374:31]
+  wire [23:0]  _metaArray_io_r_0_resp_data_0_tag;	// @[SRRIP.scala:374:31]
+  wire         _metaArray_io_r_0_resp_data_0_valid;	// @[SRRIP.scala:374:31]
+  wire         _metaArray_io_r_0_resp_data_0_dirty;	// @[SRRIP.scala:374:31]
+  wire [1:0]   _metaArray_io_r_0_resp_data_0_rrpv;	// @[SRRIP.scala:374:31]
+  wire [23:0]  _metaArray_io_r_0_resp_data_1_tag;	// @[SRRIP.scala:374:31]
+  wire         _metaArray_io_r_0_resp_data_1_valid;	// @[SRRIP.scala:374:31]
+  wire         _metaArray_io_r_0_resp_data_1_dirty;	// @[SRRIP.scala:374:31]
+  wire [1:0]   _metaArray_io_r_0_resp_data_1_rrpv;	// @[SRRIP.scala:374:31]
+  wire [23:0]  _metaArray_io_r_0_resp_data_2_tag;	// @[SRRIP.scala:374:31]
+  wire         _metaArray_io_r_0_resp_data_2_valid;	// @[SRRIP.scala:374:31]
+  wire         _metaArray_io_r_0_resp_data_2_dirty;	// @[SRRIP.scala:374:31]
+  wire [1:0]   _metaArray_io_r_0_resp_data_2_rrpv;	// @[SRRIP.scala:374:31]
+  wire [23:0]  _metaArray_io_r_0_resp_data_3_tag;	// @[SRRIP.scala:374:31]
+  wire         _metaArray_io_r_0_resp_data_3_valid;	// @[SRRIP.scala:374:31]
+  wire         _metaArray_io_r_0_resp_data_3_dirty;	// @[SRRIP.scala:374:31]
+  wire [1:0]   _metaArray_io_r_0_resp_data_3_rrpv;	// @[SRRIP.scala:374:31]
+  wire         _s3_io_in_ready;	// @[SRRIP.scala:373:24]
+  wire         _s3_io_out_valid;	// @[SRRIP.scala:373:24]
+  wire         _s3_io_isFinish;	// @[SRRIP.scala:373:24]
+  wire         _s3_io_dataReadBus_req_valid;	// @[SRRIP.scala:373:24]
+  wire [4:0]   _s3_io_dataReadBus_req_bits_setIdx;	// @[SRRIP.scala:373:24]
+  wire         _s3_io_dataWriteBus_req_valid;	// @[SRRIP.scala:373:24]
+  wire [4:0]   _s3_io_dataWriteBus_req_bits_setIdx;	// @[SRRIP.scala:373:24]
+  wire [63:0]  _s3_io_dataWriteBus_req_bits_data_data;	// @[SRRIP.scala:373:24]
+  wire [3:0]   _s3_io_dataWriteBus_req_bits_waymask;	// @[SRRIP.scala:373:24]
+  wire         _s3_io_metaWriteBus_req_valid;	// @[SRRIP.scala:373:24]
+  wire [2:0]   _s3_io_metaWriteBus_req_bits_setIdx;	// @[SRRIP.scala:373:24]
+  wire [23:0]  _s3_io_metaWriteBus_req_bits_data_tag;	// @[SRRIP.scala:373:24]
+  wire         _s3_io_metaWriteBus_req_bits_data_dirty;	// @[SRRIP.scala:373:24]
+  wire [1:0]   _s3_io_metaWriteBus_req_bits_data_rrpv;	// @[SRRIP.scala:373:24]
+  wire [3:0]   _s3_io_metaWriteBus_req_bits_waymask;	// @[SRRIP.scala:373:24]
+  wire         _s3_io_flushBus_req_valid;	// @[SRRIP.scala:373:24]
+  wire [1:0]   _s3_io_flushBus_req_bits_data_rrpv;	// @[SRRIP.scala:373:24]
+  wire [3:0]   _s3_io_flushBus_req_bits_waymask;	// @[SRRIP.scala:373:24]
+  wire         _s3_io_dataReadRespToL1;	// @[SRRIP.scala:373:24]
+  wire [1:0]   _s3_io_forwardRRPVBios;	// @[SRRIP.scala:373:24]
+  wire         _s2_io_in_ready;	// @[SRRIP.scala:372:24]
+  wire         _s2_io_out_valid;	// @[SRRIP.scala:372:24]
+  wire [127:0] _s2_io_out_bits_req_user;	// @[SRRIP.scala:372:24]
+  wire [31:0]  _s2_io_out_bits_req_addr;	// @[SRRIP.scala:372:24]
+  wire [7:0]   _s2_io_out_bits_req_len;	// @[SRRIP.scala:372:24]
+  wire [2:0]   _s2_io_out_bits_req_size;	// @[SRRIP.scala:372:24]
+  wire         _s2_io_out_bits_req_last;	// @[SRRIP.scala:372:24]
+  wire [23:0]  _s2_io_out_bits_metas_0_tag;	// @[SRRIP.scala:372:24]
+  wire         _s2_io_out_bits_metas_0_dirty;	// @[SRRIP.scala:372:24]
+  wire [23:0]  _s2_io_out_bits_metas_1_tag;	// @[SRRIP.scala:372:24]
+  wire         _s2_io_out_bits_metas_1_dirty;	// @[SRRIP.scala:372:24]
+  wire [23:0]  _s2_io_out_bits_metas_2_tag;	// @[SRRIP.scala:372:24]
+  wire         _s2_io_out_bits_metas_2_dirty;	// @[SRRIP.scala:372:24]
+  wire [23:0]  _s2_io_out_bits_metas_3_tag;	// @[SRRIP.scala:372:24]
+  wire         _s2_io_out_bits_metas_3_dirty;	// @[SRRIP.scala:372:24]
+  wire [63:0]  _s2_io_out_bits_datas_0_data;	// @[SRRIP.scala:372:24]
+  wire [63:0]  _s2_io_out_bits_datas_1_data;	// @[SRRIP.scala:372:24]
+  wire [63:0]  _s2_io_out_bits_datas_2_data;	// @[SRRIP.scala:372:24]
+  wire [63:0]  _s2_io_out_bits_datas_3_data;	// @[SRRIP.scala:372:24]
+  wire         _s2_io_out_bits_hit;	// @[SRRIP.scala:372:24]
+  wire [3:0]   _s2_io_out_bits_waymask;	// @[SRRIP.scala:372:24]
+  wire         _s2_io_out_bits_mmio;	// @[SRRIP.scala:372:24]
+  wire         _s2_io_out_bits_isForwardData;	// @[SRRIP.scala:372:24]
+  wire [63:0]  _s2_io_out_bits_forwardData_data_data;	// @[SRRIP.scala:372:24]
+  wire [3:0]   _s2_io_out_bits_forwardData_waymask;	// @[SRRIP.scala:372:24]
+  wire [1:0]   _s2_io_out_bits_crtMaxRRPV;	// @[SRRIP.scala:372:24]
+  wire [3:0]   _s2_io_out_bits_flushWaymask;	// @[SRRIP.scala:372:24]
+  wire         _s1_io_in_ready;	// @[SRRIP.scala:371:24]
+  wire         _s1_io_out_valid;	// @[SRRIP.scala:371:24]
+  wire [127:0] _s1_io_out_bits_req_user;	// @[SRRIP.scala:371:24]
+  wire [31:0]  _s1_io_out_bits_req_addr;	// @[SRRIP.scala:371:24]
+  wire         _s1_io_metaReadBus_req_valid;	// @[SRRIP.scala:371:24]
+  wire [2:0]   _s1_io_metaReadBus_req_bits_setIdx;	// @[SRRIP.scala:371:24]
+  wire         _s1_io_dataReadBus_req_valid;	// @[SRRIP.scala:371:24]
+  wire [4:0]   _s1_io_dataReadBus_req_bits_setIdx;	// @[SRRIP.scala:371:24]
+  reg          valid;	// @[Pipeline.scala:10:28]
+  reg  [127:0] s2_io_in_bits_r_req_user;	// @[Reg.scala:19:16]
+  reg  [31:0]  s2_io_in_bits_r_req_addr;	// @[Reg.scala:19:16]
+  reg  [7:0]   s2_io_in_bits_r_req_len;	// @[Reg.scala:19:16]
+  reg  [2:0]   s2_io_in_bits_r_req_size;	// @[Reg.scala:19:16]
+  reg          s2_io_in_bits_r_req_last;	// @[Reg.scala:19:16]
+  reg          valid_1;	// @[Pipeline.scala:10:28]
+  reg  [127:0] s3_io_in_bits_r_req_user;	// @[Reg.scala:19:16]
+  reg  [31:0]  s3_io_in_bits_r_req_addr;	// @[Reg.scala:19:16]
+  reg  [7:0]   s3_io_in_bits_r_req_len;	// @[Reg.scala:19:16]
+  reg  [2:0]   s3_io_in_bits_r_req_size;	// @[Reg.scala:19:16]
+  reg          s3_io_in_bits_r_req_last;	// @[Reg.scala:19:16]
+  reg  [23:0]  s3_io_in_bits_r_metas_0_tag;	// @[Reg.scala:19:16]
+  reg          s3_io_in_bits_r_metas_0_dirty;	// @[Reg.scala:19:16]
+  reg  [23:0]  s3_io_in_bits_r_metas_1_tag;	// @[Reg.scala:19:16]
+  reg          s3_io_in_bits_r_metas_1_dirty;	// @[Reg.scala:19:16]
+  reg  [23:0]  s3_io_in_bits_r_metas_2_tag;	// @[Reg.scala:19:16]
+  reg          s3_io_in_bits_r_metas_2_dirty;	// @[Reg.scala:19:16]
+  reg  [23:0]  s3_io_in_bits_r_metas_3_tag;	// @[Reg.scala:19:16]
+  reg          s3_io_in_bits_r_metas_3_dirty;	// @[Reg.scala:19:16]
+  reg  [63:0]  s3_io_in_bits_r_datas_0_data;	// @[Reg.scala:19:16]
+  reg  [63:0]  s3_io_in_bits_r_datas_1_data;	// @[Reg.scala:19:16]
+  reg  [63:0]  s3_io_in_bits_r_datas_2_data;	// @[Reg.scala:19:16]
+  reg  [63:0]  s3_io_in_bits_r_datas_3_data;	// @[Reg.scala:19:16]
+  reg          s3_io_in_bits_r_hit;	// @[Reg.scala:19:16]
+  reg  [3:0]   s3_io_in_bits_r_waymask;	// @[Reg.scala:19:16]
+  reg          s3_io_in_bits_r_mmio;	// @[Reg.scala:19:16]
+  reg          s3_io_in_bits_r_isForwardData;	// @[Reg.scala:19:16]
+  reg  [63:0]  s3_io_in_bits_r_forwardData_data_data;	// @[Reg.scala:19:16]
+  reg  [3:0]   s3_io_in_bits_r_forwardData_waymask;	// @[Reg.scala:19:16]
+  reg  [1:0]   s3_io_in_bits_r_crtMaxRRPV;	// @[Reg.scala:19:16]
+  reg  [3:0]   s3_io_in_bits_r_flushWaymask;	// @[Reg.scala:19:16]
+  wire         _io_in_resp_valid_T = _s3_io_out_valid | _s3_io_dataReadRespToL1;	// @[SRRIP.scala:373:24, :394:45]
+  reg  [63:0]  c;	// @[GTimer.scala:8:32]
+  reg  [63:0]  c_1;	// @[GTimer.scala:8:32]
+  reg  [63:0]  c_2;	// @[GTimer.scala:8:32]
+  reg  [63:0]  c_3;	// @[GTimer.scala:8:32]
+  reg  [63:0]  c_4;	// @[GTimer.scala:8:32]
+  reg  [63:0]  c_5;	// @[GTimer.scala:8:32]
+  reg  [63:0]  c_6;	// @[GTimer.scala:8:32]
+  reg  [63:0]  c_7;	// @[GTimer.scala:8:32]
+  wire         _s2_io_in_bits_T = _s1_io_out_valid & _s2_io_in_ready;	// @[Pipeline.scala:12:26, SRRIP.scala:371:24, :372:24]
+  wire         _s3_io_in_bits_T = _s2_io_out_valid & _s3_io_in_ready;	// @[Pipeline.scala:12:26, SRRIP.scala:372:24, :373:24]
   always @(posedge clock) begin
     if (reset) begin
-      valid <= 1'h0;	// @[<stdin>:7708:10, Pipeline.scala:10:28]
-      valid_1 <= 1'h0;	// @[<stdin>:7708:10, Pipeline.scala:10:28]
-      c <= 64'h0;	// @[<stdin>:7708:10, GTimer.scala:8:32]
-      c_1 <= 64'h0;	// @[<stdin>:7708:10, GTimer.scala:8:32]
-      c_2 <= 64'h0;	// @[<stdin>:7708:10, GTimer.scala:8:32]
-      c_3 <= 64'h0;	// @[<stdin>:7708:10, GTimer.scala:8:32]
-      c_4 <= 64'h0;	// @[<stdin>:7708:10, GTimer.scala:8:32]
-      c_5 <= 64'h0;	// @[<stdin>:7708:10, GTimer.scala:8:32]
-      c_6 <= 64'h0;	// @[<stdin>:7708:10, GTimer.scala:8:32]
-      c_7 <= 64'h0;	// @[<stdin>:7708:10, GTimer.scala:8:32]
+      valid <= 1'h0;	// @[<stdin>:7696:10, Pipeline.scala:10:28]
+      valid_1 <= 1'h0;	// @[<stdin>:7696:10, Pipeline.scala:10:28]
+      c <= 64'h0;	// @[<stdin>:7696:10, GTimer.scala:8:32]
+      c_1 <= 64'h0;	// @[<stdin>:7696:10, GTimer.scala:8:32]
+      c_2 <= 64'h0;	// @[<stdin>:7696:10, GTimer.scala:8:32]
+      c_3 <= 64'h0;	// @[<stdin>:7696:10, GTimer.scala:8:32]
+      c_4 <= 64'h0;	// @[<stdin>:7696:10, GTimer.scala:8:32]
+      c_5 <= 64'h0;	// @[<stdin>:7696:10, GTimer.scala:8:32]
+      c_6 <= 64'h0;	// @[<stdin>:7696:10, GTimer.scala:8:32]
+      c_7 <= 64'h0;	// @[<stdin>:7696:10, GTimer.scala:8:32]
     end
     else begin
       valid <= ~(io_flush[0]) & (_s2_io_in_bits_T | ~(_s3_io_in_ready & _s2_io_out_valid) & valid);	// @[Decoupled.scala:52:35, Pipeline.scala:10:28, :11:{29,37}, :12:{26,42,50}, :13:{24,32}, SRRIP.scala:372:24, :373:24, :386:70]
@@ -6322,12 +6326,14 @@ module SRRIPCache_1(	// @[<stdin>:7708:10]
       c_7 <= c_7 + 64'h1;	// @[GTimer.scala:8:32, :9:24]
     end
     if (_s2_io_in_bits_T) begin	// @[Pipeline.scala:12:26]
+      s2_io_in_bits_r_req_user <= _s1_io_out_bits_req_user;	// @[Reg.scala:19:16, SRRIP.scala:371:24]
       s2_io_in_bits_r_req_addr <= _s1_io_out_bits_req_addr;	// @[Reg.scala:19:16, SRRIP.scala:371:24]
-      s2_io_in_bits_r_req_len <= 8'h1;	// @[<stdin>:7708:10, Reg.scala:19:16]
-      s2_io_in_bits_r_req_size <= 3'h2;	// @[<stdin>:7708:10, Reg.scala:19:16]
+      s2_io_in_bits_r_req_len <= 8'h1;	// @[<stdin>:7696:10, Reg.scala:19:16]
+      s2_io_in_bits_r_req_size <= 3'h2;	// @[<stdin>:7696:10, Reg.scala:19:16]
     end
     s2_io_in_bits_r_req_last <= _s2_io_in_bits_T | s2_io_in_bits_r_req_last;	// @[Pipeline.scala:12:26, Reg.scala:19:16, :20:{18,22}]
     if (_s3_io_in_bits_T) begin	// @[Pipeline.scala:12:26]
+      s3_io_in_bits_r_req_user <= _s2_io_out_bits_req_user;	// @[Reg.scala:19:16, SRRIP.scala:372:24]
       s3_io_in_bits_r_req_addr <= _s2_io_out_bits_req_addr;	// @[Reg.scala:19:16, SRRIP.scala:372:24]
       s3_io_in_bits_r_req_len <= _s2_io_out_bits_req_len;	// @[Reg.scala:19:16, SRRIP.scala:372:24]
       s3_io_in_bits_r_req_size <= _s2_io_out_bits_req_size;	// @[Reg.scala:19:16, SRRIP.scala:372:24]
@@ -6354,7 +6360,7 @@ module SRRIPCache_1(	// @[<stdin>:7708:10]
       s3_io_in_bits_r_flushWaymask <= _s2_io_out_bits_flushWaymask;	// @[Reg.scala:19:16, SRRIP.scala:372:24]
     end
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:7708:10]
+  `ifndef SYNTHESIS	// @[<stdin>:7696:10]
     always @(posedge clock) begin	// @[Debug.scala:34:43]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] icache: ", c);	// @[Debug.scala:34:43, GTimer.scala:8:32]
@@ -6375,154 +6381,164 @@ module SRRIPCache_1(	// @[<stdin>:7708:10]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] icache: ", c_4);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "[Meta Write] [s3]<%x---%x>[Array] [Data Write] [s3]<%x---%x>[Array]\n", _s3_io_metaWriteBus_req_valid, 1'h1, _s3_io_dataWriteBus_req_valid, 1'h1);	// @[<stdin>:7708:10, Debug.scala:34:43, :35:31, SRRIP.scala:373:24]
+        $fwrite(32'h80000002, "[Meta Write] [s3]<%x---%x>[Array] [Data Write] [s3]<%x---%x>[Array]\n", _s3_io_metaWriteBus_req_valid, 1'h1, _s3_io_dataWriteBus_req_valid, 1'h1);	// @[<stdin>:7696:10, Debug.scala:34:43, :35:31, SRRIP.scala:373:24]
       if ((`PRINTF_COND_) & io_in_req_valid & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] icache: ", c_5);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & io_in_req_valid & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "[icache.S1]: addr = 0x%x, len = %d, write = %d, strb = 0x%x, data = 0x%x\n", io_in_req_bits_addr, 8'h1, 1'h0, 8'h0, 64'h0);	// @[<stdin>:7708:10, Debug.scala:34:43, :35:31]
+        $fwrite(32'h80000002, "[icache.S1]: addr = 0x%x, len = %d, write = %d, strb = 0x%x, data = 0x%x\n", io_in_req_bits_addr, 8'h1, 1'h0, 8'h0, 64'h0);	// @[<stdin>:7696:10, Debug.scala:34:43, :35:31]
       if ((`PRINTF_COND_) & valid & ~reset)	// @[Debug.scala:34:43, Pipeline.scala:10:28]
         $fwrite(32'h80000002, "[%d] icache: ", c_6);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & valid & ~reset)	// @[Debug.scala:34:43, :35:31, Pipeline.scala:10:28]
-        $fwrite(32'h80000002, "[icache.S2]: addr = 0x%x, len = %d, write = %d, strb = 0x%x, data = 0x%x\n", s2_io_in_bits_r_req_addr, s2_io_in_bits_r_req_len, 1'h0, 8'h0, 64'h0);	// @[<stdin>:7708:10, Debug.scala:34:43, :35:31, Reg.scala:19:16]
+        $fwrite(32'h80000002, "[icache.S2]: addr = 0x%x, len = %d, write = %d, strb = 0x%x, data = 0x%x\n", s2_io_in_bits_r_req_addr, s2_io_in_bits_r_req_len, 1'h0, 8'h0, 64'h0);	// @[<stdin>:7696:10, Debug.scala:34:43, :35:31, Reg.scala:19:16]
       if ((`PRINTF_COND_) & valid_1 & ~reset)	// @[Debug.scala:34:43, Pipeline.scala:10:28]
         $fwrite(32'h80000002, "[%d] icache: ", c_7);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & valid_1 & ~reset)	// @[Debug.scala:34:43, :35:31, Pipeline.scala:10:28]
-        $fwrite(32'h80000002, "[icache.S3]: addr = 0x%x, len = %d, write = %d, strb = 0x%x, data = 0x%x\n", s3_io_in_bits_r_req_addr, s3_io_in_bits_r_req_len, 1'h0, 8'h0, 64'h0);	// @[<stdin>:7708:10, Debug.scala:34:43, :35:31, Reg.scala:19:16]
+        $fwrite(32'h80000002, "[icache.S3]: addr = 0x%x, len = %d, write = %d, strb = 0x%x, data = 0x%x\n", s3_io_in_bits_r_req_addr, s3_io_in_bits_r_req_len, 1'h0, 8'h0, 64'h0);	// @[<stdin>:7696:10, Debug.scala:34:43, :35:31, Reg.scala:19:16]
     end // always @(posedge)
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:7708:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:7708:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:7696:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:7696:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_4;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_5;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_6;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_7;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_8;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_9;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_10;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_11;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_12;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_13;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_14;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_15;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_16;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_17;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_18;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_19;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_20;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_21;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_22;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_23;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_24;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_25;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_26;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_27;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_28;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_29;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_30;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_31;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_32;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_33;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_34;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_35;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_36;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_37;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_38;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_39;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_40;	// @[<stdin>:7708:10]
-    logic [31:0] _RANDOM_41;	// @[<stdin>:7708:10]
-    initial begin	// @[<stdin>:7708:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:7708:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:7708:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_4;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_5;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_6;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_7;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_8;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_9;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_10;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_11;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_12;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_13;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_14;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_15;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_16;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_17;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_18;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_19;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_20;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_21;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_22;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_23;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_24;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_25;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_26;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_27;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_28;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_29;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_30;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_31;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_32;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_33;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_34;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_35;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_36;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_37;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_38;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_39;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_40;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_41;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_42;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_43;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_44;	// @[<stdin>:7696:10]
+    logic [31:0] _RANDOM_45;	// @[<stdin>:7696:10]
+    initial begin	// @[<stdin>:7696:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:7696:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:7696:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:7708:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_4 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_5 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_6 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_7 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_8 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_9 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_10 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_11 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_12 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_13 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_14 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_15 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_16 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_17 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_18 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_19 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_20 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_21 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_22 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_23 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_24 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_25 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_26 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_27 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_28 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_29 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_30 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_31 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_32 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_33 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_34 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_35 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_36 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_37 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_38 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_39 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_40 = `RANDOM;	// @[<stdin>:7708:10]
-        _RANDOM_41 = `RANDOM;	// @[<stdin>:7708:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:7696:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_4 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_5 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_6 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_7 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_8 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_9 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_10 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_11 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_12 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_13 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_14 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_15 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_16 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_17 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_18 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_19 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_20 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_21 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_22 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_23 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_24 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_25 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_26 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_27 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_28 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_29 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_30 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_31 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_32 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_33 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_34 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_35 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_36 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_37 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_38 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_39 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_40 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_41 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_42 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_43 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_44 = `RANDOM;	// @[<stdin>:7696:10]
+        _RANDOM_45 = `RANDOM;	// @[<stdin>:7696:10]
         valid = _RANDOM_0[0];	// @[Pipeline.scala:10:28]
-        s2_io_in_bits_r_req_addr = {_RANDOM_2[31:1], _RANDOM_3[0]};	// @[Reg.scala:19:16]
-        s2_io_in_bits_r_req_len = _RANDOM_3[8:1];	// @[Reg.scala:19:16]
-        s2_io_in_bits_r_req_size = _RANDOM_3[11:9];	// @[Reg.scala:19:16]
-        s2_io_in_bits_r_req_last = _RANDOM_5[20];	// @[Reg.scala:19:16]
-        valid_1 = _RANDOM_5[22];	// @[Pipeline.scala:10:28, Reg.scala:19:16]
-        s3_io_in_bits_r_req_addr = {_RANDOM_7[31:23], _RANDOM_8[22:0]};	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_req_len = _RANDOM_8[30:23];	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_req_size = {_RANDOM_8[31], _RANDOM_9[1:0]};	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_req_last = _RANDOM_11[10];	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_metas_0_tag = {_RANDOM_11[31:12], _RANDOM_12[3:0]};	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_metas_0_dirty = _RANDOM_12[5];	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_metas_1_tag = _RANDOM_12[31:8];	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_metas_1_dirty = _RANDOM_13[1];	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_metas_2_tag = _RANDOM_13[27:4];	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_metas_2_dirty = _RANDOM_13[29];	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_metas_3_tag = _RANDOM_14[23:0];	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_metas_3_dirty = _RANDOM_14[25];	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_datas_0_data = {_RANDOM_14[31:28], _RANDOM_15, _RANDOM_16[27:0]};	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_datas_1_data = {_RANDOM_16[31:28], _RANDOM_17, _RANDOM_18[27:0]};	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_datas_2_data = {_RANDOM_18[31:28], _RANDOM_19, _RANDOM_20[27:0]};	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_datas_3_data = {_RANDOM_20[31:28], _RANDOM_21, _RANDOM_22[27:0]};	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_hit = _RANDOM_22[28];	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_waymask = {_RANDOM_22[31:29], _RANDOM_23[0]};	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_mmio = _RANDOM_23[1];	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_isForwardData = _RANDOM_23[2];	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_forwardData_data_data = {_RANDOM_23[31:8], _RANDOM_24, _RANDOM_25[7:0]};	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_forwardData_waymask = _RANDOM_25[11:8];	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_crtMaxRRPV = _RANDOM_25[13:12];	// @[Reg.scala:19:16]
-        s3_io_in_bits_r_flushWaymask = _RANDOM_25[17:14];	// @[Reg.scala:19:16]
-        c = {_RANDOM_25[31:18], _RANDOM_26, _RANDOM_27[17:0]};	// @[GTimer.scala:8:32, Reg.scala:19:16]
-        c_1 = {_RANDOM_27[31:18], _RANDOM_28, _RANDOM_29[17:0]};	// @[GTimer.scala:8:32]
-        c_2 = {_RANDOM_29[31:18], _RANDOM_30, _RANDOM_31[17:0]};	// @[GTimer.scala:8:32]
-        c_3 = {_RANDOM_31[31:18], _RANDOM_32, _RANDOM_33[17:0]};	// @[GTimer.scala:8:32]
-        c_4 = {_RANDOM_33[31:18], _RANDOM_34, _RANDOM_35[17:0]};	// @[GTimer.scala:8:32]
-        c_5 = {_RANDOM_35[31:18], _RANDOM_36, _RANDOM_37[17:0]};	// @[GTimer.scala:8:32]
-        c_6 = {_RANDOM_37[31:18], _RANDOM_38, _RANDOM_39[17:0]};	// @[GTimer.scala:8:32]
-        c_7 = {_RANDOM_39[31:18], _RANDOM_40, _RANDOM_41[17:0]};	// @[GTimer.scala:8:32]
+        s2_io_in_bits_r_req_user = {_RANDOM_0[31:1], _RANDOM_1, _RANDOM_2, _RANDOM_3, _RANDOM_4[0]};	// @[Pipeline.scala:10:28, Reg.scala:19:16]
+        s2_io_in_bits_r_req_addr = {_RANDOM_4[31:1], _RANDOM_5[0]};	// @[Reg.scala:19:16]
+        s2_io_in_bits_r_req_len = _RANDOM_5[8:1];	// @[Reg.scala:19:16]
+        s2_io_in_bits_r_req_size = _RANDOM_5[11:9];	// @[Reg.scala:19:16]
+        s2_io_in_bits_r_req_last = _RANDOM_7[20];	// @[Reg.scala:19:16]
+        valid_1 = _RANDOM_7[22];	// @[Pipeline.scala:10:28, Reg.scala:19:16]
+        s3_io_in_bits_r_req_user = {_RANDOM_7[31:23], _RANDOM_8, _RANDOM_9, _RANDOM_10, _RANDOM_11[22:0]};	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_req_addr = {_RANDOM_11[31:23], _RANDOM_12[22:0]};	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_req_len = _RANDOM_12[30:23];	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_req_size = {_RANDOM_12[31], _RANDOM_13[1:0]};	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_req_last = _RANDOM_15[10];	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_metas_0_tag = {_RANDOM_15[31:12], _RANDOM_16[3:0]};	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_metas_0_dirty = _RANDOM_16[5];	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_metas_1_tag = _RANDOM_16[31:8];	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_metas_1_dirty = _RANDOM_17[1];	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_metas_2_tag = _RANDOM_17[27:4];	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_metas_2_dirty = _RANDOM_17[29];	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_metas_3_tag = _RANDOM_18[23:0];	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_metas_3_dirty = _RANDOM_18[25];	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_datas_0_data = {_RANDOM_18[31:28], _RANDOM_19, _RANDOM_20[27:0]};	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_datas_1_data = {_RANDOM_20[31:28], _RANDOM_21, _RANDOM_22[27:0]};	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_datas_2_data = {_RANDOM_22[31:28], _RANDOM_23, _RANDOM_24[27:0]};	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_datas_3_data = {_RANDOM_24[31:28], _RANDOM_25, _RANDOM_26[27:0]};	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_hit = _RANDOM_26[28];	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_waymask = {_RANDOM_26[31:29], _RANDOM_27[0]};	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_mmio = _RANDOM_27[1];	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_isForwardData = _RANDOM_27[2];	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_forwardData_data_data = {_RANDOM_27[31:8], _RANDOM_28, _RANDOM_29[7:0]};	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_forwardData_waymask = _RANDOM_29[11:8];	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_crtMaxRRPV = _RANDOM_29[13:12];	// @[Reg.scala:19:16]
+        s3_io_in_bits_r_flushWaymask = _RANDOM_29[17:14];	// @[Reg.scala:19:16]
+        c = {_RANDOM_29[31:18], _RANDOM_30, _RANDOM_31[17:0]};	// @[GTimer.scala:8:32, Reg.scala:19:16]
+        c_1 = {_RANDOM_31[31:18], _RANDOM_32, _RANDOM_33[17:0]};	// @[GTimer.scala:8:32]
+        c_2 = {_RANDOM_33[31:18], _RANDOM_34, _RANDOM_35[17:0]};	// @[GTimer.scala:8:32]
+        c_3 = {_RANDOM_35[31:18], _RANDOM_36, _RANDOM_37[17:0]};	// @[GTimer.scala:8:32]
+        c_4 = {_RANDOM_37[31:18], _RANDOM_38, _RANDOM_39[17:0]};	// @[GTimer.scala:8:32]
+        c_5 = {_RANDOM_39[31:18], _RANDOM_40, _RANDOM_41[17:0]};	// @[GTimer.scala:8:32]
+        c_6 = {_RANDOM_41[31:18], _RANDOM_42, _RANDOM_43[17:0]};	// @[GTimer.scala:8:32]
+        c_7 = {_RANDOM_43[31:18], _RANDOM_44, _RANDOM_45[17:0]};	// @[GTimer.scala:8:32]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:7708:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:7708:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:7696:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:7696:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   SRRIPCacheStage1_1 s1 (	// @[SRRIP.scala:371:24]
@@ -6556,6 +6572,7 @@ module SRRIPCache_1(	// @[<stdin>:7708:10]
     .io_dataReadBus_resp_data_3_data  (_dataArray_io_r_0_resp_data_3_data),	// @[SRRIP.scala:375:31]
     .io_in_ready                      (_s1_io_in_ready),
     .io_out_valid                     (_s1_io_out_valid),
+    .io_out_bits_req_user             (_s1_io_out_bits_req_user),
     .io_out_bits_req_addr             (_s1_io_out_bits_req_addr),
     .io_metaReadBus_req_valid         (_s1_io_metaReadBus_req_valid),
     .io_metaReadBus_req_bits_setIdx   (_s1_io_metaReadBus_req_bits_setIdx),
@@ -6566,6 +6583,7 @@ module SRRIPCache_1(	// @[<stdin>:7708:10]
     .clock                               (clock),
     .reset                               (reset),
     .io_in_valid                         (valid),	// @[Pipeline.scala:10:28]
+    .io_in_bits_req_user                 (s2_io_in_bits_r_req_user),	// @[Reg.scala:19:16]
     .io_in_bits_req_addr                 (s2_io_in_bits_r_req_addr),	// @[Reg.scala:19:16]
     .io_in_bits_req_len                  (s2_io_in_bits_r_req_len),	// @[Reg.scala:19:16]
     .io_in_bits_req_size                 (s2_io_in_bits_r_req_size),	// @[Reg.scala:19:16]
@@ -6604,6 +6622,7 @@ module SRRIPCache_1(	// @[<stdin>:7708:10]
     .io_forwardRRPVBios                  (_s3_io_forwardRRPVBios),	// @[SRRIP.scala:373:24]
     .io_in_ready                         (_s2_io_in_ready),
     .io_out_valid                        (_s2_io_out_valid),
+    .io_out_bits_req_user                (_s2_io_out_bits_req_user),
     .io_out_bits_req_addr                (_s2_io_out_bits_req_addr),
     .io_out_bits_req_len                 (_s2_io_out_bits_req_len),
     .io_out_bits_req_size                (_s2_io_out_bits_req_size),
@@ -6633,6 +6652,7 @@ module SRRIPCache_1(	// @[<stdin>:7708:10]
     .clock                               (clock),
     .reset                               (reset),
     .io_in_valid                         (valid_1),	// @[Pipeline.scala:10:28]
+    .io_in_bits_req_user                 (s3_io_in_bits_r_req_user),	// @[Reg.scala:19:16]
     .io_in_bits_req_addr                 (s3_io_in_bits_r_req_addr),	// @[Reg.scala:19:16]
     .io_in_bits_req_len                  (s3_io_in_bits_r_req_len),	// @[Reg.scala:19:16]
     .io_in_bits_req_size                 (s3_io_in_bits_r_req_size),	// @[Reg.scala:19:16]
@@ -6669,6 +6689,7 @@ module SRRIPCache_1(	// @[<stdin>:7708:10]
     .io_mmio_resp_bits_data              (io_mmio_resp_bits_data),
     .io_in_ready                         (_s3_io_in_ready),
     .io_out_valid                        (_s3_io_out_valid),
+    .io_out_bits_user                    (io_in_resp_bits_user),
     .io_out_bits_data                    (io_in_resp_bits_data),
     .io_isFinish                         (_s3_io_isFinish),
     .io_dataReadBus_req_valid            (_s3_io_dataReadBus_req_valid),
@@ -6747,11 +6768,11 @@ module SRRIPCache_1(	// @[<stdin>:7708:10]
     .io_r_0_resp_data_3_data (_dataArray_io_r_0_resp_data_3_data),
     .io_r_1_req_ready        (_dataArray_io_r_1_req_ready)
   );
-  assign io_in_req_ready = _s1_io_in_ready;	// @[<stdin>:7708:10, SRRIP.scala:371:24]
-  assign io_in_resp_valid = _io_in_resp_valid_T;	// @[<stdin>:7708:10, SRRIP.scala:394:45]
+  assign io_in_req_ready = _s1_io_in_ready;	// @[<stdin>:7696:10, SRRIP.scala:371:24]
+  assign io_in_resp_valid = _io_in_resp_valid_T;	// @[<stdin>:7696:10, SRRIP.scala:394:45]
 endmodule
 
-module Core(	// @[<stdin>:7997:10]
+module Core(	// @[<stdin>:7985:10]
   input         clock,
                 reset,
                 io_imem_req_ready,
@@ -6818,137 +6839,138 @@ module Core(	// @[<stdin>:7997:10]
                 io_difftest_redirect_target,
   output        io_difftest_redirect_valid);
 
-  wire        _io_imem_cache_io_in_req_ready;	// @[Cache.scala:225:35]
-  wire        _io_imem_cache_io_in_resp_valid;	// @[Cache.scala:225:35]
-  wire [63:0] _io_imem_cache_io_in_resp_bits_data;	// @[Cache.scala:225:35]
-  wire        _io_imem_cache_io_mem_req_valid;	// @[Cache.scala:225:35]
-  wire [31:0] _io_imem_cache_io_mem_req_bits_addr;	// @[Cache.scala:225:35]
-  wire        _io_imem_cache_io_mmio_req_valid;	// @[Cache.scala:225:35]
-  wire [31:0] _io_imem_cache_io_mmio_req_bits_addr;	// @[Cache.scala:225:35]
-  wire [7:0]  _io_imem_cache_io_mmio_req_bits_len;	// @[Cache.scala:225:35]
-  wire [2:0]  _io_imem_cache_io_mmio_req_bits_size;	// @[Cache.scala:225:35]
-  wire        _io_imem_cache_io_mmio_req_bits_last;	// @[Cache.scala:225:35]
-  wire        _io_dmem_cache_io_in_req_ready;	// @[Cache.scala:225:35]
-  wire        _io_dmem_cache_io_in_resp_valid;	// @[Cache.scala:225:35]
-  wire [63:0] _io_dmem_cache_io_in_resp_bits_data;	// @[Cache.scala:225:35]
-  wire        _io_dmem_cache_io_mem_req_valid;	// @[Cache.scala:225:35]
-  wire [31:0] _io_dmem_cache_io_mem_req_bits_addr;	// @[Cache.scala:225:35]
-  wire        _io_dmem_cache_io_mem_req_bits_last;	// @[Cache.scala:225:35]
-  wire        _io_dmem_cache_io_mem_req_bits_write;	// @[Cache.scala:225:35]
-  wire        _io_dmem_cache_io_mmio_req_valid;	// @[Cache.scala:225:35]
-  wire [31:0] _io_dmem_cache_io_mmio_req_bits_addr;	// @[Cache.scala:225:35]
-  wire [7:0]  _io_dmem_cache_io_mmio_req_bits_len;	// @[Cache.scala:225:35]
-  wire [2:0]  _io_dmem_cache_io_mmio_req_bits_size;	// @[Cache.scala:225:35]
-  wire [63:0] _io_dmem_cache_io_mmio_req_bits_data;	// @[Cache.scala:225:35]
-  wire [7:0]  _io_dmem_cache_io_mmio_req_bits_strb;	// @[Cache.scala:225:35]
-  wire        _io_dmem_cache_io_mmio_req_bits_last;	// @[Cache.scala:225:35]
-  wire        _io_dmem_cache_io_mmio_req_bits_write;	// @[Cache.scala:225:35]
-  wire        _backend_io_in_0_ready;	// @[TopMain.scala:39:37]
-  wire        _backend_io_dmem_req_valid;	// @[TopMain.scala:39:37]
-  wire [31:0] _backend_io_dmem_req_bits_addr;	// @[TopMain.scala:39:37]
-  wire [2:0]  _backend_io_dmem_req_bits_size;	// @[TopMain.scala:39:37]
-  wire [63:0] _backend_io_dmem_req_bits_data;	// @[TopMain.scala:39:37]
-  wire [7:0]  _backend_io_dmem_req_bits_strb;	// @[TopMain.scala:39:37]
-  wire        _backend_io_dmem_req_bits_write;	// @[TopMain.scala:39:37]
-  wire [63:0] _backend_io_redirect_target;	// @[TopMain.scala:39:37]
-  wire        _backend_io_redirect_valid;	// @[TopMain.scala:39:37]
-  wire        _mmioXbar_io_in_0_req_ready;	// @[TopMain.scala:38:38]
-  wire        _mmioXbar_io_in_0_resp_valid;	// @[TopMain.scala:38:38]
-  wire [63:0] _mmioXbar_io_in_0_resp_bits_data;	// @[TopMain.scala:38:38]
-  wire        _mmioXbar_io_in_1_req_ready;	// @[TopMain.scala:38:38]
-  wire        _mmioXbar_io_in_1_resp_valid;	// @[TopMain.scala:38:38]
-  wire [63:0] _mmioXbar_io_in_1_resp_bits_data;	// @[TopMain.scala:38:38]
-  wire        _mmioXbar_io_out_req_valid;	// @[TopMain.scala:38:38]
-  wire [31:0] _mmioXbar_io_out_req_bits_addr;	// @[TopMain.scala:38:38]
-  wire [7:0]  _mmioXbar_io_out_req_bits_len;	// @[TopMain.scala:38:38]
-  wire [2:0]  _mmioXbar_io_out_req_bits_size;	// @[TopMain.scala:38:38]
-  wire [63:0] _mmioXbar_io_out_req_bits_data;	// @[TopMain.scala:38:38]
-  wire [7:0]  _mmioXbar_io_out_req_bits_strb;	// @[TopMain.scala:38:38]
-  wire        _mmioXbar_io_out_req_bits_last;	// @[TopMain.scala:38:38]
-  wire        _mmioXbar_io_out_req_bits_write;	// @[TopMain.scala:38:38]
-  wire        _frontend_io_imem_req_valid;	// @[TopMain.scala:30:50]
-  wire [63:0] _frontend_io_imem_req_bits_user;	// @[TopMain.scala:30:50]
-  wire [31:0] _frontend_io_imem_req_bits_addr;	// @[TopMain.scala:30:50]
-  wire        _frontend_io_imem_resp_ready;	// @[TopMain.scala:30:50]
-  wire        _frontend_io_out_0_valid;	// @[TopMain.scala:30:50]
-  wire [63:0] _frontend_io_out_0_bits_cf_instr;	// @[TopMain.scala:30:50]
-  wire [63:0] _frontend_io_out_0_bits_cf_pc;	// @[TopMain.scala:30:50]
-  wire [63:0] _frontend_io_out_0_bits_cf_pnpc;	// @[TopMain.scala:30:50]
-  wire        _frontend_io_out_0_bits_cf_exceptionVec_2;	// @[TopMain.scala:30:50]
-  wire        _frontend_io_out_0_bits_ctrl_srcAType;	// @[TopMain.scala:30:50]
-  wire        _frontend_io_out_0_bits_ctrl_srcBType;	// @[TopMain.scala:30:50]
-  wire [2:0]  _frontend_io_out_0_bits_ctrl_fuType;	// @[TopMain.scala:30:50]
-  wire [6:0]  _frontend_io_out_0_bits_ctrl_fuCtrl;	// @[TopMain.scala:30:50]
-  wire [4:0]  _frontend_io_out_0_bits_ctrl_rfSrcA;	// @[TopMain.scala:30:50]
-  wire [4:0]  _frontend_io_out_0_bits_ctrl_rfSrcB;	// @[TopMain.scala:30:50]
-  wire        _frontend_io_out_0_bits_ctrl_rfWen;	// @[TopMain.scala:30:50]
-  wire [4:0]  _frontend_io_out_0_bits_ctrl_rfDest;	// @[TopMain.scala:30:50]
-  wire [63:0] _frontend_io_out_0_bits_data_imm;	// @[TopMain.scala:30:50]
-  wire        _frontend_io_out_1_valid;	// @[TopMain.scala:30:50]
-  wire [63:0] _frontend_io_out_1_bits_cf_instr;	// @[TopMain.scala:30:50]
-  wire [63:0] _frontend_io_out_1_bits_cf_pc;	// @[TopMain.scala:30:50]
-  wire [63:0] _frontend_io_out_1_bits_cf_pnpc;	// @[TopMain.scala:30:50]
-  wire        _frontend_io_out_1_bits_cf_exceptionVec_2;	// @[TopMain.scala:30:50]
-  wire        _frontend_io_out_1_bits_ctrl_srcAType;	// @[TopMain.scala:30:50]
-  wire        _frontend_io_out_1_bits_ctrl_srcBType;	// @[TopMain.scala:30:50]
-  wire [2:0]  _frontend_io_out_1_bits_ctrl_fuType;	// @[TopMain.scala:30:50]
-  wire [6:0]  _frontend_io_out_1_bits_ctrl_fuCtrl;	// @[TopMain.scala:30:50]
-  wire [4:0]  _frontend_io_out_1_bits_ctrl_rfSrcA;	// @[TopMain.scala:30:50]
-  wire [4:0]  _frontend_io_out_1_bits_ctrl_rfSrcB;	// @[TopMain.scala:30:50]
-  wire        _frontend_io_out_1_bits_ctrl_rfWen;	// @[TopMain.scala:30:50]
-  wire [4:0]  _frontend_io_out_1_bits_ctrl_rfDest;	// @[TopMain.scala:30:50]
-  wire [63:0] _frontend_io_out_1_bits_data_imm;	// @[TopMain.scala:30:50]
-  wire [3:0]  _frontend_io_flushVec;	// @[TopMain.scala:30:50]
-  reg  [63:0] dataBuffer_0_cf_instr;	// @[PipelineVector.scala:12:41]
-  reg  [63:0] dataBuffer_0_cf_pc;	// @[PipelineVector.scala:12:41]
-  reg  [63:0] dataBuffer_0_cf_pnpc;	// @[PipelineVector.scala:12:41]
-  reg         dataBuffer_0_cf_exceptionVec_2;	// @[PipelineVector.scala:12:41]
-  reg         dataBuffer_0_ctrl_srcAType;	// @[PipelineVector.scala:12:41]
-  reg         dataBuffer_0_ctrl_srcBType;	// @[PipelineVector.scala:12:41]
-  reg  [2:0]  dataBuffer_0_ctrl_fuType;	// @[PipelineVector.scala:12:41]
-  reg  [6:0]  dataBuffer_0_ctrl_fuCtrl;	// @[PipelineVector.scala:12:41]
-  reg  [4:0]  dataBuffer_0_ctrl_rfSrcA;	// @[PipelineVector.scala:12:41]
-  reg  [4:0]  dataBuffer_0_ctrl_rfSrcB;	// @[PipelineVector.scala:12:41]
-  reg         dataBuffer_0_ctrl_rfWen;	// @[PipelineVector.scala:12:41]
-  reg  [4:0]  dataBuffer_0_ctrl_rfDest;	// @[PipelineVector.scala:12:41]
-  reg  [63:0] dataBuffer_0_data_imm;	// @[PipelineVector.scala:12:41]
-  reg         ringBufferHead;	// @[PipelineVector.scala:13:45]
-  reg         ringBufferTail;	// @[PipelineVector.scala:14:45]
-  wire        ringBufferAllowin = ringBufferHead - 1'h1 != ringBufferTail & {1'h0, ringBufferHead} - 2'h2 != {1'h0,
-                ringBufferTail};	// @[<stdin>:7997:10, PipelineVector.scala:13:45, :14:45, :16:{75,86,137}]
-  wire [1:0]  enqueueSize = {1'h0, _frontend_io_out_0_valid} + {1'h0, _frontend_io_out_1_valid};	// @[<stdin>:7997:10, PipelineVector.scala:23:56, TopMain.scala:30:50]
-  wire        _frontend_io_out_0_ready_T_1 = ringBufferAllowin | ~_frontend_io_out_0_valid;	// @[PipelineVector.scala:16:137, :33:{48,51}, TopMain.scala:30:50]
-  wire        _frontend_io_out_1_ready_T_1 = ringBufferAllowin | ~_frontend_io_out_1_valid;	// @[PipelineVector.scala:16:137, :34:{48,51}, TopMain.scala:30:50]
-  wire        _backend_io_in_0_valid_T = ringBufferHead != ringBufferTail;	// @[PipelineVector.scala:13:45, :14:45, :39:46]
-  wire        _backend_io_in_1_valid_T_1 = ringBufferHead != ringBufferTail - 1'h1 & _backend_io_in_0_valid_T;	// @[PipelineVector.scala:13:45, :14:45, :39:46, :42:54, :44:{46,66}]
-  wire        _dequeueSize_T = _backend_io_in_0_ready & _backend_io_in_0_valid_T;	// @[Decoupled.scala:52:35, PipelineVector.scala:39:46, TopMain.scala:39:37]
-  reg  [63:0] c;	// @[GTimer.scala:8:32]
-  reg  [63:0] c_1;	// @[GTimer.scala:8:32]
-  reg  [63:0] c_2;	// @[GTimer.scala:8:32]
-  reg  [63:0] c_3;	// @[GTimer.scala:8:32]
-  wire        wen = _frontend_io_out_0_ready_T_1 & _frontend_io_out_0_valid | _frontend_io_out_1_ready_T_1 &
+  wire         _io_imem_cache_io_in_req_ready;	// @[Cache.scala:225:35]
+  wire         _io_imem_cache_io_in_resp_valid;	// @[Cache.scala:225:35]
+  wire [127:0] _io_imem_cache_io_in_resp_bits_user;	// @[Cache.scala:225:35]
+  wire [63:0]  _io_imem_cache_io_in_resp_bits_data;	// @[Cache.scala:225:35]
+  wire         _io_imem_cache_io_mem_req_valid;	// @[Cache.scala:225:35]
+  wire [31:0]  _io_imem_cache_io_mem_req_bits_addr;	// @[Cache.scala:225:35]
+  wire         _io_imem_cache_io_mmio_req_valid;	// @[Cache.scala:225:35]
+  wire [31:0]  _io_imem_cache_io_mmio_req_bits_addr;	// @[Cache.scala:225:35]
+  wire [7:0]   _io_imem_cache_io_mmio_req_bits_len;	// @[Cache.scala:225:35]
+  wire [2:0]   _io_imem_cache_io_mmio_req_bits_size;	// @[Cache.scala:225:35]
+  wire         _io_imem_cache_io_mmio_req_bits_last;	// @[Cache.scala:225:35]
+  wire         _io_dmem_cache_io_in_req_ready;	// @[Cache.scala:225:35]
+  wire         _io_dmem_cache_io_in_resp_valid;	// @[Cache.scala:225:35]
+  wire [63:0]  _io_dmem_cache_io_in_resp_bits_data;	// @[Cache.scala:225:35]
+  wire         _io_dmem_cache_io_mem_req_valid;	// @[Cache.scala:225:35]
+  wire [31:0]  _io_dmem_cache_io_mem_req_bits_addr;	// @[Cache.scala:225:35]
+  wire         _io_dmem_cache_io_mem_req_bits_last;	// @[Cache.scala:225:35]
+  wire         _io_dmem_cache_io_mem_req_bits_write;	// @[Cache.scala:225:35]
+  wire         _io_dmem_cache_io_mmio_req_valid;	// @[Cache.scala:225:35]
+  wire [31:0]  _io_dmem_cache_io_mmio_req_bits_addr;	// @[Cache.scala:225:35]
+  wire [7:0]   _io_dmem_cache_io_mmio_req_bits_len;	// @[Cache.scala:225:35]
+  wire [2:0]   _io_dmem_cache_io_mmio_req_bits_size;	// @[Cache.scala:225:35]
+  wire [63:0]  _io_dmem_cache_io_mmio_req_bits_data;	// @[Cache.scala:225:35]
+  wire [7:0]   _io_dmem_cache_io_mmio_req_bits_strb;	// @[Cache.scala:225:35]
+  wire         _io_dmem_cache_io_mmio_req_bits_last;	// @[Cache.scala:225:35]
+  wire         _io_dmem_cache_io_mmio_req_bits_write;	// @[Cache.scala:225:35]
+  wire         _backend_io_in_0_ready;	// @[TopMain.scala:39:37]
+  wire         _backend_io_dmem_req_valid;	// @[TopMain.scala:39:37]
+  wire [31:0]  _backend_io_dmem_req_bits_addr;	// @[TopMain.scala:39:37]
+  wire [2:0]   _backend_io_dmem_req_bits_size;	// @[TopMain.scala:39:37]
+  wire [63:0]  _backend_io_dmem_req_bits_data;	// @[TopMain.scala:39:37]
+  wire [7:0]   _backend_io_dmem_req_bits_strb;	// @[TopMain.scala:39:37]
+  wire         _backend_io_dmem_req_bits_write;	// @[TopMain.scala:39:37]
+  wire [63:0]  _backend_io_redirect_target;	// @[TopMain.scala:39:37]
+  wire         _backend_io_redirect_valid;	// @[TopMain.scala:39:37]
+  wire         _mmioXbar_io_in_0_req_ready;	// @[TopMain.scala:38:38]
+  wire         _mmioXbar_io_in_0_resp_valid;	// @[TopMain.scala:38:38]
+  wire [63:0]  _mmioXbar_io_in_0_resp_bits_data;	// @[TopMain.scala:38:38]
+  wire         _mmioXbar_io_in_1_req_ready;	// @[TopMain.scala:38:38]
+  wire         _mmioXbar_io_in_1_resp_valid;	// @[TopMain.scala:38:38]
+  wire [63:0]  _mmioXbar_io_in_1_resp_bits_data;	// @[TopMain.scala:38:38]
+  wire         _mmioXbar_io_out_req_valid;	// @[TopMain.scala:38:38]
+  wire [31:0]  _mmioXbar_io_out_req_bits_addr;	// @[TopMain.scala:38:38]
+  wire [7:0]   _mmioXbar_io_out_req_bits_len;	// @[TopMain.scala:38:38]
+  wire [2:0]   _mmioXbar_io_out_req_bits_size;	// @[TopMain.scala:38:38]
+  wire [63:0]  _mmioXbar_io_out_req_bits_data;	// @[TopMain.scala:38:38]
+  wire [7:0]   _mmioXbar_io_out_req_bits_strb;	// @[TopMain.scala:38:38]
+  wire         _mmioXbar_io_out_req_bits_last;	// @[TopMain.scala:38:38]
+  wire         _mmioXbar_io_out_req_bits_write;	// @[TopMain.scala:38:38]
+  wire         _frontend_io_imem_req_valid;	// @[TopMain.scala:30:50]
+  wire [127:0] _frontend_io_imem_req_bits_user;	// @[TopMain.scala:30:50]
+  wire [31:0]  _frontend_io_imem_req_bits_addr;	// @[TopMain.scala:30:50]
+  wire         _frontend_io_imem_resp_ready;	// @[TopMain.scala:30:50]
+  wire         _frontend_io_out_0_valid;	// @[TopMain.scala:30:50]
+  wire [63:0]  _frontend_io_out_0_bits_cf_instr;	// @[TopMain.scala:30:50]
+  wire [63:0]  _frontend_io_out_0_bits_cf_pc;	// @[TopMain.scala:30:50]
+  wire [63:0]  _frontend_io_out_0_bits_cf_pnpc;	// @[TopMain.scala:30:50]
+  wire         _frontend_io_out_0_bits_cf_exceptionVec_2;	// @[TopMain.scala:30:50]
+  wire         _frontend_io_out_0_bits_ctrl_srcAType;	// @[TopMain.scala:30:50]
+  wire         _frontend_io_out_0_bits_ctrl_srcBType;	// @[TopMain.scala:30:50]
+  wire [2:0]   _frontend_io_out_0_bits_ctrl_fuType;	// @[TopMain.scala:30:50]
+  wire [6:0]   _frontend_io_out_0_bits_ctrl_fuCtrl;	// @[TopMain.scala:30:50]
+  wire [4:0]   _frontend_io_out_0_bits_ctrl_rfSrcA;	// @[TopMain.scala:30:50]
+  wire [4:0]   _frontend_io_out_0_bits_ctrl_rfSrcB;	// @[TopMain.scala:30:50]
+  wire         _frontend_io_out_0_bits_ctrl_rfWen;	// @[TopMain.scala:30:50]
+  wire [4:0]   _frontend_io_out_0_bits_ctrl_rfDest;	// @[TopMain.scala:30:50]
+  wire [63:0]  _frontend_io_out_0_bits_data_imm;	// @[TopMain.scala:30:50]
+  wire         _frontend_io_out_1_valid;	// @[TopMain.scala:30:50]
+  wire [63:0]  _frontend_io_out_1_bits_cf_instr;	// @[TopMain.scala:30:50]
+  wire [63:0]  _frontend_io_out_1_bits_cf_pc;	// @[TopMain.scala:30:50]
+  wire [63:0]  _frontend_io_out_1_bits_cf_pnpc;	// @[TopMain.scala:30:50]
+  wire         _frontend_io_out_1_bits_cf_exceptionVec_2;	// @[TopMain.scala:30:50]
+  wire         _frontend_io_out_1_bits_ctrl_srcAType;	// @[TopMain.scala:30:50]
+  wire         _frontend_io_out_1_bits_ctrl_srcBType;	// @[TopMain.scala:30:50]
+  wire [2:0]   _frontend_io_out_1_bits_ctrl_fuType;	// @[TopMain.scala:30:50]
+  wire [6:0]   _frontend_io_out_1_bits_ctrl_fuCtrl;	// @[TopMain.scala:30:50]
+  wire [4:0]   _frontend_io_out_1_bits_ctrl_rfSrcA;	// @[TopMain.scala:30:50]
+  wire [4:0]   _frontend_io_out_1_bits_ctrl_rfSrcB;	// @[TopMain.scala:30:50]
+  wire         _frontend_io_out_1_bits_ctrl_rfWen;	// @[TopMain.scala:30:50]
+  wire [4:0]   _frontend_io_out_1_bits_ctrl_rfDest;	// @[TopMain.scala:30:50]
+  wire [63:0]  _frontend_io_out_1_bits_data_imm;	// @[TopMain.scala:30:50]
+  wire [3:0]   _frontend_io_flushVec;	// @[TopMain.scala:30:50]
+  reg  [63:0]  dataBuffer_0_cf_instr;	// @[PipelineVector.scala:12:41]
+  reg  [63:0]  dataBuffer_0_cf_pc;	// @[PipelineVector.scala:12:41]
+  reg  [63:0]  dataBuffer_0_cf_pnpc;	// @[PipelineVector.scala:12:41]
+  reg          dataBuffer_0_cf_exceptionVec_2;	// @[PipelineVector.scala:12:41]
+  reg          dataBuffer_0_ctrl_srcAType;	// @[PipelineVector.scala:12:41]
+  reg          dataBuffer_0_ctrl_srcBType;	// @[PipelineVector.scala:12:41]
+  reg  [2:0]   dataBuffer_0_ctrl_fuType;	// @[PipelineVector.scala:12:41]
+  reg  [6:0]   dataBuffer_0_ctrl_fuCtrl;	// @[PipelineVector.scala:12:41]
+  reg  [4:0]   dataBuffer_0_ctrl_rfSrcA;	// @[PipelineVector.scala:12:41]
+  reg  [4:0]   dataBuffer_0_ctrl_rfSrcB;	// @[PipelineVector.scala:12:41]
+  reg          dataBuffer_0_ctrl_rfWen;	// @[PipelineVector.scala:12:41]
+  reg  [4:0]   dataBuffer_0_ctrl_rfDest;	// @[PipelineVector.scala:12:41]
+  reg  [63:0]  dataBuffer_0_data_imm;	// @[PipelineVector.scala:12:41]
+  reg          ringBufferHead;	// @[PipelineVector.scala:13:45]
+  reg          ringBufferTail;	// @[PipelineVector.scala:14:45]
+  wire         ringBufferAllowin = ringBufferHead - 1'h1 != ringBufferTail & {1'h0, ringBufferHead} - 2'h2 != {1'h0,
+                ringBufferTail};	// @[<stdin>:7985:10, PipelineVector.scala:13:45, :14:45, :16:{75,86,137}]
+  wire [1:0]   enqueueSize = {1'h0, _frontend_io_out_0_valid} + {1'h0, _frontend_io_out_1_valid};	// @[<stdin>:7985:10, PipelineVector.scala:23:56, TopMain.scala:30:50]
+  wire         _frontend_io_out_0_ready_T_1 = ringBufferAllowin | ~_frontend_io_out_0_valid;	// @[PipelineVector.scala:16:137, :33:{48,51}, TopMain.scala:30:50]
+  wire         _frontend_io_out_1_ready_T_1 = ringBufferAllowin | ~_frontend_io_out_1_valid;	// @[PipelineVector.scala:16:137, :34:{48,51}, TopMain.scala:30:50]
+  wire         _backend_io_in_0_valid_T = ringBufferHead != ringBufferTail;	// @[PipelineVector.scala:13:45, :14:45, :39:46]
+  wire         _backend_io_in_1_valid_T_1 = ringBufferHead != ringBufferTail - 1'h1 & _backend_io_in_0_valid_T;	// @[PipelineVector.scala:13:45, :14:45, :39:46, :42:54, :44:{46,66}]
+  wire         _dequeueSize_T = _backend_io_in_0_ready & _backend_io_in_0_valid_T;	// @[Decoupled.scala:52:35, PipelineVector.scala:39:46, TopMain.scala:39:37]
+  reg  [63:0]  c;	// @[GTimer.scala:8:32]
+  reg  [63:0]  c_1;	// @[GTimer.scala:8:32]
+  reg  [63:0]  c_2;	// @[GTimer.scala:8:32]
+  reg  [63:0]  c_3;	// @[GTimer.scala:8:32]
+  wire         wen = _frontend_io_out_0_ready_T_1 & _frontend_io_out_0_valid | _frontend_io_out_1_ready_T_1 &
                 _frontend_io_out_1_valid;	// @[Decoupled.scala:52:35, PipelineVector.scala:26:36, :33:48, :34:48, TopMain.scala:30:50]
   always @(posedge clock) begin
     if (reset) begin
-      dataBuffer_0_cf_instr <= 64'h0;	// @[<stdin>:7997:10, PipelineVector.scala:12:41]
-      dataBuffer_0_cf_pc <= 64'h0;	// @[<stdin>:7997:10, PipelineVector.scala:12:41]
-      dataBuffer_0_cf_pnpc <= 64'h0;	// @[<stdin>:7997:10, PipelineVector.scala:12:41]
-      dataBuffer_0_cf_exceptionVec_2 <= 1'h0;	// @[<stdin>:7997:10, PipelineVector.scala:12:41]
-      dataBuffer_0_ctrl_srcAType <= 1'h0;	// @[<stdin>:7997:10, PipelineVector.scala:12:41]
-      dataBuffer_0_ctrl_srcBType <= 1'h0;	// @[<stdin>:7997:10, PipelineVector.scala:12:41]
+      dataBuffer_0_cf_instr <= 64'h0;	// @[<stdin>:7985:10, PipelineVector.scala:12:41]
+      dataBuffer_0_cf_pc <= 64'h0;	// @[<stdin>:7985:10, PipelineVector.scala:12:41]
+      dataBuffer_0_cf_pnpc <= 64'h0;	// @[<stdin>:7985:10, PipelineVector.scala:12:41]
+      dataBuffer_0_cf_exceptionVec_2 <= 1'h0;	// @[<stdin>:7985:10, PipelineVector.scala:12:41]
+      dataBuffer_0_ctrl_srcAType <= 1'h0;	// @[<stdin>:7985:10, PipelineVector.scala:12:41]
+      dataBuffer_0_ctrl_srcBType <= 1'h0;	// @[<stdin>:7985:10, PipelineVector.scala:12:41]
       dataBuffer_0_ctrl_fuType <= 3'h0;	// @[PipelineVector.scala:12:{41,83}]
-      dataBuffer_0_ctrl_fuCtrl <= 7'h0;	// @[<stdin>:7997:10, PipelineVector.scala:12:41]
-      dataBuffer_0_ctrl_rfSrcA <= 5'h0;	// @[<stdin>:7997:10, PipelineVector.scala:12:41]
-      dataBuffer_0_ctrl_rfSrcB <= 5'h0;	// @[<stdin>:7997:10, PipelineVector.scala:12:41]
-      dataBuffer_0_ctrl_rfWen <= 1'h0;	// @[<stdin>:7997:10, PipelineVector.scala:12:41]
-      dataBuffer_0_ctrl_rfDest <= 5'h0;	// @[<stdin>:7997:10, PipelineVector.scala:12:41]
-      dataBuffer_0_data_imm <= 64'h0;	// @[<stdin>:7997:10, PipelineVector.scala:12:41]
-      ringBufferHead <= 1'h0;	// @[<stdin>:7997:10, PipelineVector.scala:13:45]
-      ringBufferTail <= 1'h0;	// @[<stdin>:7997:10, PipelineVector.scala:14:45]
-      c <= 64'h0;	// @[<stdin>:7997:10, GTimer.scala:8:32]
-      c_1 <= 64'h0;	// @[<stdin>:7997:10, GTimer.scala:8:32]
-      c_2 <= 64'h0;	// @[<stdin>:7997:10, GTimer.scala:8:32]
-      c_3 <= 64'h0;	// @[<stdin>:7997:10, GTimer.scala:8:32]
+      dataBuffer_0_ctrl_fuCtrl <= 7'h0;	// @[<stdin>:7985:10, PipelineVector.scala:12:41]
+      dataBuffer_0_ctrl_rfSrcA <= 5'h0;	// @[<stdin>:7985:10, PipelineVector.scala:12:41]
+      dataBuffer_0_ctrl_rfSrcB <= 5'h0;	// @[<stdin>:7985:10, PipelineVector.scala:12:41]
+      dataBuffer_0_ctrl_rfWen <= 1'h0;	// @[<stdin>:7985:10, PipelineVector.scala:12:41]
+      dataBuffer_0_ctrl_rfDest <= 5'h0;	// @[<stdin>:7985:10, PipelineVector.scala:12:41]
+      dataBuffer_0_data_imm <= 64'h0;	// @[<stdin>:7985:10, PipelineVector.scala:12:41]
+      ringBufferHead <= 1'h0;	// @[<stdin>:7985:10, PipelineVector.scala:13:45]
+      ringBufferTail <= 1'h0;	// @[<stdin>:7985:10, PipelineVector.scala:14:45]
+      c <= 64'h0;	// @[<stdin>:7985:10, GTimer.scala:8:32]
+      c_1 <= 64'h0;	// @[<stdin>:7985:10, GTimer.scala:8:32]
+      c_2 <= 64'h0;	// @[<stdin>:7985:10, GTimer.scala:8:32]
+      c_3 <= 64'h0;	// @[<stdin>:7985:10, GTimer.scala:8:32]
     end
     else begin
       if (wen) begin	// @[PipelineVector.scala:26:36]
@@ -7009,89 +7031,89 @@ module Core(	// @[<stdin>:7997:10]
       c_3 <= c_3 + 64'h1;	// @[GTimer.scala:8:32, :9:24]
     end
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:7997:10]
+  `ifndef SYNTHESIS	// @[<stdin>:7985:10]
     always @(posedge clock) begin	// @[PipelineVector.scala:60:27]
       if ((`PRINTF_COND_) & ~reset)	// @[PipelineVector.scala:60:27]
-        $fwrite(32'h80000002, "[DPQ] size %x head %x tail %x enq %x deq %x\n", 1'h0, ringBufferHead, ringBufferTail, enqueueSize, {1'h0, _dequeueSize_T});	// @[<stdin>:7997:10, Decoupled.scala:52:35, PipelineVector.scala:13:45, :14:45, :23:56, :47:52, :60:27]
+        $fwrite(32'h80000002, "[DPQ] size %x head %x tail %x enq %x deq %x\n", 1'h0, ringBufferHead, ringBufferTail, enqueueSize, {1'h0, _dequeueSize_T});	// @[<stdin>:7985:10, Decoupled.scala:52:35, PipelineVector.scala:13:45, :14:45, :23:56, :47:52, :60:27]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, PipelineVector.scala:60:27]
         $fwrite(32'h80000002, "[%d] Core: ", c);	// @[Debug.scala:34:43, GTimer.scala:8:32, PipelineVector.scala:60:27]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:35:31, PipelineVector.scala:60:27]
-        $fwrite(32'h80000002, "flush = %b, 0: frontend:(%d,%d), backend:(%d,%d); 1: frontend:(%d,%d), backend:(%d,%d)\n", _frontend_io_flushVec, _frontend_io_out_0_valid, _frontend_io_out_0_ready_T_1, _backend_io_in_0_valid_T, _backend_io_in_0_ready, _frontend_io_out_1_valid, _frontend_io_out_1_ready_T_1, _backend_io_in_1_valid_T_1, 1'h0);	// @[<stdin>:7997:10, Debug.scala:35:31, PipelineVector.scala:33:48, :34:48, :39:46, :44:66, :60:27, TopMain.scala:30:50, :39:37]
+        $fwrite(32'h80000002, "flush = %b, 0: frontend:(%d,%d), backend:(%d,%d); 1: frontend:(%d,%d), backend:(%d,%d)\n", _frontend_io_flushVec, _frontend_io_out_0_valid, _frontend_io_out_0_ready_T_1, _backend_io_in_0_valid_T, _backend_io_in_0_ready, _frontend_io_out_1_valid, _frontend_io_out_1_ready_T_1, _backend_io_in_1_valid_T_1, 1'h0);	// @[<stdin>:7985:10, Debug.scala:35:31, PipelineVector.scala:33:48, :34:48, :39:46, :44:66, :60:27, TopMain.scala:30:50, :39:37]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, PipelineVector.scala:60:27]
         $fwrite(32'h80000002, "[%d] Core: ", c_1);	// @[Debug.scala:34:43, GTimer.scala:8:32, PipelineVector.scala:60:27]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:35:31, PipelineVector.scala:60:27]
-        $fwrite(32'h80000002, "[Inst] Req(%d,%d)\t   addr 0x%x len %d size %d user %x id %d; Resp(%d,%d) data 0x%x last %d resp %d user %x id %d\n", _io_imem_cache_io_mem_req_valid, io_imem_req_ready, _io_imem_cache_io_mem_req_bits_addr, 8'h4, 3'h3, 1'h0, 1'h0, io_imem_resp_valid, 1'h1, io_imem_resp_bits_data, 1'h1, 1'h0, 1'h0, 1'h0);	// @[<stdin>:7997:10, Cache.scala:225:35, Debug.scala:35:31, PipelineVector.scala:60:27]
+        $fwrite(32'h80000002, "[Inst] Req(%d,%d)\t   addr 0x%x len %d size %d user %x id %d; Resp(%d,%d) data 0x%x last %d resp %d user %x id %d\n", _io_imem_cache_io_mem_req_valid, io_imem_req_ready, _io_imem_cache_io_mem_req_bits_addr, 8'h4, 3'h3, 1'h0, 1'h0, io_imem_resp_valid, 1'h1, io_imem_resp_bits_data, 1'h1, 1'h0, 1'h0, 1'h0);	// @[<stdin>:7985:10, Cache.scala:225:35, Debug.scala:35:31, PipelineVector.scala:60:27]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, PipelineVector.scala:60:27]
         $fwrite(32'h80000002, "[%d] Core: ", c_2);	// @[Debug.scala:34:43, GTimer.scala:8:32, PipelineVector.scala:60:27]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:35:31, PipelineVector.scala:60:27]
-        $fwrite(32'h80000002, "[Data] Req(%d,%d) isW %d addr 0x%x len %d size %d data 0x%x strb %b last %d user %d id %d; Resp(%d,%d) isW %d data 0x%x last %d resp %d user %x id %d\n", _io_dmem_cache_io_mem_req_valid, io_dmem_req_ready, _io_dmem_cache_io_mem_req_bits_write, _io_dmem_cache_io_mem_req_bits_addr, 8'h4, 3'h3, 64'h0, 8'hFF, _io_dmem_cache_io_mem_req_bits_last, 1'h0, 1'h0, io_dmem_resp_valid, 1'h1, io_dmem_resp_bits_write, io_dmem_resp_bits_data, 1'h1, 1'h0, 1'h0, 1'h0);	// @[<stdin>:7997:10, Cache.scala:225:35, Debug.scala:35:31, PipelineVector.scala:60:27]
+        $fwrite(32'h80000002, "[Data] Req(%d,%d) isW %d addr 0x%x len %d size %d data 0x%x strb %b last %d user %d id %d; Resp(%d,%d) isW %d data 0x%x last %d resp %d user %x id %d\n", _io_dmem_cache_io_mem_req_valid, io_dmem_req_ready, _io_dmem_cache_io_mem_req_bits_write, _io_dmem_cache_io_mem_req_bits_addr, 8'h4, 3'h3, 64'h0, 8'hFF, _io_dmem_cache_io_mem_req_bits_last, 1'h0, 1'h0, io_dmem_resp_valid, 1'h1, io_dmem_resp_bits_write, io_dmem_resp_bits_data, 1'h1, 1'h0, 1'h0, 1'h0);	// @[<stdin>:7985:10, Cache.scala:225:35, Debug.scala:35:31, PipelineVector.scala:60:27]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, PipelineVector.scala:60:27]
         $fwrite(32'h80000002, "[%d] Core: ", c_3);	// @[Debug.scala:34:43, GTimer.scala:8:32, PipelineVector.scala:60:27]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:35:31, PipelineVector.scala:60:27]
-        $fwrite(32'h80000002, "[MMIO] Req(%d,%d) isW %d addr 0x%x len %d size %d data 0x%x strb %b last %d user %d id %d; Resp(%d,%d) isW %d data 0x%x last %d resp %d user %x id %d\n", _mmioXbar_io_out_req_valid, io_mmio_req_ready, _mmioXbar_io_out_req_bits_write, _mmioXbar_io_out_req_bits_addr, _mmioXbar_io_out_req_bits_len, _mmioXbar_io_out_req_bits_size, _mmioXbar_io_out_req_bits_data, _mmioXbar_io_out_req_bits_strb, _mmioXbar_io_out_req_bits_last, 1'h0, 1'h0, io_mmio_resp_valid, 1'h1, io_mmio_resp_bits_write, io_mmio_resp_bits_data, 1'h1, 1'h0, 1'h0, 1'h0);	// @[<stdin>:7997:10, Debug.scala:35:31, PipelineVector.scala:60:27, TopMain.scala:38:38]
+        $fwrite(32'h80000002, "[MMIO] Req(%d,%d) isW %d addr 0x%x len %d size %d data 0x%x strb %b last %d user %d id %d; Resp(%d,%d) isW %d data 0x%x last %d resp %d user %x id %d\n", _mmioXbar_io_out_req_valid, io_mmio_req_ready, _mmioXbar_io_out_req_bits_write, _mmioXbar_io_out_req_bits_addr, _mmioXbar_io_out_req_bits_len, _mmioXbar_io_out_req_bits_size, _mmioXbar_io_out_req_bits_data, _mmioXbar_io_out_req_bits_strb, _mmioXbar_io_out_req_bits_last, 1'h0, 1'h0, io_mmio_resp_valid, 1'h1, io_mmio_resp_bits_write, io_mmio_resp_bits_data, 1'h1, 1'h0, 1'h0, 1'h0);	// @[<stdin>:7985:10, Debug.scala:35:31, PipelineVector.scala:60:27, TopMain.scala:38:38]
     end // always @(posedge)
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:7997:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:7997:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:7985:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:7985:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_4;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_5;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_6;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_7;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_8;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_9;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_10;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_11;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_12;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_13;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_14;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_15;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_16;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_17;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_18;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_19;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_20;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_21;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_22;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_23;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_24;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_25;	// @[<stdin>:7997:10]
-    logic [31:0] _RANDOM_26;	// @[<stdin>:7997:10]
-    initial begin	// @[<stdin>:7997:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:7997:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:7997:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_4;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_5;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_6;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_7;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_8;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_9;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_10;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_11;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_12;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_13;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_14;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_15;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_16;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_17;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_18;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_19;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_20;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_21;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_22;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_23;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_24;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_25;	// @[<stdin>:7985:10]
+    logic [31:0] _RANDOM_26;	// @[<stdin>:7985:10]
+    initial begin	// @[<stdin>:7985:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:7985:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:7985:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:7997:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_4 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_5 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_6 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_7 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_8 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_9 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_10 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_11 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_12 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_13 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_14 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_15 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_16 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_17 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_18 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_19 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_20 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_21 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_22 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_23 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_24 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_25 = `RANDOM;	// @[<stdin>:7997:10]
-        _RANDOM_26 = `RANDOM;	// @[<stdin>:7997:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:7985:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_4 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_5 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_6 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_7 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_8 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_9 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_10 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_11 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_12 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_13 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_14 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_15 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_16 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_17 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_18 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_19 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_20 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_21 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_22 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_23 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_24 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_25 = `RANDOM;	// @[<stdin>:7985:10]
+        _RANDOM_26 = `RANDOM;	// @[<stdin>:7985:10]
         dataBuffer_0_cf_instr = {_RANDOM_0[31:2], _RANDOM_1, _RANDOM_2[1:0]};	// @[PipelineVector.scala:12:41]
         dataBuffer_0_cf_pc = {_RANDOM_2[31:2], _RANDOM_3, _RANDOM_4[1:0]};	// @[PipelineVector.scala:12:41]
         dataBuffer_0_cf_pnpc = {_RANDOM_4[31:2], _RANDOM_5, _RANDOM_6[1:0]};	// @[PipelineVector.scala:12:41]
@@ -7113,8 +7135,8 @@ module Core(	// @[<stdin>:7997:10]
         c_3 = {_RANDOM_24[31:10], _RANDOM_25, _RANDOM_26[9:0]};	// @[GTimer.scala:8:32]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:7997:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:7997:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:7985:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:7985:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   Frontend_embedded frontend (	// @[TopMain.scala:30:50]
@@ -7122,6 +7144,7 @@ module Core(	// @[<stdin>:7997:10]
     .reset                           (reset),
     .io_imem_req_ready               (_io_imem_cache_io_in_req_ready),	// @[Cache.scala:225:35]
     .io_imem_resp_valid              (_io_imem_cache_io_in_resp_valid),	// @[Cache.scala:225:35]
+    .io_imem_resp_bits_user          (_io_imem_cache_io_in_resp_bits_user),	// @[Cache.scala:225:35]
     .io_imem_resp_bits_data          (_io_imem_cache_io_in_resp_bits_data),	// @[Cache.scala:225:35]
     .io_out_0_ready                  (_frontend_io_out_0_ready_T_1),	// @[PipelineVector.scala:33:48]
     .io_out_1_ready                  (_frontend_io_out_1_ready_T_1),	// @[PipelineVector.scala:34:48]
@@ -7317,6 +7340,7 @@ module Core(	// @[<stdin>:7997:10]
     .io_mmio_resp_bits_data (_mmioXbar_io_in_0_resp_bits_data),	// @[TopMain.scala:38:38]
     .io_in_req_ready        (_io_imem_cache_io_in_req_ready),
     .io_in_resp_valid       (_io_imem_cache_io_in_resp_valid),
+    .io_in_resp_bits_user   (_io_imem_cache_io_in_resp_bits_user),
     .io_in_resp_bits_data   (_io_imem_cache_io_in_resp_bits_data),
     .io_mem_req_valid       (_io_imem_cache_io_mem_req_valid),
     .io_mem_req_bits_addr   (_io_imem_cache_io_mem_req_bits_addr),
@@ -7327,19 +7351,19 @@ module Core(	// @[<stdin>:7997:10]
     .io_mmio_req_bits_size  (_io_imem_cache_io_mmio_req_bits_size),
     .io_mmio_req_bits_last  (_io_imem_cache_io_mmio_req_bits_last)
   );
-  assign io_imem_req_valid = _io_imem_cache_io_mem_req_valid;	// @[<stdin>:7997:10, Cache.scala:225:35]
-  assign io_imem_req_bits_addr = _io_imem_cache_io_mem_req_bits_addr;	// @[<stdin>:7997:10, Cache.scala:225:35]
-  assign io_dmem_req_valid = _io_dmem_cache_io_mem_req_valid;	// @[<stdin>:7997:10, Cache.scala:225:35]
-  assign io_dmem_req_bits_addr = _io_dmem_cache_io_mem_req_bits_addr;	// @[<stdin>:7997:10, Cache.scala:225:35]
-  assign io_dmem_req_bits_write = _io_dmem_cache_io_mem_req_bits_write;	// @[<stdin>:7997:10, Cache.scala:225:35]
-  assign io_mmio_req_valid = _mmioXbar_io_out_req_valid;	// @[<stdin>:7997:10, TopMain.scala:38:38]
-  assign io_mmio_req_bits_addr = _mmioXbar_io_out_req_bits_addr;	// @[<stdin>:7997:10, TopMain.scala:38:38]
-  assign io_mmio_req_bits_data = _mmioXbar_io_out_req_bits_data;	// @[<stdin>:7997:10, TopMain.scala:38:38]
-  assign io_mmio_req_bits_strb = _mmioXbar_io_out_req_bits_strb;	// @[<stdin>:7997:10, TopMain.scala:38:38]
-  assign io_mmio_req_bits_write = _mmioXbar_io_out_req_bits_write;	// @[<stdin>:7997:10, TopMain.scala:38:38]
+  assign io_imem_req_valid = _io_imem_cache_io_mem_req_valid;	// @[<stdin>:7985:10, Cache.scala:225:35]
+  assign io_imem_req_bits_addr = _io_imem_cache_io_mem_req_bits_addr;	// @[<stdin>:7985:10, Cache.scala:225:35]
+  assign io_dmem_req_valid = _io_dmem_cache_io_mem_req_valid;	// @[<stdin>:7985:10, Cache.scala:225:35]
+  assign io_dmem_req_bits_addr = _io_dmem_cache_io_mem_req_bits_addr;	// @[<stdin>:7985:10, Cache.scala:225:35]
+  assign io_dmem_req_bits_write = _io_dmem_cache_io_mem_req_bits_write;	// @[<stdin>:7985:10, Cache.scala:225:35]
+  assign io_mmio_req_valid = _mmioXbar_io_out_req_valid;	// @[<stdin>:7985:10, TopMain.scala:38:38]
+  assign io_mmio_req_bits_addr = _mmioXbar_io_out_req_bits_addr;	// @[<stdin>:7985:10, TopMain.scala:38:38]
+  assign io_mmio_req_bits_data = _mmioXbar_io_out_req_bits_data;	// @[<stdin>:7985:10, TopMain.scala:38:38]
+  assign io_mmio_req_bits_strb = _mmioXbar_io_out_req_bits_strb;	// @[<stdin>:7985:10, TopMain.scala:38:38]
+  assign io_mmio_req_bits_write = _mmioXbar_io_out_req_bits_write;	// @[<stdin>:7985:10, TopMain.scala:38:38]
 endmodule
 
-module AXI4Lite_Arbiter(	// @[<stdin>:8356:10]
+module AXI4Lite_Arbiter(	// @[<stdin>:8344:10]
   input         clock,
                 reset,
                 InstFetch_ar_valid,
@@ -7394,7 +7418,7 @@ module AXI4Lite_Arbiter(	// @[<stdin>:8356:10]
   wire        _GEN_4 = (|state) ? _T_26 & Arbiter_r_valid : ~_T_1 & _T_8 & Arbiter_r_valid;	// @[AXI4_Arbiter.scala:30:28, :32:24, :34:{50,73}, :38:52, :39:51, :42:{56,80}, :72:38]
   always @(posedge clock) begin
     if (reset) begin
-      state <= 2'h0;	// @[<stdin>:8356:10, AXI4_Arbiter.scala:30:28]
+      state <= 2'h0;	// @[<stdin>:8344:10, AXI4_Arbiter.scala:30:28]
       c <= 64'h0;	// @[GTimer.scala:8:32]
       c_1 <= 64'h0;	// @[GTimer.scala:8:32]
       c_2 <= 64'h0;	// @[GTimer.scala:8:32]
@@ -7406,10 +7430,10 @@ module AXI4Lite_Arbiter(	// @[<stdin>:8356:10]
       if (|state) begin	// @[AXI4_Arbiter.scala:30:28, :32:24]
         if (_T_26) begin	// @[AXI4_Arbiter.scala:32:24]
           if (_GEN_4)	// @[AXI4_Arbiter.scala:32:24, :34:73]
-            state <= 2'h0;	// @[<stdin>:8356:10, AXI4_Arbiter.scala:30:28]
+            state <= 2'h0;	// @[<stdin>:8344:10, AXI4_Arbiter.scala:30:28]
         end
         else if (_T_33 & _GEN_2)	// @[AXI4_Arbiter.scala:30:28, :32:24, :34:73, :86:49]
-          state <= 2'h0;	// @[<stdin>:8356:10, AXI4_Arbiter.scala:30:28]
+          state <= 2'h0;	// @[<stdin>:8344:10, AXI4_Arbiter.scala:30:28]
       end
       else if (_T_1)	// @[AXI4_Arbiter.scala:30:28, :32:24, :34:50]
         state <= 2'h2;	// @[AXI4_Arbiter.scala:30:28, :41:39]
@@ -7425,7 +7449,7 @@ module AXI4Lite_Arbiter(	// @[<stdin>:8356:10]
       c_5 <= c_5 + 64'h1;	// @[GTimer.scala:8:32, :9:24]
     end
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:8356:10]
+  `ifndef SYNTHESIS	// @[<stdin>:8344:10]
     wire         _GEN_5 = ~(|state) & _T_1;	// @[AXI4_Arbiter.scala:30:28, :32:24, :34:{50,73}]
     wire         _GEN_6 = ~(|state) & ~_T_1;	// @[AXI4_Arbiter.scala:30:28, :32:24, :34:{50,73}]
     wire         _GEN_7 = _GEN_6 & _T_8;	// @[AXI4_Arbiter.scala:34:73, :42:{56,80}]
@@ -7460,40 +7484,40 @@ module AXI4Lite_Arbiter(	// @[<stdin>:8356:10]
       if ((`PRINTF_COND_) & _GEN_12 & ~reset)	// @[AXI4_Arbiter.scala:32:24, Debug.scala:34:43, :35:31]
         $fwrite(32'h80000002, "[LoadStore <===> SRAM] exec ifvr%x,%x lsvr%x,%x\n", InstFetch_ar_valid, _GEN_3, LoadStore_ar_valid, _GEN_1);	// @[AXI4_Arbiter.scala:32:24, :34:73, Debug.scala:34:43, :35:31]
     end // always @(posedge)
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:8356:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:8356:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:8344:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:8344:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:8356:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:8356:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:8356:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:8356:10]
-    logic [31:0] _RANDOM_4;	// @[<stdin>:8356:10]
-    logic [31:0] _RANDOM_5;	// @[<stdin>:8356:10]
-    logic [31:0] _RANDOM_6;	// @[<stdin>:8356:10]
-    logic [31:0] _RANDOM_7;	// @[<stdin>:8356:10]
-    logic [31:0] _RANDOM_8;	// @[<stdin>:8356:10]
-    logic [31:0] _RANDOM_9;	// @[<stdin>:8356:10]
-    logic [31:0] _RANDOM_10;	// @[<stdin>:8356:10]
-    logic [31:0] _RANDOM_11;	// @[<stdin>:8356:10]
-    logic [31:0] _RANDOM_12;	// @[<stdin>:8356:10]
-    initial begin	// @[<stdin>:8356:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:8356:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:8356:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:8344:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:8344:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:8344:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:8344:10]
+    logic [31:0] _RANDOM_4;	// @[<stdin>:8344:10]
+    logic [31:0] _RANDOM_5;	// @[<stdin>:8344:10]
+    logic [31:0] _RANDOM_6;	// @[<stdin>:8344:10]
+    logic [31:0] _RANDOM_7;	// @[<stdin>:8344:10]
+    logic [31:0] _RANDOM_8;	// @[<stdin>:8344:10]
+    logic [31:0] _RANDOM_9;	// @[<stdin>:8344:10]
+    logic [31:0] _RANDOM_10;	// @[<stdin>:8344:10]
+    logic [31:0] _RANDOM_11;	// @[<stdin>:8344:10]
+    logic [31:0] _RANDOM_12;	// @[<stdin>:8344:10]
+    initial begin	// @[<stdin>:8344:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:8344:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:8344:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:8356:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:8356:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:8356:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:8356:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:8356:10]
-        _RANDOM_4 = `RANDOM;	// @[<stdin>:8356:10]
-        _RANDOM_5 = `RANDOM;	// @[<stdin>:8356:10]
-        _RANDOM_6 = `RANDOM;	// @[<stdin>:8356:10]
-        _RANDOM_7 = `RANDOM;	// @[<stdin>:8356:10]
-        _RANDOM_8 = `RANDOM;	// @[<stdin>:8356:10]
-        _RANDOM_9 = `RANDOM;	// @[<stdin>:8356:10]
-        _RANDOM_10 = `RANDOM;	// @[<stdin>:8356:10]
-        _RANDOM_11 = `RANDOM;	// @[<stdin>:8356:10]
-        _RANDOM_12 = `RANDOM;	// @[<stdin>:8356:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:8344:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:8344:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:8344:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:8344:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:8344:10]
+        _RANDOM_4 = `RANDOM;	// @[<stdin>:8344:10]
+        _RANDOM_5 = `RANDOM;	// @[<stdin>:8344:10]
+        _RANDOM_6 = `RANDOM;	// @[<stdin>:8344:10]
+        _RANDOM_7 = `RANDOM;	// @[<stdin>:8344:10]
+        _RANDOM_8 = `RANDOM;	// @[<stdin>:8344:10]
+        _RANDOM_9 = `RANDOM;	// @[<stdin>:8344:10]
+        _RANDOM_10 = `RANDOM;	// @[<stdin>:8344:10]
+        _RANDOM_11 = `RANDOM;	// @[<stdin>:8344:10]
+        _RANDOM_12 = `RANDOM;	// @[<stdin>:8344:10]
         state = _RANDOM_0[1:0];	// @[AXI4_Arbiter.scala:30:28]
         c = {_RANDOM_0[31:2], _RANDOM_1, _RANDOM_2[1:0]};	// @[AXI4_Arbiter.scala:30:28, GTimer.scala:8:32]
         c_1 = {_RANDOM_2[31:2], _RANDOM_3, _RANDOM_4[1:0]};	// @[GTimer.scala:8:32]
@@ -7503,34 +7527,34 @@ module AXI4Lite_Arbiter(	// @[<stdin>:8356:10]
         c_5 = {_RANDOM_10[31:2], _RANDOM_11, _RANDOM_12[1:0]};	// @[GTimer.scala:8:32]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:8356:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:8356:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:8344:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:8344:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
-  assign InstFetch_ar_ready = _GEN_3;	// @[<stdin>:8356:10, AXI4_Arbiter.scala:32:24, :34:73]
-  assign InstFetch_r_valid = _GEN_4;	// @[<stdin>:8356:10, AXI4_Arbiter.scala:32:24, :34:73]
-  assign InstFetch_r_bits_data = (|state) ? (_T_26 ? Arbiter_r_bits_data : 64'h0) : _GEN ? 64'h0 : Arbiter_r_bits_data;	// @[<stdin>:8356:10, AXI4.scala:96:27, AXI4_Arbiter.scala:30:28, :32:24, :34:73, :36:46, :42:80, :72:38, GTimer.scala:8:32]
-  assign LoadStore_aw_ready = Arbiter_aw_ready;	// @[<stdin>:8356:10]
-  assign LoadStore_w_ready = Arbiter_w_ready;	// @[<stdin>:8356:10]
-  assign LoadStore_b_valid = Arbiter_b_valid;	// @[<stdin>:8356:10]
-  assign LoadStore_ar_ready = _GEN_1;	// @[<stdin>:8356:10, AXI4_Arbiter.scala:32:24, :34:73]
-  assign LoadStore_r_valid = _GEN_2;	// @[<stdin>:8356:10, AXI4_Arbiter.scala:32:24, :34:73]
+  assign InstFetch_ar_ready = _GEN_3;	// @[<stdin>:8344:10, AXI4_Arbiter.scala:32:24, :34:73]
+  assign InstFetch_r_valid = _GEN_4;	// @[<stdin>:8344:10, AXI4_Arbiter.scala:32:24, :34:73]
+  assign InstFetch_r_bits_data = (|state) ? (_T_26 ? Arbiter_r_bits_data : 64'h0) : _GEN ? 64'h0 : Arbiter_r_bits_data;	// @[<stdin>:8344:10, AXI4.scala:96:27, AXI4_Arbiter.scala:30:28, :32:24, :34:73, :36:46, :42:80, :72:38, GTimer.scala:8:32]
+  assign LoadStore_aw_ready = Arbiter_aw_ready;	// @[<stdin>:8344:10]
+  assign LoadStore_w_ready = Arbiter_w_ready;	// @[<stdin>:8344:10]
+  assign LoadStore_b_valid = Arbiter_b_valid;	// @[<stdin>:8344:10]
+  assign LoadStore_ar_ready = _GEN_1;	// @[<stdin>:8344:10, AXI4_Arbiter.scala:32:24, :34:73]
+  assign LoadStore_r_valid = _GEN_2;	// @[<stdin>:8344:10, AXI4_Arbiter.scala:32:24, :34:73]
   assign LoadStore_r_bits_data = (|state) ? (_T_26 ? 64'h0 : Arbiter_r_bits_data) : _T_1 | ~(_T_8 | ~_T_15) ?
-                Arbiter_r_bits_data : 64'h0;	// @[<stdin>:8356:10, AXI4.scala:96:27, AXI4_Arbiter.scala:30:28, :32:24, :34:{50,73}, :37:46, :42:{56,80}, :50:{57,80}, GTimer.scala:8:32]
-  assign Arbiter_aw_valid = LoadStore_aw_valid;	// @[<stdin>:8356:10]
-  assign Arbiter_aw_bits_addr = LoadStore_aw_bits_addr;	// @[<stdin>:8356:10]
-  assign Arbiter_w_valid = LoadStore_w_valid;	// @[<stdin>:8356:10]
-  assign Arbiter_w_bits_data = LoadStore_w_bits_data;	// @[<stdin>:8356:10]
-  assign Arbiter_w_bits_strb = LoadStore_w_bits_strb;	// @[<stdin>:8356:10]
+                Arbiter_r_bits_data : 64'h0;	// @[<stdin>:8344:10, AXI4.scala:96:27, AXI4_Arbiter.scala:30:28, :32:24, :34:{50,73}, :37:46, :42:{56,80}, :50:{57,80}, GTimer.scala:8:32]
+  assign Arbiter_aw_valid = LoadStore_aw_valid;	// @[<stdin>:8344:10]
+  assign Arbiter_aw_bits_addr = LoadStore_aw_bits_addr;	// @[<stdin>:8344:10]
+  assign Arbiter_w_valid = LoadStore_w_valid;	// @[<stdin>:8344:10]
+  assign Arbiter_w_bits_data = LoadStore_w_bits_data;	// @[<stdin>:8344:10]
+  assign Arbiter_w_bits_strb = LoadStore_w_bits_strb;	// @[<stdin>:8344:10]
   assign Arbiter_ar_valid = (|state) ? (_T_26 ? InstFetch_ar_valid : LoadStore_ar_valid) : _GEN ? LoadStore_ar_valid :
-                InstFetch_ar_valid;	// @[<stdin>:8356:10, AXI4_Arbiter.scala:30:28, :32:24, :34:73, :36:46, :42:80, :71:38]
+                InstFetch_ar_valid;	// @[<stdin>:8344:10, AXI4_Arbiter.scala:30:28, :32:24, :34:73, :36:46, :42:80, :71:38]
   assign Arbiter_ar_bits_addr = (|state) ? (_T_26 ? InstFetch_ar_bits_addr : LoadStore_ar_bits_addr) : _GEN ?
-                LoadStore_ar_bits_addr : InstFetch_ar_bits_addr;	// @[<stdin>:8356:10, AXI4_Arbiter.scala:30:28, :32:24, :34:73, :36:46, :42:80, :71:38]
+                LoadStore_ar_bits_addr : InstFetch_ar_bits_addr;	// @[<stdin>:8344:10, AXI4_Arbiter.scala:30:28, :32:24, :34:73, :36:46, :42:80, :71:38]
 endmodule
 
 // external module MEM
 
-module TP_SRAM(	// @[<stdin>:8592:10, :8679:10]
+module TP_SRAM(	// @[<stdin>:8580:10, :8667:10]
   input         clock,
                 reset,
                 io_aw_valid,
@@ -7567,25 +7591,25 @@ module TP_SRAM(	// @[<stdin>:8592:10, :8679:10]
     iWriteData <= io_w_bits_data;	// @[TP_SRAM.scala:56:34]
     iByteMask <= io_w_bits_strb;	// @[TP_SRAM.scala:57:34]
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:8592:10, :8679:10]
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:8592:10, :8679:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:8592:10, :8679:10]
+  `ifndef SYNTHESIS	// @[<stdin>:8580:10, :8667:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:8580:10, :8667:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:8580:10, :8667:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:8592:10, :8679:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:8592:10, :8679:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:8592:10, :8679:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:8592:10, :8679:10]
-    logic [31:0] _RANDOM_4;	// @[<stdin>:8592:10, :8679:10]
-    initial begin	// @[<stdin>:8592:10, :8679:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:8592:10, :8679:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:8592:10, :8679:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:8580:10, :8667:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:8580:10, :8667:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:8580:10, :8667:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:8580:10, :8667:10]
+    logic [31:0] _RANDOM_4;	// @[<stdin>:8580:10, :8667:10]
+    initial begin	// @[<stdin>:8580:10, :8667:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:8580:10, :8667:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:8580:10, :8667:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:8592:10, :8679:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:8592:10, :8679:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:8592:10, :8679:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:8592:10, :8679:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:8592:10, :8679:10]
-        _RANDOM_4 = `RANDOM;	// @[<stdin>:8592:10, :8679:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:8580:10, :8667:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:8580:10, :8667:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:8580:10, :8667:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:8580:10, :8667:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:8580:10, :8667:10]
+        _RANDOM_4 = `RANDOM;	// @[<stdin>:8580:10, :8667:10]
         state_load = _RANDOM_0[0];	// @[TP_SRAM.scala:31:33]
         state_store = _RANDOM_0[1];	// @[TP_SRAM.scala:31:33, :32:34]
         iReadAddr = {_RANDOM_0[31:2], _RANDOM_1[1:0]};	// @[TP_SRAM.scala:31:33, :54:34]
@@ -7594,8 +7618,8 @@ module TP_SRAM(	// @[<stdin>:8592:10, :8679:10]
         iByteMask = _RANDOM_4[9:2];	// @[TP_SRAM.scala:56:34, :57:34]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:8592:10, :8679:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:8592:10, :8679:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:8580:10, :8667:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:8580:10, :8667:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   MEM mem (	// @[TP_SRAM.scala:28:25]
@@ -7607,14 +7631,14 @@ module TP_SRAM(	// @[<stdin>:8592:10, :8679:10]
     .iWriteData (iWriteData),	// @[TP_SRAM.scala:56:34]
     .oReadData  (io_r_bits_data)
   );
-  assign io_aw_ready = ~state_store;	// @[<stdin>:8592:10, :8679:10, TP_SRAM.scala:32:34, :44:30]
-  assign io_w_ready = ~state_store;	// @[<stdin>:8592:10, :8679:10, TP_SRAM.scala:32:34, :44:30]
-  assign io_b_valid = state_store;	// @[<stdin>:8592:10, :8679:10, TP_SRAM.scala:32:34]
-  assign io_ar_ready = ~state_load;	// @[<stdin>:8592:10, :8679:10, TP_SRAM.scala:31:33, :34:29]
-  assign io_r_valid = state_load;	// @[<stdin>:8592:10, :8679:10, TP_SRAM.scala:31:33]
+  assign io_aw_ready = ~state_store;	// @[<stdin>:8580:10, :8667:10, TP_SRAM.scala:32:34, :44:30]
+  assign io_w_ready = ~state_store;	// @[<stdin>:8580:10, :8667:10, TP_SRAM.scala:32:34, :44:30]
+  assign io_b_valid = state_store;	// @[<stdin>:8580:10, :8667:10, TP_SRAM.scala:32:34]
+  assign io_ar_ready = ~state_load;	// @[<stdin>:8580:10, :8667:10, TP_SRAM.scala:31:33, :34:29]
+  assign io_r_valid = state_load;	// @[<stdin>:8580:10, :8667:10, TP_SRAM.scala:31:33]
 endmodule
 
-module CacheBus2AXI4Converter(	// @[<stdin>:8756:10, :8827:10, :8898:10]
+module CacheBus2AXI4Converter(	// @[<stdin>:8744:10, :8815:10, :8886:10]
   input         clock,
                 reset,
                 io_in_req_valid,
@@ -7663,40 +7687,40 @@ module CacheBus2AXI4Converter(	// @[<stdin>:8756:10, :8827:10, :8898:10]
     if (_io_in_req_ready_T_2 & io_in_req_valid)	// @[Decoupled.scala:52:35, ToAXI4.scala:64:29]
       wen <= io_in_req_bits_write;	// @[Reg.scala:19:16]
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:8756:10, :8827:10, :8898:10]
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:8756:10, :8827:10, :8898:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:8756:10, :8827:10, :8898:10]
+  `ifndef SYNTHESIS	// @[<stdin>:8744:10, :8815:10, :8886:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:8744:10, :8815:10, :8886:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:8744:10, :8815:10, :8886:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:8756:10, :8827:10, :8898:10]
-    initial begin	// @[<stdin>:8756:10, :8827:10, :8898:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:8756:10, :8827:10, :8898:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:8756:10, :8827:10, :8898:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:8744:10, :8815:10, :8886:10]
+    initial begin	// @[<stdin>:8744:10, :8815:10, :8886:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:8744:10, :8815:10, :8886:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:8744:10, :8815:10, :8886:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:8756:10, :8827:10, :8898:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:8756:10, :8827:10, :8898:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:8744:10, :8815:10, :8886:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:8744:10, :8815:10, :8886:10]
         awAck = _RANDOM_0[0];	// @[StopWatch.scala:8:32]
         wAck = _RANDOM_0[1];	// @[StopWatch.scala:8:32]
         wen = _RANDOM_0[2];	// @[Reg.scala:19:16, StopWatch.scala:8:32]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:8756:10, :8827:10, :8898:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:8756:10, :8827:10, :8898:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:8744:10, :8815:10, :8886:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:8744:10, :8815:10, :8886:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
-  assign io_in_req_ready = _io_in_req_ready_T_2;	// @[<stdin>:8756:10, :8827:10, :8898:10, ToAXI4.scala:64:29]
-  assign io_in_resp_valid = wen ? io_out_b_valid : io_out_r_valid;	// @[<stdin>:8756:10, :8827:10, :8898:10, Reg.scala:19:16, ToAXI4.scala:68:30]
-  assign io_in_resp_bits_data = io_out_r_bits_data;	// @[<stdin>:8756:10, :8827:10, :8898:10]
-  assign io_in_resp_bits_write = wen;	// @[<stdin>:8756:10, :8827:10, :8898:10, Reg.scala:19:16]
-  assign io_out_aw_valid = _io_out_aw_valid_T_2;	// @[<stdin>:8756:10, :8827:10, :8898:10, ToAXI4.scala:62:54]
-  assign io_out_aw_bits_addr = io_in_req_bits_addr;	// @[<stdin>:8756:10, :8827:10, :8898:10]
-  assign io_out_w_valid = _io_out_w_valid_T_2;	// @[<stdin>:8756:10, :8827:10, :8898:10, ToAXI4.scala:63:53]
-  assign io_out_w_bits_data = io_in_req_bits_data;	// @[<stdin>:8756:10, :8827:10, :8898:10]
-  assign io_out_w_bits_strb = io_in_req_bits_strb;	// @[<stdin>:8756:10, :8827:10, :8898:10]
-  assign io_out_ar_valid = ~io_in_req_bits_write & io_in_req_valid;	// @[<stdin>:8756:10, :8827:10, :8898:10, ToAXI4.scala:61:{25,45}]
-  assign io_out_ar_bits_addr = io_in_req_bits_addr;	// @[<stdin>:8756:10, :8827:10, :8898:10]
+  assign io_in_req_ready = _io_in_req_ready_T_2;	// @[<stdin>:8744:10, :8815:10, :8886:10, ToAXI4.scala:64:29]
+  assign io_in_resp_valid = wen ? io_out_b_valid : io_out_r_valid;	// @[<stdin>:8744:10, :8815:10, :8886:10, Reg.scala:19:16, ToAXI4.scala:68:30]
+  assign io_in_resp_bits_data = io_out_r_bits_data;	// @[<stdin>:8744:10, :8815:10, :8886:10]
+  assign io_in_resp_bits_write = wen;	// @[<stdin>:8744:10, :8815:10, :8886:10, Reg.scala:19:16]
+  assign io_out_aw_valid = _io_out_aw_valid_T_2;	// @[<stdin>:8744:10, :8815:10, :8886:10, ToAXI4.scala:62:54]
+  assign io_out_aw_bits_addr = io_in_req_bits_addr;	// @[<stdin>:8744:10, :8815:10, :8886:10]
+  assign io_out_w_valid = _io_out_w_valid_T_2;	// @[<stdin>:8744:10, :8815:10, :8886:10, ToAXI4.scala:63:53]
+  assign io_out_w_bits_data = io_in_req_bits_data;	// @[<stdin>:8744:10, :8815:10, :8886:10]
+  assign io_out_w_bits_strb = io_in_req_bits_strb;	// @[<stdin>:8744:10, :8815:10, :8886:10]
+  assign io_out_ar_valid = ~io_in_req_bits_write & io_in_req_valid;	// @[<stdin>:8744:10, :8815:10, :8886:10, ToAXI4.scala:61:{25,45}]
+  assign io_out_ar_bits_addr = io_in_req_bits_addr;	// @[<stdin>:8744:10, :8815:10, :8886:10]
 endmodule
 
-module SimTop(	// @[<stdin>:8969:10]
+module SimTop(	// @[<stdin>:8957:10]
   input         clock,
                 reset,
   output        io_commit,
@@ -7827,32 +7851,32 @@ module SimTop(	// @[<stdin>:8969:10]
     else	// @[SimTop.scala:29:26]
       io_pc_REG <= _core_io_difftest_commit_bits_decode_cf_pnpc;	// @[SimTop.scala:29:26, :56:25]
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[<stdin>:8969:10]
-    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:8969:10]
-      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:8969:10]
+  `ifndef SYNTHESIS	// @[<stdin>:8957:10]
+    `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:8957:10]
+      `FIRRTL_BEFORE_INITIAL	// @[<stdin>:8957:10]
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM_0;	// @[<stdin>:8969:10]
-    logic [31:0] _RANDOM_1;	// @[<stdin>:8969:10]
-    logic [31:0] _RANDOM_2;	// @[<stdin>:8969:10]
-    logic [31:0] _RANDOM_3;	// @[<stdin>:8969:10]
-    logic [31:0] _RANDOM_4;	// @[<stdin>:8969:10]
-    initial begin	// @[<stdin>:8969:10]
-      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:8969:10]
-        `INIT_RANDOM_PROLOG_	// @[<stdin>:8969:10]
+    logic [31:0] _RANDOM_0;	// @[<stdin>:8957:10]
+    logic [31:0] _RANDOM_1;	// @[<stdin>:8957:10]
+    logic [31:0] _RANDOM_2;	// @[<stdin>:8957:10]
+    logic [31:0] _RANDOM_3;	// @[<stdin>:8957:10]
+    logic [31:0] _RANDOM_4;	// @[<stdin>:8957:10]
+    initial begin	// @[<stdin>:8957:10]
+      `ifdef INIT_RANDOM_PROLOG_	// @[<stdin>:8957:10]
+        `INIT_RANDOM_PROLOG_	// @[<stdin>:8957:10]
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:8969:10]
-        _RANDOM_0 = `RANDOM;	// @[<stdin>:8969:10]
-        _RANDOM_1 = `RANDOM;	// @[<stdin>:8969:10]
-        _RANDOM_2 = `RANDOM;	// @[<stdin>:8969:10]
-        _RANDOM_3 = `RANDOM;	// @[<stdin>:8969:10]
-        _RANDOM_4 = `RANDOM;	// @[<stdin>:8969:10]
+      `ifdef RANDOMIZE_REG_INIT	// @[<stdin>:8957:10]
+        _RANDOM_0 = `RANDOM;	// @[<stdin>:8957:10]
+        _RANDOM_1 = `RANDOM;	// @[<stdin>:8957:10]
+        _RANDOM_2 = `RANDOM;	// @[<stdin>:8957:10]
+        _RANDOM_3 = `RANDOM;	// @[<stdin>:8957:10]
+        _RANDOM_4 = `RANDOM;	// @[<stdin>:8957:10]
         io_commit_REG = _RANDOM_0[0];	// @[SimTop.scala:54:29]
         io_instr_REG = {_RANDOM_0[31:1], _RANDOM_1, _RANDOM_2[0]};	// @[SimTop.scala:54:29, :55:28]
         io_pc_REG = {_RANDOM_2[31:1], _RANDOM_3, _RANDOM_4[0]};	// @[SimTop.scala:55:28, :56:25]
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:8969:10]
-      `FIRRTL_AFTER_INITIAL	// @[<stdin>:8969:10]
+    `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:8957:10]
+      `FIRRTL_AFTER_INITIAL	// @[<stdin>:8957:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
   Core core (	// @[SimTop.scala:29:26]
@@ -8069,9 +8093,9 @@ module SimTop(	// @[<stdin>:8969:10]
     .io_out_ar_valid       (_bridge_2_io_out_ar_valid),
     .io_out_ar_bits_addr   (_bridge_2_io_out_ar_bits_addr)
   );
-  assign io_commit = io_commit_REG;	// @[<stdin>:8969:10, SimTop.scala:54:29]
-  assign io_pc = io_pc_REG;	// @[<stdin>:8969:10, SimTop.scala:56:25]
-  assign io_instr = io_instr_REG;	// @[<stdin>:8969:10, SimTop.scala:55:28]
-  assign io_gpr_regs_0 = 64'h0;	// @[<stdin>:8969:10, ToAXI4.scala:73:36]
+  assign io_commit = io_commit_REG;	// @[<stdin>:8957:10, SimTop.scala:54:29]
+  assign io_pc = io_pc_REG;	// @[<stdin>:8957:10, SimTop.scala:56:25]
+  assign io_instr = io_instr_REG;	// @[<stdin>:8957:10, SimTop.scala:55:28]
+  assign io_gpr_regs_0 = 64'h0;	// @[<stdin>:8957:10, ToAXI4.scala:73:36]
 endmodule
 
