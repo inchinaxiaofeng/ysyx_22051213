@@ -44,20 +44,22 @@ class IFU_embedded extends MarCoreModule with HasResetVector {
 		len = 1.U,
 		size = "b10".U,
 		last = true.B,
-		write = false.B
+		write = false.B,
+		user = Cat(pc, npc)
 	)
 	io.imem.req.valid := io.out.ready
 	io.imem.resp.ready := io.out.ready || io.flushVec(0)
-	io.imem.req.bits.user.foreach { userIO =>
-		userIO := pc
-	}
+	io.imem.req.bits.user.foreach { userIO => userIO := pc }
 
 	io.out.bits := DontCare
 	io.out.bits.instr := io.imem.resp.bits.data
-	Debug("{{{{{{{{{{{{{{{{{{{{Instr: %x\n", io.out.bits.instr)
 
-	io.out.bits.pc := pc
-	io.out.bits.pnpc := pnpc
+//	io.out.bits.pc := pc // PC应当由Cache给出
+//	io.out.bits.pnpc := pnpc
+	io.imem.resp.bits.user.map { case x =>
+		io.out.bits.pc := x(2*VAddrBits-1, VAddrBits)
+		io.out.bits.pnpc := x(VAddrBits-1, 0)
+	}
 	io.out.valid := io.imem.resp.valid && !io.flushVec(0)
 
 	Debug(io.imem.req.fire, magentaFG+"[IFI]"+resetColor+
