@@ -329,7 +329,8 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	io.flushBus <> metaFlushWriteBus // Forwarding and Write to SRAM
 
 	if (Settings.get("TmpSet")) {
-		io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand) >> req.addr(2, 0) * 8.U
+		io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand) >> req.addr(2, 0) * 8.U // 临时写法，避免出现读取位宽与指令宽度不对齐的错误
+		// TODO: 为非多发射配置数据BIOS
 	} else {
 		io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
 	}

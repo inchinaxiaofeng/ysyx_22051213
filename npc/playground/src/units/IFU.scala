@@ -26,7 +26,7 @@ class IFU_embedded extends MarCoreModule with HasResetVector {
 	})
 
 	val pc = RegInit(resetVector.U(VAddrBits.W))
-	val pcUpdate = io.redirect.valid || io.imem.resp.fire
+	val pcUpdate = io.redirect.valid || io.imem.req.fire
 	val snpc = pc + 4.U // sequential next PC
 
 	// predict next pc
