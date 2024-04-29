@@ -17,7 +17,7 @@ case class SmpCacheConfig (
 
 	smpCacheSize: Int = 2, // kb
 	smpWays: Int = 32,
-	smpLineSize: Int = 32 // same with l1 cache
+	smpLineSize: Int = 32, // same with l1 cache
 	beatSize: Int = 8
 )
 
@@ -79,7 +79,7 @@ sealed trait HasHawkeyeConst extends HasCacheConst {
 	def getSmpIdx(addr: UInt) = addr.asTypeOf(addrBundle).index
 }
 
-sealed class Stage1IO(implicit val cacheConfig: CacheConfig) extends CacheBundle {
+sealed class Stage1IO(implicit val cacheConfig: CacheConfig, implicit val smpCacheConfig: SmpCacheConfig) extends CacheBundle with HasCacheConst {
 	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
 }
 
@@ -106,4 +106,12 @@ sealed class HawkeyeCacheStage1(implicit val cacheConfig: CacheConfig) extends C
 	io.in.ready 	:= (!io.in.valid || io.out.fire) && io.metaReadBus.req.ready && io.dataReadBus.req.ready && io.smpReadBus.req.ready
 }
 
-sealed class CacheStage2IO(implicit val smpCacheConfig: SampleCacheConfig)
+sealed class CacheStage2IO(implicit val cacheConfig: CacheConfig, implicit val smpCacheConfig: SmpCacheConfig) extends CacheBundle with HasHawkeyeConst {
+	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
+	val metas = Vec(Ways, )
+	
+}
+
+sealed class HawkeyeCacheStage2(implicit val cacheConfig: CacheConfig, implicit val smpCacheConfig: SampleCacheConfig) extends CacheModule with HasHawkeyeConst {
+	val 
+}
