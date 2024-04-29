@@ -31,9 +31,9 @@ class SimTop extends Module {
 	val TP_SRAM = Module(new TP_SRAM())
 	val MMIO	= Module(new TP_SRAM())
 
-	core.io.imem.toAXI4Lite	<> arbiter.InstFetch
-	core.io.dmem.toAXI4Lite	<> arbiter.LoadStore
-	core.io.mmio.toAXI4Lite	<> MMIO.io
+	core.io.imem.toAXI4	<> arbiter.InstFetch
+	core.io.dmem.toAXI4	<> arbiter.LoadStore
+	core.io.mmio.toAXI4	<> MMIO.io
 	arbiter.Arbiter			<> TP_SRAM.io
 //	MMIO.io.ar.bits.addr := 444.U
 
