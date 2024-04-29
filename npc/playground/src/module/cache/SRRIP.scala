@@ -327,26 +327,49 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 
 	val metaFlushWriteBus = Wire(CacheMetaArrayFlushBus()).apply(valid = io.in.bits.crtMaxRRPV =/= maxRRPV, waymask = io.in.bits.flushWaymask, data = Wire(new SRRIPMetaBundle(ageBits = ageBits)).apply(rrpv = io.in.bits.crtMaxRRPV), cmd = FlushCmd.PLUS)
 	io.flushBus <> metaFlushWriteBus // Forwarding and Write to SRAM
-
-	if (Settings.get("TmpSet")) {
+	// Watch me:
 		io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand) >> req.addr(2, 0) * 8.U // 临时写法，避免出现读取位宽与指令宽度不对齐的错误
 		// TODO: 为非多发射配置数据BIOS
+
+	if (cacheLevel == 2) {
+		when ((state === s_memReadResp) && io.mem.resp.fire && req.len =/= 1.U) {
+			// readBusrt request miss
+			io.out.bits.data := dataRefill
+			io.out.bits.last := io.mem.resp.bits.last
+			io.out.bits.write := false.B
+			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
+		}.elsewhen (req.write) {
+			// write burst or last request, no matter hit or miss
+			io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
+			io.out.bits.write := true.B
+			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
+			io.out.bits.last := DontCare
+		}.elsewhen (hitReadBurst && state === s_release) {
+			// readBurst request hit
+			io.out.bits.data := dataHitWay
+			io.out.bits.write := false.B
+			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
+			io.out.bits.last := respToL1Last
+		}.otherwise {
+			io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
+			io.out.bits.write := req.write
+			io.out.bits.resp := req.resp
+			io.out.bits.last := req.last
+		}
 	} else {
 		io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
+		io.out.bits.write := io.in.bits.req.write
+		io.out.bits.last := true.B
+		io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
 	}
-	Debug("Data %x\n", io.out.bits.data)
-	io.out.bits.write := io.in.bits.req.write
-	io.out.bits.last := true.B
-	io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
-
 	io.out.bits.user.zip(req.user).map { case(o,i) => o := i }
 	io.out.bits.id.zip(req.id).map { case(o,i) => o := i }
 
-//	io.out.valid := io.in.valid && Mux((req.len =/= 1.U) && (cacheLevel == 2).B,
-//		Mux(req.write && (hit || !hit && state === s_wait_resp), true.B, (state === s_memReadResp && io.mem.resp.fire && !req.write)) || (respToL1Fire && respToL1Last && state === s_release),
-//		Mux(hit, true.B, Mux(req.write || mmio, state === s_wait_resp, afterFirstRead && !alreadyOutFire))
-//	)
-	io.out.valid := io.in.valid && Mux((req.len =/= 1.U), Mux(req.write && (hit || !hit && state === s_wait_resp, true.B, (state === s_memReadResp && io.mem.resp.fire && !req.write)) || (respToL1Fire && respToL1Last && state === s_release))) // Mux(hit, true.B, Mux(req.write || mmio, state === s_wait_resp, afterFirstRead && !alreadyOutFire)) // Fixme
+	io.out.valid := io.in.valid && Mux((req.len =/= 1.U) && (cacheLevel == 2).B,
+		Mux(req.write && (hit || !hit && state === s_wait_resp), true.B, (state === s_memReadResp && io.mem.resp.fire && !req.write)) || (respToL1Fire && respToL1Last && state === s_release),
+		Mux(hit, true.B, Mux(req.write || mmio, state === s_wait_resp, afterFirstRead && !alreadyOutFire))
+	)
+//	io.out.valid := io.in.valid && Mux((req.len =/= 1.U), Mux(req.write && (hit || !hit && state === s_wait_resp, true.B, (state === s_memReadResp && io.mem.resp.fire && !req.write)) || (respToL1Fire && respToL1Last && state === s_release))) // Mux(hit, true.B, Mux(req.write || mmio, state === s_wait_resp, afterFirstRead && !alreadyOutFire)) // Fixme
 
 	// 在使用关键字优先技术时，s2和s3之间的流水线寄存器在处理完一个miss req之前不能被重写。使用io.isFinish来指req结束的时候。
 	io.isFinish := Mux(hit || req.write, io.out.fire, (state === s_wait_resp) && (io.out.fire || alreadyOutFire))
