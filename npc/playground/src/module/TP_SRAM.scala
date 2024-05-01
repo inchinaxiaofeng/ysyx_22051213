@@ -23,7 +23,7 @@ class MEM extends BlackBox {
 
 class TP_SRAM extends MarCoreModule {
 	implicit val moduleName: String = this.name
-	val io	= IO(Flipped(new AXI4Lite))
+	val io	= IO(Flipped(new AXI4))
 
 	val mem	= Module(new MEM())
 
