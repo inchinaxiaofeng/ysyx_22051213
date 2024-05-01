@@ -24,6 +24,7 @@ VSimTop__Syms::VSimTop__Syms(VerilatedContext* contextp, const char* namep, VSim
     // Setup each module's pointer back to symbol table (for public functions)
     TOP.__Vconfigure(true);
     // Setup scopes
+    __Vscope_SimTop__MMIO.configure(this, name(), "SimTop.MMIO", "MMIO", -12, VerilatedScope::SCOPE_OTHER);
     __Vscope_SimTop__MMIO__mem.configure(this, name(), "SimTop.MMIO.mem", "mem", -12, VerilatedScope::SCOPE_OTHER);
     __Vscope_SimTop__TP_SRAM__mem.configure(this, name(), "SimTop.TP_SRAM.mem", "mem", -12, VerilatedScope::SCOPE_OTHER);
     __Vscope_SimTop__core__backend__exu__alu.configure(this, name(), "SimTop.core.backend.exu.alu", "alu", -12, VerilatedScope::SCOPE_OTHER);
