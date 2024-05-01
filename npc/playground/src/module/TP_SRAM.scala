@@ -24,7 +24,7 @@ class MEM extends BlackBox {
 	})
 }
 
-class TP_SRAM(cntBits: Int) extends MarCoreModule {
+class TP_SRAM(cnt: Int) extends MarCoreModule {
 	implicit val moduleName: String = this.name
 	val io	= IO(Flipped(new AXI4))
 
@@ -50,7 +50,7 @@ class TP_SRAM(cntBits: Int) extends MarCoreModule {
 		is (s_exec) {
 			Debug("[State Load] s_exec\n")
 			readBeatCnt.inc()
-			when (io.r.fire && (readBeatCnt.value === io.ar.bits.len)) { state_load := s_idle; assert(0) }
+			when (io.r.fire && (readBeatCnt.value === io.ar.bits.len)) { state_load := s_idle }
 			Debug("Len %d\n", io.ar.bits.len)
 		}
 	}
