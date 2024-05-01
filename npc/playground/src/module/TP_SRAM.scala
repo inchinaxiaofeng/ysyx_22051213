@@ -13,8 +13,9 @@ import javax.swing.InputMap
 class MEM extends BlackBox {
 	val io = IO(new Bundle {
 		val clk			= Input(Clock())
-		val iRen		= Input(UInt(1.W))
-		val iWen		= Input(UInt(1.W))
+		val rst			= Input(Bool())
+		val iRen		= Input(Bool())
+		val iWen		= Input(Bool())
 		val iReadAddr	= Input(UInt(32.W))
 		val iWriteAddr	= Input(UInt(32.W))
 		val iByteMask 	= Input(UInt(8.W))
@@ -29,6 +30,7 @@ class TP_SRAM(cntBits: Int) extends MarCoreModule {
 
 	val mem	= Module(new MEM())
 	mem.io.clk := clock
+	mem.io.rst := reset
 
 	val s_idle :: s_exec :: Nil = Enum(2)
 	val readBeatCnt		= Counter(cntBits)
