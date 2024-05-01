@@ -15940,3 +15940,5 @@ scala.meta.tokenizers.TokenizeException: <input>:62: error: unclosed string lite
 	at java.lang.Thread.run(Thread.java:833)
 
 2024.05.01 16:38:03 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/TP_SRAM.scala
+5月 01, 2024 4:46:07 下午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+警告: Unmatched cancel notification for request id 1389
