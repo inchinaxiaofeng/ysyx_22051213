@@ -44,7 +44,7 @@ class TP_SRAM(cntBits: Int) extends MarCoreModule {
 
 		is (s_exec) {
 			readBeatCnt.inc()
-			when (io.r.fire && (readBeatCnt.value === io.ar.len)) { state_load := s_idle }
+			when (io.r.fire && (readBeatCnt.value === io.ar.bits.len)) { state_load := s_idle }
 		}
 	}
 
