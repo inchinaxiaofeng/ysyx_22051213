@@ -61,6 +61,8 @@ class TP_SRAM(cntBits: Int) extends MarCoreModule {
 		}
 	}
 
+	Debug("State Store %x State Load %x\n", state_store, state_load)
+
 	val iReadAddr	= RegNext(io.ar.bits.addr)
 	val iWriteAddr	= RegNext(io.aw.bits.addr)
 	val iWriteData	= RegNext(io.w.bits.data)
