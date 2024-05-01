@@ -394,15 +394,6 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                     * (0xffU & ((IData)(1U) 
                                                 << (IData)(vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size)))))));
     }
-    if (VL_UNLIKELY((((~ (IData)(vlSelf->reset)) & (IData)(vlSelf->SimTop__DOT__MMIO__DOT__state_load)) 
-                     & (0U == vlSelf->SimTop__DOT__MMIO__DOT__iReadAddr)))) {
-        VL_WRITEF("[%0t] %%Error: SimTop.v:7810: Assertion failed in %NSimTop.MMIO: Assertion failed\n    at TP_SRAM.scala:87 assert(!(mem.io.iRen && iReadAddr === 0.U))\n\n",
-                  64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 7810, "");
-        VL_WRITEF("[%0t] %%Error: SimTop.v:7812: Assertion failed in %NSimTop.MMIO\n",
-                  64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 7812, "");
-    }
     vlSelf->__Vdly__SimTop__DOT__MMIO__DOT__state_store 
         = vlSelf->SimTop__DOT__MMIO__DOT__state_store;
     vlSelf->__Vdly__SimTop__DOT__MMIO__DOT__readBeatCnt_value 
@@ -482,15 +473,6 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    32,(vlSelf->SimTop__DOT__TP_SRAM__DOT__iWriteAddr 
                        + ((IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__writeBeatCnt_value) 
                           << 3U)));
-    }
-    if (VL_UNLIKELY((((~ (IData)(vlSelf->reset)) & (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                     & (0U == vlSelf->SimTop__DOT__TP_SRAM__DOT__iReadAddr)))) {
-        VL_WRITEF("[%0t] %%Error: SimTop.v:7626: Assertion failed in %NSimTop.TP_SRAM: Assertion failed\n    at TP_SRAM.scala:87 assert(!(mem.io.iRen && iReadAddr === 0.U))\n\n",
-                  64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 7626, "");
-        VL_WRITEF("[%0t] %%Error: SimTop.v:7628: Assertion failed in %NSimTop.TP_SRAM\n",
-                  64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 7628, "");
     }
     vlSelf->__Vdly__SimTop__DOT__core__DOT__frontend__DOT__valid 
         = vlSelf->SimTop__DOT__core__DOT__frontend__DOT__valid;
