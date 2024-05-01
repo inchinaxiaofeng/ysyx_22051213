@@ -31,10 +31,10 @@ class SimTop extends Module {
 	val TP_SRAM = Module(new TP_SRAM())
 	val MMIO	= Module(new TP_SRAM())
 
-	core.io.imem.toAXI4	<> arbiter.InstFetch
-	core.io.dmem.toAXI4	<> arbiter.LoadStore
-	core.io.mmio.toAXI4	<> MMIO.io
-	arbiter.Arbiter			<> TP_SRAM.io
+	core.io.imem.toAXI4(isFromCache = true)		<> arbiter.InstFetch
+	core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore
+	core.io.mmio.toAXI4(isFromCache = false)	<> MMIO.io
+	arbiter.Arbiter	<> TP_SRAM.io
 //	MMIO.io.ar.bits.addr := 444.U
 
 	if (Settings.get("DiffTestGPR")) {

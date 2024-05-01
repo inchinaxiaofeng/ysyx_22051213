@@ -304,7 +304,7 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 
 		is (s_memWriteReq) {
 			when (io.mem.req.fire) { writeBeatCnt.inc() }
-			when (io.mem.req.bits.last && io.mem.req.fire) { state := s_idle }
+			when (io.mem.req.bits.last && io.mem.req.fire) { state := s_memWriteResp }
 			if (Settings.get("TraceCache")) Debug("s_memWriteReq\n")
 		}
 
@@ -312,6 +312,7 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 		is (s_wait_resp) { when (io.out.fire || needFlush || alreadyOutFire) { state := s_idle }; if (Settings.get("TraceCache")) Debug("s_wait_resp\n") }
 	}
 
+	// dataRefill
 	val dataRefill = MaskData(io.mem.resp.bits.data, req.data, Mux(readingFirst, wordMask, 0.U(DataBits.W)))
 	val dataRefillWriteBus = Wire(CacheDataArrayWriteBus()).apply(valid = (state === s_memReadResp) && io.mem.resp.fire, setIdx = Cat(addr.index, readBeatCnt.value), data = Wire(new DataBundle).apply(dataRefill), waymask = io.in.bits.waymask)
 
@@ -329,8 +330,8 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	val metaFlushWriteBus = Wire(CacheMetaArrayFlushBus()).apply(valid = io.in.bits.crtMaxRRPV =/= maxRRPV, waymask = io.in.bits.flushWaymask, data = Wire(new SRRIPMetaBundle(ageBits = ageBits)).apply(rrpv = io.in.bits.crtMaxRRPV), cmd = FlushCmd.PLUS)
 	io.flushBus <> metaFlushWriteBus // Forwarding and Write to SRAM
 	// Watch me:
-		io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand) >> req.addr(2, 0) * 8.U // 临时写法，避免出现读取位宽与指令宽度不对齐的错误
-		// TODO: 为非多发射配置数据BIOS
+//		io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand) >> req.addr(2, 0) * 8.U // 临时写法，避免出现读取位宽与指令宽度不对齐的错误
+//		// TODO: 为非多发射配置数据BIOS
 
 	if (cacheLevel == 2) {
 		when ((state === s_memReadResp) && io.mem.resp.fire && req.len =/= 1.U) {
