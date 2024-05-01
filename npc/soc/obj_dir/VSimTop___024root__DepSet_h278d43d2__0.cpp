@@ -49,27 +49,12 @@ void VSimTop___024root___eval_triggers__act(VSimTop___024root* vlSelf) {
     // Body
     vlSelf->__VactTriggered.at(0U) = ((IData)(vlSelf->clock) 
                                       & (~ (IData)(vlSelf->__Vtrigrprev__TOP__clock)));
-    vlSelf->__VactTriggered.at(1U) = (((IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load) 
-                                       != (IData)(vlSelf->__Vtrigrprev__TOP__SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                                      | ((IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_store) 
-                                         != (IData)(vlSelf->__Vtrigrprev__TOP__SimTop__DOT__TP_SRAM__DOT__state_store)));
-    vlSelf->__VactTriggered.at(2U) = (((IData)(vlSelf->SimTop__DOT__MMIO__DOT__state_load) 
-                                       != (IData)(vlSelf->__Vtrigrprev__TOP__SimTop__DOT__MMIO__DOT__state_load)) 
-                                      | ((IData)(vlSelf->SimTop__DOT__MMIO__DOT__state_store) 
-                                         != (IData)(vlSelf->__Vtrigrprev__TOP__SimTop__DOT__MMIO__DOT__state_store)));
+    vlSelf->__VactTriggered.at(1U) = ((IData)(vlSelf->clock) 
+                                      != (IData)(vlSelf->__Vtrigrprev__TOP__clock));
     vlSelf->__Vtrigrprev__TOP__clock = vlSelf->clock;
-    vlSelf->__Vtrigrprev__TOP__SimTop__DOT__TP_SRAM__DOT__state_load 
-        = vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load;
-    vlSelf->__Vtrigrprev__TOP__SimTop__DOT__TP_SRAM__DOT__state_store 
-        = vlSelf->SimTop__DOT__TP_SRAM__DOT__state_store;
-    vlSelf->__Vtrigrprev__TOP__SimTop__DOT__MMIO__DOT__state_load 
-        = vlSelf->SimTop__DOT__MMIO__DOT__state_load;
-    vlSelf->__Vtrigrprev__TOP__SimTop__DOT__MMIO__DOT__state_store 
-        = vlSelf->SimTop__DOT__MMIO__DOT__state_store;
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->__VactDidInit))))) {
         vlSelf->__VactDidInit = 1U;
         vlSelf->__VactTriggered.at(1U) = 1U;
-        vlSelf->__VactTriggered.at(2U) = 1U;
     }
 #ifdef VL_DEBUG
     if (VL_UNLIKELY(vlSymsp->_vm_contextp__->debug())) {
@@ -496,9 +481,17 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                            & (~ (IData)(vlSelf->reset)))))) {
         VL_FWRITEF(0x80000002U,"[LoadStore <===> SRAM] idle ifvr%x,%x lsvr%x,%x\n",
                    1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
-                   1,(IData)(vlSelf->SimTop__DOT___arbiter_InstFetch_ar_ready),
-                   1,vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid,
-                   1,(IData)(vlSelf->SimTop__DOT___arbiter_LoadStore_ar_ready));
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0))),
+                   1,(IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid),
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
+                          & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_0))));
     }
     if (VL_UNLIKELY((1U & (((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_6) 
                             & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_8)) 
@@ -511,9 +504,17 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                            & (~ (IData)(vlSelf->reset)))))) {
         VL_FWRITEF(0x80000002U,"[InstFetch <===> SRAM] idle ifvr%x,%x lsvr%x,%x\n",
                    1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
-                   1,(IData)(vlSelf->SimTop__DOT___arbiter_InstFetch_ar_ready),
-                   1,vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid,
-                   1,(IData)(vlSelf->SimTop__DOT___arbiter_LoadStore_ar_ready));
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0))),
+                   1,(IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid),
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
+                          & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_0))));
     }
     if (VL_UNLIKELY((1U & (((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_8) 
                             & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_15)) 
@@ -526,9 +527,17 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                            & (~ (IData)(vlSelf->reset)))))) {
         VL_FWRITEF(0x80000002U,"[LoadStore <===> SRAM] idle ifvr%x,%x lsvr%x,%x\n",
                    1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
-                   1,(IData)(vlSelf->SimTop__DOT___arbiter_InstFetch_ar_ready),
-                   1,vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid,
-                   1,(IData)(vlSelf->SimTop__DOT___arbiter_LoadStore_ar_ready));
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0))),
+                   1,(IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid),
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
+                          & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_0))));
     }
     if (VL_UNLIKELY((1U & (((~ (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_15)) 
                             & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_8)) 
@@ -541,9 +550,17 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                            & (~ (IData)(vlSelf->reset)))))) {
         VL_FWRITEF(0x80000002U,"[DONT CARE <=X=> SRAM] idle ifvr%x,%x lsvr%x,%x\n",
                    1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
-                   1,(IData)(vlSelf->SimTop__DOT___arbiter_InstFetch_ar_ready),
-                   1,vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid,
-                   1,(IData)(vlSelf->SimTop__DOT___arbiter_LoadStore_ar_ready));
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0))),
+                   1,(IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid),
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
+                          & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_0))));
     }
     if (VL_UNLIKELY((1U & (((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
                             & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))) 
@@ -556,9 +573,17 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                            & (~ (IData)(vlSelf->reset)))))) {
         VL_FWRITEF(0x80000002U,"[InstFetch <===> SRAM] exec ifvr%x,%x lsvr%x,%x\n",
                    1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
-                   1,(IData)(vlSelf->SimTop__DOT___arbiter_InstFetch_ar_ready),
-                   1,vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid,
-                   1,(IData)(vlSelf->SimTop__DOT___arbiter_LoadStore_ar_ready));
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0))),
+                   1,(IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid),
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
+                          & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_0))));
     }
     if (VL_UNLIKELY((1U & (((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
                             & ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
@@ -573,9 +598,17 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                            & (~ (IData)(vlSelf->reset)))))) {
         VL_FWRITEF(0x80000002U,"[LoadStore <===> SRAM] exec ifvr%x,%x lsvr%x,%x\n",
                    1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
-                   1,(IData)(vlSelf->SimTop__DOT___arbiter_InstFetch_ar_ready),
-                   1,vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid,
-                   1,(IData)(vlSelf->SimTop__DOT___arbiter_LoadStore_ar_ready));
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0))),
+                   1,(IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid),
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
+                          & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_0))));
     }
     __Vdlyvset__SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT__Memory__v0 = 0U;
     __Vdlyvset__SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_2_ext__DOT__Memory__v0 = 0U;
@@ -2372,19 +2405,28 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__dataArray__DOT___readArb_io_out_bits_setIdx;
     vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__lsu__DOT__lsExecUnit__DOT__rdataLatch 
         = vlSelf->SimTop__DOT__core__DOT___io_dmem_cache_io_in_resp_bits_data;
-    vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT___GEN 
-        = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__realRen;
-    vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_2_ext__DOT___GEN 
-        = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__realRen;
-    vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_1_ext__DOT___GEN 
-        = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__realRen;
-    vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT___GEN 
-        = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__realRen;
+    vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT___GEN 
+        = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__realRen;
+    vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_2_ext__DOT___GEN 
+        = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__realRen;
+    vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_1_ext__DOT___GEN 
+        = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__realRen;
     vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT___GEN 
         = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__realRen;
+    vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT___GEN_0 
+        = (7U & (IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__lsu__DOT____Vcellinp__lsExecUnit__io_in_bits_srcA 
+                         >> 5U)));
+    vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_2_ext__DOT___GEN_0 
+        = (7U & (IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__lsu__DOT____Vcellinp__lsExecUnit__io_in_bits_srcA 
+                         >> 5U)));
+    vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_1_ext__DOT___GEN_0 
+        = (7U & (IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__lsu__DOT____Vcellinp__lsExecUnit__io_in_bits_srcA 
+                         >> 5U)));
     vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT___GEN_0 
         = (7U & (IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__lsu__DOT____Vcellinp__lsExecUnit__io_in_bits_srcA 
                          >> 5U)));
+    vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT___GEN 
+        = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__realRen;
     if (((IData)(vlSelf->SimTop__DOT___bridge_io_in_req_ready) 
          & (1U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state)))) {
         vlSelf->SimTop__DOT__bridge__DOT__wen = (1U 
@@ -2404,21 +2446,12 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
             = (5U != (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state));
     }
     vlSelf->SimTop__DOT__io_commit_REG = vlSelf->SimTop__DOT__core__DOT__backend__DOT__valid_1;
-    vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT___GEN_0 
-        = (7U & (IData)((vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__pc 
-                         >> 5U)));
-    vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_2_ext__DOT___GEN_0 
-        = (7U & (IData)((vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__pc 
-                         >> 5U)));
-    vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_1_ext__DOT___GEN_0 
-        = (7U & (IData)((vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__pc 
-                         >> 5U)));
-    vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT___GEN_0 
-        = (7U & (IData)((vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__pc 
-                         >> 5U)));
     vlSelf->SimTop__DOT__io_pc_REG = ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT____Vcellinp__isu__io_flush)
                                        ? vlSelf->SimTop__DOT__core__DOT__backend__DOT__wbu_io_in_bits_r_decode_cf_redirect_target
                                        : vlSelf->SimTop__DOT__core__DOT__backend__DOT__wbu_io_in_bits_r_decode_cf_pnpc);
+    vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT___GEN_0 
+        = (7U & (IData)((vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__pc 
+                         >> 5U)));
     vlSelf->SimTop__DOT__io_instr_REG = vlSelf->SimTop__DOT__core__DOT__backend__DOT__wbu_io_in_bits_r_decode_cf_instr;
     if (vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___s3_io_in_bits_T) {
         vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_req_last 
@@ -3395,15 +3428,15 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_waymask 
             = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___s2_io_out_bits_waymask;
     }
+    __VdfgTmp_h2cf6ed01__0 = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT__Memory
+        [vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT___GEN_0];
     vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___T 
         = (0U == (IData)(vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT__state));
-    __VdfgTmp_h2cf6ed01__0 = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT__Memory
-        [vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT___GEN_0];
     __VdfgTmp_hfad9c603__0 = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_2_ext__DOT__Memory
-        [vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT___GEN_0];
-    __VdfgTmp_hbcf96670__0 = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT__Memory
-        [vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT___GEN_0];
+        [vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_2_ext__DOT___GEN_0];
     __VdfgTmp_hfc9cc16a__0 = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_1_ext__DOT__Memory
+        [vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_1_ext__DOT___GEN_0];
+    __VdfgTmp_hbcf96670__0 = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT__Memory
         [vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT___GEN_0];
     if (vlSelf->reset) {
         vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__satp = 0ULL;
@@ -3451,15 +3484,15 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT___WIRE 
         = ((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_mmio) 
            & (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__valid_1));
+    vlSelf->io_pc = vlSelf->SimTop__DOT__io_pc_REG;
     __VdfgTmp_h311644d0__0 = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT__Memory
         [vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT___GEN_0];
     __VdfgTmp_h88d12256__0 = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_2_ext__DOT__Memory
-        [vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_2_ext__DOT___GEN_0];
-    __VdfgTmp_hfccd29dd__0 = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_1_ext__DOT__Memory
-        [vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_1_ext__DOT___GEN_0];
+        [vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT___GEN_0];
     __VdfgTmp_hf56a6c12__0 = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT__Memory
-        [vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT___GEN_0];
-    vlSelf->io_pc = vlSelf->SimTop__DOT__io_pc_REG;
+        [vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT___GEN_0];
+    __VdfgTmp_hfccd29dd__0 = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_1_ext__DOT__Memory
+        [vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT___GEN_0];
     vlSelf->io_instr = vlSelf->SimTop__DOT__io_instr_REG;
     if (vlSelf->SimTop__DOT__core__DOT__backend__DOT__isu__DOT___io_in_0_ready_T_1) {
         vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_exceptionVec_2 
@@ -3722,61 +3755,70 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                 = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_rrpv;
         }
     }
-    if (vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT___GEN) {
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_dirty 
-            = (1U & (__VdfgTmp_hbcf96670__0 >> 2U));
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_dirty 
-            = (1U & (__VdfgTmp_hfc9cc16a__0 >> 2U));
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_dirty 
-            = (1U & (__VdfgTmp_hfad9c603__0 >> 2U));
+    vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_dirty 
+        = ((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT___GEN) 
+           & (__VdfgTmp_hbcf96670__0 >> 2U));
+    vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_dirty 
+        = ((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_1_ext__DOT___GEN) 
+           & (__VdfgTmp_hfc9cc16a__0 >> 2U));
+    vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_dirty 
+        = ((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_2_ext__DOT___GEN) 
+           & (__VdfgTmp_hfad9c603__0 >> 2U));
+    if (vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT___GEN) {
         vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_dirty 
             = (1U & (__VdfgTmp_h2cf6ed01__0 >> 2U));
         vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_rrpv 
             = (3U & __VdfgTmp_h2cf6ed01__0);
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_rrpv 
-            = (3U & __VdfgTmp_hfad9c603__0);
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_rrpv 
-            = (3U & __VdfgTmp_hbcf96670__0);
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_rrpv 
-            = (3U & __VdfgTmp_hfc9cc16a__0);
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_tag 
-            = (0xffffffU & (__VdfgTmp_hbcf96670__0 
-                            >> 4U));
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_tag 
-            = (0xffffffU & (__VdfgTmp_hfc9cc16a__0 
-                            >> 4U));
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_tag 
-            = (0xffffffU & (__VdfgTmp_hfad9c603__0 
-                            >> 4U));
         vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_tag 
             = (0xffffffU & (__VdfgTmp_h2cf6ed01__0 
                             >> 4U));
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_valid 
-            = (1U & (__VdfgTmp_hbcf96670__0 >> 3U));
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_valid 
-            = (1U & (__VdfgTmp_hfc9cc16a__0 >> 3U));
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_valid 
-            = (1U & (__VdfgTmp_hfad9c603__0 >> 3U));
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_valid 
-            = (1U & (__VdfgTmp_h2cf6ed01__0 >> 3U));
     } else {
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_dirty = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_dirty = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_dirty = 0U;
         vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_dirty = 0U;
         vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_rrpv = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_rrpv = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_rrpv = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_rrpv = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_tag = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_tag = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_tag = 0U;
         vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_tag = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_valid = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_valid = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_valid = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_valid = 0U;
     }
+    if (vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_2_ext__DOT___GEN) {
+        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_rrpv 
+            = (3U & __VdfgTmp_hfad9c603__0);
+        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_tag 
+            = (0xffffffU & (__VdfgTmp_hfad9c603__0 
+                            >> 4U));
+    } else {
+        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_rrpv = 0U;
+        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_tag = 0U;
+    }
+    if (vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT___GEN) {
+        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_rrpv 
+            = (3U & __VdfgTmp_hbcf96670__0);
+        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_tag 
+            = (0xffffffU & (__VdfgTmp_hbcf96670__0 
+                            >> 4U));
+    } else {
+        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_rrpv = 0U;
+        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_tag = 0U;
+    }
+    if (vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_1_ext__DOT___GEN) {
+        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_rrpv 
+            = (3U & __VdfgTmp_hfc9cc16a__0);
+        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_tag 
+            = (0xffffffU & (__VdfgTmp_hfc9cc16a__0 
+                            >> 4U));
+    } else {
+        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_rrpv = 0U;
+        vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_tag = 0U;
+    }
+    vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_valid 
+        = ((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT___GEN) 
+           & (__VdfgTmp_hbcf96670__0 >> 3U));
+    vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_valid 
+        = ((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_1_ext__DOT___GEN) 
+           & (__VdfgTmp_hfc9cc16a__0 >> 3U));
+    vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_valid 
+        = ((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_2_ext__DOT___GEN) 
+           & (__VdfgTmp_hfad9c603__0 >> 3U));
+    vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_valid 
+        = ((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT___GEN) 
+           & (__VdfgTmp_h2cf6ed01__0 >> 3U));
     if (vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT___GEN) {
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_dirty 
             = (1U & (__VdfgTmp_h311644d0__0 >> 2U));
@@ -3785,61 +3827,52 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_tag 
             = (0xffffffU & (__VdfgTmp_h311644d0__0 
                             >> 4U));
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_valid 
-            = (1U & (__VdfgTmp_h311644d0__0 >> 3U));
-    } else {
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_dirty = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_rrpv = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_tag = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_valid = 0U;
-    }
-    if (vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_2_ext__DOT___GEN) {
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_dirty 
-            = (1U & (__VdfgTmp_h88d12256__0 >> 2U));
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_rrpv 
             = (3U & __VdfgTmp_h88d12256__0);
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_tag 
             = (0xffffffU & (__VdfgTmp_h88d12256__0 
                             >> 4U));
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_valid 
-            = (1U & (__VdfgTmp_h88d12256__0 >> 3U));
-    } else {
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_dirty = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_rrpv = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_tag = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_valid = 0U;
-    }
-    if (vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_1_ext__DOT___GEN) {
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_dirty 
-            = (1U & (__VdfgTmp_hfccd29dd__0 >> 2U));
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_rrpv 
-            = (3U & __VdfgTmp_hfccd29dd__0);
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_tag 
-            = (0xffffffU & (__VdfgTmp_hfccd29dd__0 
-                            >> 4U));
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_valid 
-            = (1U & (__VdfgTmp_hfccd29dd__0 >> 3U));
-    } else {
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_dirty = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_rrpv = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_tag = 0U;
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_valid = 0U;
-    }
-    if (vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT___GEN) {
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_dirty 
-            = (1U & (__VdfgTmp_hf56a6c12__0 >> 2U));
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_rrpv 
             = (3U & __VdfgTmp_hf56a6c12__0);
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_tag 
             = (0xffffffU & (__VdfgTmp_hf56a6c12__0 
                             >> 4U));
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_rrpv 
+            = (3U & __VdfgTmp_hfccd29dd__0);
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_tag 
+            = (0xffffffU & (__VdfgTmp_hfccd29dd__0 
+                            >> 4U));
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_valid 
+            = (1U & (__VdfgTmp_h311644d0__0 >> 3U));
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_dirty 
+            = (1U & (__VdfgTmp_h88d12256__0 >> 2U));
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_valid 
+            = (1U & (__VdfgTmp_h88d12256__0 >> 3U));
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_dirty 
+            = (1U & (__VdfgTmp_hf56a6c12__0 >> 2U));
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_valid 
             = (1U & (__VdfgTmp_hf56a6c12__0 >> 3U));
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_dirty 
+            = (1U & (__VdfgTmp_hfccd29dd__0 >> 2U));
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_valid 
+            = (1U & (__VdfgTmp_hfccd29dd__0 >> 3U));
     } else {
-        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_dirty = 0U;
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_dirty = 0U;
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_rrpv = 0U;
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_tag = 0U;
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_rrpv = 0U;
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_tag = 0U;
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_rrpv = 0U;
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_tag = 0U;
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_rrpv = 0U;
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_tag = 0U;
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_valid = 0U;
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_dirty = 0U;
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_valid = 0U;
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_dirty = 0U;
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_0_valid = 0U;
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_dirty = 0U;
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_valid = 0U;
     }
     vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__hitWrite 
         = ((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__hit) 
@@ -5558,6 +5591,8 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
     // Init
     QData/*63:0*/ __Vfunc_SimTop__DOT__TP_SRAM__DOT__mem__DOT__vaddr_read__0__Vfuncout;
     __Vfunc_SimTop__DOT__TP_SRAM__DOT__mem__DOT__vaddr_read__0__Vfuncout = 0;
+    QData/*63:0*/ __Vfunc_SimTop__DOT__MMIO__DOT__mem__DOT__vaddr_read__2__Vfuncout;
+    __Vfunc_SimTop__DOT__MMIO__DOT__mem__DOT__vaddr_read__2__Vfuncout = 0;
     // Body
     if (vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load) {
         VSimTop___024root____Vdpiimwrap_SimTop__DOT__TP_SRAM__DOT__mem__DOT__vaddr_read_TOP(
@@ -5573,16 +5608,6 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
                                                                                 (&(vlSymsp->__Vscope_SimTop__TP_SRAM__mem)), 
                                                                                 "/home/marinatoo/ysyx-workbench/npc/playground/resources/MEM.sv", 0x34U, (QData)((IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__iWriteAddr)), 8U, 0ULL);
     }
-}
-
-VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__2(VSimTop___024root* vlSelf) {
-    if (false && vlSelf) {}  // Prevent unused
-    VSimTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+    VSimTop___024root___nba_sequent__TOP__2\n"); );
-    // Init
-    QData/*63:0*/ __Vfunc_SimTop__DOT__MMIO__DOT__mem__DOT__vaddr_read__2__Vfuncout;
-    __Vfunc_SimTop__DOT__MMIO__DOT__mem__DOT__vaddr_read__2__Vfuncout = 0;
-    // Body
     if (vlSelf->SimTop__DOT__MMIO__DOT__state_load) {
         VSimTop___024root____Vdpiimwrap_SimTop__DOT__TP_SRAM__DOT__mem__DOT__vaddr_read_TOP(
                                                                                 (&(vlSymsp->__Vscope_SimTop__MMIO__mem)), 
