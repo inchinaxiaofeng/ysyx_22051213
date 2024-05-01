@@ -381,11 +381,13 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    64,vlSelf->SimTop__DOT__MMIO__DOT__c_4);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"iReadAddr %x iWriteAddr %x\n",
+        VL_FWRITEF(0x80000002U,"iRen %1# iReadAddr %x iWen %1# iWriteAddr %x\n",
+                   1,vlSelf->SimTop__DOT__MMIO__DOT__state_load,
                    32,(vlSelf->SimTop__DOT__MMIO__DOT__iReadAddr 
                        + (0x3ffU & ((IData)(vlSelf->SimTop__DOT__MMIO__DOT__readBeatCnt_value) 
                                     * (0xffU & ((IData)(1U) 
                                                 << (IData)(vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size)))))),
+                   1,(IData)(vlSelf->SimTop__DOT__MMIO__DOT__state_store),
                    32,(vlSelf->SimTop__DOT__MMIO__DOT__iWriteAddr 
                        + (0x3ffU & ((IData)(vlSelf->SimTop__DOT__MMIO__DOT__writeBeatCnt_value) 
                                     * (0xffU & ((IData)(1U) 
@@ -460,12 +462,14 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    vlSelf->SimTop__DOT__TP_SRAM__DOT__c_4);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"iReadAddr %x iWriteAddr %x\n",
+        VL_FWRITEF(0x80000002U,"iRen %1# iReadAddr %x iWen %1# iWriteAddr %x\n",
+                   1,vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load,
                    32,(vlSelf->SimTop__DOT__TP_SRAM__DOT__iReadAddr 
                        + ((IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__readBeatCnt_value) 
-                          << 3U)),32,(vlSelf->SimTop__DOT__TP_SRAM__DOT__iWriteAddr 
-                                      + ((IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__writeBeatCnt_value) 
-                                         << 3U)));
+                          << 3U)),1,(IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_store),
+                   32,(vlSelf->SimTop__DOT__TP_SRAM__DOT__iWriteAddr 
+                       + ((IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__writeBeatCnt_value) 
+                          << 3U)));
     }
     vlSelf->__Vdly__SimTop__DOT__core__DOT__frontend__DOT__valid 
         = vlSelf->SimTop__DOT__core__DOT__frontend__DOT__valid;
