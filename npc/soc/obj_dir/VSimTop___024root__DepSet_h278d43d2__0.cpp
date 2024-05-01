@@ -425,11 +425,10 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         VL_FWRITEF(0x80000002U,"iRen %1# iReadAddr %x ReadBeatCnt %1# iWen %1# iWriteAddr %x WriteBeatCnt %1#\n",
                    1,vlSelf->SimTop__DOT__MMIO__DOT__state_load,
                    32,(vlSelf->SimTop__DOT__MMIO__DOT__iReadAddr 
-                       + ((0x3ffU & ((IData)(vlSelf->SimTop__DOT__MMIO__DOT__readBeatCnt_value) 
-                                     * (0xffU & ((IData)(1U) 
-                                                 << (IData)(vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size))))) 
-                          + ((0U == vlSelf->SimTop__DOT__MMIO__DOT__iReadAddr) 
-                             << 0x1fU))),2,(IData)(vlSelf->SimTop__DOT__MMIO__DOT__readBeatCnt_value),
+                       + (0x3ffU & ((IData)(vlSelf->SimTop__DOT__MMIO__DOT__readBeatCnt_value) 
+                                    * (0xffU & ((IData)(1U) 
+                                                << (IData)(vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size)))))),
+                   2,(IData)(vlSelf->SimTop__DOT__MMIO__DOT__readBeatCnt_value),
                    1,vlSelf->SimTop__DOT__MMIO__DOT__state_store,
                    32,(vlSelf->SimTop__DOT__MMIO__DOT__iWriteAddr 
                        + (0x3ffU & ((IData)(vlSelf->SimTop__DOT__MMIO__DOT__writeBeatCnt_value) 
@@ -503,10 +502,8 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         VL_FWRITEF(0x80000002U,"iRen %1# iReadAddr %x ReadBeatCnt %1# iWen %1# iWriteAddr %x WriteBeatCnt %1#\n",
                    1,vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load,
                    32,(vlSelf->SimTop__DOT__TP_SRAM__DOT__iReadAddr 
-                       + (((IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__readBeatCnt_value) 
-                           << 3U) + ((0U == vlSelf->SimTop__DOT__TP_SRAM__DOT__iReadAddr) 
-                                     << 0x1fU))),2,
-                   (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__readBeatCnt_value),
+                       + ((IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__readBeatCnt_value) 
+                          << 3U)),2,(IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__readBeatCnt_value),
                    1,vlSelf->SimTop__DOT__TP_SRAM__DOT__state_store,
                    32,(vlSelf->SimTop__DOT__TP_SRAM__DOT__iWriteAddr 
                        + ((IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__writeBeatCnt_value) 
@@ -5666,12 +5663,8 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
                                                                                 "/home/marinatoo/ysyx-workbench/npc/playground/resources/MEM.sv", 0x2eU, (QData)((IData)(
                                                                                 (vlSelf->SimTop__DOT__TP_SRAM__DOT__iReadAddr 
                                                                                 + 
-                                                                                (((IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__readBeatCnt_value) 
-                                                                                << 3U) 
-                                                                                + 
-                                                                                ((0U 
-                                                                                == vlSelf->SimTop__DOT__TP_SRAM__DOT__iReadAddr) 
-                                                                                << 0x1fU))))), 8U, __Vfunc_SimTop__DOT__TP_SRAM__DOT__mem__DOT__vaddr_read__0__Vfuncout);
+                                                                                ((IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__readBeatCnt_value) 
+                                                                                << 3U)))), 8U, __Vfunc_SimTop__DOT__TP_SRAM__DOT__mem__DOT__vaddr_read__0__Vfuncout);
         vlSelf->SimTop__DOT___TP_SRAM_io_r_bits_data 
             = __Vfunc_SimTop__DOT__TP_SRAM__DOT__mem__DOT__vaddr_read__0__Vfuncout;
     } else {
@@ -5722,16 +5715,12 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
                                                                                 "/home/marinatoo/ysyx-workbench/npc/playground/resources/MEM.sv", 0x2eU, (QData)((IData)(
                                                                                 (vlSelf->SimTop__DOT__MMIO__DOT__iReadAddr 
                                                                                 + 
-                                                                                ((0x3ffU 
+                                                                                (0x3ffU 
                                                                                 & ((IData)(vlSelf->SimTop__DOT__MMIO__DOT__readBeatCnt_value) 
                                                                                 * 
                                                                                 (0xffU 
                                                                                 & ((IData)(1U) 
-                                                                                << (IData)(vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size))))) 
-                                                                                + 
-                                                                                ((0U 
-                                                                                == vlSelf->SimTop__DOT__MMIO__DOT__iReadAddr) 
-                                                                                << 0x1fU))))), 8U, __Vfunc_SimTop__DOT__MMIO__DOT__mem__DOT__vaddr_read__2__Vfuncout);
+                                                                                << (IData)(vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size)))))))), 8U, __Vfunc_SimTop__DOT__MMIO__DOT__mem__DOT__vaddr_read__2__Vfuncout);
         vlSelf->SimTop__DOT___MMIO_io_r_bits_data = __Vfunc_SimTop__DOT__MMIO__DOT__mem__DOT__vaddr_read__2__Vfuncout;
     } else {
         vlSelf->SimTop__DOT___MMIO_io_r_bits_data = 0ULL;
