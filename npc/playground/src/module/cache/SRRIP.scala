@@ -253,7 +253,6 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	io.mmio.req.valid := (state === s_mmioReq)
 
 	/* FlushSRAM通道驱动与握手信号 */
-
 	val afterFirstRead = RegInit(false.B)
 	val alreadyOutFire = RegEnable(true.B, false.B, io.out.fire) // Reset: false.B
 	val readingFirst = !afterFirstRead && io.mem.resp.fire && (state === s_memReadResp)

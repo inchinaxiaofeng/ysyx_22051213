@@ -21,33 +21,45 @@ class MEM extends BlackBox {
 	})
 }
 
-class TP_SRAM extends MarCoreModule {
+class TP_SRAM(cntBits: Int) extends MarCoreModule {
 	implicit val moduleName: String = this.name
 	val io	= IO(Flipped(new AXI4))
 
 	val mem	= Module(new MEM())
 
 	val s_idle :: s_exec :: Nil = Enum(2)
-	val state_load = RegInit(s_idle)
-	val state_store = RegInit(s_idle)
+	val readBeatCnt		= Counter(cntBits)
+	val writeBeatCnt	= Counter(cntBits)
+	val state_load	= RegInit(s_idle)
+	val state_store	= RegInit(s_idle)
 
 	switch (state_load) {
 		is (s_idle) {
-			when (io.ar.fire) { state_load := s_exec }
+			readBeatCnt.reset()
+			when (io.ar.fire) {
+				state_load := s_exec
+//				readBeatCnt.inc()
+			}
 		}
 
 		is (s_exec) {
-			when (io.r.fire) { state_load := s_idle }
+			readBeatCnt.inc()
+			when (io.r.fire && (readBeatCnt.value === io.ar.len)) { state_load := s_idle }
 		}
 	}
 
 	switch (state_store) {
 		is (s_idle) {
-			when (io.aw.fire && io.w.fire) { state_store := s_exec }
+			writeBeatCnt.reset()
+			when (io.aw.fire && io.w.fire) {
+				state_store := s_exec
+//				writeBeatCnt.inc()
+			}
 		}
 
 		is (s_exec) {
-			when (io.b.fire) { state_store := s_idle }
+			writeBeatCnt.inc()
+			when (io.b.fire && (writeBeatCnt.value === io.aw.bits.len)) { state_store := s_idle }
 		}
 	}
 
@@ -57,25 +69,25 @@ class TP_SRAM extends MarCoreModule {
 	val iByteMask	= RegNext(io.w.bits.strb)
 
 	/* Just push the data to SRAM and use enable signal control */
-	mem.io.iReadAddr	:= iReadAddr	//io.ar.bits.addr
-	mem.io.iWriteAddr	:= iWriteAddr	//io.aw.bits.addr
-	mem.io.iWriteData	:= iWriteData	//io.w.bits.data
-	mem.io.iByteMask	:= iByteMask	//io.w.bits.strb
+	mem.io.iReadAddr	:= iReadAddr + ((readBeatCnt.value - 1.U) * io.ar.bits.size)
+	mem.io.iWriteAddr	:= iWriteAddr + ((writeBeatCnt.value - 1.U) * io.aw.bits.size)
+	mem.io.iWriteData	:= iWriteData
+	mem.io.iByteMask	:= iByteMask
 
 	/* Write */
 	// Immediately ready
 	io.w.ready	:= state_store === s_idle
 	io.aw.ready	:= state_store === s_idle
-	mem.io.iWen := state_store === s_exec
-	io.b.valid := state_store === s_exec
+	mem.io.iWen	:= state_store === s_exec
+	io.b.valid	:= state_store === s_exec
 	// if not ready, anything can be resp
-	io.b.bits.apply(resp = Mux(io.b.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U)
+	io.b.bits.apply(resp = Mux(io.b.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U, last = writeBeatCnt.value === io.aw.bits.len)
 
 	/* Read */
 	// Immediately ready
-	io.ar.ready := state_load === s_idle
-	mem.io.iRen := state_load === s_exec
-	io.r.valid := state_load === s_exec
+	io.ar.ready	:= state_load === s_idle
+	mem.io.iRen	:= state_load === s_exec
+	io.r.valid	:= state_load === s_exec
 	// if not ready, anything can be resp
-	io.r.bits.apply(data = mem.io.oReadData, resp = Mux(io.r.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U)
+	io.r.bits.apply(data = mem.io.oReadData, resp = Mux(io.r.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U, last = readBeatCnt.value === io.ar.bits.len)
 }
