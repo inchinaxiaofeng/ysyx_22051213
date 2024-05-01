@@ -16093,3 +16093,4 @@ scala.meta.tokenizers.TokenizeException: <input>:86: error: unclosed string lite
 5月 01, 2024 6:49:04 下午 org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
 警告: Unmatched cancel notification for request id 6416
 2024.05.01 18:49:13 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/TP_SRAM.scala
+2024.05.01 18:56:13 WARN  no build target for: /home/marinatoo/ysyx-workbench/npc/playground/src/module/TP_SRAM.scala
