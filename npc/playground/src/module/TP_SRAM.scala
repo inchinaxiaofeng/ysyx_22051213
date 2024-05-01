@@ -26,7 +26,7 @@ class TP_SRAM(cntBits: Int) extends MarCoreModule {
 	val io	= IO(Flipped(new AXI4))
 
 	val mem	= Module(new MEM())
-	mem.clk := clock
+	mem.io.clk := clock
 
 	val s_idle :: s_exec :: Nil = Enum(2)
 	val readBeatCnt		= Counter(cntBits)
