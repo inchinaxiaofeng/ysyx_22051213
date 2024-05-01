@@ -76,8 +76,8 @@ class TP_SRAM(cntBits: Int) extends MarCoreModule {
 	val iByteMask	= RegNext(io.w.bits.strb	)
 
 	/* Just push the data to SRAM and use enable signal control */
-	val readIncAddr		= (2 ^ io.ar.bits.size).U
-	val writeIncAddr	= (2 ^ io.aw.bits.size).U
+	val readIncAddr		= (2 ^ io.ar.bits.size.asInt).U
+	val writeIncAddr	= (2 ^ io.aw.bits.size.asInt).U
 	Debug("Beat Size %d ReadIncAddr %x\n", io.ar.bits.size, readIncAddr)
 	mem.io.iReadAddr	:= iReadAddr + (readBeatCnt.value * readIncAddr)
 	mem.io.iWriteAddr	:= iWriteAddr + (writeBeatCnt.value * writeIncAddr)
