@@ -38,7 +38,6 @@ class TP_SRAM(cntBits: Int) extends MarCoreModule {
 			readBeatCnt.reset()
 			when (io.ar.fire) {
 				state_load := s_exec
-//				readBeatCnt.inc()
 			}
 		}
 
@@ -53,7 +52,6 @@ class TP_SRAM(cntBits: Int) extends MarCoreModule {
 			writeBeatCnt.reset()
 			when (io.aw.fire && io.w.fire) {
 				state_store := s_exec
-//				writeBeatCnt.inc()
 			}
 		}
 
