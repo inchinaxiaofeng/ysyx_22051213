@@ -7,10 +7,12 @@ import bus.axi4._
 import defs._
 import utils._
 import java.rmi.server.UID
+import javax.swing.InputMap
 
 // Can't Change In YSYX
 class MEM extends BlackBox {
 	val io = IO(new Bundle {
+		val clk			= Input(UInt(1.W))
 		val iRen		= Input(UInt(1.W))
 		val iWen		= Input(UInt(1.W))
 		val iReadAddr	= Input(UInt(32.W))
