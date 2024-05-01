@@ -342,6 +342,8 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT___T;
     vlSelf->__Vdly__SimTop__DOT__MMIO__DOT__state_store 
         = vlSelf->SimTop__DOT__MMIO__DOT__state_store;
+    vlSelf->__Vdly__SimTop__DOT__MMIO__DOT__readBeatCnt_value 
+        = vlSelf->SimTop__DOT__MMIO__DOT__readBeatCnt_value;
     if (VL_UNLIKELY((1U & ((~ (IData)(vlSelf->SimTop__DOT__MMIO__DOT__state_load)) 
                            & (~ (IData)(vlSelf->reset)))))) {
         VL_FWRITEF(0x80000002U,"[%20#] TP_SRAM_1: ",
@@ -412,12 +414,12 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    64,vlSelf->SimTop__DOT__MMIO__DOT__c_6);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"iReadAddr 0x%x, iWriteAddr 0x%x\n",
+        VL_FWRITEF(0x80000002U,"iReadAddr 0x%x, iWriteAddr 0x%x AR Addr %x AW Addr %x\n",
                    32,vlSelf->SimTop__DOT__MMIO__DOT__iReadAddr,
-                   32,vlSelf->SimTop__DOT__MMIO__DOT__iWriteAddr);
+                   32,vlSelf->SimTop__DOT__MMIO__DOT__iWriteAddr,
+                   32,vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_addr,
+                   32,vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_addr);
     }
-    vlSelf->__Vdly__SimTop__DOT__MMIO__DOT__readBeatCnt_value 
-        = vlSelf->SimTop__DOT__MMIO__DOT__readBeatCnt_value;
     __Vdly__SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT___resetSet 
         = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT___resetSet;
     vlSelf->__Vdly__SimTop__DOT__MMIO__DOT__state_load 
@@ -509,9 +511,17 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    vlSelf->SimTop__DOT__TP_SRAM__DOT__c_6);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"iReadAddr 0x%x, iWriteAddr 0x%x\n",
+        VL_FWRITEF(0x80000002U,"iReadAddr 0x%x, iWriteAddr 0x%x AR Addr %x AW Addr %x\n",
                    32,vlSelf->SimTop__DOT__TP_SRAM__DOT__iReadAddr,
-                   32,vlSelf->SimTop__DOT__TP_SRAM__DOT__iWriteAddr);
+                   32,vlSelf->SimTop__DOT__TP_SRAM__DOT__iWriteAddr,
+                   32,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                        ? ((1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                            ? vlSelf->SimTop__DOT__core__DOT___io_imem_cache_io_mem_req_bits_addr
+                            : vlSelf->SimTop__DOT__core__DOT___io_dmem_cache_io_mem_req_bits_addr)
+                        : ((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN)
+                            ? vlSelf->SimTop__DOT__core__DOT___io_dmem_cache_io_mem_req_bits_addr
+                            : vlSelf->SimTop__DOT__core__DOT___io_imem_cache_io_mem_req_bits_addr)),
+                   32,vlSelf->SimTop__DOT__core__DOT___io_dmem_cache_io_mem_req_bits_addr);
     }
     vlSelf->__Vdly__SimTop__DOT__core__DOT__frontend__DOT__valid 
         = vlSelf->SimTop__DOT__core__DOT__frontend__DOT__valid;
