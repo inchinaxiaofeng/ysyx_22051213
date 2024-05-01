@@ -62,7 +62,7 @@ VL_ATTR_COLD void VSimTop___024root___eval_settle(VSimTop___024root* vlSelf) {
 #ifdef VL_DEBUG
                 VSimTop___024root___dump_triggers__stl(vlSelf);
 #endif
-                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 8013, "", "Settle region did not converge.");
+                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 8022, "", "Settle region did not converge.");
             }
             vlSelf->__VstlIterCount = ((IData)(1U) 
                                        + vlSelf->__VstlIterCount);
@@ -995,6 +995,8 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
     if (vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_chosen) {
         vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_addr 
             = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_req_addr;
+        vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size 
+            = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_req_size;
         vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_bits_len 
             = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_req_len;
         vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_bits_last 
@@ -1006,6 +1008,8 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
     } else {
         vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_addr 
             = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3_io_in_bits_r_req_addr;
+        vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size 
+            = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3_io_in_bits_r_req_size;
         vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_bits_len 
             = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3_io_in_bits_r_req_len;
         vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_bits_last 
@@ -2934,6 +2938,7 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_in_1_resp_valid = 0;
     vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_valid = 0;
     vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_addr = 0;
+    vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size = 0;
     vlSelf->SimTop__DOT__core__DOT___frontend_io_imem_resp_ready = 0;
     vlSelf->SimTop__DOT__core__DOT___frontend_io_out_0_bits_ctrl_srcBType = 0;
     vlSelf->SimTop__DOT__core__DOT___frontend_io_out_0_bits_ctrl_rfWen = 0;
@@ -3611,9 +3616,13 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->__Vdlyvval__SimTop__DOT__core__DOT__backend__DOT__isu__DOT__rf_ext__DOT__Memory__v0 = 0;
     vlSelf->__Vdlyvset__SimTop__DOT__core__DOT__backend__DOT__isu__DOT__rf_ext__DOT__Memory__v0 = 0;
     vlSelf->__Vdly__SimTop__DOT__arbiter__DOT__state = 0;
+    vlSelf->__Vdly__SimTop__DOT__TP_SRAM__DOT__readBeatCnt_value = 0;
     vlSelf->__Vdly__SimTop__DOT__TP_SRAM__DOT__state_load = 0;
+    vlSelf->__Vdly__SimTop__DOT__TP_SRAM__DOT__writeBeatCnt_value = 0;
     vlSelf->__Vdly__SimTop__DOT__TP_SRAM__DOT__state_store = 0;
+    vlSelf->__Vdly__SimTop__DOT__MMIO__DOT__readBeatCnt_value = 0;
     vlSelf->__Vdly__SimTop__DOT__MMIO__DOT__state_load = 0;
+    vlSelf->__Vdly__SimTop__DOT__MMIO__DOT__writeBeatCnt_value = 0;
     vlSelf->__Vdly__SimTop__DOT__MMIO__DOT__state_store = 0;
     vlSelf->__Vtrigrprev__TOP__clock = 0;
     vlSelf->__VactDidInit = 0;
