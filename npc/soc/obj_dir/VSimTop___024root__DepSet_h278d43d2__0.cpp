@@ -377,7 +377,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
         VL_FWRITEF(0x80000002U,"Beat Size %1# ReadIncAddr %x\n",
                    3,vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size,
-                   3,(2U ^ (IData)(vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size)));
+                   8,(0xffU & ((IData)(1U) << (IData)(vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size))));
     }
     __Vdly__SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT___resetSet 
         = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT___resetSet;
@@ -450,7 +450,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    vlSelf->SimTop__DOT__TP_SRAM__DOT__c_4);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"Beat Size 3 ReadIncAddr 1\n");
+        VL_FWRITEF(0x80000002U,"Beat Size 3 ReadIncAddr 08\n");
     }
     __Vdly__SimTop__DOT__core__DOT__mmioXbar__DOT__state 
         = vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT__state;
@@ -5602,7 +5602,9 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
                                                                                 (&(vlSymsp->__Vscope_SimTop__TP_SRAM__mem)), 
                                                                                 "/home/marinatoo/ysyx-workbench/npc/playground/resources/MEM.sv", 0x2eU, (QData)((IData)(
                                                                                 (vlSelf->SimTop__DOT__TP_SRAM__DOT__iReadAddr 
-                                                                                + (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__readBeatCnt_value)))), 8U, __Vfunc_SimTop__DOT__TP_SRAM__DOT__mem__DOT__vaddr_read__0__Vfuncout);
+                                                                                + 
+                                                                                ((IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__readBeatCnt_value) 
+                                                                                << 3U)))), 8U, __Vfunc_SimTop__DOT__TP_SRAM__DOT__mem__DOT__vaddr_read__0__Vfuncout);
         vlSelf->SimTop__DOT___TP_SRAM_io_r_bits_data 
             = __Vfunc_SimTop__DOT__TP_SRAM__DOT__mem__DOT__vaddr_read__0__Vfuncout;
     } else {
@@ -5613,7 +5615,9 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
                                                                                 (&(vlSymsp->__Vscope_SimTop__TP_SRAM__mem)), 
                                                                                 "/home/marinatoo/ysyx-workbench/npc/playground/resources/MEM.sv", 0x34U, (QData)((IData)(
                                                                                 (vlSelf->SimTop__DOT__TP_SRAM__DOT__iWriteAddr 
-                                                                                + (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__writeBeatCnt_value)))), 8U, 0ULL);
+                                                                                + 
+                                                                                ((IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__writeBeatCnt_value) 
+                                                                                << 3U)))), 8U, 0ULL);
     }
     if (vlSelf->SimTop__DOT__MMIO__DOT__state_load) {
         VSimTop___024root____Vdpiimwrap_SimTop__DOT__TP_SRAM__DOT__mem__DOT__vaddr_read_TOP(
@@ -5621,11 +5625,12 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
                                                                                 "/home/marinatoo/ysyx-workbench/npc/playground/resources/MEM.sv", 0x2eU, (QData)((IData)(
                                                                                 (vlSelf->SimTop__DOT__MMIO__DOT__iReadAddr 
                                                                                 + 
-                                                                                (0x1fU 
+                                                                                (0x3ffU 
                                                                                 & ((IData)(vlSelf->SimTop__DOT__MMIO__DOT__readBeatCnt_value) 
                                                                                 * 
-                                                                                (2U 
-                                                                                ^ (IData)(vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size))))))), 8U, __Vfunc_SimTop__DOT__MMIO__DOT__mem__DOT__vaddr_read__2__Vfuncout);
+                                                                                (0xffU 
+                                                                                & ((IData)(1U) 
+                                                                                << (IData)(vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size)))))))), 8U, __Vfunc_SimTop__DOT__MMIO__DOT__mem__DOT__vaddr_read__2__Vfuncout);
         vlSelf->SimTop__DOT___MMIO_io_r_bits_data = __Vfunc_SimTop__DOT__MMIO__DOT__mem__DOT__vaddr_read__2__Vfuncout;
     } else {
         vlSelf->SimTop__DOT___MMIO_io_r_bits_data = 0ULL;
@@ -5636,11 +5641,12 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
                                                                                 "/home/marinatoo/ysyx-workbench/npc/playground/resources/MEM.sv", 0x34U, (QData)((IData)(
                                                                                 (vlSelf->SimTop__DOT__MMIO__DOT__iWriteAddr 
                                                                                 + 
-                                                                                (0x1fU 
+                                                                                (0x3ffU 
                                                                                 & ((IData)(vlSelf->SimTop__DOT__MMIO__DOT__writeBeatCnt_value) 
                                                                                 * 
-                                                                                (2U 
-                                                                                ^ (IData)(vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size))))))), 
+                                                                                (0xffU 
+                                                                                & ((IData)(1U) 
+                                                                                << (IData)(vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size)))))))), 
                                                                                 (0xffU 
                                                                                 & (((IData)(vlSelf->SimTop__DOT__MMIO__DOT__iByteMask) 
                                                                                 >> 7U) 
