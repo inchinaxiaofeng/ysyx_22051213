@@ -28,8 +28,8 @@ class SimTop extends Module {
 	val io = IO(new SimTopIO())
 	val core = Module(new Core()(config))
 	val arbiter = Module(new AXI4_Arbiter)
-	val TP_SRAM = Module(new TP_SRAM(cntBits = 3))
-	val MMIO	= Module(new TP_SRAM(cntBits = 3))
+	val TP_SRAM = Module(new TP_SRAM(cnt = 8))
+	val MMIO	= Module(new TP_SRAM(cnt = 8))
 
 	core.io.imem.toAXI4(isFromCache = true)		<> arbiter.InstFetch
 	core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore

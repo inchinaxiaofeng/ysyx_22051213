@@ -33,8 +33,8 @@ class TP_SRAM(cntBits: Int) extends MarCoreModule {
 	mem.io.rst := reset
 
 	val s_idle :: s_exec :: Nil = Enum(2)
-	val readBeatCnt		= Counter(cntBits)
-	val writeBeatCnt	= Counter(cntBits)
+	val readBeatCnt		= Counter(cnt)
+	val writeBeatCnt	= Counter(cnt)
 	val state_load	= RegInit(s_idle)
 	val state_store	= RegInit(s_idle)
 
@@ -50,7 +50,7 @@ class TP_SRAM(cntBits: Int) extends MarCoreModule {
 		is (s_exec) {
 			Debug("[State Load] s_exec\n")
 			readBeatCnt.inc()
-			when (io.r.fire && (readBeatCnt.value === io.ar.bits.len)) { state_load := s_idle; assert(false.B) }
+			when (io.r.fire && (readBeatCnt.value === io.ar.bits.len)) { state_load := s_idle; assert(0) }
 			Debug("Len %d\n", io.ar.bits.len)
 		}
 	}
