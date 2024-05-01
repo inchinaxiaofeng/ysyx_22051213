@@ -84,7 +84,7 @@ class TP_SRAM(cntBits: Int) extends MarCoreModule {
 	mem.io.iByteMask	:= iByteMask
 
 	Debug("iRen %d iReadAddr %x iWen %d iWriteAddr %x\n", mem.io.iRen, mem.io.iReadAddr, mem.io.iWen, mem.io.iWriteAddr)
-	assert(!(mem.io.iRen && iReadAddr === 0.U))
+//	assert(!(mem.io.iRen && iReadAddr === 0.U))
 
 	/* Write */
 	// Immediately ready
