@@ -50,7 +50,7 @@ class TP_SRAM(cntBits: Int) extends MarCoreModule {
 		is (s_exec) {
 			Debug("[State Load] s_exec\n")
 			readBeatCnt.inc()
-			when (io.r.fire && (readBeatCnt.value === io.ar.bits.len)) { state_load := s_idle }
+			when (io.r.fire && (readBeatCnt.value === io.ar.bits.len)) { state_load := s_idle; assert(0) }
 			Debug("Len %d\n", io.ar.bits.len)
 		}
 	}
@@ -71,10 +71,6 @@ class TP_SRAM(cntBits: Int) extends MarCoreModule {
 		}
 	}
 
-//	val iReadAddr	= RegNext(io.ar.bits.addr	)
-//	val iWriteAddr	= RegNext(io.aw.bits.addr	)
-//	val iWriteData	= RegNext(io.w.bits.data	)
-//	val iByteMask	= RegNext(io.w.bits.strb	)
 	val iReadAddr	= RegEnable(io.ar.bits.addr, 0.U, io.ar.valid)
 	val iWriteAddr	= RegEnable(io.aw.bits.addr, 0.U, io.aw.valid)
 	val iWriteData	= RegEnable(io.w.bits.data,  0.U, io.w.valid)
