@@ -62,7 +62,7 @@ VL_ATTR_COLD void VSimTop___024root___eval_settle(VSimTop___024root* vlSelf) {
 #ifdef VL_DEBUG
                 VSimTop___024root___dump_triggers__stl(vlSelf);
 #endif
-                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 8077, "", "Settle region did not converge.");
+                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 8026, "", "Settle region did not converge.");
             }
             vlSelf->__VstlIterCount = ((IData)(1U) 
                                        + vlSelf->__VstlIterCount);
@@ -1468,16 +1468,12 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
             vlSelf->SimTop__DOT___bridge_1_io_in_resp_bits_data = 0ULL;
             vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_dataWriteBus_req_bits_data_data 
                 = vlSelf->SimTop__DOT___TP_SRAM_io_r_bits_data;
-            vlSelf->SimTop__DOT___arbiter_Arbiter_ar_valid 
-                = vlSelf->SimTop__DOT___bridge_io_out_ar_valid;
             vlSelf->SimTop__DOT___arbiter_InstFetch_r_valid 
                 = vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load;
         } else {
             vlSelf->SimTop__DOT___bridge_1_io_in_resp_bits_data 
                 = vlSelf->SimTop__DOT___TP_SRAM_io_r_bits_data;
             vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_dataWriteBus_req_bits_data_data = 0ULL;
-            vlSelf->SimTop__DOT___arbiter_Arbiter_ar_valid 
-                = vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid;
             vlSelf->SimTop__DOT___arbiter_InstFetch_r_valid = 0U;
         }
         vlSelf->SimTop__DOT___arbiter_LoadStore_r_valid 
@@ -1490,16 +1486,9 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
                       | (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_1)))
                 ? vlSelf->SimTop__DOT___TP_SRAM_io_r_bits_data
                 : 0ULL);
-        if (vlSelf->SimTop__DOT__arbiter__DOT___GEN) {
-            vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_dataWriteBus_req_bits_data_data = 0ULL;
-            vlSelf->SimTop__DOT___arbiter_Arbiter_ar_valid 
-                = vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid;
-        } else {
-            vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_dataWriteBus_req_bits_data_data 
-                = vlSelf->SimTop__DOT___TP_SRAM_io_r_bits_data;
-            vlSelf->SimTop__DOT___arbiter_Arbiter_ar_valid 
-                = vlSelf->SimTop__DOT___bridge_io_out_ar_valid;
-        }
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_dataWriteBus_req_bits_data_data 
+            = ((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN)
+                ? 0ULL : vlSelf->SimTop__DOT___TP_SRAM_io_r_bits_data);
         vlSelf->SimTop__DOT___arbiter_InstFetch_r_valid 
             = ((IData)(vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0) 
                & (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load));
@@ -1538,9 +1527,6 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
            & ((~ (IData)((0U != (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state)))) 
               & (~ ((IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__hitReadBurst) 
                     | (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__miss)))));
-    vlSelf->SimTop__DOT___bridge_2_io_out_ar_valid 
-        = ((~ (IData)(vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_bits_write)) 
-           & (IData)(vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_valid));
     vlSelf->SimTop__DOT___bridge_2_io_out_aw_valid 
         = ((IData)(vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_bits_write) 
            & ((~ (IData)(vlSelf->SimTop__DOT__bridge_2__DOT__awAck)) 
@@ -2777,7 +2763,6 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT___bridge_2_io_in_resp_valid = 0;
     vlSelf->SimTop__DOT___bridge_2_io_out_aw_valid = 0;
     vlSelf->SimTop__DOT___bridge_2_io_out_w_valid = 0;
-    vlSelf->SimTop__DOT___bridge_2_io_out_ar_valid = 0;
     vlSelf->SimTop__DOT___bridge_1_io_in_req_ready = 0;
     vlSelf->SimTop__DOT___bridge_1_io_in_resp_valid = 0;
     vlSelf->SimTop__DOT___bridge_1_io_in_resp_bits_data = 0;
@@ -2791,8 +2776,6 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT___TP_SRAM_io_r_bits_data = 0;
     vlSelf->SimTop__DOT___arbiter_InstFetch_r_valid = 0;
     vlSelf->SimTop__DOT___arbiter_LoadStore_r_valid = 0;
-    vlSelf->SimTop__DOT___arbiter_Arbiter_ar_valid = 0;
-    vlSelf->SimTop__DOT__c = 0;
     vlSelf->SimTop__DOT__io_commit_REG = 0;
     vlSelf->SimTop__DOT__io_instr_REG = 0;
     vlSelf->SimTop__DOT__io_pc_REG = 0;
@@ -3499,9 +3482,6 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__TP_SRAM__DOT__c_1 = 0;
     vlSelf->SimTop__DOT__TP_SRAM__DOT__c_2 = 0;
     vlSelf->SimTop__DOT__TP_SRAM__DOT__c_3 = 0;
-    vlSelf->SimTop__DOT__TP_SRAM__DOT__iReadAddr = 0;
-    vlSelf->SimTop__DOT__TP_SRAM__DOT__iWriteAddr = 0;
-    vlSelf->SimTop__DOT__TP_SRAM__DOT__iByteMask = 0;
     vlSelf->SimTop__DOT__MMIO__DOT__readBeatCnt_value = 0;
     vlSelf->SimTop__DOT__MMIO__DOT__writeBeatCnt_value = 0;
     vlSelf->SimTop__DOT__MMIO__DOT__state_load = 0;
@@ -3511,10 +3491,6 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__MMIO__DOT___GEN = 0;
     vlSelf->SimTop__DOT__MMIO__DOT__c_2 = 0;
     vlSelf->SimTop__DOT__MMIO__DOT__c_3 = 0;
-    vlSelf->SimTop__DOT__MMIO__DOT__iReadAddr = 0;
-    vlSelf->SimTop__DOT__MMIO__DOT__iWriteAddr = 0;
-    vlSelf->SimTop__DOT__MMIO__DOT__iWriteData = 0;
-    vlSelf->SimTop__DOT__MMIO__DOT__iByteMask = 0;
     vlSelf->SimTop__DOT__bridge__DOT__wen = 0;
     vlSelf->SimTop__DOT__bridge_1__DOT___io_out_w_bits_last_T = 0;
     vlSelf->SimTop__DOT__bridge_1__DOT___wSend_T = 0;
