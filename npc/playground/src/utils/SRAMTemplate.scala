@@ -2,10 +2,7 @@ package utils
 
 import chisel3._
 import chisel3.util._
-<<<<<<< HEAD
-=======
 import module.cache._
->>>>>>> tracer-ysyx2204
 
 class SRAMBundleA(val set: Int) extends Bundle {
 	val setIdx = Output(UInt(log2Up(set).W))
@@ -83,10 +80,7 @@ class SRAMFlushBus[T <: Data](private val gen: T, val way: Int = 1) extends Bund
 }
 
 class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boolean = false, holdRead: Boolean = false, singlePort: Boolean = false, flushSet: Boolean = false, flushPriority: Boolean = false) extends Module {
-<<<<<<< HEAD
-=======
 	implicit val moduleName: String = this.name
->>>>>>> tracer-ysyx2204
 	val io = IO(new Bundle {
 		val r = Flipped(new SRAMReadBus(gen, set, way))
 		val w = Flipped(new SRAMWriteBus(gen, set, way))
@@ -121,11 +115,7 @@ class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boole
 	val fdataword	= MuxLookup(flushCmd, io.w.req.bits.data.asUInt,
 		Seq(
 			FlushCmd.FIXED		-> (flushData),
-<<<<<<< HEAD
-			FlushCmd.PLUS		-> (flushData + array.read(io.w.req.bits.setIdx).asUInt) //确保使用这个命令时不会发生溢出，以避免出现BUG
-=======
 			FlushCmd.PLUS		-> (flushData) //确保使用这个命令时不会发生溢出，以避免出现BUG
->>>>>>> tracer-ysyx2204
 		))
 	val fdata		= VecInit(Seq.fill(way)(fdataword))
 
@@ -147,11 +137,6 @@ class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boole
 	io.r.resp.data := VecInit(rdata)
 	io.r.req.ready := !resetState && (if (singlePort) !wen else true.B)
 	io.w.req.ready := true.B
-<<<<<<< HEAD
-}
-
-class SRAMTemplateWithArbiter[T <: Data](nRead: Int, gen: T, set: Int, way: Int = 1, shouldReset: Boolean = false, flushSet: Boolean = false, flushPriority: Boolean = false) extends Module {
-=======
 	io.flush.foreach { flushIO =>
 		flushIO.req.ready := true.B
 	}
@@ -159,7 +144,6 @@ class SRAMTemplateWithArbiter[T <: Data](nRead: Int, gen: T, set: Int, way: Int 
 
 class SRAMTemplateWithArbiter[T <: Data](nRead: Int, gen: T, set: Int, way: Int = 1, shouldReset: Boolean = false, flushSet: Boolean = false, flushPriority: Boolean = false) extends Module {
 	implicit val moduleName: String = this.name
->>>>>>> tracer-ysyx2204
 	val io = IO(new Bundle {
 		val r = Flipped(Vec(nRead, new SRAMReadBus(gen, set, way)))
 		val w = Flipped(new SRAMWriteBus(gen, set, way))
@@ -173,10 +157,6 @@ class SRAMTemplateWithArbiter[T <: Data](nRead: Int, gen: T, set: Int, way: Int 
 	readArb.io.in <> io.r.map(_.req)
 	ram.io.r.req <> readArb.io.out
 
-<<<<<<< HEAD
-//	ram.io.flush <> io.flush
-=======
->>>>>>> tracer-ysyx2204
 	io.flush.foreach { flushIO => 
 		flushIO <> ram.io.flush.get
 	}
