@@ -154,7 +154,7 @@ class AXI4_Arbiter extends MarCoreModule {
 			LoadStore.ar.ready := false.B
 			LoadStore.r.valid := false.B
 			LoadStore.r.bits.apply()
-			when (InstFetch.r.fire) { state := s_idle }
+			when (InstFetch.r.fire && InstFetch.r.bits.last) { state := s_idle }
 		}
 
 		is (s_ls_exec) {
@@ -164,7 +164,7 @@ class AXI4_Arbiter extends MarCoreModule {
 			InstFetch.ar.ready := false.B
 			InstFetch.r.valid := false.B
 			InstFetch.r.bits.apply()
-			when (LoadStore.r.fire) { state := s_idle }
+			when (LoadStore.r.fire && LoadStore.r.bits.last) { state := s_idle }
 		}
 	}
 
