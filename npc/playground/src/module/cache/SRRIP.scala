@@ -246,8 +246,8 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 		size = (if (XLEN == 64) "b11".U else "b10".U),
 		data = dataHitWay,
 		strb = Fill(DataBytes, 1.U),
-		write = state=/=s_memReadReq,
-		last = writeBeatCnt.value===(LineBeats-1).U,
+		write = state =/= s_memReadReq,
+		last = writeBeatCnt.value === (LineBeats-1).U,
 		len = LineBeats.U
 	)
 
@@ -392,6 +392,7 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	assert(!(metaHitWriteBus.req.valid && metaRefillWriteBus.req.valid))
 	assert(!(dataHitWriteBus.req.valid && dataRefillWriteBus.req.valid))
 	assert(!(!ro.B && io.flush), "only allow to flush icache")
+	Debug("Addr %x Data %x Last %x\n", io.mem.req.bits.addr, io.mem.resp.bits.data, io.mem.resp.bits.last)
 }
 
 class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO with HasSRRIPConst {
