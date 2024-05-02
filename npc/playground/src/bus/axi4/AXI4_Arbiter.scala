@@ -107,6 +107,8 @@ class AXI4_Arbiter extends MarCoreModule {
 	LoadStore.w		<> Arbiter.w
 	LoadStore.b		<> Arbiter.b
 
+	Debug("Addr %x Data %x\n", InstFetch.ar.bits.addr, InstFetch.r.bits.data)
+
 	val s_idle :: s_if_exec :: s_ls_exec :: Nil = Enum(3)
 	val state = RegInit(s_idle)
 
