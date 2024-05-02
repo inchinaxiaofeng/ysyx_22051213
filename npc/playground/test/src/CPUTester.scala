@@ -7,10 +7,12 @@ import defs._
 import utest._
 import module._
 import module.fu._
-import defs._
+import module.cache._
 import units._
 import top._
 import bus.axi4._
+import bus.cacheBus._
+import utils._
 
 /**
   * This is a trivial example of how to run this Specification
@@ -25,7 +27,24 @@ import bus.axi4._
   */
 object InstrDecodeSpec extends ChiselUtestTester {
 	lazy val config = MarCoreConfig(FPGAPlatform = true)
+	lazy val cacheConfig = CacheConfig()
 	val tests = Tests {
+
+		test("Crossbar") {
+			testCircuit(new CacheBusCrossbarNto1(2)) {
+				dut =>
+			}
+		}
+		test("SRAMTemplate") {
+			testCircuit(new SRAMTemplateWithArbiter(1, new MetaBundle()(cacheConfig), 1, 1, false, false)) {
+				dut =>
+			}
+		}
+		test("Cache") {
+			testCircuit(new SRRIPCache()(cacheConfig)) {
+				dut =>
+			}
+		}
 //		test("FU TEST: ALU") {
 //			testCircuit(new ALU()) {
 //				dut =>
@@ -87,30 +106,30 @@ object InstrDecodeSpec extends ChiselUtestTester {
 //			}
 //		}
 //
-//		test("FU TEST: UnpipelinedLSU") {
-//			testCircuit(new UnpipelinedLSU()) {
-//				dut =>
-//					dut.io.wdata.poke("x000000ff".U)
-//					dut.io.instr.poke("x00113423".U)
-//					dut.io.in.valid.poke(true.B)
-//					dut.io.in.bits.srcA.poke("x5".U)
-//					dut.io.in.bits.srcB.poke("x6".U)
-//					dut.io.in.bits.ctrl.poke(LSUCtrl.sd)
-//					println(dut.io.dmem.req.bits.peek())
-//			}
-//		}
-//
-//		test("UNITS TEST: IDU") {
-//			testCircuit(new IDU()(config)) {
-//				dut =>
-//					dut.io.in(0).valid.poke(true.B)
-//					dut.io.in(0).bits.instr.poke("x00000413".U) // li s0,0
-//					dut.io.in(0).bits.pc.poke("x80000000".U)
-//					dut.io.out(0).valid.expect(true.B)
-//					dut.io.out(0).bits.ctrl.fuCtrl.expect(ALUCtrl.add)
-//					println(dut.io.out(0).bits.ctrl.peek())
-//			}
-//		}
+		test("FU TEST: UnpipelinedLSU") {
+			testCircuit(new UnpipelinedLSU()) {
+				dut =>
+					dut.io.wdata.poke("x000000ff".U)
+					dut.io.instr.poke("x00113423".U)
+					dut.io.in.valid.poke(true.B)
+					dut.io.in.bits.srcA.poke("x5".U)
+					dut.io.in.bits.srcB.poke("x6".U)
+					dut.io.in.bits.ctrl.poke(LSUCtrl.sd)
+					println(dut.io.dmem.req.bits.peek())
+			}
+		}
+
+		test("UNITS TEST: IDU") {
+			testCircuit(new IDU()(config)) {
+				dut =>
+					dut.io.in(0).valid.poke(true.B)
+					dut.io.in(0).bits.instr.poke("x00000413".U) // li s0,0
+					dut.io.in(0).bits.pc.poke("x80000000".U)
+					dut.io.out(0).valid.expect(true.B)
+					dut.io.out(0).bits.ctrl.fuCtrl.expect(ALUCtrl.add)
+					println(dut.io.out(0).bits.ctrl.peek())
+			}
+		}
 //
 //		test("UNITS TEST: WBU") {
 //			testCircuit(new WBU()(config)) {
@@ -134,9 +153,9 @@ object InstrDecodeSpec extends ChiselUtestTester {
 //			}
 //		}
 //
-//		test("Frontend_embedded") {
-//			testCircuit(new Frontend_embedded()(config)) {
-//				dut =>
+		test("Frontend_embedded") {
+			testCircuit(new Frontend_embedded()(config)) {
+				dut =>
 //					dut.io.imem.resp.valid.poke(true.B)
 //					dut.io.imem.resp.bits.cmd.poke(SimpleBusCmd.readBurst)
 //					dut.io.redirect.valid.poke(false.B)
@@ -145,26 +164,25 @@ object InstrDecodeSpec extends ChiselUtestTester {
 //					dut.io.out(0).valid.expect(true.B)
 //					dut.io.out(0).bits.ctrl.fuCtrl.expect(ALUCtrl.add)
 //					println(dut.io.out(0).bits.ctrl.peek())
-//			}
-//		}
-//
-//		test("Backend_inorder") {
-//			testCircuit(new Backend_inorder()(config)) {
-//				dut =>
-//					dut.io.in(0).valid.poke(true.B)
-//					dut.io.in(0).bits.data.imm.poke("x4".U)
-//					dut.io.in(0).bits.ctrl.srcAType.poke(SrcType.reg)
-//					dut.io.in(0).bits.ctrl.srcBType.poke(SrcType.imm)
-//					dut.io.in(0).bits.ctrl.fuType.poke(FuType.alu)
-//					dut.io.in(0).bits.ctrl.fuCtrl.poke(ALUCtrl.add)
-//					dut.io.in(0).bits.ctrl.rfSrcA.poke("x0".U)
-//					dut.io.in(0).bits.ctrl.rfDest.poke("x1".U)
-//					dut.io.in(0).bits.ctrl.rfWen.poke(true.B)
-//					dut.io.in(0).bits.cf.pc.poke("x80000000".U)
-//					dut.clock.step(3)
-//			}
-//		}
+			}
+		}
 
+		test("Backend_inorder") {
+			testCircuit(new Backend_inorder()(config)) {
+				dut =>
+					dut.io.in(0).valid.poke(true.B)
+					dut.io.in(0).bits.data.imm.poke("x4".U)
+					dut.io.in(0).bits.ctrl.srcAType.poke(SrcType.reg)
+					dut.io.in(0).bits.ctrl.srcBType.poke(SrcType.imm)
+					dut.io.in(0).bits.ctrl.fuType.poke(FuType.alu)
+					dut.io.in(0).bits.ctrl.fuCtrl.poke(ALUCtrl.add)
+					dut.io.in(0).bits.ctrl.rfSrcA.poke("x0".U)
+					dut.io.in(0).bits.ctrl.rfDest.poke("x1".U)
+					dut.io.in(0).bits.ctrl.rfWen.poke(true.B)
+					dut.io.in(0).bits.cf.pc.poke("x80000000".U)
+					dut.clock.step(3)
+			}
+		}
 		test("Core") { testCircuit(new Core()(config)) { dut =>
 //			dut.clock.step()
 //			dut.io.imem.r.valid.poke(true.B)
@@ -196,11 +214,5 @@ object InstrDecodeSpec extends ChiselUtestTester {
 //				dut.io.imem.ar.ready.poke(false.B)
 //			}
 		}}
-
-//		test("SimTop") { 
-//			testCircuit(new SimTop) { 
-//				dut =>
-//			}
-//		}
 	}
 }

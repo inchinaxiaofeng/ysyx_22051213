@@ -144,7 +144,12 @@ class AXI4BundleW(override val dataBits: Int) extends AXI4LiteBundleW(dataBits) 
 class AXI4BundleB(override val idBits: Int) extends AXI4LiteBundleB with AXI4HasId with AXI4HasUser {
 	override def toPrintable: Printable = p"resp = ${resp}, id = ${id}"
 	def apply(resp: UInt, id: UInt, user: UInt) = {
+<<<<<<< HEAD
 		this.resp := resp
+=======
+		super.apply(resp = resp)
+//		this.resp := resp
+>>>>>>> tracer-ysyx2204
 		this.id := id
 		this.user := user
 	}

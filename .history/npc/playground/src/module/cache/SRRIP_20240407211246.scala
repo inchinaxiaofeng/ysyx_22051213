@@ -1,0 +1,62 @@
+import module.cache
+
+import chisel3._
+import chisel3.util._
+import chisel3.util.experimental.BoringUtils
+
+import defs._
+import utils._
+import top.Settings
+import scala.languageFeature.implicitConversions
+
+sealed class SRRIPMetaBundle(ageBits: Int)(implicit val cacheConfig: CacheConfig) extends MetaBundle {
+	val rripCount = Output(UInt(counterBits.W))
+	val rrpv = Output(UInt(ageBits.W))
+
+	def apply(tag: UInt, valid: Bool, dirty: Bool, rripCount: UInt, rrpv: UInt) = {
+		this.tag := tag
+		this.valid := valid
+		this.dirty := dirty
+		this.rripCount := rripCount
+		this.rrpv := rrpv
+		this
+	}
+}
+
+sealed class CacheStage1(implicit val cacheConfig: CacheConfig) extends CacheModule {
+	class CacheStage1IO extends Bundle {
+		val iA = Flipped(Decoupled(new AXI4BundleA(AXI4Parameters.idBits)))
+		val iW = Flipped(Decoupled(new AXI4BundleW(AXI4Parameters.idBits)))
+		val out = Decoupled()
+		val meta
+	}
+	val io = IO(new CacheStage1IO)
+
+	val valid = 	
+	if (ro) when (io.iA.fire) { assert(!io.iW.valid) }
+	Debug(io.iA.fire, "[L1$] Cache stage 1, addr in: %x, user: %x, id: %x\n", io.iA.bits.addr, io.iA.bits.user)
+}
+
+class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO {
+	// CPU pipeline
+	val s1 = Module(new SRRIPCacheStage1)
+	val s2 = Module(new SRRIPCacheStage2)
+	val s3 = Module(new SRRIPCacheStage3)
+	val metaArray = Module(new )
+	val dataArray = Module(new )
+	
+	if (cacheName == "icache") {
+		// flush icache when executing fence.i
+		val flushICache = WireInit(false.B)
+//		BoringUtils.addSink(flushICache, "MOUFlushICache")
+		metaArray.reset := reset.asBool || flushICache
+	}
+
+	val arb = Module(new Arbiter(new AXI4BundleA(AXI4Parameters.idBits)), hasCohInt + 1)
+	arb.io.in(hasCohInt + 0) <> io.in.ar
+
+	PipelineConnect(s1.io.out, s2.io.in, s2.io.out.fire, io.flush(0))
+	PipelineConnect(s2.io.out, s3.io.in, s3.io.isFinish, io.flush(1))
+
+	s1.io.in <> arb.io.out
+}

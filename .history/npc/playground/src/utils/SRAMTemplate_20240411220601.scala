@@ -1,0 +1,79 @@
+package utils
+
+import chisel3._
+import chisel3.util._
+import javax.xml.crypto.Data
+
+class SRAMBundleA(val set: Int) extends Bundle {
+	val setIdx = Output(UInt(log2Up(set.W)))
+
+	def apply(setIdx: UInt) = {
+		this.setIdx := setIdx
+		this
+	}
+}
+
+class SRAMBundleAW[T <: Data](private val gen: T, set: Int, val way: Int = 1) extends SRAMBundleA(set) {
+	val data = Output(gen)
+	val waymask = if (way > 1) Some(Output(UInt(way.W))) else None
+
+	def apply(data: T, setIdx: UInt, waymask: UInt) = {
+		supper.apply(setIdx)
+		this.data := data
+		this.waymask.map(_ := waymask)
+		this
+	}
+}
+
+class SRAMBundleR[T <: Data](private val gen: T, val way: Int = 1) extends Bundle {
+	val data = Output(Vec(way, gen))
+}
+
+class SRAMReadBus[T <: Data](private val gen: T, val set: Int, val way: Int = 1) extends Bundle {
+	val req = Decoupled(new SRAMBundleA(set))
+	val resp = Flipped(new SRAMBundleR(gen, way))
+
+	def apply(valid: Bool, setIdx: UInt) = {
+		this.req.bits.apply(setIdx)
+		this.req.valid := valid
+		this
+	}
+}
+
+class SRAMWriteBus[T <: Data](private val gen: T, val set: Int, val way: Int = 1) extends Bundle {
+	val req = Decoupled(new SRAMBunldeAW(gen, set, way))
+
+	def apply(valid: Bool, data: T, setIdx: UInt, waymask: UInt) = {
+		this.req.bits.apply(data = data, setIdx = setIdx, waymask = waymask) 
+		this.req.valid := valid
+		this
+	}
+}
+
+class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boolean = false, holdRead: Boolean = false, singlePort: Boolean = false) extends Module {
+	val io = IO(new Bundle {
+		val r = Flipped(new SRAMReadBus(gen, set, way))
+		val w = Flipped(new SRAMWriteBus(gen, set, way))
+	})
+
+	val wordType = UInt(gen.getWidth.W)
+	val array = SyncReadMem(set, Vec(way, wordType))
+	val (resetState, resetSet) = (WireInit(false.B), WireInit(0.U))
+
+	// 用计数器，逐个刷新CacheSet
+	if (shouldReset) {
+		val _resetState = RegInit(true.B)
+		val (_resetSet, resetFinish) = Counter(_resetState, set)
+		when (resetFinish) { _resetState := false.B }
+
+		resetState := _resetState
+		resetSet := _resetSet
+	}
+
+	val (ren, wen) = (io.r.req.valid, io.w.req.valid || resetState)
+	val realRen = (if (singlePort) ren && !wen else ren)
+
+	val setIdx		= Mux(resetState, resetSet, io.w.req.bits.setIdx)
+	val wdataword	= Mux(resetState, 0.U.asTypeOf(wordType), io.w.req.bits.data.asUInt)
+	val waymask		= Mux(resetState, Fill(way, "b1".U), io.w.req.bits.waymask.getOrElse("b1".U))
+}

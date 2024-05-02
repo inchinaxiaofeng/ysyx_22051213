@@ -16,9 +16,9 @@ extern "C" {
 
 
     // DPI IMPORTS
-    // DPI import at /home/marinatoo/ysyx-workbench/npc/playground/resources/MEM.sv:15:51
+    // DPI import at /home/marinatoo/ysyx-workbench/npc/playground/resources/MEM.sv:17:51
     extern unsigned long long vaddr_read(unsigned long long addr, int len);
-    // DPI import at /home/marinatoo/ysyx-workbench/npc/playground/resources/MEM.sv:20:39
+    // DPI import at /home/marinatoo/ysyx-workbench/npc/playground/resources/MEM.sv:22:39
     extern void vaddr_write(unsigned long long addr, int len, unsigned long long data);
 
 #ifdef __cplusplus

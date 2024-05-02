@@ -291,10 +291,6 @@ class CSR (implicit val p: MarCoreConfig) extends MarCoreModule with HasCSRConst
 	io.redirect.rtype := 0.U
 	io.redirect.target := Mux(resetSatp, io.cfIn.pc + 4.U, Mux(raiseExceptionIntr, trapTarget, retTarget))
 
-//	Info("Redirect valid %b|%b|%b\n",
-//		valid && ctrl === CSRCtrl.jmp,
-//		raiseExceptionIntr, resetSatp)
-
 	// Branch control
 	ret := isMret || isSret || isUret
 	trapTarget := mtvec(VAddrBits-1, 0)
@@ -324,7 +320,6 @@ class CSR (implicit val p: MarCoreConfig) extends MarCoreModule with HasCSRConst
 		mstatusNew.ie.m := false.B
 		priviledgeMode := ModeM
 //		when(tvalWen) {mtval := 0.U}
-
 
 		mstatus := mstatusNew.asUInt
 	}

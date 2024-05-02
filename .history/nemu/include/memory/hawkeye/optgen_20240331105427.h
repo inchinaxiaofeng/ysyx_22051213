@@ -1,0 +1,46 @@
+#ifndef __OPTGEN_H__
+#define __OPTGEN_H__
+
+#include <common.h>
+#include <memory/csim.h>
+
+// 这里的Cache做动词或状词，不做名词。表明的是当前数据有没有被缓存
+
+#define OPTGEN_SIZE 128
+
+typedef struct optgen {
+	int crtSize;
+	uint64_t cache_capcity; // cache_capcity，cache的容量
+	unsigned int *liveness_intervals;
+}optgen_t;
+
+/// @brief Initialize values
+void init(optgen_t *optgen, int) {
+	optgen->liveness_intervals = (unsigned int *)malloc(sizeof(unsigned int) * OPTGEN_SIZE);
+}
+
+// Return if hit or miss
+bool optgen_is_cached(cache_t *cache, uint8_t level, optgen_t *optgen, paddr_t val, paddr_t endVal) {
+	bool cached = true;
+	paddr_t crtVal = endVal;
+	while (crtVal != val) {
+		if (optgen->liveness_intervals[crtVal] >= optgen->cache_capcity) {
+			cached = false;
+			break;
+		}
+		crtVal = (crtVal+1) % optgen->crtSize;
+	}
+
+	// 如果判断为Hit，则认为对应的line“尚且存活于Cache中”，因此更新liveness_interval
+	if (cached) {
+		crtVal = endVal;
+		while (crtVal != val) {
+			optgen->liveness_intervals[crtVal]++;
+			crtVal = (crtVal+1) % optgen->crtSize;
+		}
+	}
+	return cached;
+}
+
+
+#endif

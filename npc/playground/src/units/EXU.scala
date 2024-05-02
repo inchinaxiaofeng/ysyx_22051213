@@ -6,7 +6,9 @@ import chisel3.util._
 import utils._
 import defs._
 import module.fu._
-import bus.axi4._
+import module.cache._
+import bus.cacheBus._
+import top.Settings
 
 class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	implicit val moduleName: String = this.name
@@ -14,8 +16,7 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val in = Flipped(Decoupled(new DecodeIO))
 		val out = Decoupled(new CommitIO)
 		val flush = Input(Bool())
-//		val dmem = new SimpleBusUC(addrBits = VAddrBits)
-		val dmem = new AXI4Lite
+		val dmem = new CacheBus
 		val forward = new ForwardIO
 //		val memMMU = Flipped(new MemMMUIO)
 		val csr = new RegsDiffIO(num = 4)
@@ -83,10 +84,7 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	io.out.bits.decode.cf.redirect :=
 		Mux(csr.io.redirect.valid, csr.io.redirect, alu.io.redirect)
 
-	Debug(csr.io.redirect.valid || alu.io.redirect.valid,
-		"[REDIRECT] flush: %d csr (%b,%x) alu (%b,%x)\n",
-		io.flush, csr.io.redirect.valid, csr.io.redirect.target,
-		alu.io.redirect.valid, alu.io.redirect.target)
+	if (Settings.get("TraceBasicInfo")) Debug(csr.io.redirect.valid || alu.io.redirect.valid, "[REDIRECT] flush: %d csr (%b,%x) alu (%b,%x)\n", io.flush, csr.io.redirect.valid, csr.io.redirect.target, alu.io.redirect.valid, alu.io.redirect.target)
 
 	io.out.valid := io.in.valid && MuxLookup(fuType, true.B, List(
 		FuType.lsu	-> lsu.io.out.valid,
@@ -99,8 +97,12 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	io.out.bits.commits(FuType.csr) := csrOut
 	io.out.bits.commits(FuType.mou) := 0.U
 
+<<<<<<< HEAD
 	Debug(io.out.fire, "[FIRE] FuType %x alu %x lsu %x mdu %x csr %x\n",
 		io.in.bits.ctrl.fuType, aluOut, lsuOut, mduOut, csrOut)
+=======
+	if (Settings.get("TraceBasicInfo")) Debug(io.out.fire, "[FIRE] FuType %x alu %x lsu %x mdu %x csr %x\n", io.in.bits.ctrl.fuType, aluOut, lsuOut, mduOut, csrOut)
+>>>>>>> tracer-ysyx2204
 
 	io.in.ready := !io.in.valid || io.out.fire
 

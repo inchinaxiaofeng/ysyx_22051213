@@ -30,8 +30,16 @@ class VSimTop__Syms final : public VerilatedSyms {
     VSimTop___024root              TOP;
 
     // SCOPE NAMES
+    VerilatedScope __Vscope_SimTop__MMIO__mem;
     VerilatedScope __Vscope_SimTop__TP_SRAM__mem;
     VerilatedScope __Vscope_SimTop__core__backend__exu__alu;
+<<<<<<< HEAD
+=======
+    VerilatedScope __Vscope_SimTop__core__io_dmem_cache__s2;
+    VerilatedScope __Vscope_SimTop__core__io_dmem_cache__s3;
+    VerilatedScope __Vscope_SimTop__core__io_imem_cache__s2;
+    VerilatedScope __Vscope_SimTop__core__io_imem_cache__s3;
+>>>>>>> tracer-ysyx2204
 
     // CONSTRUCTORS
     VSimTop__Syms(VerilatedContext* contextp, const char* namep, VSimTop* modelp);

@@ -25,12 +25,27 @@ object DefaultSettings {
 		"EnableTrace"				-> true,
 		"EnableRVC"					-> false,
 
-		// Simualtion Settings
-		"IsChiselTest"				-> false, // If not set true when Elaborating, firtool will fail and exit with code 134.
+		/* Simualtion Settings */
+		// If not set true when Elaborating, firtool will fail and exit with code 134
+		"IsChiselTest"				-> false,
+		// BasicInfo
+		"TraceBasicInfo"			-> true,
+		// Trace Func Unit
+		"TraceLSU"					-> false,
+		"TraceALU"					-> false,
+		"TraceMDU"					-> false,
+		// Trace Pipeline Level
+		"TraceEXU"					-> false,
+		// Trace Top IO
+		"TraceLoadStore"			-> true,
+		"TraceMMIO"					-> true,
+		// Trace Cache
+		"TraceCache"				-> true,
+		// Tmp, should remove as quickly.
+		"TmpSet"					-> true,
+		// Difftest
 		"DiffTestGPR"				-> true,
-		"DiffTestCSR"				-> true,
-		"TraceLoadStore"			-> false,
-		"TraceInstrCommit"			-> false
+		"DiffTestCSR"				-> true
 	)
 }
 

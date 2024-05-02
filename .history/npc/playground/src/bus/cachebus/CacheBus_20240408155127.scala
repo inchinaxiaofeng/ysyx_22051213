@@ -1,0 +1,44 @@
+package bus.cacheBus
+
+import chisel3._
+import chisel3.uitl._
+
+import defs._
+import utils._
+import javax.xml.transform.OutputKeys
+import java.awt.print.Printable
+import scala.runtime.stdLibPatches.language.experimental.clauseInterleaving
+
+
+case class CacheBusConfig (
+	addrBits: Int = 32,
+	dataBits: Int = 32,
+	userBits: Int = 0,
+	idBits: Int = 0,
+	lenBits: Int = 8
+)
+
+sealed trait HasCacheBusConst {
+	implicit val config: CacheBusConfig
+	val lenBits = lenBits
+}
+
+sealed abstract class CacheBusBundle(implicit cacheBusConfig: CacheBusConfig) extends Bundle with HasCacheBusConst with HasMarCoreParameter
+sealed abstract class CacheBusModule(implicit cacheBusConfig: CacheBusConfig) extends Module with HasCacheBusConst with HasMarCoreParameter with HasMarCoreLog
+
+class CacheBusReqBundle(implicit val bus: CacheBusConfig) extends CacheBusBundle {
+	val user = if (userBits > 0) Some(Output(UInt(userBits.W))) else None
+	val id = if (idBits > 0) Some(Output(UInt(idBits.W))) else None
+    val addr = Output(UInt(addrBits.W))		// Read Write
+	val len = Output(UInt(lenBits.W))		// Read Write
+    val data = Output(UInt(dataBits.W))		// Write Only
+	val strb = Output(UInt((dataBits/8).W))	// Write Only
+	val last = Output(Bool())				// Write Only
+	val write = Output(Bool())
+
+	override def toPrintable: Printable = {
+		p"addr = 0x${Hexadecimal(addr)}, len = ${len}, write = ${write}, wmask = 0x${Hexadecimal(wmask)}, wdata = 0x${Hexadecimal(wdata)}"
+	}
+}
+
+class CacheBusRespBundle(v)

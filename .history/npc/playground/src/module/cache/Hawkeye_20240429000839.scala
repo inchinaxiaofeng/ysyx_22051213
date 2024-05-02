@@ -1,0 +1,33 @@
+package module.cache
+
+import chisel3._
+import chisel3.util._
+import chisel3.util.experimental.BoringUtils
+
+import defs._
+import utils._
+import top.Settings
+import bus.cacheBus._
+import module.cache._
+
+sealed class HawkeyeMetaBundle(ageBits: Int)(implicit cacheConfig: CacheConfig) extends MetaBundle {
+    val rrpv = Output(UInt(ageBits.W))
+    val pc_sign = Output(UInt(VAddrBits.W))
+
+    def apply(tag: UInt = 0.U, valid: Bool = false.B, dirty: Bool = false.B, rrpv: UInt = 0.U, pc_sign: UInt = 0.U) = {
+        super.apply(tag = tag, valid = valid, dirty = dirty)
+        this.rrpv := rrpv
+        this.pc_sign := pc_sign
+        this
+    }
+}
+
+sealed trait HasHawkeyeConst extends HasCacheConst {
+    def ageBits = 3
+    def maxRRPV: UInt = ((1 << ageBits) - 1).U(ageBits.W)
+    def CacheMetaArrayReadBus () = new SRAMReadBus (new HawkeyeMetaBundle(ageBits = ageBits), set = Sets, way = Ways)
+    def CacheMetaArrayWriteBus() = new SRAMWriteBus(new HawkeyeMetaBundle(ageBits = ageBits), set = Sets, way = Ways)
+    def CacheMetaArrayFlushBus() = new SRAMFlushBus(new HawkeyeMetaBundle(ageBits = ageBits), way = Ways)
+    def CacheDataArrayReadBus () = new SRAMReadBus (new DataBundle, set = Sets * LineBeats, way = Ways)
+    def CacheDataArrayWriteBus() = new SRAMWriteBus(new DataBundle, set = Sets * LineBeats, way = Ways)
+}

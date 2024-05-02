@@ -4,12 +4,16 @@ import chisel3._
 import chisel3.util._
 import chisel3.util.experimental.BoringUtils
 
-import bus.axi4.{AXI4, AXI4Lite, AXI4Lite_Arbiter}
+import bus.axi4.{AXI4, AXI4Lite, AXI4_Arbiter}
 import module._
 import defs._
 import utils._
 import top.Settings
+<<<<<<< HEAD
 import java.rmi.server.UID
+=======
+import bus.cacheBus._
+>>>>>>> tracer-ysyx2204
 
 class SimTopIO extends Bundle {
 	val commit = Output(Bool())
@@ -27,13 +31,15 @@ class SimTop extends Module {
 	implicit val moduleName: String = this.name
 	val io = IO(new SimTopIO())
 	val core = Module(new Core()(config))
-	val arbiter = Module(new AXI4Lite_Arbiter())
-	val TP_SRAM = Module(new TP_SRAM())
+	val arbiter = Module(new AXI4_Arbiter)
+	val TP_SRAM = Module(new TP_SRAM(cnt = 8))
+	val MMIO	= Module(new TP_SRAM(cnt = 8))
 
-	core.io.imem <> arbiter.InstFetch
-	core.io.dmem <> arbiter.LoadStore
-
-	arbiter.Arbiter <> TP_SRAM.io
+	core.io.imem.toAXI4(isFromCache = true)		<> arbiter.InstFetch
+	core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore
+	core.io.mmio.toAXI4(isFromCache = false)	<> MMIO.io
+	arbiter.Arbiter	<> TP_SRAM.io
+//	MMIO.io.ar.bits.addr := 444.U
 
 	if (Settings.get("DiffTestGPR")) {
 		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.regs(i)
@@ -41,7 +47,7 @@ class SimTop extends Module {
 		for (i <- 0 until 32) io.gpr.regs(i) := 0.U(64.W)
 	}
 
-	if(Settings.get("DiffTestCSR")){
+	if (Settings.get("DiffTestCSR")) {
 		for (i <- 0 until 4) io.csr.regs(i) := core.io.csr.regs(i)
 	} else {
 		for (i <- 0 until 4) io.csr.regs(i) := 0.U(64.W)

@@ -5,24 +5,39 @@ import chisel3.util._
 
 import defs._
 import utils._
+<<<<<<< HEAD
+=======
+import bus.axi4._
+>>>>>>> tracer-ysyx2204
 
 /* len = 0, Endless burst
  * resp
  */
 
+<<<<<<< HEAD
 object CacheBusParameters extends HasMarCoreParameter{
+=======
+object CacheBusParameters extends HasMarCoreParameter {
+>>>>>>> tracer-ysyx2204
 	val addrBits = PAddrBits
 	val dataBits = DataBits
 	val respBits = 1
 	val lenBits = 8
 	val sizeBits = 3
 
+<<<<<<< HEAD
 	def RESP_HIT	= 0.U(respBits.W)
 	def RESP_MISS	= 1.U(respBits.W)
 }
 
 sealed abstract class CacheBusBundle extends Bundle with HasMarCoreParameter
 
+=======
+	def RESP_DONTCARE	= 0.U(respBits.W)
+}
+
+sealed abstract class CacheBusBundle extends Bundle with HasMarCoreParameter
+>>>>>>> tracer-ysyx2204
 /* 对于CacheBus要求，len、last、size在任何一个传输中都需要正确的设置。
  * CacheBus是基于突发传输的总线协议。
  * Trans Event:
@@ -33,10 +48,17 @@ sealed abstract class CacheBusBundle extends Bundle with HasMarCoreParameter
 class CacheBusReqBundle(val userBits: Int = 0, val idBits: Int = 0, val addrBits: Int = CacheBusParameters.addrBits, val dataBits: Int = CacheBusParameters.dataBits, val lenBits: Int = CacheBusParameters.lenBits, val sizeBits: Int = CacheBusParameters.sizeBits) extends CacheBusBundle {
 	val user = if (userBits > 0) Some(Output(UInt(userBits.W))) else None
 	val id = if (idBits > 0) Some(Output(UInt(idBits.W))) else None
+<<<<<<< HEAD
     val addr = Output(UInt(addrBits.W))		// Read Write
 	val len = Output(UInt(lenBits.W))		// Read Write
 	val size = Output(UInt(sizeBits.W))
     val data = Output(UInt(dataBits.W))		// Write Only
+=======
+	val addr = Output(UInt(addrBits.W))		// Read Write
+	val len = Output(UInt(lenBits.W))		// Read Write
+	val size = Output(UInt(sizeBits.W))
+	val data = Output(UInt(dataBits.W))		// Write Only
+>>>>>>> tracer-ysyx2204
 	val strb = Output(UInt((dataBits/8).W))	// Write Only
 	val last = Output(Bool())				// Write Only
 	val write = Output(Bool())
@@ -62,7 +84,11 @@ class CacheBusRespBundle(val userBits: Int = 0, val idBits: Int = 0, val addrBit
 	val user = if (userBits > 0) Some(Output(UInt(userBits.W))) else None
 	val id = if (idBits > 0) Some(Output(UInt(idBits.W))) else None
 	val resp = Output(UInt(respBits.W))	// Read Write
+<<<<<<< HEAD
     val data = Output(UInt(dataBits.W))	// Read Only
+=======
+	val data = Output(UInt(dataBits.W))	// Read Only
+>>>>>>> tracer-ysyx2204
 	val last = Output(Bool())			// Read Only
 	val write = Output(Bool())
 
@@ -75,6 +101,12 @@ class CacheBus(val userBits: Int = 0, val idBits: Int = 0, val addrBits: Int = C
 	val req = Decoupled(new CacheBusReqBundle(userBits = userBits, idBits = idBits, addrBits = addrBits, dataBits = dataBits, lenBits = lenBits))
 	val resp = Flipped(Decoupled(new CacheBusRespBundle(userBits = userBits, idBits = idBits, addrBits = addrBits, dataBits = dataBits, respBits = respBits)))
 
+<<<<<<< HEAD
+=======
+	def toAXI4Lite = CacheBus2AXI4Converter(this, new AXI4Lite, false)
+	def toAXI4(isFromCache: Boolean = false) = CacheBus2AXI4Converter(this, new AXI4, isFromCache)
+
+>>>>>>> tracer-ysyx2204
 	def dump(name: String) = {
 		when (req.fire) { printf(p"${GTimer()}, [${name}] ${req.bits}\n") }
 		when (resp.fire) { printf(p"${GTimer()}, [${name}] ${resp.bits}\n") }

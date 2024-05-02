@@ -13,7 +13,10 @@ class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 	val io = IO(new Bundle {
 		val in = Vec(2, Flipped(Decoupled(new DecodeIO)))
 		val flush = Input(UInt(2.W))
+<<<<<<< HEAD
 //		val dmem = new AXI4Lite
+=======
+>>>>>>> tracer-ysyx2204
 		val dmem = new CacheBus
 
 		val redirect = new RedirectIO
@@ -45,7 +48,11 @@ class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 	io.dmem <> exu.io.dmem
 
 	Debug("---------------------- Backend ----------------------\n")
+<<<<<<< HEAD
 	Debug("flush = %b, ==%x%x>[isu]<%x---%x>[exu]<%x---%x>[wbu]\n",
+=======
+	Debug("flush = %b, {{{ ==%x%x>[isu]<%x---%x>[exu]<%x---%x>[wbu] }}}\n",
+>>>>>>> tracer-ysyx2204
 		io.flush.asUInt,
 		isu.io.in(0).ready, isu.io.in(1).ready,
 		isu.io.out.valid, exu.io.in.ready,

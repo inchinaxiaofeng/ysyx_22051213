@@ -13,6 +13,7 @@ void VSimTop___024root___eval_act(VSimTop___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    VSimTop___024root___eval_act\n"); );
 }
 
+<<<<<<< HEAD
 extern const VlUnpacked<CData/*1:0*/, 256> VSimTop__ConstPool__TABLE_hcbe0a670_0;
 
 VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__2(VSimTop___024root* vlSelf) {
@@ -1531,8 +1532,9 @@ VL_INLINE_OPT void VSimTop___024root___nba_comb__TOP__0(VSimTop___024root* vlSel
             : vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT___lsu_io_out_bits);
 }
 
+=======
+>>>>>>> tracer-ysyx2204
 void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vlSelf);
-void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vlSelf);
 
 void VSimTop___024root___eval_nba(VSimTop___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
@@ -1541,15 +1543,6 @@ void VSimTop___024root___eval_nba(VSimTop___024root* vlSelf) {
     // Body
     if (vlSelf->__VnbaTriggered.at(0U)) {
         VSimTop___024root___nba_sequent__TOP__0(vlSelf);
-    }
-    if (vlSelf->__VnbaTriggered.at(1U)) {
-        VSimTop___024root___nba_sequent__TOP__1(vlSelf);
-    }
-    if (vlSelf->__VnbaTriggered.at(0U)) {
-        VSimTop___024root___nba_sequent__TOP__2(vlSelf);
-    }
-    if ((vlSelf->__VnbaTriggered.at(0U) | vlSelf->__VnbaTriggered.at(1U))) {
-        VSimTop___024root___nba_comb__TOP__0(vlSelf);
     }
 }
 
@@ -1566,7 +1559,7 @@ void VSimTop___024root___eval(VSimTop___024root* vlSelf) {
     VSimTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VSimTop___024root___eval\n"); );
     // Init
-    VlTriggerVec<2> __VpreTriggered;
+    VlTriggerVec<1> __VpreTriggered;
     IData/*31:0*/ __VnbaIterCount;
     CData/*0:0*/ __VnbaContinue;
     // Body
@@ -1586,7 +1579,11 @@ void VSimTop___024root___eval(VSimTop___024root* vlSelf) {
 #ifdef VL_DEBUG
                     VSimTop___024root___dump_triggers__act(vlSelf);
 #endif
+<<<<<<< HEAD
                     VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3102, "", "Active region did not converge.");
+=======
+                    VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 8125, "", "Active region did not converge.");
+>>>>>>> tracer-ysyx2204
                 }
                 vlSelf->__VactIterCount = ((IData)(1U) 
                                            + vlSelf->__VactIterCount);
@@ -1601,7 +1598,11 @@ void VSimTop___024root___eval(VSimTop___024root* vlSelf) {
 #ifdef VL_DEBUG
                 VSimTop___024root___dump_triggers__nba(vlSelf);
 #endif
+<<<<<<< HEAD
                 VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3102, "", "NBA region did not converge.");
+=======
+                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 8125, "", "NBA region did not converge.");
+>>>>>>> tracer-ysyx2204
             }
             __VnbaIterCount = ((IData)(1U) + __VnbaIterCount);
             VSimTop___024root___eval_nba(vlSelf);
