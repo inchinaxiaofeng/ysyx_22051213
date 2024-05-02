@@ -36,8 +36,6 @@ class SimTop extends Module {
 	core.io.mmio.toAXI4(isFromCache = false)	<> MMIO.io
 	arbiter.Arbiter	<> TP_SRAM.io
 
-	Debug("Imem resp vr %x%x Addr %x Data %x Last %x\n", core.io.imem.resp.valid, core.io.imem.resp.ready, core.io.imem.req.bits.addr, core.io.imem.resp.bits.data, core.io.imem.resp.bits.last)
-
 	if (Settings.get("DiffTestGPR")) {
 		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.regs(i)
 	} else {
