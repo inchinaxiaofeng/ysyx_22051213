@@ -273,22 +273,22 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 			}.elsewhen ((miss || mmio) && !io.flush) {
 				state := Mux(mmio, s_mmioReq, Mux(!ro.B && meta.dirty, s_memWriteReq, s_memReadReq))
 			}
-			if (Settings.get("TraceCache")) Debug("s_idle\n")
+			if (Settings.get("TraceCache")) Debug("[State1 s_idle]\n")
 		}
 
-		is (s_mmioReq) { when (io.mmio.req.fire) { state := s_mmioResp; if (Settings.get("TraceCache")) Debug("s_mmioReq\n") } }
-		is (s_mmioResp) { when (io.mmio.resp.fire) { state := s_wait_resp; if (Settings.get("TraceCache")) Debug("s_mmioResp\n") } }
+		is (s_mmioReq) { when (io.mmio.req.fire) { state := s_mmioResp; if (Settings.get("TraceCache")) Debug("[State1 s_mmioReq]\n") } }
+		is (s_mmioResp) { when (io.mmio.resp.fire) { state := s_wait_resp; if (Settings.get("TraceCache")) Debug("[State1 s_mmioResp]\n") } }
 
 		is (s_release) {
 			when (respToL1Fire) { readBeatCnt.inc() }
 			when (releaseLast || respToL1Fire && respToL1Last) { state := s_idle }
-			if (Settings.get("TraceCache")) Debug("s_release\n")
+			if (Settings.get("TraceCache")) Debug("[State1 s_release]\n")
 		}
 
 		is (s_memReadReq) { when (io.mem.req.fire) {
 			state := s_memReadResp
 			readBeatCnt.value := addr.wordIndex
-			if (Settings.get("TraceCache")) Debug("s_memReadReq\n")
+			if (Settings.get("TraceCache")) Debug("[State1 s_memReadReq]\n")
 		}}
 
 		is (s_memReadResp) {
@@ -298,17 +298,17 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 				when (req.write && req.len =/= 1.U) { writeL2BeatCnt.value := 0.U}
 				when (io.mem.resp.bits.last) { state := s_wait_resp }
 			}
-			if (Settings.get("TraceCache")) Debug("s_memReadResp\n")
+			if (Settings.get("TraceCache")) Debug("[State1 s_memReadResp]\n")
 		}
 
 		is (s_memWriteReq) {
 			when (io.mem.req.fire) { writeBeatCnt.inc() }
 			when (io.mem.req.bits.last && io.mem.req.fire) { state := s_memWriteResp }
-			if (Settings.get("TraceCache")) Debug("s_memWriteReq\n")
+			if (Settings.get("TraceCache")) Debug("[State1 s_memWriteReq]\n")
 		}
 
-		is (s_memWriteResp) { when (io.mem.resp.fire) { state := s_memReadReq }; if (Settings.get("TraceCache")) Debug("s_memWriteResp\n") }
-		is (s_wait_resp) { when (io.out.fire || needFlush || alreadyOutFire) { state := s_idle }; if (Settings.get("TraceCache")) Debug("s_wait_resp\n") }
+		is (s_memWriteResp) { when (io.mem.resp.fire) { state := s_memReadReq }; if (Settings.get("TraceCache")) Debug("[State1 s_memWriteResp]\n") }
+		is (s_wait_resp) { when (io.out.fire || needFlush || alreadyOutFire) { state := s_idle }; if (Settings.get("TraceCache")) Debug("[State1 s_wait_resp]\n") }
 	}
 
 	// dataRefill
