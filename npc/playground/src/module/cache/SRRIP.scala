@@ -397,7 +397,6 @@ metaWriteArb.io.in(0) <> metaHitWriteBus.req
 		Mux(req.write && (hit || !hit && state === s_wait_resp), true.B, (state === s_memReadResp && io.mem.resp.fire && !req.write)) || (respToL1Fire && respToL1Last && state === s_release),
 		Mux(hit, true.B, Mux(req.write || mmio, state === s_wait_resp, afterFirstRead && !alreadyOutFire))
 	)
-//	io.out.valid := io.in.valid && Mux((req.len =/= 1.U), Mux(req.write && (hit || !hit && state === s_wait_resp, true.B, (state === s_memReadResp && io.mem.resp.fire && !req.write)) || (respToL1Fire && respToL1Last && state === s_release))) // Mux(hit, true.B, Mux(req.write || mmio, state === s_wait_resp, afterFirstRead && !alreadyOutFire)) // Fixme
 
 	// 在使用关键字优先技术时，s2和s3之间的流水线寄存器在处理完一个miss req之前不能被重写。使用io.isFinish来指req结束的时候。
 	io.isFinish := Mux(hit || req.write, io.out.fire, (state === s_wait_resp) && (io.out.fire || alreadyOutFire))
@@ -411,7 +410,9 @@ metaWriteArb.io.in(0) <> metaHitWriteBus.req
 	assert(!(metaHitWriteBus.req.valid && metaRefillWriteBus.req.valid))
 	assert(!(dataHitWriteBus.req.valid && dataRefillWriteBus.req.valid))
 	assert(!(!ro.B && io.flush), "only allow to flush icache")
-//	Debug("Addr %x Data %x Last %x\n", io.mem.req.bits.addr, io.mem.resp.bits.data, io.mem.resp.bits.last)
+	Debug((state === s_memWriteReq) && io.mem.req.fire, "[COUTW] cnt %x addr %x data %x last %b write %b len %d size %x strb %x tag %x idx %x waymask %b\n", writeBeatCnt.value, io.mem.req.bits.addr, io.mem.req.bits.data, io.mem.req.bits.last, io.mem.req.bits.write, io.mem.req.bits.len, io.mem.req.bits.size, io.mem.req.bits.strb, addr.tag, getMetaIdx(req.addr), io.in.bits.waymask)
+	Debug((state === s_memReadReq) && io.mem.req.fire, "[COUTR] addr %x tag %x idx %x waymask %b\n", io.mem.req.bits.addr, addr.tag, getMetaIdx(req.addr), io.in.bits.waymask)
+	Debug((state === s_memReadResp) && io.mem.resp.fire, "[COUTR] cnt %x data %x tag %x idx %x waymask %b\n", readBeatCnt.value, addr.tag, getMetaIdx(req.addr), io.in.bits.waymask)
 }
 
 class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO with HasSRRIPConst {
