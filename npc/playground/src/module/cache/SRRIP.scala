@@ -211,8 +211,18 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	}
 
 	val hitWrite = hit && req.write
-	val dataHitWriteBus = Wire(CacheDataArrayWriteBus()).apply(data = Wire(new DataBundle).apply(MaskData(dataRead, req.data, wordMask)), valid = hitWrite, setIdx = Cat(addr.index, Mux(req.write && req.len =/= 1.U, writeL2BeatCnt.value, addr.wordIndex)), waymask = io.in.bits.waymask)
-	val metaHitWriteBus = Wire(CacheMetaArrayWriteBus()).apply(valid = hit, setIdx = getMetaIdx(req.addr), waymask = io.in.bits.waymask, data = Wire(new SRRIPMetaBundle(ageBits = ageBits)).apply(tag = meta.tag, valid = true.B, dirty = Mux(req.write, (!ro).B, meta.dirty), rrpv = 0.U))
+	val dataHitWriteBus = Wire(CacheDataArrayWriteBus()).apply(
+		valid = hitWrite,
+		setIdx = Cat(addr.index, Mux(req.write && req.len =/= 1.U, writeL2BeatCnt.value, addr.wordIndex)), 
+		waymask = io.in.bits.waymask,
+		data = Wire(new DataBundle).apply(MaskData(dataRead, req.data, wordMask))
+	)
+	val metaHitWriteBus = Wire(CacheMetaArrayWriteBus()).apply(
+		valid = hitWrite && !meta.dirty,
+		setIdx = getMetaIdx(req.addr),
+		waymask = io.in.bits.waymask,
+		data = Wire(new SRRIPMetaBundle(ageBits = ageBits)).apply(tag = meta.tag, valid = true.B, dirty = Mux(req.write, (!ro).B, meta.dirty), rrpv = 0.U)
+	)
 
 	val s_idle :: s_memReadReq :: s_memReadResp :: s_memWriteReq :: s_memWriteResp :: s_mmioReq :: s_mmioResp :: s_wait_resp :: s_release :: Nil = Enum(9)
 	val state = RegInit(s_idle)
@@ -321,15 +331,24 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 
 	// dataRefill
 	val dataRefill = MaskData(io.mem.resp.bits.data, req.data, Mux(readingFirst, wordMask, 0.U(DataBits.W)))
-	val dataRefillWriteBus = Wire(CacheDataArrayWriteBus()).apply(valid = (state === s_memReadResp) && io.mem.resp.fire, setIdx = Cat(addr.index, readBeatCnt.value), data = Wire(new DataBundle).apply(dataRefill), waymask = io.in.bits.waymask)
+	val dataRefillWriteBus = Wire(CacheDataArrayWriteBus()).apply(
+		valid = (state === s_memReadResp) && io.mem.resp.fire,
+		setIdx = Cat(addr.index, readBeatCnt.value),
+		data = Wire(new DataBundle).apply(dataRefill),
+		waymask = io.in.bits.waymask
+	)
 
-	dataWriteArb.io.in(0) <> dataHitWriteBus.req
-	dataWriteArb.io.in(1) <> dataRefillWriteBus.req
-	io.dataWriteBus.req <> dataWriteArb.io.out // Forwarding
+	dataWriteArb.io.in(0)	<> dataHitWriteBus.req
+	dataWriteArb.io.in(1)	<> dataRefillWriteBus.req
+	io.dataWriteBus.req		<> dataWriteArb.io.out // Forwarding
 
-	val metaRefillWriteBus = Wire(CacheMetaArrayWriteBus()).apply(valid = (state === s_memReadResp) && io.mem.resp.fire && io.mem.resp.bits.last && !io.mem.resp.bits.write, data = Wire(new SRRIPMetaBundle(ageBits = ageBits)).apply(valid = true.B, tag = addr.tag, dirty = !ro.B && req.write, rrpv = (1.U << ageBits) - 2.U), setIdx = getMetaIdx(req.addr), waymask = io.in.bits.waymask)
-
-	metaWriteArb.io.in(0) <> metaHitWriteBus.req
+	val metaRefillWriteBus = Wire(CacheMetaArrayWriteBus()).apply(
+		valid = (state === s_memReadResp) && io.mem.resp.fire && io.mem.resp.bits.last && !io.mem.resp.bits.write,
+		data = Wire(new SRRIPMetaBundle(ageBits = ageBits)).apply(valid = true.B, tag = addr.tag, dirty = !ro.B && req.write, rrpv = (1.U << ageBits) - 2.U),
+		setIdx = getMetaIdx(req.addr),
+		waymask = io.in.bits.waymask
+	)
+metaWriteArb.io.in(0) <> metaHitWriteBus.req
 	metaWriteArb.io.in(1) <> metaRefillWriteBus.req
 	io.metaWriteBus.req <> metaWriteArb.io.out // Forwarding and Write to SRAM
 	io.forwardRRPVBios := maxRRPV - io.in.bits.crtMaxRRPV
@@ -392,7 +411,7 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	assert(!(metaHitWriteBus.req.valid && metaRefillWriteBus.req.valid))
 	assert(!(dataHitWriteBus.req.valid && dataRefillWriteBus.req.valid))
 	assert(!(!ro.B && io.flush), "only allow to flush icache")
-	Debug("Addr %x Data %x Last %x\n", io.mem.req.bits.addr, io.mem.resp.bits.data, io.mem.resp.bits.last)
+//	Debug("Addr %x Data %x Last %x\n", io.mem.req.bits.addr, io.mem.resp.bits.data, io.mem.resp.bits.last)
 }
 
 class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO with HasSRRIPConst {
