@@ -412,7 +412,7 @@ metaWriteArb.io.in(0) <> metaHitWriteBus.req
 	assert(!(!ro.B && io.flush), "only allow to flush icache")
 	Debug((state === s_memWriteReq) && io.mem.req.fire, "[COUTW] cnt %x addr %x data %x last %b write %b len %d size %x strb %x tag %x idx %x waymask %b\n", writeBeatCnt.value, io.mem.req.bits.addr, io.mem.req.bits.data, io.mem.req.bits.last, io.mem.req.bits.write, io.mem.req.bits.len, io.mem.req.bits.size, io.mem.req.bits.strb, addr.tag, getMetaIdx(req.addr), io.in.bits.waymask)
 	Debug((state === s_memReadReq) && io.mem.req.fire, "[COUTR] addr %x tag %x idx %x waymask %b\n", io.mem.req.bits.addr, addr.tag, getMetaIdx(req.addr), io.in.bits.waymask)
-	Debug((state === s_memReadResp) && io.mem.resp.fire, "[COUTR] cnt %x data %x tag %x idx %x waymask %b\n", readBeatCnt.value, addr.tag, getMetaIdx(req.addr), io.in.bits.waymask)
+	Debug((state === s_memReadResp) && io.mem.resp.fire, "[COUTR] cnt %x data %x tag %x idx %x waymask %b\n", readBeatCnt.value, io.mem.resp.bits.data, addr.tag, getMetaIdx(req.addr), io.in.bits.waymask)
 }
 
 class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO with HasSRRIPConst {
