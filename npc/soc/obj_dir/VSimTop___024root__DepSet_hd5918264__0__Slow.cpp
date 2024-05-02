@@ -215,7 +215,7 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
         = (7U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state));
     vlSelf->SimTop__DOT__arbiter__DOT___T_26 = (1U 
                                                 == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state));
-    vlSelf->SimTop__DOT__arbiter__DOT___T_33 = (2U 
+    vlSelf->SimTop__DOT__arbiter__DOT___T_34 = (2U 
                                                 == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state));
     vlSelf->SimTop__DOT__MMIO__DOT___GEN = vlSelf->SimTop__DOT__MMIO__DOT__readBeatCnt_value;
     vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__combWaymask 
@@ -3515,7 +3515,7 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__arbiter__DOT___GEN_0 = 0;
     vlSelf->SimTop__DOT__arbiter__DOT___T_26 = 0;
     vlSelf->SimTop__DOT__arbiter__DOT__c_4 = 0;
-    vlSelf->SimTop__DOT__arbiter__DOT___T_33 = 0;
+    vlSelf->SimTop__DOT__arbiter__DOT___T_34 = 0;
     vlSelf->SimTop__DOT__arbiter__DOT__c_5 = 0;
     vlSelf->SimTop__DOT__arbiter__DOT___GEN_6 = 0;
     vlSelf->SimTop__DOT__arbiter__DOT___GEN_8 = 0;
