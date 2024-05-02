@@ -800,15 +800,13 @@ class VSimTop___024root final : public VerilatedModule {
         QData/*63:0*/ SimTop__DOT__TP_SRAM__DOT__c_1;
         QData/*63:0*/ SimTop__DOT__TP_SRAM__DOT__c_2;
         QData/*63:0*/ SimTop__DOT__TP_SRAM__DOT__c_3;
-        QData/*63:0*/ SimTop__DOT__TP_SRAM__DOT__c_4;
         QData/*63:0*/ SimTop__DOT__MMIO__DOT__c;
         QData/*63:0*/ SimTop__DOT__MMIO__DOT__c_1;
         QData/*63:0*/ SimTop__DOT__MMIO__DOT__c_2;
         QData/*63:0*/ SimTop__DOT__MMIO__DOT__c_3;
+        QData/*63:0*/ SimTop__DOT__MMIO__DOT__iWriteData;
     };
     struct {
-        QData/*63:0*/ SimTop__DOT__MMIO__DOT__c_4;
-        QData/*63:0*/ SimTop__DOT__MMIO__DOT__iWriteData;
         VlUnpacked<QData/*63:0*/, 32> SimTop__DOT__core__DOT__backend__DOT__isu__DOT__rf_ext__DOT__Memory;
         VlUnpacked<IData/*27:0*/, 8> SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT__Memory;
         VlUnpacked<IData/*27:0*/, 8> SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_1_ext__DOT__Memory;
