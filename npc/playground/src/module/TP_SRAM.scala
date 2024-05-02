@@ -70,14 +70,16 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 		}
 	}
 
-	val iReadAddr	= io.ar.bits.addr
-	val iWriteAddr	= io.aw.bits.addr
-	val iWriteData	= io.w.bits.data
-	val iByteMask	= io.w.bits.strb
+	val iReadAddr	= RegEnable(io.ar.bits.addr, 0.U, io.ar.valid)
+	val iWriteAddr	= RegEnable(io.aw.bits.addr, 0.U, io.aw.valid)
+	val iWriteData	= RegEnable(io.w.bits.data , 0.U, io.w.valid )
+	val iByteMask	= RegEnable(io.w.bits.strb , 0.U, io.w.valid )
+	val RBeatSize	= RegEnable(io.ar.bits.size, 0.U, io.ar.valid)
+	val WBeatSize	= RegEnable(io.aw.bits.size, 0.U, io.aw.valid)
 
 	/* Just push the data to SRAM and use enable signal control */
-	val readIncAddr		= 1.U << io.ar.bits.size
-	val writeIncAddr	= 1.U << io.aw.bits.size
+	val readIncAddr		= 1.U << RBeatSize // io.ar.bits.size
+	val writeIncAddr	= 1.U << WBeatSize // io.aw.bits.size
 	mem.io.iReadAddr	:= iReadAddr + (readBeatCnt.value * readIncAddr)
 	mem.io.iWriteAddr	:= iWriteAddr + (writeBeatCnt.value * writeIncAddr)
 	mem.io.iWriteData	:= iWriteData
