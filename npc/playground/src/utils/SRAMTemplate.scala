@@ -105,16 +105,10 @@ class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boole
 
 		resetState := _resetState
 		resetSet := _resetSet
-<<<<<<< HEAD
-	}
-
-	val flushValid	= if (flushSet) io.flush.get.req.valid else false.B
-=======
 		Debug(_resetState, "Resetting...\n")
 	}
 
 	val flushValid	= if (flushSet) io.flush.get.req.valid else false.B // Maybe Could use DontCare
->>>>>>> tracer-ysyx2204
 	val flushCmd	= if (flushSet) io.flush.get.req.bits.cmd else 0.U
 	val flushData	= if (flushSet) io.flush.get.req.bits.data.asUInt else 0.U
 	val f_waymask	= if (flushSet) io.flush.get.req.bits.waymask.getOrElse("b1".U) else 0.U

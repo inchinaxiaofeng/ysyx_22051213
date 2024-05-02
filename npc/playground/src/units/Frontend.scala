@@ -9,12 +9,7 @@ import bus.cacheBus._
 import module.cache._
 
 class FrontendIO(implicit val p: MarCoreConfig) extends Bundle with HasMarCoreConst {
-<<<<<<< HEAD
-//	val imem = new AXI4Lite
-	val imem = new CacheBus
-=======
 	val imem = new CacheBus(userBits = ICacheUserBundleWidth)
->>>>>>> tracer-ysyx2204
 	val out = Vec(2, Decoupled(new DecodeIO))
 	val flushVec = Output(UInt(4.W))
 	val redirect = Flipped(new RedirectIO)
@@ -42,11 +37,7 @@ class Frontend_embedded(implicit val p: MarCoreConfig) extends MarCoreModule {
 	}
 
 	Debug("---------------------- Frontend ----------------------\n")
-<<<<<<< HEAD
-	Debug("flush = %b, [ifu]<%x--=%x%x>[idu]<%x%x==\n",
-=======
 	Debug("flush = %b, {{{ [ifu]<%x--=%x%x>[idu]<%x%x== }}}\n",
->>>>>>> tracer-ysyx2204
 		ifu.io.flushVec.asUInt, ifu.io.out.valid,
 		idu.io.in(0).ready, idu.io.in(1).ready,
 		idu.io.out(0).valid, idu.io.out(1).valid)

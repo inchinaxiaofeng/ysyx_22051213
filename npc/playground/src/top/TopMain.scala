@@ -13,17 +13,8 @@ import module.cache._
 class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 	implicit val moduleName: String = this.name
 	class MarCoreIO extends Bundle {
-<<<<<<< HEAD
-//		val imem = new SimpleBusUC(userBits = ICacheUserBundleWidth, addrBits = VAddrBits)
-//		val dmem = new SimpleBusUC(addrBits = VAddrBits)
-//		val mmio = new SimpleBusUC
-//		val frontend = Flipped(new SimpleBusUC)
-		val imem = new CacheBus
-		val dmem = new CacheBus
-=======
 		val imem = new CacheBus()
 		val dmem = new CacheBus()
->>>>>>> tracer-ysyx2204
 		val mmio = new CacheBus
 		val gpr = new RegsDiffIO(num = 32)
 		val csr = new RegsDiffIO(num = 4)
@@ -38,22 +29,11 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 //		case (true, _)		=> Module(new Frontend_embedded)
 		case (false, _)		=> Module(new Frontend_embedded)
 	}
-<<<<<<< HEAD
-=======
-
->>>>>>> tracer-ysyx2204
 
 	// Backend
 	if (EnableOutOfOrderExec) {
 		// TODO
 	} else {
-<<<<<<< HEAD
-		val mmioXbar = Module(new CacheBusCrossbarNto1(if (HasDCache) 2 else 3))
-		val backend = Module(new Backend_inorder)
-		backend.io.dmem <> io.dmem
-		io.dmem <> Cache(in = backend.io.dmem, mmio = mmioXbar.io.in.drop(1), flush = "b00".U, empty = false.B, swapPolicy = Settings.getString("DCacheSwapPolicy"), enable = HasDCache)(CacheConfig(ro = false, name = "dcache", userBits = DCacheUserBundleWidth))
-		
-=======
 		val mmioXbar = Module(new CacheBusCrossbarNto1(2))
 		val backend = Module(new Backend_inorder)
 
@@ -63,7 +43,6 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 		io.dmem <> Cache(in = backend.io.dmem, mmio = mmioXbar.io.in.drop(1), flush = "b00".U, empty = dtlb, swapPolicy = Settings.getString("DCacheSwapPolicy"), enable = HasDCache)(CacheConfig(ro = false, name = "dcache", userBits = DCacheUserBundleWidth, cacheLevel = 2))
 		io.imem <> Cache(in = frontend.io.imem, mmio = mmioXbar.io.in.take(1), flush = Fill(2, frontend.io.flushVec(0)), empty = itlb, swapPolicy = Settings.getString("ICacheSwapPolicy"), enable = HasICache)(CacheConfig(ro = true, name = "icache", userBits = ICacheUserBundleWidth, cacheLevel = 2))
 
->>>>>>> tracer-ysyx2204
 		PipelineVector2Connect(new DecodeIO, frontend.io.out(0), frontend.io.out(1), backend.io.in(0), backend.io.in(1), frontend.io.flushVec(1), 1)
 
 		io.imem <> Cache(in = frontend.io.imem, mmio = mmioXbar.io.in.take(1), flush = Fill(2, frontend.io.flushVec(0)), empty = false.B, swapPolicy = Settings.getString("ICacheSwapPolicy"), enable = HasICache)(CacheConfig(ro = true, name = "icache", userBits = ICacheUserBundleWidth))

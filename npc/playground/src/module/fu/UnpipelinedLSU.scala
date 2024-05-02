@@ -114,11 +114,7 @@ class UnpipelinedLSU extends MarCoreModule with HasLSUConst {
 		io.in.ready := true.B
 	}
 
-<<<<<<< HEAD
-	Debug(io.out.fire, "[LSU-AGU] state %x inv %x inr %x\n", state, io.in.valid, io.in.ready)
-=======
 	if (Settings.get("TraceLSU")) Debug(io.out.fire, "[LSU-AGU] state %x inv %x inr %x\n", state, io.in.valid, io.in.ready)
->>>>>>> tracer-ysyx2204
 
 	// Controled by FSM
 	io.in.ready := lsExecUnit.io.in.ready
@@ -193,16 +189,7 @@ class LSExecUnit extends MarCoreModule {
 		is (s_partialLoad) { state := s_idle }
 	}
 
-<<<<<<< HEAD
-//	Info("[State] statels (%x,%x)" +
-//		" arv %x arr %x bv %b br %b\n",
-//		state_load, state_store, dmem.ar.valid, dmem.ar.ready,
-//		dmem.b.valid, dmem.b.ready)
-
-	Debug(dmem.req.fire, "[LSU] $x, size %x, wdata_raw %x, isStore %x\n", addr, ctrl(1, 0), io.wdata, isStore)
-=======
 	if (Settings.get("TraceLSU")) Debug(dmem.req.fire, "[LSU] addr %x, size %x, wdata_raw %x, isStore %x\n", addr, ctrl(1, 0), io.wdata, isStore)
->>>>>>> tracer-ysyx2204
 
 	val size = ctrl(1, 0)
 	val reqAddr  = if (XLEN == 32) SignExt(addr, VAddrBits)   else addr(VAddrBits-1, 0)
@@ -217,20 +204,6 @@ class LSExecUnit extends MarCoreModule {
 		last = true.B,
 		write = isStore
 	)
-<<<<<<< HEAD
-	dmem.req.valid := valid && (state == s_idle).B && !io.ioLoadAddrMisaligned && !io.ioStoreAddrMisaligned
-	dmem.resp.ready := true.B
-
-	// Fixme maybe
-	io.out.valid := Mux(state =/= s_idle || io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned, true.B, Mux(partialLoad, state === s_partialLoad, dmem.resp.fire && (state === s_wait_resp)))
-	io.in.ready := state === s_idle
-
-	Debug(io.out.fire, "[LSU-EXECUNIT] state %x Resp %x lm %x sm %x\n", state, dmem.resp.fire, io.ioLoadAddrMisaligned, io.ioStoreAddrMisaligned)
-
-	val rdata = dmem.resp.bits.data
-	val rdataLatch = RegNext(rdata)
-	// Fixme 在这里，因为地址为0x800002b4，后三位的读取为100
-=======
 	dmem.req.valid := valid && (state === s_idle) && !io.ioLoadAddrMisaligned && !io.ioStoreAddrMisaligned
 	dmem.resp.ready := true.B
 
@@ -242,7 +215,6 @@ class LSExecUnit extends MarCoreModule {
 	val rdata = dmem.resp.bits.data
 	val rdataLatch = RegNext(rdata)
 	// 在这里，因为地址为0x800002b4，后三位的读取为100
->>>>>>> tracer-ysyx2204
 	// 所以截取了(63, 32)，使得0x00000001成为了0x0000____
 //	val rdataSel64 = LookupTree(addrLatch(2, 0), List(
 //		"b000".U	-> rdataLatch(63, 0),
@@ -276,22 +248,14 @@ class LSExecUnit extends MarCoreModule {
 		"b11".U	-> (addr(2, 0) === 0.U)		// d
 	))
 
-<<<<<<< HEAD
-	Debug(dmem.req.ready && dmem.resp.ready, "[LSU] state %x Write ReqAddr %x Fire %x Data %x AddrLatch %x RDataLatch %x RDataPartialLoad %x\n", state, dmem.req.bits.write, dmem.req.bits.addr, dmem.req.fire, dmem.req.bits.data, addrLatch(2, 0), rdataLatch, rdataPartialLoad)
-=======
 	if (Settings.get("TraceLSU")) Debug(dmem.req.ready && dmem.resp.ready, "[LSU] state %x Write %x ReqAddr %x Fire %x Data %x AddrLatch %x RDataLatch %x RDataPartialLoad %x\n", state, dmem.req.bits.write, dmem.req.bits.addr, dmem.req.fire, dmem.req.bits.data, addrLatch(2, 0), rdataLatch, rdataPartialLoad)
->>>>>>> tracer-ysyx2204
 	
 	io.out.bits := Mux(partialLoad, rdataPartialLoad, rdata(XLEN-1, 0))
 
 	io.ioLoadAddrMisaligned  := valid && !isStore && !addrAligned
 	io.ioStoreAddrMisaligned := valid && isStore && !addrAligned
 
-<<<<<<< HEAD
-	Debug(io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned, "[EXCEPTION] misaligned addr detected\n")
-=======
 	if (Settings.get("TraceLSU")) Debug(io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned, "[EXCEPTION] misaligned addr detected\n")
->>>>>>> tracer-ysyx2204
 
 //	BoringUtils.addSource(WireInit(dmem.isRead && dmem.req.fire), "perfCntCondMloadInstr")
 //	BoringUtils.addSource(BoolStopWatch(dmem.isRead, dmem.resp.fire), "perfCntCondMloadStall")

@@ -9,11 +9,7 @@ import module._
 import defs._
 import utils._
 import top.Settings
-<<<<<<< HEAD
-import java.rmi.server.UID
-=======
 import bus.cacheBus._
->>>>>>> tracer-ysyx2204
 
 class SimTopIO extends Bundle {
 	val commit = Output(Bool())
