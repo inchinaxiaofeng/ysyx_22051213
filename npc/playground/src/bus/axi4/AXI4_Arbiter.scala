@@ -167,5 +167,4 @@ class AXI4_Arbiter extends MarCoreModule {
 			when (LoadStore.r.fire && LoadStore.r.bits.last) { state := s_idle }
 		}
 	}
-
 }

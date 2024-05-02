@@ -345,16 +345,19 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 		setIdx = getMetaIdx(req.addr),
 		waymask = io.in.bits.waymask
 	)
-metaWriteArb.io.in(0) <> metaHitWriteBus.req
-	metaWriteArb.io.in(1) <> metaRefillWriteBus.req
-	io.metaWriteBus.req <> metaWriteArb.io.out // Forwarding and Write to SRAM
+	metaWriteArb.io.in(0)	<> metaHitWriteBus.req
+	metaWriteArb.io.in(1)	<> metaRefillWriteBus.req
+	io.metaWriteBus.req		<> metaWriteArb.io.out // Forwarding and Write to SRAM
 	io.forwardRRPVBios := maxRRPV - io.in.bits.crtMaxRRPV
 
-	val metaFlushWriteBus = Wire(CacheMetaArrayFlushBus()).apply(valid = io.in.bits.crtMaxRRPV =/= maxRRPV, waymask = io.in.bits.flushWaymask, data = Wire(new SRRIPMetaBundle(ageBits = ageBits)).apply(rrpv = io.in.bits.crtMaxRRPV), cmd = FlushCmd.PLUS)
+	val metaFlushWriteBus = Wire(CacheMetaArrayFlushBus()).apply(
+		valid = io.in.bits.crtMaxRRPV =/= maxRRPV,
+		waymask = io.in.bits.flushWaymask,
+		data = Wire(new SRRIPMetaBundle(ageBits = ageBits)).apply(rrpv = io.in.bits.crtMaxRRPV),
+		cmd = FlushCmd.PLUS
+	)
 	io.flushBus <> metaFlushWriteBus // Forwarding and Write to SRAM
-	// Watch me:
-//		io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand) >> req.addr(2, 0) * 8.U // 临时写法，避免出现读取位宽与指令宽度不对齐的错误
-//		// TODO: 为非多发射配置数据BIOS
+//	TODO: 为非多发射配置数据BIOS
 
 	if (cacheLevel == 2) {
 		when ((state === s_memReadResp) && io.mem.resp.fire && req.len =/= 1.U) {

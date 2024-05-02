@@ -70,20 +70,23 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 		}
 	}
 
-	val iReadAddr	= RegEnable(io.ar.bits.addr, 0.U, io.ar.valid)
-	val iWriteAddr	= RegEnable(io.aw.bits.addr, 0.U, io.aw.valid)
-	val iWriteData	= RegEnable(io.w.bits.data , 0.U, io.w.valid )
-	val iByteMask	= RegEnable(io.w.bits.strb , 0.U, io.w.valid )
-	val RBeatSize	= RegEnable(io.ar.bits.size, 0.U, io.ar.valid)
-	val WBeatSize	= RegEnable(io.aw.bits.size, 0.U, io.aw.valid)
+//	val iReadAddr	= RegEnable(io.ar.bits.addr, 0.U, io.ar.valid)
+//	val iWriteAddr	= RegEnable(io.aw.bits.addr, 0.U, io.aw.valid)
+//	val iWriteData	= RegEnable(io.w.bits.data , 0.U, io.w.valid )
+//	val iByteMask	= RegEnable(io.w.bits.strb , 0.U, io.w.valid )
+//	val RBeatSize	= RegEnable(io.ar.bits.size, 0.U, io.ar.valid)
+//	val WBeatSize	= RegEnable(io.aw.bits.size, 0.U, io.aw.valid)
+	val ar	= RegEnable(io.ar.bits, 0.U, io.ar.valid)
+	val aw	= RegEnable(io.aw.bits, 0.U, io.aw.valid)
+	val w	= RegEnable(io.w.bits , 0.U, io.w.valid )
 
 	/* Just push the data to SRAM and use enable signal control */
-	val readIncAddr		= 1.U << RBeatSize // io.ar.bits.size
-	val writeIncAddr	= 1.U << WBeatSize // io.aw.bits.size
-	mem.io.iReadAddr	:= iReadAddr + (readBeatCnt.value * readIncAddr)
-	mem.io.iWriteAddr	:= iWriteAddr + (writeBeatCnt.value * writeIncAddr)
-	mem.io.iWriteData	:= iWriteData
-	mem.io.iByteMask	:= iByteMask
+	val readIncAddr		= 1.U << ar.size
+	val writeIncAddr	= 1.U << aw.size
+	mem.io.iReadAddr	:= ar.addr + (readBeatCnt.value * readIncAddr)
+	mem.io.iWriteAddr	:= aw.addr + (writeBeatCnt.value * writeIncAddr)
+	mem.io.iWriteData	:= w.data
+	mem.io.iByteMask	:= w.strb
 
 //	Debug("iRen %d iReadAddr %x ReadBeatCnt %d iWen %d iWriteAddr %x WriteBeatCnt %d\n", mem.io.iRen, mem.io.iReadAddr, readBeatCnt.value, mem.io.iWen, mem.io.iWriteAddr, writeBeatCnt.value)
 
