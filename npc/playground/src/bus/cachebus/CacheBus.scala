@@ -5,23 +5,39 @@ import chisel3.util._
 
 import defs._
 import utils._
+<<<<<<< HEAD
+=======
 import bus.axi4._
+>>>>>>> tracer-ysyx2204
 
 /* len = 0, Endless burst
  * resp
  */
 
+<<<<<<< HEAD
+object CacheBusParameters extends HasMarCoreParameter{
+=======
 object CacheBusParameters extends HasMarCoreParameter {
+>>>>>>> tracer-ysyx2204
 	val addrBits = PAddrBits
 	val dataBits = DataBits
 	val respBits = 1
 	val lenBits = 8
 	val sizeBits = 3
 
+<<<<<<< HEAD
+	def RESP_HIT	= 0.U(respBits.W)
+	def RESP_MISS	= 1.U(respBits.W)
+}
+
+sealed abstract class CacheBusBundle extends Bundle with HasMarCoreParameter
+
+=======
 	def RESP_DONTCARE	= 0.U(respBits.W)
 }
 
 sealed abstract class CacheBusBundle extends Bundle with HasMarCoreParameter
+>>>>>>> tracer-ysyx2204
 /* 对于CacheBus要求，len、last、size在任何一个传输中都需要正确的设置。
  * CacheBus是基于突发传输的总线协议。
  * Trans Event:
