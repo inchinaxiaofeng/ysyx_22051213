@@ -764,7 +764,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     if (VL_UNLIKELY((1U & (((~ (IData)((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))) 
                             & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_1)) 
                            & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"[LoadStore <===> SRAM] idle ifvr%x,%x lsvr%x,%x\n",
+        VL_FWRITEF(0x80000002U,"[LoadStore <=-=> SRAM] idle ifvr%x,%x lsvr%x,%x\n",
                    1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
                    1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
                        ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
@@ -787,7 +787,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     if (VL_UNLIKELY((1U & (((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_6) 
                             & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_8)) 
                            & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"[InstFetch <===> SRAM] idle ifvr%x,%x lsvr%x,%x\n",
+        VL_FWRITEF(0x80000002U,"[InstFetch <=-=> SRAM] idle ifvr%x,%x lsvr%x,%x\n",
                    1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
                    1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
                        ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
@@ -810,7 +810,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     if (VL_UNLIKELY((1U & (((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_8) 
                             & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_15)) 
                            & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"[LoadStore <===> SRAM] idle ifvr%x,%x lsvr%x,%x\n",
+        VL_FWRITEF(0x80000002U,"[LoadStore <=-=> SRAM] idle ifvr%x,%x lsvr%x,%x\n",
                    1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
                    1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
                        ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
