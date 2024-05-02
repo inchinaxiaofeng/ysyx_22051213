@@ -81,7 +81,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	val w	= RegEnable(io.w.bits , 0.U, io.w.valid )
 
 	/* Just push the data to SRAM and use enable signal control */
-	val readIncAddr		= 1.U << ar.bits.size
+	val readIncAddr		= 1.U << ar.size
 	val writeIncAddr	= 1.U << aw.size
 	mem.io.iReadAddr	:= ar.addr + (readBeatCnt.value * readIncAddr)
 	mem.io.iWriteAddr	:= aw.addr + (writeBeatCnt.value * writeIncAddr)
