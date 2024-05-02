@@ -1,5 +1,10 @@
 {
     "files.watcherExclude": {
         "**/target": true
-    }
+    },
+    "window.autoDetectColorScheme": false,
+    "window.confirmSaveUntitledWorkspace": true,
+    "workbench.editor.pinnedTabsOnSeparateRow": false,
+    "workbench.editor.wrapTabs": false,
+    "workbench.editor.highlightModifiedTabs": false
 }
