@@ -241,7 +241,15 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 							else Cat(req.addr(PAddrBits-1, 2), 0.U(2.W)))
 	// dirty block address
 	val waddr = Cat(meta.tag, addr.index, 0.U(OffsetBits.W))
-	io.mem.req.bits.apply(addr = Mux(state === s_memReadReq, raddr, waddr), size = (if (XLEN == 64) "b11".U else "b10".U), data = dataHitWay, strb = Fill(DataBytes, 1.U), write = state=/=s_memReadReq, last = writeBeatCnt.value===(LineBeats-1).U, len = LineBeats.U)
+	io.mem.req.bits.apply(
+		addr = Mux(state === s_memReadReq, raddr, waddr),
+		size = (if (XLEN == 64) "b11".U else "b10".U),
+		data = dataHitWay,
+		strb = Fill(DataBytes, 1.U),
+		write = state=/=s_memReadReq,
+		last = writeBeatCnt.value===(LineBeats-1).U,
+		len = LineBeats.U
+	)
 
 	/* Mem通道握手信号 */
 	io.mem.resp.ready := true.B
