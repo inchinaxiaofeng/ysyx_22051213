@@ -766,6 +766,146 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    32,(IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__pc),
                    128,__Vtemp_he35abb34__0.data());
     }
+    if (VL_UNLIKELY((1U & (((~ (IData)((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))) 
+                            & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_1)) 
+                           & (~ (IData)(vlSelf->reset)))))) {
+        VL_FWRITEF(0x80000002U,"[%20#] AXI4_Arbiter: ",
+                   64,vlSelf->SimTop__DOT__arbiter__DOT__c);
+    }
+    if (VL_UNLIKELY((1U & (((~ (IData)((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))) 
+                            & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_1)) 
+                           & (~ (IData)(vlSelf->reset)))))) {
+        VL_FWRITEF(0x80000002U,"[LoadStore <=-=> SRAM] idle ifvr%x,%x lsvr%x,%x\n",
+                   1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0))),
+                   1,(IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid),
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
+                          & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_0))));
+    }
+    if (VL_UNLIKELY((1U & (((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_6) 
+                            & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_8)) 
+                           & (~ (IData)(vlSelf->reset)))))) {
+        VL_FWRITEF(0x80000002U,"[%20#] AXI4_Arbiter: ",
+                   64,vlSelf->SimTop__DOT__arbiter__DOT__c_1);
+    }
+    if (VL_UNLIKELY((1U & (((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_6) 
+                            & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_8)) 
+                           & (~ (IData)(vlSelf->reset)))))) {
+        VL_FWRITEF(0x80000002U,"[InstFetch <=-=> SRAM] idle ifvr%x,%x lsvr%x,%x\n",
+                   1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0))),
+                   1,(IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid),
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
+                          & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_0))));
+    }
+    if (VL_UNLIKELY((1U & (((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_8) 
+                            & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_15)) 
+                           & (~ (IData)(vlSelf->reset)))))) {
+        VL_FWRITEF(0x80000002U,"[%20#] AXI4_Arbiter: ",
+                   64,vlSelf->SimTop__DOT__arbiter__DOT__c_2);
+    }
+    if (VL_UNLIKELY((1U & (((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_8) 
+                            & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_15)) 
+                           & (~ (IData)(vlSelf->reset)))))) {
+        VL_FWRITEF(0x80000002U,"[LoadStore <=-=> SRAM] idle ifvr%x,%x lsvr%x,%x\n",
+                   1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0))),
+                   1,(IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid),
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
+                          & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_0))));
+    }
+    if (VL_UNLIKELY((1U & (((~ (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_15)) 
+                            & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_8)) 
+                           & (~ (IData)(vlSelf->reset)))))) {
+        VL_FWRITEF(0x80000002U,"[%20#] AXI4_Arbiter: ",
+                   64,vlSelf->SimTop__DOT__arbiter__DOT__c_3);
+    }
+    if (VL_UNLIKELY((1U & (((~ (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_15)) 
+                            & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_8)) 
+                           & (~ (IData)(vlSelf->reset)))))) {
+        VL_FWRITEF(0x80000002U,"[DONT CARE <=X=> SRAM] idle ifvr%x,%x lsvr%x,%x\n",
+                   1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0))),
+                   1,(IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid),
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
+                          & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_0))));
+    }
+    if (VL_UNLIKELY((1U & (((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
+                            & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))) 
+                           & (~ (IData)(vlSelf->reset)))))) {
+        VL_FWRITEF(0x80000002U,"[%20#] AXI4_Arbiter: ",
+                   64,vlSelf->SimTop__DOT__arbiter__DOT__c_4);
+    }
+    if (VL_UNLIKELY((1U & (((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
+                            & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))) 
+                           & (~ (IData)(vlSelf->reset)))))) {
+        VL_FWRITEF(0x80000002U,"[InstFetch <===> SRAM] exec ifvr%x,%x lsvr%x,%x\n",
+                   1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0))),
+                   1,(IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid),
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
+                          & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_0))));
+    }
+    if (VL_UNLIKELY((1U & (((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
+                            & ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
+                               & (2U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))) 
+                           & (~ (IData)(vlSelf->reset)))))) {
+        VL_FWRITEF(0x80000002U,"[%20#] AXI4_Arbiter: ",
+                   64,vlSelf->SimTop__DOT__arbiter__DOT__c_5);
+    }
+    if (VL_UNLIKELY((1U & (((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
+                            & ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
+                               & (2U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))) 
+                           & (~ (IData)(vlSelf->reset)))))) {
+        VL_FWRITEF(0x80000002U,"[LoadStore <===> SRAM] exec ifvr%x,%x lsvr%x,%x\n",
+                   1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0))),
+                   1,(IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid),
+                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
+                       ? ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
+                          & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)))
+                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
+                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_0))));
+    }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
         VL_FWRITEF(0x80000002U,"[%20#] icache: ",64,
                    vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__c);
@@ -910,7 +1050,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                      & ((IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT____Vcellinp__dataWriteArb__io_in_1_valid) 
                         & ((~ (IData)(vlSelf->SimTop__DOT__bridge__DOT__wen)) 
                            & (3U == (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__readBeatCnt_value))))))) {
-        VL_WRITEF("[%0t] %%Error: SimTop.v:5584: Assertion failed in %NSimTop.core.io_imem_cache.s3: Assertion failed\n    at SRRIP.scala:384 assert(!(metaHitWriteBus.req.valid && metaRefillWriteBus.req.valid))\n\n",
+        VL_WRITEF("[%0t] %%Error: SimTop.v:5584: Assertion failed in %NSimTop.core.io_imem_cache.s3: Assertion failed\n    at SRRIP.scala:392 assert(!(metaHitWriteBus.req.valid && metaRefillWriteBus.req.valid))\n\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
         VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 5584, "");
         VL_WRITEF("[%0t] %%Error: SimTop.v:5586: Assertion failed in %NSimTop.core.io_imem_cache.s3\n",
@@ -1061,7 +1201,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                      & ((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__dataRefillWriteBus_x18) 
                         & ((~ (IData)(vlSelf->SimTop__DOT__bridge_1__DOT__wen)) 
                            & (3U == (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__readBeatCnt_value))))))) {
-        VL_WRITEF("[%0t] %%Error: SimTop.v:3463: Assertion failed in %NSimTop.core.io_dmem_cache.s3: Assertion failed\n    at SRRIP.scala:384 assert(!(metaHitWriteBus.req.valid && metaRefillWriteBus.req.valid))\n\n",
+        VL_WRITEF("[%0t] %%Error: SimTop.v:3463: Assertion failed in %NSimTop.core.io_dmem_cache.s3: Assertion failed\n    at SRRIP.scala:392 assert(!(metaHitWriteBus.req.valid && metaRefillWriteBus.req.valid))\n\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
         VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3463, "");
         VL_WRITEF("[%0t] %%Error: SimTop.v:3465: Assertion failed in %NSimTop.core.io_dmem_cache.s3\n",
@@ -1070,171 +1210,12 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     }
     if (VL_UNLIKELY((((~ (IData)(vlSelf->reset)) & (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__hitWrite)) 
                      & (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__dataRefillWriteBus_x18)))) {
-        VL_WRITEF("[%0t] %%Error: SimTop.v:3469: Assertion failed in %NSimTop.core.io_dmem_cache.s3: Assertion failed\n    at SRRIP.scala:385 assert(!(dataHitWriteBus.req.valid && dataRefillWriteBus.req.valid))\n\n",
+        VL_WRITEF("[%0t] %%Error: SimTop.v:3469: Assertion failed in %NSimTop.core.io_dmem_cache.s3: Assertion failed\n    at SRRIP.scala:393 assert(!(dataHitWriteBus.req.valid && dataRefillWriteBus.req.valid))\n\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
         VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3469, "");
         VL_WRITEF("[%0t] %%Error: SimTop.v:3471: Assertion failed in %NSimTop.core.io_dmem_cache.s3\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
         VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3471, "");
-    }
-    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"[%20#] AXI4_Arbiter: ",
-                   64,vlSelf->SimTop__DOT__arbiter__DOT__c);
-    }
-    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"SRAM Addr %x Data %x Last %1# InstFetch Addr %x Data %x Last %1#\n",
-                   32,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
-                        ? ((1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
-                            ? vlSelf->SimTop__DOT__core__DOT___io_imem_cache_io_mem_req_bits_addr
-                            : vlSelf->SimTop__DOT__core__DOT___io_dmem_cache_io_mem_req_bits_addr)
-                        : ((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN)
-                            ? vlSelf->SimTop__DOT__core__DOT___io_dmem_cache_io_mem_req_bits_addr
-                            : vlSelf->SimTop__DOT__core__DOT___io_imem_cache_io_mem_req_bits_addr)),
-                   64,vlSelf->SimTop__DOT___TP_SRAM_io_r_bits_data,
-                   1,(3U == (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__readBeatCnt_value)),
-                   32,vlSelf->SimTop__DOT__core__DOT___io_imem_cache_io_mem_req_bits_addr,
-                   64,vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_dataWriteBus_req_bits_data_data,
-                   1,(3U == (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__readBeatCnt_value)));
-    }
-    if (VL_UNLIKELY((1U & (((~ (IData)((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))) 
-                            & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_6)) 
-                           & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"[%20#] AXI4_Arbiter: ",
-                   64,vlSelf->SimTop__DOT__arbiter__DOT__c_1);
-    }
-    if (VL_UNLIKELY((1U & (((~ (IData)((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))) 
-                            & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_6)) 
-                           & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"[LoadStore <=-=> SRAM] idle ifvr%x,%x lsvr%x,%x\n",
-                   1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
-                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
-                       ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                          & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))
-                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0))),
-                   1,(IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid),
-                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
-                       ? ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
-                          & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)))
-                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_0))));
-    }
-    if (VL_UNLIKELY((1U & (((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_8) 
-                            & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_13)) 
-                           & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"[%20#] AXI4_Arbiter: ",
-                   64,vlSelf->SimTop__DOT__arbiter__DOT__c_2);
-    }
-    if (VL_UNLIKELY((1U & (((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_8) 
-                            & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_13)) 
-                           & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"[InstFetch <=-=> SRAM] idle ifvr%x,%x lsvr%x,%x\n",
-                   1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
-                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
-                       ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                          & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))
-                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0))),
-                   1,(IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid),
-                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
-                       ? ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
-                          & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)))
-                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_0))));
-    }
-    if (VL_UNLIKELY((1U & (((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_10) 
-                            & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_20)) 
-                           & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"[%20#] AXI4_Arbiter: ",
-                   64,vlSelf->SimTop__DOT__arbiter__DOT__c_3);
-    }
-    if (VL_UNLIKELY((1U & (((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_10) 
-                            & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_20)) 
-                           & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"[LoadStore <=-=> SRAM] idle ifvr%x,%x lsvr%x,%x\n",
-                   1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
-                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
-                       ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                          & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))
-                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0))),
-                   1,(IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid),
-                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
-                       ? ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
-                          & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)))
-                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_0))));
-    }
-    if (VL_UNLIKELY((1U & (((~ (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_20)) 
-                            & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_10)) 
-                           & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"[%20#] AXI4_Arbiter: ",
-                   64,vlSelf->SimTop__DOT__arbiter__DOT__c_4);
-    }
-    if (VL_UNLIKELY((1U & (((~ (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_20)) 
-                            & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_10)) 
-                           & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"[DONT CARE <=X=> SRAM] idle ifvr%x,%x lsvr%x,%x\n",
-                   1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
-                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
-                       ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                          & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))
-                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0))),
-                   1,(IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid),
-                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
-                       ? ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
-                          & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)))
-                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_0))));
-    }
-    if (VL_UNLIKELY((1U & (((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
-                            & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))) 
-                           & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"[%20#] AXI4_Arbiter: ",
-                   64,vlSelf->SimTop__DOT__arbiter__DOT__c_5);
-    }
-    if (VL_UNLIKELY((1U & (((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
-                            & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))) 
-                           & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"[InstFetch <===> SRAM] exec ifvr%x,%x lsvr%x,%x\n",
-                   1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
-                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
-                       ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                          & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))
-                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0))),
-                   1,(IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid),
-                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
-                       ? ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
-                          & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)))
-                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_0))));
-    }
-    if (VL_UNLIKELY((1U & (((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
-                            & ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
-                               & (2U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))) 
-                           & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"[%20#] AXI4_Arbiter: ",
-                   64,vlSelf->SimTop__DOT__arbiter__DOT__c_6);
-    }
-    if (VL_UNLIKELY((1U & (((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
-                            & ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
-                               & (2U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))) 
-                           & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"[LoadStore <===> SRAM] exec ifvr%x,%x lsvr%x,%x\n",
-                   1,vlSelf->SimTop__DOT___bridge_io_out_ar_valid,
-                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
-                       ? ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                          & (1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))
-                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0))),
-                   1,(IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid),
-                   1,((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
-                       ? ((1U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)) 
-                          & (~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)))
-                       : ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load)) 
-                          & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_0))));
     }
     __Vdly__SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__releaseLast_c_value 
         = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__releaseLast_c_value;
@@ -2652,12 +2633,11 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         vlSelf->SimTop__DOT__TP_SRAM__DOT__c_1 = 0ULL;
         vlSelf->SimTop__DOT__TP_SRAM__DOT__c = 0ULL;
         vlSelf->SimTop__DOT__arbiter__DOT__c = 0ULL;
-        vlSelf->SimTop__DOT__arbiter__DOT__c_1 = 0ULL;
         vlSelf->SimTop__DOT__arbiter__DOT__c_2 = 0ULL;
+        vlSelf->SimTop__DOT__arbiter__DOT__c_1 = 0ULL;
         vlSelf->SimTop__DOT__arbiter__DOT__c_3 = 0ULL;
         vlSelf->SimTop__DOT__arbiter__DOT__c_4 = 0ULL;
         vlSelf->SimTop__DOT__arbiter__DOT__c_5 = 0ULL;
-        vlSelf->SimTop__DOT__arbiter__DOT__c_6 = 0ULL;
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__c = 0ULL;
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__c_10 = 0ULL;
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__c_9 = 0ULL;
@@ -2779,18 +2759,16 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                 + vlSelf->SimTop__DOT__TP_SRAM__DOT__c);
         vlSelf->SimTop__DOT__arbiter__DOT__c = (1ULL 
                                                 + vlSelf->SimTop__DOT__arbiter__DOT__c);
-        vlSelf->SimTop__DOT__arbiter__DOT__c_1 = (1ULL 
-                                                  + vlSelf->SimTop__DOT__arbiter__DOT__c_1);
         vlSelf->SimTop__DOT__arbiter__DOT__c_2 = (1ULL 
                                                   + vlSelf->SimTop__DOT__arbiter__DOT__c_2);
+        vlSelf->SimTop__DOT__arbiter__DOT__c_1 = (1ULL 
+                                                  + vlSelf->SimTop__DOT__arbiter__DOT__c_1);
         vlSelf->SimTop__DOT__arbiter__DOT__c_3 = (1ULL 
                                                   + vlSelf->SimTop__DOT__arbiter__DOT__c_3);
         vlSelf->SimTop__DOT__arbiter__DOT__c_4 = (1ULL 
                                                   + vlSelf->SimTop__DOT__arbiter__DOT__c_4);
         vlSelf->SimTop__DOT__arbiter__DOT__c_5 = (1ULL 
                                                   + vlSelf->SimTop__DOT__arbiter__DOT__c_5);
-        vlSelf->SimTop__DOT__arbiter__DOT__c_6 = (1ULL 
-                                                  + vlSelf->SimTop__DOT__arbiter__DOT__c_6);
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__c 
             = (1ULL + vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__c);
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__c_10 
@@ -3108,21 +3086,21 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
             __Vdly__SimTop__DOT__TP_SRAM__DOT__readBeatCnt_value = 0U;
         }
         if ((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))) {
-            if (vlSelf->SimTop__DOT__arbiter__DOT___T_31) {
+            if (vlSelf->SimTop__DOT__arbiter__DOT___T_26) {
                 if (((IData)(vlSelf->SimTop__DOT___arbiter_InstFetch_r_valid) 
                      & (3U == (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__readBeatCnt_value)))) {
                     __Vdly__SimTop__DOT__arbiter__DOT__state = 0U;
                 }
-            } else if ((((IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_39) 
+            } else if ((((IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_34) 
                          & (IData)(vlSelf->SimTop__DOT___arbiter_LoadStore_r_valid)) 
                         & (3U == (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__readBeatCnt_value)))) {
                 __Vdly__SimTop__DOT__arbiter__DOT__state = 0U;
             }
-        } else if (vlSelf->SimTop__DOT__arbiter__DOT___T_6) {
+        } else if (vlSelf->SimTop__DOT__arbiter__DOT___T_1) {
             __Vdly__SimTop__DOT__arbiter__DOT__state = 2U;
-        } else if (vlSelf->SimTop__DOT__arbiter__DOT___T_13) {
+        } else if (vlSelf->SimTop__DOT__arbiter__DOT___T_8) {
             __Vdly__SimTop__DOT__arbiter__DOT__state = 1U;
-        } else if (vlSelf->SimTop__DOT__arbiter__DOT___T_20) {
+        } else if (vlSelf->SimTop__DOT__arbiter__DOT___T_15) {
             __Vdly__SimTop__DOT__arbiter__DOT__state = 2U;
         }
         if ((1U & ((((((~ (IData)((0U != (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__state)))) 
@@ -4062,9 +4040,9 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_2_valid = 0U;
         vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_valid = 0U;
     }
-    vlSelf->SimTop__DOT__arbiter__DOT___T_31 = (1U 
+    vlSelf->SimTop__DOT__arbiter__DOT___T_26 = (1U 
                                                 == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state));
-    vlSelf->SimTop__DOT__arbiter__DOT___T_39 = (2U 
+    vlSelf->SimTop__DOT__arbiter__DOT___T_34 = (2U 
                                                 == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state));
     if (vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT___GEN) {
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_dirty 
@@ -5442,11 +5420,11 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
             = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3_io_in_bits_r_req_addr;
         vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_bits_write = 0U;
     }
-    vlSelf->SimTop__DOT__arbiter__DOT___T_20 = ((~ (IData)(vlSelf->SimTop__DOT___bridge_io_out_ar_valid)) 
+    vlSelf->SimTop__DOT__arbiter__DOT___T_15 = ((~ (IData)(vlSelf->SimTop__DOT___bridge_io_out_ar_valid)) 
                                                 & (IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid));
-    vlSelf->SimTop__DOT__arbiter__DOT___T_13 = ((~ (IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid)) 
-                                                & (IData)(vlSelf->SimTop__DOT___bridge_io_out_ar_valid));
-    vlSelf->SimTop__DOT__arbiter__DOT___T_6 = ((IData)(vlSelf->SimTop__DOT___bridge_io_out_ar_valid) 
+    vlSelf->SimTop__DOT__arbiter__DOT___T_8 = ((~ (IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid)) 
+                                               & (IData)(vlSelf->SimTop__DOT___bridge_io_out_ar_valid));
+    vlSelf->SimTop__DOT__arbiter__DOT___T_1 = ((IData)(vlSelf->SimTop__DOT___bridge_io_out_ar_valid) 
                                                & (IData)(vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid));
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT__idu__DOT__decoder1__DOT___srcAType_T_19 
         = ((6U == (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__idu__DOT__decoder1__DOT__decodeList_0)) 
@@ -5471,20 +5449,20 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         vlSelf->SimTop__DOT___bridge_2_io_in_req_ready 
             = (1U & (~ (IData)(vlSelf->SimTop__DOT__MMIO__DOT__state_load)));
     }
-    vlSelf->SimTop__DOT__arbiter__DOT___GEN_8 = (1U 
+    vlSelf->SimTop__DOT__arbiter__DOT___GEN_6 = (1U 
                                                  & ((~ (IData)(
                                                                (0U 
                                                                 != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state)))) 
-                                                    & (~ (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_6))));
+                                                    & (~ (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_1))));
     vlSelf->SimTop__DOT__arbiter__DOT___GEN = (1U & 
-                                               ((~ (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_13)) 
-                                                | (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_6)));
+                                               ((~ (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_8)) 
+                                                | (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_1)));
     vlSelf->SimTop__DOT__arbiter__DOT____VdfgTmp_h8ed2ed50__0 
-        = ((~ (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_6)) 
-           & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_13));
-    vlSelf->SimTop__DOT__arbiter__DOT___GEN_0 = ((IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_6) 
-                                                 | ((~ (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_13)) 
-                                                    & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_20)));
+        = ((~ (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_1)) 
+           & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_8));
+    vlSelf->SimTop__DOT__arbiter__DOT___GEN_0 = ((IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_1) 
+                                                 | ((~ (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_8)) 
+                                                    & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_15)));
     if ((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))) {
         if ((1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))) {
             vlSelf->SimTop__DOT___bridge_1_io_in_resp_bits_data = 0ULL;
@@ -5507,9 +5485,9 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                & (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load));
     } else {
         vlSelf->SimTop__DOT___bridge_1_io_in_resp_bits_data 
-            = ((1U & ((~ ((~ (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_20)) 
-                          | (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_13))) 
-                      | (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_6)))
+            = ((1U & ((~ ((~ (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_15)) 
+                          | (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_8))) 
+                      | (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_1)))
                 ? vlSelf->SimTop__DOT___TP_SRAM_io_r_bits_data
                 : 0ULL);
         if (vlSelf->SimTop__DOT__arbiter__DOT___GEN) {
@@ -5549,8 +5527,8 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_ready_T_1 
         = ((IData)(vlSelf->SimTop__DOT___bridge_2_io_in_req_ready) 
            & (0U == (IData)(vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT__state)));
-    vlSelf->SimTop__DOT__arbiter__DOT___GEN_10 = ((~ (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_13)) 
-                                                  & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_8));
+    vlSelf->SimTop__DOT__arbiter__DOT___GEN_8 = ((~ (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_8)) 
+                                                 & (IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN_6));
     vlSelf->SimTop__DOT___bridge_io_in_req_ready = 
         ((1U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state)) 
          & ((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))
