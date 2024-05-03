@@ -448,8 +448,6 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	io.empty	:= !s2.io.in.valid && !s3.io.in.valid // s2没有有效输入，s3没有有效输入，当然Cache为空
 
 	io.in.resp.valid := s3.io.out.valid || s3.io.dataReadRespToL1
-	Info("Resp Valid %x s3.io.out.valid %x s3.io.dataReadRespToL1 %x\n", io.in.resp.valid, s3.io.out.valid, s3.io.dataReadRespToL1)
-	// Fixme: Here get Wrong
 
 	metaArray.io.r(0) <> s1.io.metaReadBus
 	dataArray.io.r(0) <> s1.io.dataReadBus // Hit, return data directly
@@ -477,8 +475,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 
 	if (Settings.get("TraceCache")) {
 		Debug("Req @<%x---%x>[S1]<%x---%x>[S2]<%x---%x>[S3]<%x---%x>@ Resp\n", s1.io.in.valid, s1.io.in.ready, s1.io.out.valid, s2.io.in.ready, s2.io.out.valid, s3.io.in.ready, s3.io.out.valid, s3.io.out.ready)
-		Debug("[Meta Read ] [S1]<%x---%x>[Array][S2 Read]\n", s1.io.metaReadBus.req.valid, metaArray.io.r(0).req.ready)
-		Debug("[Data Read ] [S1]<%x---%x>[Array][S2 Read] [S3]<%x---%x>[SRAM][S2 Write]\n", s1.io.dataReadBus.req.valid, dataArray.io.r(0).req.ready, s3.io.dataReadBus.req.valid, dataArray.io.r(1).req.ready)
+		Debug("[Meta Read] [S1]<%x---%x>[Array][S2 Read]; [Data Read] [S1]<%x---%x>[Array][S2 Read] [S3]<%x---%x>[SRAM][S2 Write]\n", s1.io.metaReadBus.req.valid, metaArray.io.r(0).req.ready, s1.io.dataReadBus.req.valid, dataArray.io.r(0).req.ready, s3.io.dataReadBus.req.valid, dataArray.io.r(1).req.ready)
 		Debug("[Meta Write] [s3]<%x---%x>[Array] [Data Write] [s3]<%x---%x>[Array]\n", s3.io.metaWriteBus.req.valid, metaArray.io.w.req.ready, s3.io.dataWriteBus.req.valid, dataArray.io.w.req.ready)
 	}
 	when (s1.io.in.valid) { Debug(p"[${cacheName}.S1]: ${s1.io.in.bits}\n") }
