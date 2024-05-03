@@ -101,6 +101,7 @@ static void statistic() {
     Log("total guest instructions = " NUMBERIC_FMT, g_nr_guest_inst);
     Log("total guest cycle = " NUMBERIC_FMT, g_nr_guest_cycle_num);
     Log("commit rate = %f", (float)g_nr_guest_inst/(float)g_nr_guest_cycle_num);
+    Log("L1 ICache Total %d Hit %d Miss %d DCache Total %d Hit %d Miss %d", env_cpu.icacheHit+env_cpu.icacheMiss, env_cpu.icacheHit, env_cpu.icacheMiss, env_cpu.dcacheHit+env_cpu.dcacheMiss, env_cpu.dcacheHit, env_cpu.dcacheMiss);
     if (0 < g_timer) Log("simulation frequency = " NUMBERIC_FMT " inst/s", g_nr_guest_inst * 1000000 / g_timer);
     else Log("Finish running in less than 1 us and can not calculate the simulation frequency");
 }
