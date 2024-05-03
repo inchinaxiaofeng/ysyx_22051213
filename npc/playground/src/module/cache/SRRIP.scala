@@ -9,6 +9,7 @@ import utils._
 import top.Settings
 import bus.cacheBus._
 import module.cache._
+import scala.reflect.TypeTest
 
 sealed class SRRIPMetaBundle(ageBits: Int)(implicit cacheConfig: CacheConfig) extends MetaBundle {
 	val rrpv = Output(UInt(ageBits.W)) // which is age
@@ -156,8 +157,9 @@ sealed class SRRIPCacheStage2(implicit val cacheConfig: CacheConfig) extends Cac
 	Debug("[isFD:%d isFDreg:%d inFire:%d invalid:%d\n", isForwardData, isForwardDataReg, io.in.fire, io.in.valid)
 	Debug("[isFM:%d isFMreg:%d metawreq:%x widx:%x ridx:%x\n", isForwardMeta, isForwardMetaReg, io.metaWriteBus.req.valid, io.metaWriteBus.req.bits.setIdx, getMetaIdx(req.addr))
 
-	val Test = WireInit(true.B)
-	BoringUtils.addSource(WireInit(true.B), "Test")
+	val Test = Wire()
+	Test := true.B
+	BoringUtils.addSource(Test, "Test")
 }
 
 // Write Back
@@ -433,7 +435,7 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	Debug((state === s_memReadReq)  && io.mem.req.fire,  "[COUTR] addr %x tag %x idx %x waymask %b\n", io.mem.req.bits.addr, addr.tag, getMetaIdx(req.addr), io.in.bits.waymask)
 	Debug((state === s_memReadResp) && io.mem.resp.fire, "[COUTR] cnt %x data %x tag %x idx %x waymask %b\n", readBeatCnt.value, io.mem.resp.bits.data, addr.tag, getMetaIdx(req.addr), io.in.bits.waymask)
 
-	val Test = WireInit(false.B)
+	val Test = Wire()
 	BoringUtils.addSink(Test, "Test")
 	Debug("TEST %d\n", Test)
 }
