@@ -404,9 +404,6 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	io.in.ready := io.out.ready && (state === s_idle && !hitReadBurst) && !miss
 	io.dataReadRespToL1 := hitReadBurst && (state === s_idle && io.out.ready || state === s_release && state2 === s2_dataOK)
 
-	Debug(hit, "[HIT]\n")
-	Debug(miss, "[MISS]\n")
-
 	assert(!(metaHitWriteBus.req.valid && metaRefillWriteBus.req.valid))
 	assert(!(dataHitWriteBus.req.valid && dataRefillWriteBus.req.valid))
 	assert(!(!ro.B && io.flush), "only allow to flush icache")
