@@ -415,7 +415,7 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	Debug("out.valid %d rdata %x user %x id %x\n", io.out.valid, io.out.bits.data, io.out.bits.user.getOrElse(0.U), io.out.bits.id.getOrElse(0.U))
 	Debug("DHW (%d,%d) data %x setIdx %x MHW (%d,%d)\n", dataHitWriteBus.req.valid, dataHitWriteBus.req.ready, dataHitWriteBus.req.bits.data.asUInt, dataHitWriteBus.req.valid, metaHitWriteBus.req.ready)
 	Debug("DreadCache %x\n", io.in.bits.datas.asUInt)
-	Debug("useFD %d isFD %d FD %x DreadArray %x dataRead %x inwaymask %x FDwaymask %x\n", useForwardData, io.in.bits.isForwardData, io.in.bits.forwardData.data, dataReadArray, dataRead, io.in.bits.waymask, io.in.bits.forwardData.waymask.getOrElse("b1".U))
+	Debug("useFD %d isFD %d FD %x DreadArray %x dataRead %x inwaymask %x FDwaymask %x\n", useForwardData, io.in.bits.isForwardData, io.in.bits.forwardData.data.data, dataReadArray, dataRead, io.in.bits.waymask, io.in.bits.forwardData.waymask.getOrElse("b1".U))
 	Debug(io.dataWriteBus.req.fire, "[WB] waymask %b data %x setIdx %x\n", io.dataWriteBus.req.bits.waymask.get.asUInt, io.dataWriteBus.req.bits.data.asUInt, io.dataWriteBus.req.bits.setIdx)
 	Debug((state === s_memWriteReq) && io.mem.req.fire,  "[COUTW] cnt %x addr %x data %x last %b write %b len %d size %x strb %x tag %x idx %x waymask %b\n", writeBeatCnt.value, io.mem.req.bits.addr, io.mem.req.bits.data, io.mem.req.bits.last, io.mem.req.bits.write, io.mem.req.bits.len, io.mem.req.bits.size, io.mem.req.bits.strb, addr.tag, getMetaIdx(req.addr), io.in.bits.waymask)
 	Debug((state === s_memReadReq)  && io.mem.req.fire,  "[COUTR] addr %x tag %x idx %x waymask %b\n", io.mem.req.bits.addr, addr.tag, getMetaIdx(req.addr), io.in.bits.waymask)
