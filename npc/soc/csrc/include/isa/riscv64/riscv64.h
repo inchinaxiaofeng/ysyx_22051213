@@ -43,7 +43,7 @@ typedef struct {
    	int8_t exu_forwardA, exu_forwardB, 
 			idu_forwardA, idu_forwardB;
 
-	int icacheHit, icacheMiss, dcacheHit, dcacheMiss;
+	uint64_t icacheHit, icacheMiss, dcacheHit, dcacheMiss;
 } CPU_state;
 
 // decode

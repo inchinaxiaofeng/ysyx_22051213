@@ -17,7 +17,10 @@ class SimTopIO extends Bundle {
 	val instr = Output(UInt(64.W))
 	val gpr = new RegsDiffIO(num = 32)
 	val csr = new RegsDiffIO(num = 4)
-	val statistic_hm2 = Output(UInt(4.W))
+	val icacheHitCnt	= Output(UInt(64.W))
+	val icacheMissCnt	= Output(UInt(64.W))
+	val dcacheHitCnt	= Output(UInt(64.W))
+	val dcacheMissCnt	= Output(UInt(64.W))
 }
 
 class SimTop extends Module {
@@ -29,7 +32,15 @@ class SimTop extends Module {
 	val TP_SRAM = Module(new TP_SRAM(cnt = 8))
 	val MMIO	= Module(new TP_SRAM(cnt = 8))
 
-	io.statistic_hm2 := core.io.statistic_hm2
+	val icacheHitCnt	= RegNext(Mux(core.io.statistic_hm2(0), icacheHitCnt+1.U , icacheHitCnt , 0.U(64.W)))
+	val	icacheMissCnt	= RegNext(Mux(core.io.statistic_hm2(1), icacheMissCnt+1.U, icacheMissCnt, 0.U(64.W)))
+	val	dcacheHitCnt	= RegNext(Mux(core.io.statistic_hm2(2), dcacheHitCnt+1.U , dcacheHitCnt , 0.U(64.W)))
+	val	dcacheMissCnt	= RegNext(Mux(core.io.statistic_hm2(3), dcacheMissCnt+1.U, dcacheMissCnt, 0.U(64.W)))
+
+	io.icacheHitCnt		:= icacheHitCnt
+	io.icacheMissCnt	:= icacheMissCnt
+	io.dcacheHitCnt		:= dcacheHitCnt
+	io.dcacheMissCnt	:= dcacheMissCnt
 
 	core.io.imem.toAXI4(isFromCache = true)		<> arbiter.InstFetch
 	core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore
@@ -47,24 +58,6 @@ class SimTop extends Module {
 	} else {
 		for (i <- 0 until 4) io.csr.regs(i) := 0.U(64.W)
 	}
-
-//	if (Settings.get("Statistic")) {
-//		val icacheHit	= WireInit(false.B)
-//		val icacheMiss	= WireInit(false.B)
-//		val dcacheHit	= WireInit(false.B)
-//		val dcacheMiss	= WireInit(false.B)
-//
-//		BoringUtils.addSink(icacheHit,	"icacheHit")
-//		BoringUtils.addSink(icacheMiss,	"icacheMiss")
-//		BoringUtils.addSink(dcacheHit,	"dcacheHit")
-//		BoringUtils.addSink(dcacheMiss,	"dcacheMiss")
-//		Debug("ICache Hit %d Miss %d DCache Hit %d Miss %d\n", icacheHit, icacheMiss, dcacheHit, dcacheMiss)
-//		
-//		io.icacheHit	:= icacheHit
-//		io.icacheMiss	:= icacheMiss
-//		io.dcacheHit	:= dcacheHit
-//		io.dcacheMiss	:= dcacheMiss
-//	}
 
 	core.io.difftest_commit.ready := true.B
 
