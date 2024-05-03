@@ -32,10 +32,15 @@ class SimTop extends Module {
 	val TP_SRAM = Module(new TP_SRAM(cnt = 8))
 	val MMIO	= Module(new TP_SRAM(cnt = 8))
 
-	val icacheHitCnt	= RegNext(Mux(core.io.statistic_hm2(0), icacheHitCnt+1.U , icacheHitCnt ), 0.U(64.W))
-	val	icacheMissCnt	= RegNext(Mux(core.io.statistic_hm2(1), icacheMissCnt+1.U, icacheMissCnt), 0.U(64.W))
-	val	dcacheHitCnt	= RegNext(Mux(core.io.statistic_hm2(2), dcacheHitCnt+1.U , dcacheHitCnt ), 0.U(64.W))
-	val	dcacheMissCnt	= RegNext(Mux(core.io.statistic_hm2(3), dcacheMissCnt+1.U, dcacheMissCnt), 0.U(64.W))
+	val icacheHitCnt	= RegInit(0.U(64.W))
+	val	icacheMissCnt	= RegInit(0.U(64.W))
+	val	dcacheHitCnt	= RegInit(0.U(64.W))
+	val	dcacheMissCnt	= RegInit(0.U(64.W))
+
+	icacheHitCnt	:= Mux(core.io.statistic_hm2(0), icacheHitCnt+1.U , icacheHitCnt )
+	icacheMissCnt	:= Mux(core.io.statistic_hm2(1), icacheMissCnt+1.U, icacheMissCnt)
+	dcacheHitCnt	:= Mux(core.io.statistic_hm2(2), dcacheHitCnt+1.U , dcacheHitCnt )
+	dcacheMissCnt	:= Mux(core.io.statistic_hm2(3), dcacheMissCnt+1.U, dcacheMissCnt)
 
 	io.icacheHitCnt		:= icacheHitCnt
 	io.icacheMissCnt	:= icacheMissCnt
