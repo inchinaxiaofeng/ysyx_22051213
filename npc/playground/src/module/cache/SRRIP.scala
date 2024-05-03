@@ -155,10 +155,6 @@ sealed class SRRIPCacheStage2(implicit val cacheConfig: CacheConfig) extends Cac
 
 	Debug("[isFD:%d isFDreg:%d inFire:%d invalid:%d\n", isForwardData, isForwardDataReg, io.in.fire, io.in.valid)
 	Debug("[isFM:%d isFMreg:%d metawreq:%x widx:%x ridx:%x\n", isForwardMeta, isForwardMetaReg, io.metaWriteBus.req.valid, io.metaWriteBus.req.bits.setIdx, getMetaIdx(req.addr))
-
-	val Test = Wire(Bool())
-	Test := true.B
-	BoringUtils.addSource(Test, "Test")
 }
 
 // Write Back
@@ -180,6 +176,8 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 		// use to distinguish prefetch request and normal request
 		val dataReadRespToL1 = Output(Bool())
 		val forwardRRPVBios = Output(UInt(ageBits.W))
+
+		val statistic_hm = Output(UInt(2.W))
 	}
 	val io = IO(new CacheStage3IO)
 
@@ -196,21 +194,23 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	val meta = Mux1H(io.in.bits.waymask, io.in.bits.metas) // 一个Meta Bundle
 	assert(!(mmio && hit), "MMIO request should not hit in cache")
 
+	io.statistic_hm := Cat(hit, miss)
+
 	if (cacheName == "dcache") {
 		BoringUtils.addSource(WireInit(mmio), "lsuMMIO")
 	}
 
-	if (Settings.get("Statistic") && cacheName == "icache") {
-		BoringUtils.addSource(WireInit(hit), "icacheHit")
-		BoringUtils.addSource(WireInit(miss), "icacheMiss")
-		Debug("Hit %d Miss %d\n", hit, miss)
-	}
-
-	if (Settings.get("Statistic") && cacheName == "dcache") {
-		BoringUtils.addSource(WireInit(hit), "dcacheHit")
-		BoringUtils.addSource(WireInit(miss), "dcacheMiss")
-		Debug("Hit %d Miss %d\n", hit, miss)
-	}
+//	if (Settings.get("Statistic") && cacheName == "icache") {
+//		BoringUtils.addSource(WireInit(hit), "icacheHit")
+//		BoringUtils.addSource(WireInit(miss), "icacheMiss")
+//		Debug("Hit %d Miss %d\n", hit, miss)
+//	}
+//
+//	if (Settings.get("Statistic") && cacheName == "dcache") {
+//		BoringUtils.addSource(WireInit(hit), "dcacheHit")
+//		BoringUtils.addSource(WireInit(miss), "dcacheMiss")
+//		Debug("Hit %d Miss %d\n", hit, miss)
+//	}
 
 	/* 驱动数据线，驱动字掩码 */
 	val useForwardData = io.in.bits.isForwardData && io.in.bits.waymask === io.in.bits.forwardData.waymask.getOrElse("b1".U)
@@ -433,15 +433,12 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	Debug((state === s_memWriteReq) && io.mem.req.fire,  "[COUTW] cnt %x addr %x data %x last %b write %b len %d size %x strb %x tag %x idx %x waymask %b\n", writeBeatCnt.value, io.mem.req.bits.addr, io.mem.req.bits.data, io.mem.req.bits.last, io.mem.req.bits.write, io.mem.req.bits.len, io.mem.req.bits.size, io.mem.req.bits.strb, addr.tag, getMetaIdx(req.addr), io.in.bits.waymask)
 	Debug((state === s_memReadReq)  && io.mem.req.fire,  "[COUTR] addr %x tag %x idx %x waymask %b\n", io.mem.req.bits.addr, addr.tag, getMetaIdx(req.addr), io.in.bits.waymask)
 	Debug((state === s_memReadResp) && io.mem.resp.fire, "[COUTR] cnt %x data %x tag %x idx %x waymask %b\n", readBeatCnt.value, io.mem.resp.bits.data, addr.tag, getMetaIdx(req.addr), io.in.bits.waymask)
-
-	val Test = Wire(Bool())
-	BoringUtils.addSink(Test, "Test")
-	Debug("TEST %d\n", Test)
 }
 
 class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO with HasSRRIPConst {
 	implicit val moduleName: String = cacheName
 	val io = IO(new CacheIO)
+	val statistic_hm = IO(UInt(2.W))
 
 	// CPU pipeline
 	val s1 = Module(new SRRIPCacheStage1)
@@ -449,6 +446,8 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	val s3 = Module(new SRRIPCacheStage3)
 	val metaArray = Module(new SRAMTemplateWithArbiter(nRead = 1, new SRRIPMetaBundle(ageBits = ageBits), set = Sets, way = Ways, shouldReset = true, flushSet = true))
 	val dataArray = Module(new SRAMTemplateWithArbiter(nRead = 2, new DataBundle, set = Sets * LineBeats, way = Ways, shouldReset = false, flushSet = false))
+
+	statistic_hm := s3.io.statistic_hm
 
 	if (cacheName == "icache") {
 		// flush icache when executing fence.i

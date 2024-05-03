@@ -17,10 +17,7 @@ class SimTopIO extends Bundle {
 	val instr = Output(UInt(64.W))
 	val gpr = new RegsDiffIO(num = 32)
 	val csr = new RegsDiffIO(num = 4)
-	val icacheHit = Output(Bool())
-	val icacheMiss = Output(Bool())
-	val dcacheHit = Output(Bool())
-	val dcacheMiss = Output(Bool())
+	val statistic_hm2 = Output(UInt(4.W))
 }
 
 class SimTop extends Module {
@@ -31,6 +28,8 @@ class SimTop extends Module {
 	val arbiter = Module(new AXI4_Arbiter)
 	val TP_SRAM = Module(new TP_SRAM(cnt = 8))
 	val MMIO	= Module(new TP_SRAM(cnt = 8))
+
+	io.statistic_hm2 := core.io.statistic_hm2
 
 	core.io.imem.toAXI4(isFromCache = true)		<> arbiter.InstFetch
 	core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore
@@ -49,23 +48,23 @@ class SimTop extends Module {
 		for (i <- 0 until 4) io.csr.regs(i) := 0.U(64.W)
 	}
 
-	if (Settings.get("Statistic")) {
-		val icacheHit	= WireInit(false.B)
-		val icacheMiss	= WireInit(false.B)
-		val dcacheHit	= WireInit(false.B)
-		val dcacheMiss	= WireInit(false.B)
-
-		BoringUtils.addSink(icacheHit,	"icacheHit")
-		BoringUtils.addSink(icacheMiss,	"icacheMiss")
-		BoringUtils.addSink(dcacheHit,	"dcacheHit")
-		BoringUtils.addSink(dcacheMiss,	"dcacheMiss")
-		Debug("ICache Hit %d Miss %d DCache Hit %d Miss %d\n", icacheHit, icacheMiss, dcacheHit, dcacheMiss)
-		
-		io.icacheHit	:= icacheHit
-		io.icacheMiss	:= icacheMiss
-		io.dcacheHit	:= dcacheHit
-		io.dcacheMiss	:= dcacheMiss
-	}
+//	if (Settings.get("Statistic")) {
+//		val icacheHit	= WireInit(false.B)
+//		val icacheMiss	= WireInit(false.B)
+//		val dcacheHit	= WireInit(false.B)
+//		val dcacheMiss	= WireInit(false.B)
+//
+//		BoringUtils.addSink(icacheHit,	"icacheHit")
+//		BoringUtils.addSink(icacheMiss,	"icacheMiss")
+//		BoringUtils.addSink(dcacheHit,	"dcacheHit")
+//		BoringUtils.addSink(dcacheMiss,	"dcacheMiss")
+//		Debug("ICache Hit %d Miss %d DCache Hit %d Miss %d\n", icacheHit, icacheMiss, dcacheHit, dcacheMiss)
+//		
+//		io.icacheHit	:= icacheHit
+//		io.icacheMiss	:= icacheMiss
+//		io.dcacheHit	:= dcacheHit
+//		io.dcacheMiss	:= dcacheMiss
+//	}
 
 	core.io.difftest_commit.ready := true.B
 
