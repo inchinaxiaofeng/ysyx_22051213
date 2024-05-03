@@ -227,7 +227,7 @@ object Cache {
 		cache.io.in <> in
 		mmio(0) <> cache.io.mmio
 		empty := cache.io.empty
-		statistic_hm := cache.io.statistic_hm
+		statistic_hm := cache.statistic_hm
 		cache.io.mem
 	}
 }
