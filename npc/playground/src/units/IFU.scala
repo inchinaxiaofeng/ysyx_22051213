@@ -54,7 +54,7 @@ class IFU_embedded extends MarCoreModule with HasResetVector {
 //	io.out.bits.instr := io.imem.resp.bits.data
 
 	if (Settings.get("TmpSet")) {
-		io.out.bits.instr := io.imem.resp.bits.data >> io.out.bits.pc(3, 0) * 8.U
+		io.out.bits.instr := io.imem.resp.bits.data >> io.out.bits.pc(2, 0) * 8.U
 	}
 
 	io.imem.resp.bits.user.map { case x =>
