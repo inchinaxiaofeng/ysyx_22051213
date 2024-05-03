@@ -32,7 +32,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	mem.io.clk := clock
 	mem.io.rst := reset
 
-	val s_idle :: s_req :: s_resp :: Nil = Enum(3)
+	val s_idle :: s_exec :: Nil = Enum(3)
 	val readBeatCnt		= Counter(cnt)
 	val writeBeatCnt	= Counter(cnt)
 	val state_load	= RegInit(s_idle)
@@ -43,17 +43,12 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 			Debug("[State Load] s_idle\n")
 			readBeatCnt.reset()
 			when (io.ar.fire) {
-				state_load := s_req
+				state_load := s_exec
 			}
 		}
 
-		is (s_req) {
-			Debug("[State Load] s_req\n")
-			state_load := s_resp
-		}
-
-		is (s_resp) {
-			Debug("[State Load] s_resp\n")
+		is (s_exec) {
+			Debug("[State Load] s_exec\n")
 			readBeatCnt.inc()
 			when (io.r.fire && (readBeatCnt.value === (io.ar.bits.len - 1.U))) { state_load := s_idle }
 		}
@@ -64,17 +59,12 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 			Debug("[State Store] s_idle\n")
 			writeBeatCnt.reset()
 			when (io.aw.fire && io.w.fire) {
-				state_store := s_req
+				state_store := s_exec
 			}
 		}
 
-		is (s_req) {
-			Debug("[State Store] s_req\n")
-			state_store := s_resp
-		}
-
-		is (s_resp) {
-			Debug("[State Store] s_resp\n")
+		is (s_exec) {
+			Debug("[State Store] s_exec\n")
 			writeBeatCnt.inc()
 			when (io.b.fire && (writeBeatCnt.value === (io.aw.bits.len - 1.U))) { state_store := s_idle }
 		}
@@ -101,16 +91,16 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	// Immediately ready
 	io.w.ready	:= state_store === s_idle
 	io.aw.ready	:= state_store === s_idle
-	mem.io.iWen	:= state_store === s_resp
-	io.b.valid	:= state_store === s_resp
+	mem.io.iWen	:= state_store === s_exec
+	io.b.valid	:= state_store === s_exec
 	// if not ready, anything can be resp
 	io.b.bits.apply(resp = Mux(io.b.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U)
 
 	/* Read */
 	// Immediately ready
 	io.ar.ready	:= state_load === s_idle
-	mem.io.iRen	:= state_load === s_resp
-	io.r.valid	:= state_load === s_resp
+	mem.io.iRen	:= state_load === s_exec
+	io.r.valid	:= state_load === s_exec
 	// if not ready, anything can be resp
 	io.r.bits.apply(data = mem.io.oReadData, resp = Mux(io.r.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U, last = readBeatCnt.value === (io.ar.bits.len - 1.U))
 }
