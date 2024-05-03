@@ -14,6 +14,10 @@ VSimTop::VSimTop(VerilatedContext* _vcontextp__, const char* _vcname__)
     , clock{vlSymsp->TOP.clock}
     , reset{vlSymsp->TOP.reset}
     , io_commit{vlSymsp->TOP.io_commit}
+    , io_icacheHit{vlSymsp->TOP.io_icacheHit}
+    , io_icacheMiss{vlSymsp->TOP.io_icacheMiss}
+    , io_dcacheHit{vlSymsp->TOP.io_dcacheHit}
+    , io_dcacheMiss{vlSymsp->TOP.io_dcacheMiss}
     , io_pc{vlSymsp->TOP.io_pc}
     , io_instr{vlSymsp->TOP.io_instr}
     , io_gpr_regs_0{vlSymsp->TOP.io_gpr_regs_0}
