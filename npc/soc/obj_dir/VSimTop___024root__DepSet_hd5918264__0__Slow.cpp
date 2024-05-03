@@ -30,10 +30,10 @@ VL_ATTR_COLD void VSimTop___024root___eval_initial__TOP(VSimTop___024root* vlSel
     VL_DEBUG_IF(VL_DBG_MSGF("+    VSimTop___024root___eval_initial__TOP\n"); );
     // Body
     vlSelf->io_gpr_regs_0 = 0ULL;
-    vlSelf->io_icacheHit = 1U;
-    vlSelf->io_icacheMiss = 1U;
-    vlSelf->io_dcacheHit = 1U;
-    vlSelf->io_dcacheMiss = 1U;
+    vlSelf->io_icacheHit = 0U;
+    vlSelf->io_icacheMiss = 0U;
+    vlSelf->io_dcacheHit = 0U;
+    vlSelf->io_dcacheMiss = 0U;
 }
 
 VL_ATTR_COLD void VSimTop___024root___eval_final(VSimTop___024root* vlSelf) {
