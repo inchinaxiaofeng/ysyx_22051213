@@ -61,6 +61,11 @@ class SimTop extends Module {
 		BoringUtils.addSink(dcacheMiss,	"dcacheMiss")
 	}
 
+	io.icacheHit	:= icacheHit
+	io.icacheMiss	:= icacheMiss
+	io.dcacheHit	:= dcacheHit
+	io.dcacheMiss	:= dcacheMiss
+
 	core.io.difftest_commit.ready := true.B
 
 	io.commit := RegNext(core.io.difftest_commit.valid)
