@@ -49,23 +49,23 @@ class SimTop extends Module {
 		for (i <- 0 until 4) io.csr.regs(i) := 0.U(64.W)
 	}
 
-	val icacheHit	= WireInit(false.B)
-	val icacheMiss	= WireInit(false.B)
-	val dcacheHit	= WireInit(false.B)
-	val dcacheMiss	= WireInit(false.B)
-
 	if (Settings.get("Statistic")) {
+		val icacheHit	= WireInit(false.B)
+		val icacheMiss	= WireInit(false.B)
+		val dcacheHit	= WireInit(false.B)
+		val dcacheMiss	= WireInit(false.B)
+
 		BoringUtils.addSink(icacheHit,	"icacheHit")
 		BoringUtils.addSink(icacheMiss,	"icacheMiss")
 		BoringUtils.addSink(dcacheHit,	"dcacheHit")
 		BoringUtils.addSink(dcacheMiss,	"dcacheMiss")
 		Debug("ICache Hit %d Miss %d DCache Hit %d Miss %d\n", icacheHit, icacheMiss, dcacheHit, dcacheMiss)
+		
+		io.icacheHit	:= icacheHit
+		io.icacheMiss	:= icacheMiss
+		io.dcacheHit	:= dcacheHit
+		io.dcacheMiss	:= dcacheMiss
 	}
-
-	io.icacheHit	:= icacheHit
-	io.icacheMiss	:= icacheMiss
-	io.dcacheHit	:= dcacheHit
-	io.dcacheMiss	:= dcacheMiss
 
 	core.io.difftest_commit.ready := true.B
 
