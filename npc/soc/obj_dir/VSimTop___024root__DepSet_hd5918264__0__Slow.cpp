@@ -62,7 +62,7 @@ VL_ATTR_COLD void VSimTop___024root___eval_settle(VSimTop___024root* vlSelf) {
 #ifdef VL_DEBUG
                 VSimTop___024root___dump_triggers__stl(vlSelf);
 #endif
-                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 8194, "", "Settle region did not converge.");
+                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 8130, "", "Settle region did not converge.");
             }
             vlSelf->__VstlIterCount = ((IData)(1U) 
                                        + vlSelf->__VstlIterCount);
@@ -327,10 +327,10 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
     vlSelf->io_csr_regs_1 = vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__mtvec;
     vlSelf->io_csr_regs_2 = vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__mepc;
     vlSelf->io_csr_regs_3 = vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__mcause;
-    vlSelf->SimTop__DOT__core__DOT___io_imem_cache_io_mem_req_valid 
-        = (1U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state));
-    vlSelf->SimTop__DOT__core__DOT___io_dmem_cache_io_mem_req_valid 
-        = (1U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__state));
+    vlSelf->SimTop__DOT___core_io_imem_req_valid = 
+        (1U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state));
+    vlSelf->SimTop__DOT___core_io_dmem_req_valid = 
+        (1U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__state));
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT___idu_io_out_0_valid 
         = vlSelf->SimTop__DOT__core__DOT__frontend__DOT__valid;
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__snpc 
@@ -453,7 +453,7 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
                            : ((1U & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__wbu_io_in_bits_r_decode_ctrl_fuType))
                                ? vlSelf->SimTop__DOT__core__DOT__backend__DOT__wbu_io_in_bits_r_commits_1
                                : vlSelf->SimTop__DOT__core__DOT__backend__DOT__wbu_io_in_bits_r_commits_0))));
-    vlSelf->SimTop__DOT__core__DOT___io_imem_cache_io_mem_req_bits_addr 
+    vlSelf->SimTop__DOT___bridge_io_out_aw_bits_addr 
         = ((1U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state))
             ? (0xfffffff8U & vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3_io_in_bits_r_req_addr)
             : (((((1U & (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3_io_in_bits_r_waymask))
@@ -1031,9 +1031,9 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_1_valid = 0U;
     }
     if (vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_chosen) {
-        vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_addr 
+        vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_addr 
             = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_req_addr;
-        vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size 
+        vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_size 
             = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_req_size;
         vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_bits_len 
             = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_req_len;
@@ -1044,9 +1044,9 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
         vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_bits_write 
             = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_req_write;
     } else {
-        vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_addr 
+        vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_addr 
             = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3_io_in_bits_r_req_addr;
-        vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size 
+        vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_size 
             = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3_io_in_bits_r_req_size;
         vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_bits_len 
             = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3_io_in_bits_r_req_len;
@@ -1056,7 +1056,7 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
             = (5U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state));
         vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_bits_write = 0U;
     }
-    vlSelf->SimTop__DOT__core__DOT___io_dmem_cache_io_mem_req_bits_addr 
+    vlSelf->SimTop__DOT___bridge_1_io_out_aw_bits_addr 
         = ((1U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__state))
             ? (0xfffffff8U & vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_req_addr)
             : ((SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT___meta_T_31 
@@ -1251,9 +1251,9 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
     vlSelf->SimTop__DOT__core__DOT___frontend_io_imem_resp_ready 
         = ((IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT___idu_io_in_0_ready) 
            | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT____Vcellinp__isu__io_flush));
-    vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_valid 
-        = ((IData)(SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_valid) 
-           & (0U == (IData)(vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT__state)));
+    vlSelf->SimTop__DOT___core_io_mmio_req_valid = 
+        ((IData)(SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_valid) 
+         & (0U == (IData)(vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT__state)));
     if (vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_bits_write) {
         vlSelf->SimTop__DOT__bridge_2__DOT___io_out_w_bits_last_T 
             = vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_bits_last;
@@ -1684,15 +1684,15 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
                     | (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__miss)))));
     vlSelf->SimTop__DOT___bridge_2_io_out_ar_valid 
         = ((~ (IData)(vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_bits_write)) 
-           & (IData)(vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_valid));
+           & (IData)(vlSelf->SimTop__DOT___core_io_mmio_req_valid));
     vlSelf->SimTop__DOT___bridge_2_io_out_aw_valid 
         = ((IData)(vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_bits_write) 
            & ((~ (IData)(vlSelf->SimTop__DOT__bridge_2__DOT__awAck)) 
-              & (IData)(vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_valid)));
+              & (IData)(vlSelf->SimTop__DOT___core_io_mmio_req_valid)));
     vlSelf->SimTop__DOT___bridge_2_io_out_w_valid = 
         ((IData)(vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_bits_write) 
          & ((~ (IData)(vlSelf->SimTop__DOT__bridge_2__DOT__wAck)) 
-            & (IData)(vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_valid)));
+            & (IData)(vlSelf->SimTop__DOT___core_io_mmio_req_valid)));
     SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_ready_T_1 
         = ((IData)(vlSelf->SimTop__DOT___bridge_2_io_in_req_ready) 
            & (0U == (IData)(vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT__state)));
@@ -2926,39 +2926,39 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT___bridge_2_io_in_req_ready = 0;
     vlSelf->SimTop__DOT___bridge_2_io_in_resp_valid = 0;
     vlSelf->SimTop__DOT___bridge_2_io_out_aw_valid = 0;
+    vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_addr = 0;
+    vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_size = 0;
     vlSelf->SimTop__DOT___bridge_2_io_out_w_valid = 0;
     vlSelf->SimTop__DOT___bridge_2_io_out_ar_valid = 0;
     vlSelf->SimTop__DOT___bridge_1_io_in_req_ready = 0;
     vlSelf->SimTop__DOT___bridge_1_io_in_resp_valid = 0;
     vlSelf->SimTop__DOT___bridge_1_io_in_resp_bits_data = 0;
     vlSelf->SimTop__DOT___bridge_1_io_out_aw_valid = 0;
+    vlSelf->SimTop__DOT___bridge_1_io_out_aw_bits_addr = 0;
     vlSelf->SimTop__DOT___bridge_1_io_out_w_valid = 0;
     vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid = 0;
     vlSelf->SimTop__DOT___bridge_io_in_req_ready = 0;
     vlSelf->SimTop__DOT___bridge_io_in_resp_valid = 0;
+    vlSelf->SimTop__DOT___bridge_io_out_aw_bits_addr = 0;
     vlSelf->SimTop__DOT___bridge_io_out_ar_valid = 0;
     vlSelf->SimTop__DOT___MMIO_io_r_bits_data = 0;
     vlSelf->SimTop__DOT___TP_SRAM_io_r_bits_data = 0;
     vlSelf->SimTop__DOT___arbiter_InstFetch_r_valid = 0;
     vlSelf->SimTop__DOT___arbiter_LoadStore_r_valid = 0;
     vlSelf->SimTop__DOT___arbiter_Arbiter_ar_valid = 0;
+    vlSelf->SimTop__DOT___core_io_imem_req_valid = 0;
+    vlSelf->SimTop__DOT___core_io_dmem_req_valid = 0;
+    vlSelf->SimTop__DOT___core_io_mmio_req_valid = 0;
     vlSelf->SimTop__DOT__io_commit_REG = 0;
     vlSelf->SimTop__DOT__io_instr_REG = 0;
     vlSelf->SimTop__DOT__io_pc_REG = 0;
-    vlSelf->SimTop__DOT__core__DOT___io_imem_cache_io_mem_req_valid = 0;
-    vlSelf->SimTop__DOT__core__DOT___io_imem_cache_io_mem_req_bits_addr = 0;
     vlSelf->SimTop__DOT__core__DOT___io_imem_cache_io_mmio_req_valid = 0;
     vlSelf->SimTop__DOT__core__DOT___io_dmem_cache_io_in_resp_valid = 0;
     vlSelf->SimTop__DOT__core__DOT___io_dmem_cache_io_in_resp_bits_data = 0;
-    vlSelf->SimTop__DOT__core__DOT___io_dmem_cache_io_mem_req_valid = 0;
-    vlSelf->SimTop__DOT__core__DOT___io_dmem_cache_io_mem_req_bits_addr = 0;
     vlSelf->SimTop__DOT__core__DOT___io_dmem_cache_io_mmio_req_valid = 0;
     vlSelf->SimTop__DOT__core__DOT___backend_io_dmem_req_valid = 0;
     vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_in_0_resp_valid = 0;
     vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_in_1_resp_valid = 0;
-    vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_valid = 0;
-    vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_addr = 0;
-    vlSelf->SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size = 0;
     vlSelf->SimTop__DOT__core__DOT___frontend_io_imem_resp_ready = 0;
     vlSelf->SimTop__DOT__core__DOT___frontend_io_out_0_bits_ctrl_srcBType = 0;
     vlSelf->SimTop__DOT__core__DOT___frontend_io_out_0_bits_ctrl_rfWen = 0;
@@ -2982,9 +2982,6 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__core__DOT___backend_io_in_0_valid_T = 0;
     vlSelf->SimTop__DOT__core__DOT___dequeueSize_T = 0;
     vlSelf->SimTop__DOT__core__DOT__c = 0;
-    vlSelf->SimTop__DOT__core__DOT__c_1 = 0;
-    vlSelf->SimTop__DOT__core__DOT__c_2 = 0;
-    vlSelf->SimTop__DOT__core__DOT__c_3 = 0;
     vlSelf->SimTop__DOT__core__DOT__wen = 0;
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT___idu_io_in_0_ready = 0;
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT___idu_io_out_0_valid = 0;

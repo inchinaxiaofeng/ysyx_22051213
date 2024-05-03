@@ -21,6 +21,7 @@ class VSimTop___024root final : public VerilatedModule {
         CData/*0:0*/ SimTop__DOT___bridge_2_io_in_req_ready;
         CData/*0:0*/ SimTop__DOT___bridge_2_io_in_resp_valid;
         CData/*0:0*/ SimTop__DOT___bridge_2_io_out_aw_valid;
+        CData/*2:0*/ SimTop__DOT___bridge_2_io_out_aw_bits_size;
         CData/*0:0*/ SimTop__DOT___bridge_2_io_out_w_valid;
         CData/*0:0*/ SimTop__DOT___bridge_2_io_out_ar_valid;
         CData/*0:0*/ SimTop__DOT___bridge_1_io_in_req_ready;
@@ -34,17 +35,16 @@ class VSimTop___024root final : public VerilatedModule {
         CData/*0:0*/ SimTop__DOT___arbiter_InstFetch_r_valid;
         CData/*0:0*/ SimTop__DOT___arbiter_LoadStore_r_valid;
         CData/*0:0*/ SimTop__DOT___arbiter_Arbiter_ar_valid;
+        CData/*0:0*/ SimTop__DOT___core_io_imem_req_valid;
+        CData/*0:0*/ SimTop__DOT___core_io_dmem_req_valid;
+        CData/*0:0*/ SimTop__DOT___core_io_mmio_req_valid;
         CData/*0:0*/ SimTop__DOT__io_commit_REG;
-        CData/*0:0*/ SimTop__DOT__core__DOT___io_imem_cache_io_mem_req_valid;
         CData/*0:0*/ SimTop__DOT__core__DOT___io_imem_cache_io_mmio_req_valid;
         CData/*0:0*/ SimTop__DOT__core__DOT___io_dmem_cache_io_in_resp_valid;
-        CData/*0:0*/ SimTop__DOT__core__DOT___io_dmem_cache_io_mem_req_valid;
         CData/*0:0*/ SimTop__DOT__core__DOT___io_dmem_cache_io_mmio_req_valid;
         CData/*0:0*/ SimTop__DOT__core__DOT___backend_io_dmem_req_valid;
         CData/*0:0*/ SimTop__DOT__core__DOT___mmioXbar_io_in_0_resp_valid;
         CData/*0:0*/ SimTop__DOT__core__DOT___mmioXbar_io_in_1_resp_valid;
-        CData/*0:0*/ SimTop__DOT__core__DOT___mmioXbar_io_out_req_valid;
-        CData/*2:0*/ SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_size;
         CData/*0:0*/ SimTop__DOT__core__DOT___frontend_io_imem_resp_ready;
         CData/*0:0*/ SimTop__DOT__core__DOT___frontend_io_out_0_bits_ctrl_srcBType;
         CData/*0:0*/ SimTop__DOT__core__DOT___frontend_io_out_0_bits_ctrl_rfWen;
@@ -446,9 +446,9 @@ class VSimTop___024root final : public VerilatedModule {
         CData/*0:0*/ __VdfgTmp_h1413d0ee__0;
         CData/*0:0*/ __Vtrigrprev__TOP__clock;
         CData/*0:0*/ __VactContinue;
-        IData/*31:0*/ SimTop__DOT__core__DOT___io_imem_cache_io_mem_req_bits_addr;
-        IData/*31:0*/ SimTop__DOT__core__DOT___io_dmem_cache_io_mem_req_bits_addr;
-        IData/*31:0*/ SimTop__DOT__core__DOT___mmioXbar_io_out_req_bits_addr;
+        IData/*31:0*/ SimTop__DOT___bridge_2_io_out_aw_bits_addr;
+        IData/*31:0*/ SimTop__DOT___bridge_1_io_out_aw_bits_addr;
+        IData/*31:0*/ SimTop__DOT___bridge_io_out_aw_bits_addr;
         IData/*31:0*/ SimTop__DOT__core__DOT__backend__DOT__isu__DOT__busy;
         VlWide<3>/*64:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__adderRes;
         IData/*23:0*/ SimTop__DOT__core__DOT__io_dmem_cache__DOT___s3_io_metaWriteBus_req_bits_data_tag;
@@ -554,9 +554,6 @@ class VSimTop___024root final : public VerilatedModule {
         QData/*63:0*/ SimTop__DOT__core__DOT__dataBuffer_0_cf_pnpc;
         QData/*63:0*/ SimTop__DOT__core__DOT__dataBuffer_0_data_imm;
         QData/*63:0*/ SimTop__DOT__core__DOT__c;
-        QData/*63:0*/ SimTop__DOT__core__DOT__c_1;
-        QData/*63:0*/ SimTop__DOT__core__DOT__c_2;
-        QData/*63:0*/ SimTop__DOT__core__DOT__c_3;
         QData/*63:0*/ SimTop__DOT__core__DOT__frontend__DOT__idu_io_in_0_bits_r_instr;
         QData/*63:0*/ SimTop__DOT__core__DOT__frontend__DOT__idu_io_in_0_bits_r_pc;
         QData/*63:0*/ SimTop__DOT__core__DOT__frontend__DOT__idu_io_in_0_bits_r_pnpc;
@@ -607,11 +604,11 @@ class VSimTop___024root final : public VerilatedModule {
         QData/*63:0*/ SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_req_data;
         QData/*63:0*/ SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_datas_0_data;
         QData/*63:0*/ SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_datas_1_data;
-    };
-    struct {
         QData/*63:0*/ SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_datas_2_data;
         QData/*63:0*/ SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_datas_3_data;
         QData/*63:0*/ SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_forwardData_data_data;
+    };
+    struct {
         QData/*63:0*/ SimTop__DOT__core__DOT__io_dmem_cache__DOT__c;
         QData/*63:0*/ SimTop__DOT__core__DOT__io_dmem_cache__DOT__c_1;
         QData/*63:0*/ SimTop__DOT__core__DOT__io_dmem_cache__DOT__c_2;
@@ -673,11 +670,11 @@ class VSimTop___024root final : public VerilatedModule {
         QData/*63:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT__c_5;
         QData/*63:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT__c_6;
         QData/*63:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT__c_7;
-    };
-    struct {
         QData/*63:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT__s1__DOT__c;
         QData/*63:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT__s2__DOT__c;
         QData/*63:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT__s2__DOT__c_1;
+    };
+    struct {
         QData/*63:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT__s2__DOT__c_2;
         QData/*63:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT__s2__DOT__c_3;
         QData/*63:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT__s2__DOT__c_4;
@@ -739,11 +736,11 @@ class VSimTop___024root final : public VerilatedModule {
         VlUnpacked<IData/*27:0*/, 8> SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT__Memory;
         VlUnpacked<IData/*27:0*/, 8> SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_1_ext__DOT__Memory;
         VlUnpacked<IData/*27:0*/, 8> SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_2_ext__DOT__Memory;
-    };
-    struct {
         VlUnpacked<IData/*27:0*/, 8> SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT__Memory;
         VlUnpacked<QData/*63:0*/, 32> SimTop__DOT__core__DOT__io_imem_cache__DOT__dataArray__DOT__ram__DOT__array_0_ext__DOT__Memory;
         VlUnpacked<QData/*63:0*/, 32> SimTop__DOT__core__DOT__io_imem_cache__DOT__dataArray__DOT__ram__DOT__array_1_ext__DOT__Memory;
+    };
+    struct {
         VlUnpacked<QData/*63:0*/, 32> SimTop__DOT__core__DOT__io_imem_cache__DOT__dataArray__DOT__ram__DOT__array_2_ext__DOT__Memory;
         VlUnpacked<QData/*63:0*/, 32> SimTop__DOT__core__DOT__io_imem_cache__DOT__dataArray__DOT__ram__DOT__array_3_ext__DOT__Memory;
     };
