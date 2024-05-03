@@ -37,8 +37,8 @@ object DefaultSettings {
 		// Trace Pipeline Level
 		"TraceEXU"					-> false,
 		// Trace Top IO
-		"TraceLoadStore"			-> true,
-		"TraceMMIO"					-> true,
+		"TraceLoadStore"			-> false,
+		"TraceMMIO"					-> false,
 		// Trace Cache
 		"TraceCache"				-> true,
 		// Tmp, should remove as quickly.

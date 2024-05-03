@@ -17,9 +17,6 @@ class SimTopIO extends Bundle {
 	val instr = Output(UInt(64.W))
 	val gpr = new RegsDiffIO(num = 32)
 	val csr = new RegsDiffIO(num = 4)
-//	val load = Output(new LoadEvent)
-//	val store = Output(new StoreEvent)
-//	val instr = Output(new InstrCommit(numPhyRegs = 32))
 }
 
 class SimTop extends Module {
