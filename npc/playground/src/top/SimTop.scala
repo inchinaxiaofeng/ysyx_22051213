@@ -50,10 +50,10 @@ class SimTop extends Module {
 	}
 
 	if (Settings.get("Statistic")) {
-		val icacheHit	= WireInit(true.B)
-		val icacheMiss	= WireInit(true.B)
-		val dcacheHit	= WireInit(true.B)
-		val dcacheMiss	= WireInit(true.B)
+		val icacheHit	= WireInit(false.B)
+		val icacheMiss	= WireInit(false.B)
+		val dcacheHit	= WireInit(false.B)
+		val dcacheMiss	= WireInit(false.B)
 
 		BoringUtils.addSink(icacheHit,	"icacheHit")
 		BoringUtils.addSink(icacheMiss,	"icacheMiss")
