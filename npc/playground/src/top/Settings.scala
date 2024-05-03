@@ -31,7 +31,7 @@ object DefaultSettings {
 		// BasicInfo
 		"TraceBasicInfo"			-> true,
 		// Trace Func Unit
-		"TraceLSU"					-> false,
+		"TraceLSU"					-> true,
 		"TraceALU"					-> false,
 		"TraceMDU"					-> false,
 		// Trace Pipeline Level
