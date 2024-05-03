@@ -32,7 +32,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	mem.io.clk := clock
 	mem.io.rst := reset
 
-	val s_idle :: s_exec :: Nil = Enum(3)
+	val s_idle :: s_exec :: Nil = Enum(2)
 	val readBeatCnt		= Counter(cnt)
 	val writeBeatCnt	= Counter(cnt)
 	val state_load	= RegInit(s_idle)
