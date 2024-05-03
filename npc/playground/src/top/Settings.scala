@@ -45,7 +45,9 @@ object DefaultSettings {
 		"TmpSet"					-> true,
 		// Difftest
 		"DiffTestGPR"				-> true,
-		"DiffTestCSR"				-> true
+		"DiffTestCSR"				-> true,
+		// Statistics
+		"Statistic"					-> true
 	)
 }
 

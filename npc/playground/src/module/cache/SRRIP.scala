@@ -196,6 +196,16 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 		BoringUtils.addSource(WireInit(mmio), "lsuMMIO")
 	}
 
+	if (Settings.get("Statistic") && cacheName == "icache") {
+		BoringUtils.addSource(WireInit(hit), "icacheHit")
+		BoringUtils.addSource(WireInit(miss), "icacheMiss")
+	}
+
+	if (Settings.get("Statistic") && cacheName == "dcache") {
+		BoringUtils.addSource(WireInit(hit), "dcacheHit")
+		BoringUtils.addSource(WireInit(miss), "dcacheMiss")
+	}
+
 	/* 驱动数据线，驱动字掩码 */
 	val useForwardData = io.in.bits.isForwardData && io.in.bits.waymask === io.in.bits.forwardData.waymask.getOrElse("b1".U)
 	val dataReadArray = Mux1H(io.in.bits.waymask, io.in.bits.datas).data // Fixme:或许是Mask的问题，导致不能正确的读出对应的通道

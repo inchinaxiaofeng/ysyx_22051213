@@ -17,6 +17,10 @@ class SimTopIO extends Bundle {
 	val instr = Output(UInt(64.W))
 	val gpr = new RegsDiffIO(num = 32)
 	val csr = new RegsDiffIO(num = 4)
+	val icacheHit = Output(Bool())
+	val icacheMiss = Output(Bool())
+	val dcacheHit = Output(Bool())
+	val dcacheMiss = Output(Bool())
 }
 
 class SimTop extends Module {
@@ -43,6 +47,18 @@ class SimTop extends Module {
 		for (i <- 0 until 4) io.csr.regs(i) := core.io.csr.regs(i)
 	} else {
 		for (i <- 0 until 4) io.csr.regs(i) := 0.U(64.W)
+	}
+
+	val icacheHit	= WireInit(false.B)
+	val icacheMiss	= WireInit(false.B)
+	val dcacheHit	= WireInit(false.B)
+	val dcacheMiss	= WireInit(false.B)
+
+	if (Settings.get("Statistic")) {
+		BoringUtils.addSink(icacheHit,	"icacheHit")
+		BoringUtils.addSink(icacheMiss,	"icacheMiss")
+		BoringUtils.addSink(dcacheHit,	"dcacheHit")
+		BoringUtils.addSink(dcacheMiss,	"dcacheMiss")
 	}
 
 	core.io.difftest_commit.ready := true.B
