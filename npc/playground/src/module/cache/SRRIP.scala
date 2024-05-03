@@ -438,7 +438,7 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO with HasSRRIPConst {
 	implicit val moduleName: String = cacheName
 	val io = IO(new CacheIO)
-	val statistic_hm = IO(UInt(2.W))
+	val statistic_hm = IO(Output(UInt(2.W)))
 
 	// CPU pipeline
 	val s1 = Module(new SRRIPCacheStage1)
