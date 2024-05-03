@@ -7731,7 +7731,7 @@ module TP_SRAM(	// @[<stdin>:8787:10]
   assign io_b_valid = state_store;	// @[<stdin>:8787:10, TP_SRAM.scala:39:34]
   assign io_ar_ready = ~state_load;	// @[<stdin>:8787:10, TP_SRAM.scala:38:34, :41:29]
   assign io_r_valid = state_load;	// @[<stdin>:8787:10, TP_SRAM.scala:38:34]
-  assign io_r_bits_last = readBeatCnt_value == 3'h3;	// @[<stdin>:8787:10, Counter.scala:61:40, TP_SRAM.scala:105:175]
+  assign io_r_bits_last = readBeatCnt_value == 3'h3;	// @[<stdin>:8787:10, Counter.scala:61:40, TP_SRAM.scala:103:175]
 endmodule
 
 module TP_SRAM_1(	// @[<stdin>:8990:10]
@@ -7913,7 +7913,7 @@ module TP_SRAM_1(	// @[<stdin>:8990:10]
   assign io_b_valid = state_store;	// @[<stdin>:8990:10, TP_SRAM.scala:39:34]
   assign io_ar_ready = ~state_load;	// @[<stdin>:8990:10, TP_SRAM.scala:38:34, :41:29]
   assign io_r_valid = state_load;	// @[<stdin>:8990:10, TP_SRAM.scala:38:34]
-  assign io_r_bits_last = _GEN == io_ar_bits_len - 8'h1;	// @[<stdin>:8990:10, TP_SRAM.scala:53:63, :105:{175,195}]
+  assign io_r_bits_last = _GEN == io_ar_bits_len - 8'h1;	// @[<stdin>:8990:10, TP_SRAM.scala:53:63, :103:{175,195}]
 endmodule
 
 module CacheBus2AXI4Converter(	// @[<stdin>:9181:10, :9280:10]
