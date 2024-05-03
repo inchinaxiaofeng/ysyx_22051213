@@ -433,9 +433,9 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	Debug((state === s_memReadReq)  && io.mem.req.fire,  "[COUTR] addr %x tag %x idx %x waymask %b\n", io.mem.req.bits.addr, addr.tag, getMetaIdx(req.addr), io.in.bits.waymask)
 	Debug((state === s_memReadResp) && io.mem.resp.fire, "[COUTR] cnt %x data %x tag %x idx %x waymask %b\n", readBeatCnt.value, io.mem.resp.bits.data, addr.tag, getMetaIdx(req.addr), io.in.bits.waymask)
 
-	val test = WireInit(false.B)
-	BoringUtils.addSink(test, "Test")
-	Debug("TEST %d\n", test)
+	val Test = WireInit(false.B)
+	BoringUtils.addSink(Test, "Test")
+	Debug("TEST %d\n", Test)
 }
 
 class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO with HasSRRIPConst {
