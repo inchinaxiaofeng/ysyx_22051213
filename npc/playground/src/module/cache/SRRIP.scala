@@ -155,9 +155,9 @@ sealed class SRRIPCacheStage2(implicit val cacheConfig: CacheConfig) extends Cac
 
 	Debug("[isFD:%d isFDreg:%d inFire:%d invalid:%d\n", isForwardData, isForwardDataReg, io.in.fire, io.in.valid)
 	Debug("[isFM:%d isFMreg:%d metawreq:%x widx:%x ridx:%x\n", isForwardMeta, isForwardMetaReg, io.metaWriteBus.req.valid, io.metaWriteBus.req.bits.setIdx, getMetaIdx(req.addr))
-	val Test = WireInit(true.B)
 
-	BoringUtils.addSource(Test, "Test")
+	val Test = WireInit(true.B)
+	BoringUtils.addSource(WireInit(true.B), "Test")
 }
 
 // Write Back
@@ -436,7 +436,6 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	val test = WireInit(false.B)
 	BoringUtils.addSink(test, "Test")
 	Debug("TEST %d\n", test)
-
 }
 
 class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO with HasSRRIPConst {
