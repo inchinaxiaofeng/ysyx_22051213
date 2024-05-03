@@ -21,7 +21,7 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val difftest_commit = Decoupled(new CommitIO)
 		val difftest_instr = Output(UInt(XLEN.W))
 		val difftest_redirect = new RedirectIO
-		val statistic_hm2 = UInt(4.W)
+		val statistic_hm2 = Output(UInt(4.W))
 	}
 	val io = IO(new MarCoreIO)
 
