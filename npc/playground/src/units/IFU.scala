@@ -51,25 +51,21 @@ class IFU_embedded extends MarCoreModule with HasResetVector {
 	io.imem.resp.ready := io.out.ready || io.flushVec(0)
 
 	io.out.bits := DontCare
-	io.out.bits.instr := io.imem.resp.bits.data
+//	io.out.bits.instr := io.imem.resp.bits.data
 
-//	io.out.bits.pc := pc // PC应当由Cache给出
-//	io.out.bits.pnpc := pnpc
+	if (Settings.get("TmpSet")) {
+		io.out.bits.instr := io.imem.resp.bits.data << io.out.bits.pc(3, 0)
+	}
+
 	io.imem.resp.bits.user.map { case x =>
 		io.out.bits.pc := x(2*VAddrBits-1, VAddrBits)
 		io.out.bits.pnpc := x(VAddrBits-1, 0)
 	}
 	io.out.valid := io.imem.resp.valid && !io.flushVec(0)
 
-	Debug(io.imem.req.fire, magentaFG+"[IFI]"+resetColor+
-		" pc=%x redirect %x npc %x pc %x pnpc %x\n",
-		io.imem.req.bits.addr, io.redirect.valid, npc, pc, npc)
-	Debug(io.out.fire, magentaFG+"[IFO]"+resetColor+
-		" pc=%x inst=%x npc=%x ipf %x\n",
-		io.out.bits.pc, io.out.bits.instr, io.out.bits.pnpc, io.ipf)
-	Debug(io.redirect.valid, magentaFG+"[Redirect]"+resetColor+
-		" target 0x%x rtype %b\n",
-		io.redirect.target, io.redirect.rtype)
+	Debug(io.imem.req.fire, magentaFG+"[IFI]"+resetColor+" pc=%x redirect %x npc %x pc %x pnpc %x\n", io.imem.req.bits.addr, io.redirect.valid, npc, pc, npc)
+	Debug(io.out.fire, magentaFG+"[IFO]"+resetColor+" pc=%x inst=%x npc=%x ipf %x\n", io.out.bits.pc, io.out.bits.instr, io.out.bits.pnpc, io.ipf)
+	Debug(io.redirect.valid, magentaFG+"[Redirect]"+resetColor+" target 0x%x rtype %b\n", io.redirect.target, io.redirect.rtype)
 
 	// 需要实现，用于做性能计数器
 //	BoringUtils.addSource(BoolStopWatch(io.imem.req.valid, io.imem.resp.fire), "perfCntCondMimemStall")

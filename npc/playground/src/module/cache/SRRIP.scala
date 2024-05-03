@@ -407,7 +407,7 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	assert(!(metaHitWriteBus.req.valid && metaRefillWriteBus.req.valid))
 	assert(!(dataHitWriteBus.req.valid && dataRefillWriteBus.req.valid))
 	assert(!(!ro.B && io.flush), "only allow to flush icache")
-	Debug(io.metaWriteBus.req.fire, "%d: [" + cacheName + "S3]: metaWrite idx %x wmask %b meta %x%x:%x\n", GTimer(), io.metaWriteBus.req.bits.setIdx, io.metaWriteBus.req.bits.waymask.get, io.metaWriteBus.req.bits.data.valid, io.metaWriteBus.req.bits.data.dirty, io.metaWriteBus.req.bits.data.tag)
+//	Debug(io.metaWriteBus.req.fire, "%d: [" + cacheName + "S3]: metaWrite idx %x wmask %b meta %x%x:%x\n", GTimer(), io.metaWriteBus.req.bits.setIdx, io.metaWriteBus.req.bits.waymask.get, io.metaWriteBus.req.bits.data.valid, io.metaWriteBus.req.bits.data.dirty, io.metaWriteBus.req.bits.data.tag)
 	Debug("in.vr (%d,%d) hit = %x state = %d addr = %x isFinish %d\n", io.in.valid, io.in.ready, hit, state, req.addr, io.isFinish)
 	Debug("out.valid %d rdata %x user %x id %x\n", io.out.valid, io.out.bits.data, io.out.bits.user.getOrElse(0.U), io.out.bits.id.getOrElse(0.U))
 	Debug("DHW (%d,%d) data %x setIdx %x MHW (%d,%d)\n", dataHitWriteBus.req.valid, dataHitWriteBus.req.ready, dataHitWriteBus.req.bits.data.asUInt, dataHitWriteBus.req.bits.setIdx, dataHitWriteBus.req.valid, metaHitWriteBus.req.ready)
