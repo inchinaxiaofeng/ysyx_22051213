@@ -80,7 +80,7 @@ static void trace_and_difftest() {
 static void exec_once() {
     isa_exec_once();
 //    printf("0x%x\n", env_cpu.instr);
-    if (EBREAK == env_cpu.instr & INSTR_MASK) { SIMTRAP(env_cpu.pc_commit, 0); }// a0
+    if (EBREAK == (env_cpu.instr & INSTR_MASK)) { SIMTRAP(env_cpu.pc_commit, 0); }// a0
 }
 
 static void execute(uint64_t n) {
