@@ -199,11 +199,13 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	if (Settings.get("Statistic") && cacheName == "icache") {
 		BoringUtils.addSource(WireInit(hit), "icacheHit")
 		BoringUtils.addSource(WireInit(miss), "icacheMiss")
+		Debug("Hit %d Miss %d\n", hit, miss)
 	}
 
 	if (Settings.get("Statistic") && cacheName == "dcache") {
 		BoringUtils.addSource(WireInit(hit), "dcacheHit")
 		BoringUtils.addSource(WireInit(miss), "dcacheMiss")
+		Debug("Hit %d Miss %d\n", hit, miss)
 	}
 
 	/* 驱动数据线，驱动字掩码 */

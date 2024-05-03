@@ -59,6 +59,7 @@ class SimTop extends Module {
 		BoringUtils.addSink(icacheMiss,	"icacheMiss")
 		BoringUtils.addSink(dcacheHit,	"dcacheHit")
 		BoringUtils.addSink(dcacheMiss,	"dcacheMiss")
+		Debug("ICache Hit %d Miss %d DCache Hit %d Miss %d\n", icacheHit, icacheMiss, dcacheHit, dcacheMiss)
 	}
 
 	io.icacheHit	:= icacheHit
