@@ -9,7 +9,6 @@ import utils._
 import top.Settings
 import bus.cacheBus._
 import module.cache._
-import scala.reflect.TypeTest
 
 sealed class SRRIPMetaBundle(ageBits: Int)(implicit cacheConfig: CacheConfig) extends MetaBundle {
 	val rrpv = Output(UInt(ageBits.W)) // which is age
