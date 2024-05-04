@@ -38,6 +38,7 @@ static int cmd_trace_help(char *);
 static int cmd_x(char *);
 static int cmd_p(char *);
 static int cmd_w(char *);
+static int cmd_db(char *);
 
 static struct {
     const char *name;
@@ -52,7 +53,8 @@ static struct {
     { "traceHelp", "[traceHelp]. Display information about all trace output.", cmd_trace_help },
     { "x", "[x EXPR]. Figure out the value of EXPR, use it as the starting mem address, then output the result int hex form as N consecutive 4-bytes", cmd_x },
     { "p", "[p EXPR]. Figure out the value of EXPR", cmd_p },
-	{ "w", "[w EXPR]. Pause program execution when the value of the expression EXPR changes", cmd_w }
+	{ "w", "[w EXPR]. Pause program execution when the value of the expression EXPR changes", cmd_w },
+    { "db", "[db ]"}
 };
 
 #define NR_CMD ARRLEN(cmd_table)
