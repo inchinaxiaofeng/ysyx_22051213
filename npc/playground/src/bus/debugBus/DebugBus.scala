@@ -10,15 +10,14 @@ object DebugBusParameters extends HasMarCoreParameter {
 	val addrBits = VAddrBits
 	val dataBits = DataBits
 	val userBits = DataBits
+	val lenBits = 3
 
-	val lenBits = 3.U
-
-	val idBits	= 4.U
+	val idBits	= 4
 	def L1ICache = "b0000".U
 	def L1DCache = "b0001".U
 	def L2Cache = "b0010".U
 
-	val cmdBits = 4.U
+	val cmdBits = 4
 	// Cache
 	def SCAN_META		= "b0000".U	// Scan Meta Array
 	def SCAN_DATA		= "b0001".U	// Scan Data Array
@@ -27,7 +26,7 @@ object DebugBusParameters extends HasMarCoreParameter {
 	def USER_CMD0		= "b1110".U
 	def USER_CMD1		= "b1111".U
 
-	val respBits = 4.U
+	val respBits = 4
 	def SLAVE_OKAY		= "b0000".U
 	def SLAVE_DONTCARE	= "b0001".U // Dont Care, 占位符
 	def SLAVE_ADDR_OOB	= "b0010".U // Addr Out Of Bound
