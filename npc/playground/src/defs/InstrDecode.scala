@@ -5,7 +5,7 @@ import chisel3.util._
 
 import defs._
 import isa.riscv._
-import isa.loongarch._
+//import isa.loongarch._
 import utils._
 import module.fu._
 
@@ -23,20 +23,20 @@ trait HasInstrType extends HasMarCoreParameter {
 	def isrfWen(instrType: UInt): Bool = instrType(2)
 }
 
-trait HasLA32R_InstrType extends HasMarCoreParameter {
-	def Instr2R		= "b1000".U
-	def Instr3R		= "b1001".U
-	def Instr4R		= "b1010".U
-	def Instr2RI5	= "b1011".U
-	def Instr2RI12	= "b1100".U
-	def Instr2RI14	= "b1101".U
-	def Instr2RI16	= "b1110".U
-	def Instr1RI20	= "b1111".U // Fixme maybe
-	def Instr1RI21	= "b0000".U
-	def InstrI26	= "b0001".U
-
-	def isrfWen(instrType: UInt): Bool = instrType(4)
-}
+//trait HasLA32R_InstrType extends HasMarCoreParameter {
+//	def Instr2R		= "b1000".U
+//	def Instr3R		= "b1001".U
+//	def Instr4R		= "b1010".U
+//	def Instr2RI5	= "b1011".U
+//	def Instr2RI12	= "b1100".U
+//	def Instr2RI14	= "b1101".U
+//	def Instr2RI16	= "b1110".U
+//	def Instr1RI20	= "b1111".U // Fixme maybe
+//	def Instr1RI21	= "b0000".U
+//	def InstrI26	= "b0001".U
+//
+//	def isrfWen(instrType: UInt): Bool = instrType(4)
+//}
 
 object SrcType {
 	def reg	= "b0".U
