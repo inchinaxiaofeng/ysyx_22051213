@@ -63,7 +63,7 @@ class DebugBusRespBundle(val userBits: Int = DebugBusParameters.userBits, val id
 	val len		= Output(UInt(lenBits.W))
 }
 
-class DebugBus(val userBits: Int = DebugBusParameters.userBits, val idBits: Int = DebugBusParameters.idBits, val addrBits: Int = DebugBusParameters.addrBits, val dataBits: Int = DebugBusParameters.dataBits, val lenBits: Int = DebugBusParameters.lenBits, val respBits: Int = DebugBusParameters.respBits, val strbBits = DebugBusParameters.strbBits) extends CacheBusBundle {
+class DebugBus(val userBits: Int = DebugBusParameters.userBits, val idBits: Int = DebugBusParameters.idBits, val addrBits: Int = DebugBusParameters.addrBits, val dataBits: Int = DebugBusParameters.dataBits, val lenBits: Int = DebugBusParameters.lenBits, val respBits: Int = DebugBusParameters.respBits) extends CacheBusBundle {
 	val req = Decoupled(new DebugBusReqBundle(userBits = userBits, idBits = idBits, addrBits = addrBits, dataBits = dataBits, lenBits = lenBits))
 	val resp = Flipped(Decoupled(new DebugBusRespBundle(userBits = userBits, idBits = idBits, addrBits = addrBits, dataBits = dataBits, respBits = respBits)))
 }
