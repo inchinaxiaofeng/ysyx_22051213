@@ -37,7 +37,7 @@ object DebugBusParameters extends HasMarCoreParameter {
 
 sealed abstract class DebugBusBundle extends Bundle with HasMarCoreParameter
 
-class DebugBusReqBunlde(val userBits: Int = DebugBusParameters.userBits, val idBits: Int = DebugBusParameters.idBits, val addrBits: Int = DebugBusParameters.addrBits, val dataBits: Int = DebugBusParameters.dataBits, val lenBits: Int = DebugBusParameters.lenBits) extends DebugBusBundle {
+class DebugBusReqBundle(val userBits: Int = DebugBusParameters.userBits, val idBits: Int = DebugBusParameters.idBits, val addrBits: Int = DebugBusParameters.addrBits, val dataBits: Int = DebugBusParameters.dataBits, val lenBits: Int = DebugBusParameters.lenBits) extends DebugBusBundle {
 	val user	= Output(UInt(userBits.W))
 	val id		= Output(UInt(idBits.W))
 	val addr	= Output(UInt(addrBits.W))
