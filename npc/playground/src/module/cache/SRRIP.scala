@@ -8,6 +8,7 @@ import defs._
 import utils._
 import top.Settings
 import bus.cacheBus._
+import bus.debugBus._
 import module.cache._
 
 sealed class SRRIPMetaBundle(ageBits: Int)(implicit cacheConfig: CacheConfig) extends MetaBundle {
@@ -439,6 +440,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	implicit val moduleName: String = cacheName
 	val io = IO(new CacheIO)
 	val statistic_hm = IO(Output(UInt(2.W)))
+	val debugBus = IO(new DebugBus)
 
 	// CPU pipeline
 	val s1 = Module(new SRRIPCacheStage1)
