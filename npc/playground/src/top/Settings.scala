@@ -49,7 +49,9 @@ object DefaultSettings {
 		"DiffTestGPR"				-> true,
 		"DiffTestCSR"				-> true,
 		// Statistics
-		"Statistic"					-> true
+		"Statistic"					-> true,
+		// DebugBus
+		"EnableDebugBus"			-> true
 	)
 }
 
