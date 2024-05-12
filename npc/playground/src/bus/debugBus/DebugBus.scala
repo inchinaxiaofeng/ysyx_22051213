@@ -107,10 +107,10 @@ object DebugFunc {
 			out.req.bits := in.req.bits
 		}
 
-		in.req.ready := (outs.map(_.req.ready).count(_.req.ready) =/= 0.U)
+		in.req.ready := (outs.map(_.req.ready).count(_ === true.B) =/= 0.U)
 
 		// resp
-		val validCnt = outs.map(_.resp.valid).count(true) // Count the number of valid respInputs
+		val validCnt = outs.map(_.resp.valid).count(_.resp.valid) // Count the number of valid respInputs
 		in.resp.valid := validCnt =/= 0.U // Set resp.valid based on the number of valid respInputs
 		in.resp.bits := Mux1H(outs.map(_.resp.valid), outs.map(_.resp.bits)) // If not one hot signal, UB
 		in.resp.bits.resp := Mux(validCnt === 1.U, Mux1H(outs.map(_.resp.valid), outs.map(_.resp.bits.resp)), DebugBusParameters.MULTI_RESP)
