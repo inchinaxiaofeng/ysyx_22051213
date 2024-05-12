@@ -47,7 +47,7 @@ class DebugBusReqBundle(val userBits: Int = DebugBusParameters.userBits, val idB
 	val strb	= Output(UInt((dataBits/8).W))
 }
 
-class DebugBusRespBundle(val userBits: Int = DebugBusParameters.userBits, val idBits: Int = DebugBusParameters.idBits, val addrBits: Int = DebugBusParameters.addrBits, val dataBits: Int = DebugBusParameters.dataBits, val respBits: Int = DebugBusParameters.respBits) extends CacheBusBundle {
+class DebugBusRespBundle(val userBits: Int = DebugBusParameters.userBits, val idBits: Int = DebugBusParameters.idBits, val dataBits: Int = DebugBusParameters.dataBits, val respBits: Int = DebugBusParameters.respBits, val lenBits: Int = DebugBusParameters.lenBits) extends CacheBusBundle {
 	val user	= Output(UInt(userBits.W))
 	val id		= Output(UInt(idBits.W))
 	val resp	= Output(UInt(respBits.W))
