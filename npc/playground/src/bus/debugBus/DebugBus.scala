@@ -28,11 +28,11 @@ object DebugBusParameters extends HasMarCoreParameter {
 
 	val respBits = 4
 	def SLAVE_OKAY		= "b0000".U
-	def SLAVE_DONTCARE	= "b0001".U // Dont Care, 占位符
-	def SLAVE_ADDR_OOB	= "b0010".U // Addr Out Of Bound
-	def SLAVE_NON_CMD	= "b0011".U // Cmd dont exist
-	def SLAVE_UNSPT_CMD	= "b0100".U // Unsupport Cmd at current module
-	def CANT_FIND_ID	= "b1111".U
+	def SLAVE_DONTCARE	= "b0010".U // Dont Care, Placeholder for TODO module or default resp
+	def SLAVE_ADDR_OOB	= "b0011".U // Addr Out Of Bound
+	def SLAVE_NON_CMD	= "b0100".U // Cmd dont exist
+	def SLAVE_UNSPT_CMD	= "b0101".U // Unsupport Cmd at current time, but will support in future
+	def MULTI_RESP		= "b1111".U // If more than on slave is valid, set valid for this module and set Multi resp in Resp.
 }
 
 sealed abstract class DebugBusBundle extends Bundle with HasMarCoreParameter
@@ -84,17 +84,28 @@ class DebugBus(
 	val respBits: Int	= DebugBusParameters.respBits
 ) extends DebugBusBundle {
 	val req = Decoupled(new DebugBusReqBundle(
-		userBits = userBits,
-		idBits = idBits,
-		addrBits = addrBits,
-		dataBits = dataBits,
-		lenBits = lenBits
+		userBits	= userBits	,
+		idBits		= idBits	,
+		addrBits	= addrBits	,
+		dataBits	= dataBits	,
+		lenBits		= lenBits
 	))
 	val resp = Flipped(Decoupled(new DebugBusRespBundle(
-		userBits = userBits,
-		idBits = idBits,
-		dataBits = dataBits,
-		respBits = respBits,
-		lenBits = lenBits
+		userBits	= userBits	,
+		idBits		= idBits	,
+		dataBits	= dataBits	,
+		respBits	= respBits	,
+		lenBits		= lenBits
 	)))
+
+	def respSeq(respInputs: Seq[Flipped(Decoupled(new DebugBusRespBundle()))] = Seq.empty): Flipped(Decoupled(new DebugBusRespBundle())) = {
+		val validCnt = ins.map(_.valid).count(_.valid) // Count the number of valid respInputs
+		this.resp.valid := validCnt =/= 0.U // Set resp.valid based on the number of valid respInputs
+		this.resp.bits := Mux1H(ins.map(_.valid), ins.map(_.bits)) // If not one hot signal, UB
+		this.resp.bits.resp := Mux(validCnt === 1.U, Mux1H(ins.map(_.valid), ins.map(_.bits.resp)), MULTI_RESP)
+		for (respInput <- respInputs) {
+			respInput.ready := this.resp.ready
+		}
+	}
+
 }
