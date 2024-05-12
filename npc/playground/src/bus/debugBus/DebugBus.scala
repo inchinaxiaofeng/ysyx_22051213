@@ -97,15 +97,25 @@ class DebugBus(
 		respBits	= respBits	,
 		lenBits		= lenBits
 	)))
+}
 
-	def respSeq(respInputs: Seq[ Bundle(Flipped(Decoupled(new DebugBusRespBundle()))) ]) {
-		val validCnt = ins.map(_.valid).count(_.valid) // Count the number of valid respInputs
-		this.resp.valid := validCnt =/= 0.U // Set resp.valid based on the number of valid respInputs
-		this.resp.bits := Mux1H(ins.map(_.valid), ins.map(_.bits)) // If not one hot signal, UB
-		this.resp.bits.resp := Mux(validCnt === 1.U, Mux1H(ins.map(_.valid), ins.map(_.bits.resp)), MULTI_RESP)
-		for (respInput <- respInputs) {
-			respInput.ready := this.resp.ready
+object DebugFunc {
+	def xbar(in: DebugBus, outs: Seq[DebugBus]) {
+		// req
+		for (out <- outs) {
+			out.req.valid := in.req.valid
+			out.req.bits := in.req.bits
+		}
+
+		in.req.ready := (outs.map(_.req.ready).count(_.req.ready) =/= 0.U)
+
+		// resp
+		val validCnt = outs.map(_.resp.valid).count(_.resp.valid) // Count the number of valid respInputs
+		in.resp.valid := validCnt =/= 0.U // Set resp.valid based on the number of valid respInputs
+		in.resp.bits := Mux1H(outs.map(_.resp.valid), outs.map(_.resp.bits)) // If not one hot signal, UB
+		in.resp.bits.resp := Mux(validCnt === 1.U, Mux1H(outs.map(_.resp.valid), outs.map(_.resp.bits.resp)), MULTI_RESP)
+		for (out <- outs) {
+			out.resp.ready := in.resp.ready
 		}
 	}
-
 }
