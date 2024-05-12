@@ -98,7 +98,12 @@ class DebugBus(
 		lenBits		= lenBits
 	)))
 
-	def respSeq(respInputs: Seq[Flipped(Decoupled(new DebugBusRespBundle()))] = Seq.empty) {
+	def respSeq(respInputs: Seq[Flipped(Decoupled(new DebugBusRespBundle(		userBits	= userBits	,
+		idBits		= idBits	,
+		dataBits	= dataBits	,
+		respBits	= respBits	,
+		lenBits		= lenBits
+)))] = Seq.empty) {
 		val validCnt = ins.map(_.valid).count(_.valid) // Count the number of valid respInputs
 		this.resp.valid := validCnt =/= 0.U // Set resp.valid based on the number of valid respInputs
 		this.resp.bits := Mux1H(ins.map(_.valid), ins.map(_.bits)) // If not one hot signal, UB
