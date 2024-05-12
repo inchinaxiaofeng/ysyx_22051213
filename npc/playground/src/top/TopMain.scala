@@ -51,9 +51,6 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 		
 		DebugFunc.xbar(in = io.debugBus, outs = Seq(icacheDebugBus, dcacheDebugBus))
 
-		icacheDebugBus := io.debugBus.req
-		dcacheDebugBus := io.debugBus.req
-
 		io.dmem <> Cache(in = backend.io.dmem, mmio = mmioXbar.io.in.drop(1), flush = "b00".U, empty = dtlb, swapPolicy = Settings.getString("DCacheSwapPolicy"), enable = HasDCache, statistic_hm = statistic_hmd, debugBus = dcacheDebugBus)(CacheConfig(ro = false, name = "dcache", userBits = DCacheUserBundleWidth, cacheLevel = 2))
 		io.imem <> Cache(in = frontend.io.imem, mmio = mmioXbar.io.in.take(1), flush = Fill(2, frontend.io.flushVec(0)), empty = itlb, swapPolicy = Settings.getString("ICacheSwapPolicy"), enable = HasICache, statistic_hm = statistic_hmi, debugBus = icacheDebugBus)(CacheConfig(ro = true, name = "icache", userBits = ICacheUserBundleWidth, cacheLevel = 2))
 
