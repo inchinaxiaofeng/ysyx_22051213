@@ -46,10 +46,10 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val statistic_hmi = Wire(UInt(2.W))
 		val statistic_hmd = Wire(UInt(2.W))
 
-		DebugFunc.xbar(in = io.debugBus, outs = Seq(icacheDebugBus, dcacheDebugBus))
-
 		val icacheDebugBus = Wire(new DebugBus)
 		val dcacheDebugBus = Wire(new DebugBus)
+		
+		DebugFunc.xbar(in = io.debugBus, outs = Seq(icacheDebugBus, dcacheDebugBus))
 
 		icacheDebugBus := io.debugBus.req
 		dcacheDebugBus := io.debugBus.req
