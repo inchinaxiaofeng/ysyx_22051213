@@ -8,6 +8,8 @@ object DefaultSettings {
 		"MMIOBase"					-> 0x0000000040000000L,
 		"MMIOSize"					-> 0x0000000040000000L,
 
+		"Arch"						-> "RISCV", // RISC V, LoongArch
+
 		"HasL2Cache"				-> false,
 		"HasPrefetch"				-> false,
 		"EnableMultiIssue"			-> false,

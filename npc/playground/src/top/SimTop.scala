@@ -10,6 +10,7 @@ import defs._
 import utils._
 import top.Settings
 import bus.cacheBus._
+import bus.debugBus.{DebugBus}
 
 class SimTopIO extends Bundle {
 	val commit = Output(Bool())
@@ -21,6 +22,7 @@ class SimTopIO extends Bundle {
 	val icacheMissCnt	= Output(UInt(64.W))
 	val dcacheHitCnt	= Output(UInt(64.W))
 	val dcacheMissCnt	= Output(UInt(64.W))
+	val debugBus		= new DebugBus()
 }
 
 class SimTop extends Module {
@@ -36,6 +38,8 @@ class SimTop extends Module {
 	val	icacheMissCnt	= RegInit(0.U(64.W))
 	val	dcacheHitCnt	= RegInit(0.U(64.W))
 	val	dcacheMissCnt	= RegInit(0.U(64.W))
+
+	io.debugBus <> core.debugBus
 
 	icacheHitCnt	:= Mux(core.io.statistic_hm2(0), icacheHitCnt+1.U , icacheHitCnt )
 	icacheMissCnt	:= Mux(core.io.statistic_hm2(1), icacheMissCnt+1.U, icacheMissCnt)

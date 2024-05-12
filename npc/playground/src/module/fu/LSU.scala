@@ -20,6 +20,9 @@ object LSUCtrl {
 	def sw		= "b0001010".U
 	def sd		= "b0001011".U
 
+	def lr		= "b0100000".U
+	def sc		= "b0100001".U
+
 	def isAdd(ctrl: UInt) = ctrl(6)
 	def isAtom(ctrl: UInt): Bool = ctrl(5)
 	def isStore(ctrl: UInt): Bool = ctrl(3)

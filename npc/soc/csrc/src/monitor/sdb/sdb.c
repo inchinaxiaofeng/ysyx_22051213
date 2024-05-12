@@ -5,7 +5,9 @@
 #include <memory/paddr.h>
 #include <monitor/sdb.h>
 #include <monitor/expr.h>
+#include <sim/verilator_sim.h>
 #include <isa.h>
+#include <utils.h>
 
 static int is_batch_mode = false;
 
@@ -54,7 +56,28 @@ static struct {
     { "x", "[x EXPR]. Figure out the value of EXPR, use it as the starting mem address, then output the result int hex form as N consecutive 4-bytes", cmd_x },
     { "p", "[p EXPR]. Figure out the value of EXPR", cmd_p },
 	{ "w", "[w EXPR]. Pause program execution when the value of the expression EXPR changes", cmd_w },
-    { "db", "[db ]"}
+    { "db", "[db CMD ID ADDR LEN DATA STRB USER]. Through DebugBus.req, send a comand to module that is founded by id, and send the addr, len, data, strb user as args", cmd_db }
+};
+
+static struct debug_id {
+    const char *name;
+    const char *description;
+    int id;
+} debug_id_table[] = {
+    { "L1ICache", "L1 Inst Cache", 0 },
+    { "L1DCache", "L1 Data Cache", 1 },
+    { "L2Cache", "L2 Cache", 2 }
+};
+
+static struct debug_cmd {
+    const char *name;
+    const char *description;
+    int cmd;
+} debug_cmd_table[] = {
+    { "Scan_Meta", "Scan Meta, require addr len", 0 },
+    { "Scan_Data", "Scan Data, require addr len", 1 },
+    { "Show_Ctrl", "Show_Ctrl, require nothing", 2 },
+    { "Write", "Write data, require addr, len, data, strb", 3 }
 };
 
 #define NR_CMD ARRLEN(cmd_table)
@@ -242,7 +265,20 @@ static int cmd_w(char *args) {
 		printf("Create a \033[1;36mWatchPoint(NO.%d)\033[0m: %s\n", point->NO, point->condation);
 	}
 	return 0;
+}
 
+static int cmd_db(char *args) {
+	/* extrace the first argument */
+	char *arg = strtok(NULL, " ");
+	for (size_t i = 0; i < 7; i++) {
+		if (NULL == arg[i]) {
+			printf(ANSI_FG_RED"No enough args are given."ANSI_NONE"\n");
+			return 0;
+		}
+	}
+
+	void debug_bus_req(arg[0], arg[1], arg[2], arg[3], arg[4], arg[5], arg[6]);
+	return 0;
 }
 
 void sdb_set_batch_mode() {
