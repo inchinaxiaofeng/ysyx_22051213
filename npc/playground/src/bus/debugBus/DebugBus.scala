@@ -107,7 +107,7 @@ object DebugFunc {
 			out.req.bits := in.req.bits
 		}
 
-		in.req.ready := (outs.map(_.req.ready).count(_ == true.B) =/= 0.U)
+		in.req.ready := (outs.map(_.req.ready).count(_ == true.B).U =/= 0.U)
 
 		// resp
 		val validCnt = outs.map(_.resp.valid).count(_.resp.valid) // Count the number of valid respInputs
