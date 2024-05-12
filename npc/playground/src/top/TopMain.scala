@@ -46,6 +46,8 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val statistic_hmi = Wire(UInt(2.W))
 		val statistic_hmd = Wire(UInt(2.W))
 
+		DebugFunc.xbar(in = io.debugBus, outs = Seq(icacheDebugBus, dcacheDebugBus))
+
 		val icacheDebugBus = Wire(new DebugBus)
 		val dcacheDebugBus = Wire(new DebugBus)
 
@@ -56,7 +58,6 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 		io.imem <> Cache(in = frontend.io.imem, mmio = mmioXbar.io.in.take(1), flush = Fill(2, frontend.io.flushVec(0)), empty = itlb, swapPolicy = Settings.getString("ICacheSwapPolicy"), enable = HasICache, statistic_hm = statistic_hmi, debugBus = icacheDebugBus)(CacheConfig(ro = true, name = "icache", userBits = ICacheUserBundleWidth, cacheLevel = 2))
 
 		io.statistic_hm2 := Cat(statistic_hmi, statistic_hmd)
-		io.debugBus := Mux()
 
 		PipelineVector2Connect(new DecodeIO, frontend.io.out(0), frontend.io.out(1), backend.io.in(0), backend.io.in(1), frontend.io.flushVec(1), 1)
 
