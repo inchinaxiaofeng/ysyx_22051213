@@ -440,7 +440,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	implicit val moduleName: String = cacheName
 	val io = IO(new CacheIO)
 	val statistic_hm = IO(Output(UInt(2.W)))
-	val debugBus = IO(new DebugBus)
+	val debugBus = IO(Flipped(new DebugBus))
 
 	// CPU pipeline
 	val s1 = Module(new SRRIPCacheStage1)
