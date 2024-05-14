@@ -229,6 +229,7 @@ object Cache {
 		mmio(0) <> cache.io.mmio
 		empty := cache.io.empty
 		statistic_hm := cache.statistic_hm
+		cache.debugBus <> debugBus
 		cache.io.mem
 	}
 }
