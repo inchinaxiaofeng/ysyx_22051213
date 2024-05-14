@@ -269,6 +269,10 @@ static int cmd_w(char *args) {
 
 static int cmd_db(char *args) {
 	/* extrace the first argument */
+    if (NULL == args) {
+		printf("\033[0;31mNo arg is given\n\033[0m");
+		return 0;
+	}
 	char *arg = strtok(NULL, " ");
 	for (size_t i = 0; i < 7; i++) {
 		if (NULL == arg[i]) {
