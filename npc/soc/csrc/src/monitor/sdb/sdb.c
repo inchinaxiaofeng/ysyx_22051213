@@ -320,7 +320,7 @@ static int db_start(char *args) {
 	if (-1 == bus_cmd) { printf(ANSI_FG_RED"Wrong cmd"ANSI_NONE"\n"); return 0; }
 
 	int bus_id = -1;
-	for (size_t = 0; NR_BUS_ID > i; i++) {
+	for (size_t i = 0; NR_BUS_ID > i; i++) {
 		if (0 == strcmp(arg[2], bus_id_table[i].name)) {
 			bus_id = bus_id_table[i].id;
 		}
