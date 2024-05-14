@@ -41,7 +41,6 @@ static int cmd_x(char *);
 static int cmd_p(char *);
 static int cmd_w(char *);
 static int cmd_db(char *);
-static int cmd_db_stop(char *);
 
 static struct {
     const char *name;
@@ -57,32 +56,50 @@ static struct {
     { "x", "[x EXPR]. Figure out the value of EXPR, use it as the starting mem address, then output the result int hex form as N consecutive 4-bytes", cmd_x },
     { "p", "[p EXPR]. Figure out the value of EXPR", cmd_p },
 	{ "w", "[w EXPR]. Pause program execution when the value of the expression EXPR changes", cmd_w },
-    { "db", "[db CMD ID ADDR LEN DATA STRB USER]. Through DebugBus.req, send a comand to module that is founded by id, and send the addr, len, data, strb user as args", cmd_db },
+    { "db", "[db SUBCMD(start)->(CMD ID ADDR LEN DATA STRB USER) SUBCMD(stop) SUBCMD(help)]. Through DebugBus.req, send a comand to module that is founded by id, and send the addr, len, data, strb user as args", cmd_db },
 	{ "db_stop", "[dbf]. Final Debug Bus trans.", cmd_db_stop }
 };
 
-static struct debug_id {
+static int db_start(char *);
+static int db_stop(char *);
+static int db_help(char *);
+
+static struct db_cmd {
+	const char *name;
+	const char *description;
+	int (*handler)(char *);
+} db_cmd_table[] = {
+	{ "start", "Start trans debug bus.", db_start },
+	{ "stop", "Stop trans debug bus.", db_stop },
+	{ "help", "Display information about all supported commands and sub commands.", db_help }
+};
+
+
+static struct bus_id {
     const char *name;
     const char *description;
     int id;
-} debug_id_table[] = {
+} bus_id_table[] = {
     { "L1ICache", "L1 Inst Cache", 0 },
     { "L1DCache", "L1 Data Cache", 1 },
     { "L2Cache", "L2 Cache", 2 }
 };
 
-static struct debug_cmd {
+static struct bus_cmd {
     const char *name;
-    const char *description;
-    int cmd;
-} debug_cmd_table[] = {
+    const char *description; 
+	int cmd;
+} bus_cmd_table[] = {
     { "Scan_Meta", "Scan Meta, require addr len", 0 },
     { "Scan_Data", "Scan Data, require addr len", 1 },
     { "Show_Ctrl", "Show_Ctrl, require nothing", 2 },
     { "Write", "Write data, require addr, len, data, strb", 3 }
 };
 
-#define NR_CMD ARRLEN(cmd_table)
+#define NR_CMD		ARRLEN(cmd_table)
+#define NR_DB_CMD	ARRLEN(db_cmd_table)
+#define NR_BUS_ID	ARRLEN(bus_id_table)
+#define NR_BUS_CMD	ARRLEN(bus_cmd_table)
 
 static int cmd_c(char *args) {
     cpu_exec(-1);
@@ -94,26 +111,26 @@ static int cmd_q(char *args) {
 }
 
 static int cmd_help(char *args) {
-    /* extract the first argument */
-    char *arg = strtok(NULL, " ");
-    int i;
+	/* extract the first argument */
+	char *arg = strtok(NULL, " ");
+	int i;
 
-    if (NULL == arg) {
-        /* no argument given */
-        for (i = 0; i < NR_CMD; i++) {
-            printf("%s - %s\n", cmd_table[i].name, cmd_table[i].description);
-        }
-    } else {
-        for (i = 0; i < NR_CMD; i++) {
-            if (0 == strcmp(arg, cmd_table[i].name)) {
-                printf("%s - %s\n", cmd_table[i].name, cmd_table[i].description);
-                return 0;
-            }
-        }
-        printf("Unknown command '%s'\n", arg);
-    }
+	if (NULL == arg) {
+		/* no argument given */
+		for (i = 0; i < NR_CMD; i++) {
+			printf("%s - %s\n", cmd_table[i].name, cmd_table[i].description);
+		}
+	} else {
+		for (i = 0; i < NR_CMD; i++) {
+			if (0 == strcmp(arg, cmd_table[i].name)) {
+				printf("%s - %s\n", cmd_table[i].name, cmd_table[i].description);
+				return 0;
+			}
+		}
+		printf("Unknown command '%s'\n", arg);
+	}
 
-    return 0;
+	return 0;
 }
 
 static int cmd_si(char *args) {
@@ -276,24 +293,73 @@ static int cmd_db(char *args) {
 	}
 	/* extrace the first argument */
 	char *arg = strtok(NULL, " ");
-	for (size_t i = 0; i < 7; i++) {
-		if (NULL == arg[i]) {
-			printf(ANSI_FG_RED"No enough args are given."ANSI_NONE"\n");
+	for (size_t i = 0; NR_DB_CMD > i; i++) {
+		if (0 == strcmp(arg[0], db_cmd_table[i].name)) {
+			db_cmd_table[i].handler(args);
 			return 0;
 		}
 	}
 
-	debug_bus_req(arg[0], arg[1], arg[2], arg[3], arg[4], arg[5], arg[6]);
-
-	printf("Start a trans in Debug Bus.\n");
-
+	db_help(args);
 	return 0;
 }
 
-static int cmd_db_stop(char *args) {
+static int db_start(char *args) {
+	if (NULL == args) {
+		printf(ANSI_FG_RED"No arg is given"ANSI_NONE"\n");
+		return 0;
+	}
+	char *arg = strtok(NULL, " ");
+
+	int bus_cmd = -1;
+	for (size_t i = 0; NR_BUS_CMD > i; i++) {
+		if (0 == strcmp(arg[1], bus_cmd_table[i].name)) {
+			bus_cmd = bus_cmd_table[i].cmd;
+		}
+	}
+	if (-1 == bus_cmd) { printf(ANSI_FG_RED"Wrong cmd"ANSI_NONE"\n"); return 0; }
+
+	int bus_id = -1;
+	for (size_t = 0; NR_BUS_ID > i; i++) {
+		if (0 == strcmp(arg[2], bus_id_table[i].name)) {
+			bus_id = bus_id_table[i].id;
+		}
+	}
+	if (-1 == bus_id) { printf(ANSI_FG_RED"Wrong id"ANSI_NONE"\n"); return 0; }
+
+	debug_bus_req(bus_cmd, bus_id, arg[3], arg[4], arg[5], arg[6], arg[7]);
+	printf("Send a trans req by debug bus.\n");
+	return 0;
+}
+
+static int db_stop(char *args) {
 	debug_bus_stop();
 	printf("Stop trans, bye.\n");
 	return 0;
+}
+
+static int db_help(char *args) {
+	/* extract the first argument */
+	char *arg = strtok(NULL, " ");
+	int i;
+
+	if (NULL == arg) {
+		/* no argument given */
+		for (i = 0; i < NR_CMD; i++) {
+			printf("%s - %s\n", cmd_table[i].name, cmd_table[i].description);
+		}
+	} else {
+		for (i = 0; i < NR_CMD; i++) {
+			if (0 == strcmp(arg, cmd_table[i].name)) {
+				printf("%s - %s\n", cmd_table[i].name, cmd_table[i].description);
+				return 0;
+			}
+		}
+		printf("Unknown command '%s'\n", arg);
+	}
+
+	return 0;
+
 }
 
 void sdb_set_batch_mode() {
