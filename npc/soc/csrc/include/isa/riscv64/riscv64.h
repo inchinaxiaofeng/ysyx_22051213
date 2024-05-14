@@ -23,12 +23,6 @@ typedef struct {
 	vaddr_t pc; // Reg
 	int commit;
 	// Pipeline Debug
-#ifdef JUMP_TRACE
-   	vaddr_t dnpc; 
-   	int instr_jump; int instr_branch; int instr_pcPlusSrc;
-	int idu_pcSrc;
-   	word_t bruSrcA; word_t bruSrcB; int bruOutC; int bruCtrl;
-#endif
 
    	uint32_t instr; // same cycle with pc_commit
    	// Debug
