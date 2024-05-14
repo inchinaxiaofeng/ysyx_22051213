@@ -22,7 +22,7 @@ class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 	io.in.req.ready := io.outs.map(_.req.ready).reduce(_ || _)
 
 	// resp
-	val validCnt = io.outs.map(_.resp.valid).count(_ === true.B).U
+	val validCnt = io.outs.map(_.resp.valid).count(_).U
 	io.in.resp.valid := validCnt =/= 0.U
 	io.in.resp.bits := Mux1H(io.outs.map(_.resp.valid), io.outs.map(_.resp.bits))
 	io.in.resp.bits.resp := Mux(validCnt === 1.U, Mux1H(io.out.map(_.resp.valid), io.out.map(_.resp.bits.resp)), DebugBusParameters.MULTI_RESP)
