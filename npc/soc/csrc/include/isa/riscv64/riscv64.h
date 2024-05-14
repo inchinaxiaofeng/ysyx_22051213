@@ -33,8 +33,11 @@ typedef struct {
 
 	uint64_t icacheHit, icacheMiss, dcacheHit, dcacheMiss;
 
-	uint64_t data[8], user;
-	int id, resp, len;
+	// Debug Bus
+	// Req
+	int req_ready;
+	// Resp
+	int resp_valid; uint64_t data[8], user; int id, resp, len;
 } CPU_state;
 
 // decode

@@ -11,6 +11,8 @@ VSimTop *sim_cpu = NULL;
 extern CPU_state env_cpu;
 
 void debug_bus_req(int cmd, int id, uint64_t addr, int len, uint64_t data, int strb, uint64_t user) {
+	sim_cpu->io_debugBus_req_valid		= 1		;
+	sim_cpu->io_debugBus_resp_ready		= 1		;
 	sim_cpu->io_debugBus_req_bits_cmd	= cmd	;
 	sim_cpu->io_debugBus_req_bits_id	= id	;
 	sim_cpu->io_debugBus_req_bits_addr	= addr	;
@@ -21,52 +23,58 @@ void debug_bus_req(int cmd, int id, uint64_t addr, int len, uint64_t data, int s
 
 	return;
 }
+void debug_bus_stop() {
+	sim_cpu->io_debugBus_req_valid = 0;
+	sim_cpu->io_debugBus_resp_ready = 0;
+}
 
 inline void get_debug (CPU_state *state) {
-	env_cpu.commit	= sim_cpu->io_commit;
-	env_cpu.instr	= sim_cpu->io_instr;
-	env_cpu.pc_commit	= sim_cpu->io_pc;
+	env_cpu.commit	= sim_cpu->io_commit	;
+	env_cpu.instr	= sim_cpu->io_instr		;
+	env_cpu.pc_commit	= sim_cpu->io_pc	;
 	env_cpu.icacheHit	= sim_cpu->io_icacheHitCnt	;
 	env_cpu.icacheMiss	= sim_cpu->io_icacheMissCnt	;
 	env_cpu.dcacheHit	= sim_cpu->io_dcacheHitCnt	;
 	env_cpu.dcacheMiss	= sim_cpu->io_dcacheMissCnt	;
-	env_cpu.gpr[0]	= sim_cpu->io_gpr_regs_0;
-	env_cpu.gpr[1]	= sim_cpu->io_gpr_regs_1;
-	env_cpu.gpr[2]	= sim_cpu->io_gpr_regs_2;
-	env_cpu.gpr[3]	= sim_cpu->io_gpr_regs_3;
-	env_cpu.gpr[4]	= sim_cpu->io_gpr_regs_4;
-	env_cpu.gpr[5]	= sim_cpu->io_gpr_regs_5;
-	env_cpu.gpr[6]	= sim_cpu->io_gpr_regs_6;
-	env_cpu.gpr[7]	= sim_cpu->io_gpr_regs_7;
-	env_cpu.gpr[8]	= sim_cpu->io_gpr_regs_8;
-	env_cpu.gpr[9]	= sim_cpu->io_gpr_regs_9;
-	env_cpu.gpr[10]	= sim_cpu->io_gpr_regs_10;
-	env_cpu.gpr[11]	= sim_cpu->io_gpr_regs_11;
-	env_cpu.gpr[12]	= sim_cpu->io_gpr_regs_12;
-	env_cpu.gpr[13]	= sim_cpu->io_gpr_regs_13;
-	env_cpu.gpr[14]	= sim_cpu->io_gpr_regs_14;
-	env_cpu.gpr[15]	= sim_cpu->io_gpr_regs_15;
-	env_cpu.gpr[16]	= sim_cpu->io_gpr_regs_16;
-	env_cpu.gpr[17]	= sim_cpu->io_gpr_regs_17;
-	env_cpu.gpr[18]	= sim_cpu->io_gpr_regs_18;
-	env_cpu.gpr[19]	= sim_cpu->io_gpr_regs_19;
-	env_cpu.gpr[20]	= sim_cpu->io_gpr_regs_20;
-	env_cpu.gpr[21]	= sim_cpu->io_gpr_regs_21;
-	env_cpu.gpr[22]	= sim_cpu->io_gpr_regs_22;
-	env_cpu.gpr[23]	= sim_cpu->io_gpr_regs_23;
-	env_cpu.gpr[24]	= sim_cpu->io_gpr_regs_24;
-	env_cpu.gpr[25]	= sim_cpu->io_gpr_regs_25;
-	env_cpu.gpr[26]	= sim_cpu->io_gpr_regs_26;
-	env_cpu.gpr[27]	= sim_cpu->io_gpr_regs_27;
-	env_cpu.gpr[28]	= sim_cpu->io_gpr_regs_28;
-	env_cpu.gpr[29]	= sim_cpu->io_gpr_regs_29;
-	env_cpu.gpr[30]	= sim_cpu->io_gpr_regs_30;
-	env_cpu.gpr[31]	= sim_cpu->io_gpr_regs_31;
-	env_cpu.csr[0]	= sim_cpu->io_csr_regs_0;
-	env_cpu.csr[1]	= sim_cpu->io_csr_regs_1;
-	env_cpu.csr[2]	= sim_cpu->io_csr_regs_2;
-	env_cpu.csr[3]	= sim_cpu->io_csr_regs_3;
+	env_cpu.gpr[0]	= sim_cpu->io_gpr_regs_0	;
+	env_cpu.gpr[1]	= sim_cpu->io_gpr_regs_1	;
+	env_cpu.gpr[2]	= sim_cpu->io_gpr_regs_2	;
+	env_cpu.gpr[3]	= sim_cpu->io_gpr_regs_3	;
+	env_cpu.gpr[4]	= sim_cpu->io_gpr_regs_4	;
+	env_cpu.gpr[5]	= sim_cpu->io_gpr_regs_5	;
+	env_cpu.gpr[6]	= sim_cpu->io_gpr_regs_6	;
+	env_cpu.gpr[7]	= sim_cpu->io_gpr_regs_7	;
+	env_cpu.gpr[8]	= sim_cpu->io_gpr_regs_8	;
+	env_cpu.gpr[9]	= sim_cpu->io_gpr_regs_9	;
+	env_cpu.gpr[10]	= sim_cpu->io_gpr_regs_10	;
+	env_cpu.gpr[11]	= sim_cpu->io_gpr_regs_11	;
+	env_cpu.gpr[12]	= sim_cpu->io_gpr_regs_12	;
+	env_cpu.gpr[13]	= sim_cpu->io_gpr_regs_13	;
+	env_cpu.gpr[14]	= sim_cpu->io_gpr_regs_14	;
+	env_cpu.gpr[15]	= sim_cpu->io_gpr_regs_15	;
+	env_cpu.gpr[16]	= sim_cpu->io_gpr_regs_16	;
+	env_cpu.gpr[17]	= sim_cpu->io_gpr_regs_17	;
+	env_cpu.gpr[18]	= sim_cpu->io_gpr_regs_18	;
+	env_cpu.gpr[19]	= sim_cpu->io_gpr_regs_19	;
+	env_cpu.gpr[20]	= sim_cpu->io_gpr_regs_20	;
+	env_cpu.gpr[21]	= sim_cpu->io_gpr_regs_21	;
+	env_cpu.gpr[22]	= sim_cpu->io_gpr_regs_22	;
+	env_cpu.gpr[23]	= sim_cpu->io_gpr_regs_23	;
+	env_cpu.gpr[24]	= sim_cpu->io_gpr_regs_24	;
+	env_cpu.gpr[25]	= sim_cpu->io_gpr_regs_25	;
+	env_cpu.gpr[26]	= sim_cpu->io_gpr_regs_26	;
+	env_cpu.gpr[27]	= sim_cpu->io_gpr_regs_27	;
+	env_cpu.gpr[28]	= sim_cpu->io_gpr_regs_28	;
+	env_cpu.gpr[29]	= sim_cpu->io_gpr_regs_29	;
+	env_cpu.gpr[30]	= sim_cpu->io_gpr_regs_30	;
+	env_cpu.gpr[31]	= sim_cpu->io_gpr_regs_31	;
+	env_cpu.csr[0]	= sim_cpu->io_csr_regs_0	;
+	env_cpu.csr[1]	= sim_cpu->io_csr_regs_1	;
+	env_cpu.csr[2]	= sim_cpu->io_csr_regs_2	;
+	env_cpu.csr[3]	= sim_cpu->io_csr_regs_3	;
 
+	env_cpu.resp_valid	= sim_cpu->io_debugBus_resp_valid	;
+	env_cpu.req_ready	= sim_cpu->io_debugBus_req_ready	;
 	env_cpu.data[0]	= sim_cpu->io_debugBus_resp_bits_data0	;
 	env_cpu.data[1]	= sim_cpu->io_debugBus_resp_bits_data1	;
 	env_cpu.data[2]	= sim_cpu->io_debugBus_resp_bits_data2	;
@@ -121,7 +129,6 @@ void reset_sim_module(int num) {
     while (num-- > 0) {
         sim_cpu->clock = 0;
         sim_cpu->eval();
-//        env_cpu.pc = sim_cpu->io_iFetch_oPC;
 #ifdef VCD_TRACE
         contextp->timeInc(1);
         tfp->dump(contextp->time());
@@ -129,7 +136,6 @@ void reset_sim_module(int num) {
 
         sim_cpu->clock = 1;
         sim_cpu->eval();
-//        env_cpu.pc = sim_cpu->io_iFetch_oPC;
 #ifdef VCD_TRACE
         contextp->timeInc(1);
         tfp->dump(contextp->time());
@@ -137,7 +143,6 @@ void reset_sim_module(int num) {
 
         sim_cpu->clock = 0;
         sim_cpu->eval();
-//        env_cpu.pc = sim_cpu->io_iFetch_oPC;
 #ifdef VCD_TRACE
         contextp->timeInc(1);
         tfp->dump(contextp->time());

@@ -41,6 +41,7 @@ static int cmd_x(char *);
 static int cmd_p(char *);
 static int cmd_w(char *);
 static int cmd_db(char *);
+static int cmd_dbf(char *);
 
 static struct {
     const char *name;
@@ -56,7 +57,8 @@ static struct {
     { "x", "[x EXPR]. Figure out the value of EXPR, use it as the starting mem address, then output the result int hex form as N consecutive 4-bytes", cmd_x },
     { "p", "[p EXPR]. Figure out the value of EXPR", cmd_p },
 	{ "w", "[w EXPR]. Pause program execution when the value of the expression EXPR changes", cmd_w },
-    { "db", "[db CMD ID ADDR LEN DATA STRB USER]. Through DebugBus.req, send a comand to module that is founded by id, and send the addr, len, data, strb user as args", cmd_db }
+    { "db", "[db CMD ID ADDR LEN DATA STRB USER]. Through DebugBus.req, send a comand to module that is founded by id, and send the addr, len, data, strb user as args", cmd_db },
+	{ "dbf", "[dbf]. Final Debug Bus trans.", cmd_dbf }
 };
 
 static struct debug_id {
@@ -282,9 +284,15 @@ static int cmd_db(char *args) {
 	}
 
 	debug_bus_req(arg[0], arg[1], arg[2], arg[3], arg[4], arg[5], arg[6]);
-//	debug_bus_resp
+
+	printf("Start a trans in Debug Bus.\n");
 
 	return 0;
+}
+
+static int cmd_db_stop(char *args) {
+	debug_bus_stop();
+	printf("Stop trans.\n")
 }
 
 void sdb_set_batch_mode() {
