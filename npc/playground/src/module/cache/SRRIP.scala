@@ -445,9 +445,9 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	debugBus.req.ready := true.B
 	debugBus.resp.bits := DontCare
 	if (cacheName == "icache") {
-		debugBus.resp.bits.valid := (debugBus.req.valid && debugBus.req.bits.id === DebugBusParameters.L1ICache)
+		debugBus.resp.valid := (debugBus.req.valid && debugBus.req.bits.id === DebugBusParameters.L1ICache)
 	} else if (cacheName == "dcache") {
-		debugBus.resp.bits.valid := (debugBus.req.valid && debugBus.req.bits.id === DebugBusParameters.L1DCache)
+		debugBus.resp.valid := (debugBus.req.valid && debugBus.req.bits.id === DebugBusParameters.L1DCache)
 	}
 	debugBus.resp.bits.resp := DebugBusParameters.SLAVE_DONTCARE
 
