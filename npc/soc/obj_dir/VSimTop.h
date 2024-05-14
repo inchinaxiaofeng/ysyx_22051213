@@ -27,7 +27,21 @@ class VSimTop VL_NOT_FINAL : public VerilatedModel {
     // propagate new values into/out from the Verilated model.
     VL_IN8(&clock,0,0);
     VL_IN8(&reset,0,0);
+    VL_IN8(&io_debugBus_req_valid,0,0);
+    VL_IN8(&io_debugBus_req_bits_id,3,0);
+    VL_IN8(&io_debugBus_req_bits_len,2,0);
+    VL_IN8(&io_debugBus_req_bits_cmd,3,0);
+    VL_IN8(&io_debugBus_req_bits_strb,7,0);
+    VL_IN8(&io_debugBus_resp_ready,0,0);
     VL_OUT8(&io_commit,0,0);
+    VL_OUT8(&io_debugBus_req_ready,0,0);
+    VL_OUT8(&io_debugBus_resp_valid,0,0);
+    VL_OUT8(&io_debugBus_resp_bits_id,3,0);
+    VL_OUT8(&io_debugBus_resp_bits_resp,3,0);
+    VL_OUT8(&io_debugBus_resp_bits_len,2,0);
+    VL_IN64(&io_debugBus_req_bits_user,63,0);
+    VL_IN64(&io_debugBus_req_bits_addr,63,0);
+    VL_IN64(&io_debugBus_req_bits_data,63,0);
     VL_OUT64(&io_pc,63,0);
     VL_OUT64(&io_instr,63,0);
     VL_OUT64(&io_gpr_regs_0,63,0);
@@ -70,6 +84,15 @@ class VSimTop VL_NOT_FINAL : public VerilatedModel {
     VL_OUT64(&io_icacheMissCnt,63,0);
     VL_OUT64(&io_dcacheHitCnt,63,0);
     VL_OUT64(&io_dcacheMissCnt,63,0);
+    VL_OUT64(&io_debugBus_resp_bits_user,63,0);
+    VL_OUT64(&io_debugBus_resp_bits_data0,63,0);
+    VL_OUT64(&io_debugBus_resp_bits_data1,63,0);
+    VL_OUT64(&io_debugBus_resp_bits_data2,63,0);
+    VL_OUT64(&io_debugBus_resp_bits_data3,63,0);
+    VL_OUT64(&io_debugBus_resp_bits_data4,63,0);
+    VL_OUT64(&io_debugBus_resp_bits_data5,63,0);
+    VL_OUT64(&io_debugBus_resp_bits_data6,63,0);
+    VL_OUT64(&io_debugBus_resp_bits_data7,63,0);
 
     // CELLS
     // Public to allow access to /* verilator public */ items.

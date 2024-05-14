@@ -203,5 +203,20 @@ void VSimTop___024root___eval_debug_assertions(VSimTop___024root* vlSelf) {
         Verilated::overWidthError("clock");}
     if (VL_UNLIKELY((vlSelf->reset & 0xfeU))) {
         Verilated::overWidthError("reset");}
+    if (VL_UNLIKELY((vlSelf->io_debugBus_req_valid 
+                     & 0xfeU))) {
+        Verilated::overWidthError("io_debugBus_req_valid");}
+    if (VL_UNLIKELY((vlSelf->io_debugBus_req_bits_id 
+                     & 0xf0U))) {
+        Verilated::overWidthError("io_debugBus_req_bits_id");}
+    if (VL_UNLIKELY((vlSelf->io_debugBus_req_bits_len 
+                     & 0xf8U))) {
+        Verilated::overWidthError("io_debugBus_req_bits_len");}
+    if (VL_UNLIKELY((vlSelf->io_debugBus_req_bits_cmd 
+                     & 0xf0U))) {
+        Verilated::overWidthError("io_debugBus_req_bits_cmd");}
+    if (VL_UNLIKELY((vlSelf->io_debugBus_resp_ready 
+                     & 0xfeU))) {
+        Verilated::overWidthError("io_debugBus_resp_ready");}
 }
 #endif  // VL_DEBUG

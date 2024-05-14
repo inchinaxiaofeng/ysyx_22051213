@@ -13,7 +13,21 @@ VSimTop::VSimTop(VerilatedContext* _vcontextp__, const char* _vcname__)
     , vlSymsp{new VSimTop__Syms(contextp(), _vcname__, this)}
     , clock{vlSymsp->TOP.clock}
     , reset{vlSymsp->TOP.reset}
+    , io_debugBus_req_valid{vlSymsp->TOP.io_debugBus_req_valid}
+    , io_debugBus_req_bits_id{vlSymsp->TOP.io_debugBus_req_bits_id}
+    , io_debugBus_req_bits_len{vlSymsp->TOP.io_debugBus_req_bits_len}
+    , io_debugBus_req_bits_cmd{vlSymsp->TOP.io_debugBus_req_bits_cmd}
+    , io_debugBus_req_bits_strb{vlSymsp->TOP.io_debugBus_req_bits_strb}
+    , io_debugBus_resp_ready{vlSymsp->TOP.io_debugBus_resp_ready}
     , io_commit{vlSymsp->TOP.io_commit}
+    , io_debugBus_req_ready{vlSymsp->TOP.io_debugBus_req_ready}
+    , io_debugBus_resp_valid{vlSymsp->TOP.io_debugBus_resp_valid}
+    , io_debugBus_resp_bits_id{vlSymsp->TOP.io_debugBus_resp_bits_id}
+    , io_debugBus_resp_bits_resp{vlSymsp->TOP.io_debugBus_resp_bits_resp}
+    , io_debugBus_resp_bits_len{vlSymsp->TOP.io_debugBus_resp_bits_len}
+    , io_debugBus_req_bits_user{vlSymsp->TOP.io_debugBus_req_bits_user}
+    , io_debugBus_req_bits_addr{vlSymsp->TOP.io_debugBus_req_bits_addr}
+    , io_debugBus_req_bits_data{vlSymsp->TOP.io_debugBus_req_bits_data}
     , io_pc{vlSymsp->TOP.io_pc}
     , io_instr{vlSymsp->TOP.io_instr}
     , io_gpr_regs_0{vlSymsp->TOP.io_gpr_regs_0}
@@ -56,6 +70,15 @@ VSimTop::VSimTop(VerilatedContext* _vcontextp__, const char* _vcname__)
     , io_icacheMissCnt{vlSymsp->TOP.io_icacheMissCnt}
     , io_dcacheHitCnt{vlSymsp->TOP.io_dcacheHitCnt}
     , io_dcacheMissCnt{vlSymsp->TOP.io_dcacheMissCnt}
+    , io_debugBus_resp_bits_user{vlSymsp->TOP.io_debugBus_resp_bits_user}
+    , io_debugBus_resp_bits_data0{vlSymsp->TOP.io_debugBus_resp_bits_data0}
+    , io_debugBus_resp_bits_data1{vlSymsp->TOP.io_debugBus_resp_bits_data1}
+    , io_debugBus_resp_bits_data2{vlSymsp->TOP.io_debugBus_resp_bits_data2}
+    , io_debugBus_resp_bits_data3{vlSymsp->TOP.io_debugBus_resp_bits_data3}
+    , io_debugBus_resp_bits_data4{vlSymsp->TOP.io_debugBus_resp_bits_data4}
+    , io_debugBus_resp_bits_data5{vlSymsp->TOP.io_debugBus_resp_bits_data5}
+    , io_debugBus_resp_bits_data6{vlSymsp->TOP.io_debugBus_resp_bits_data6}
+    , io_debugBus_resp_bits_data7{vlSymsp->TOP.io_debugBus_resp_bits_data7}
     , rootp{&(vlSymsp->TOP)}
 {
     // Register model with the context
