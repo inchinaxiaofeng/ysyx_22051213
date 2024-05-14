@@ -293,6 +293,7 @@ static int cmd_db(char *args) {
 static int cmd_db_stop(char *args) {
 	debug_bus_stop();
 	printf("Stop trans, bye.\n");
+	return 0;
 }
 
 void sdb_set_batch_mode() {
