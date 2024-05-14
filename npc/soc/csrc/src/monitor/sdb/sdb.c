@@ -41,7 +41,7 @@ static int cmd_x(char *);
 static int cmd_p(char *);
 static int cmd_w(char *);
 static int cmd_db(char *);
-static int cmd_dbf(char *);
+static int cmd_db_stop(char *);
 
 static struct {
     const char *name;
@@ -58,7 +58,7 @@ static struct {
     { "p", "[p EXPR]. Figure out the value of EXPR", cmd_p },
 	{ "w", "[w EXPR]. Pause program execution when the value of the expression EXPR changes", cmd_w },
     { "db", "[db CMD ID ADDR LEN DATA STRB USER]. Through DebugBus.req, send a comand to module that is founded by id, and send the addr, len, data, strb user as args", cmd_db },
-	{ "dbf", "[dbf]. Final Debug Bus trans.", cmd_dbf }
+	{ "db_stop", "[dbf]. Final Debug Bus trans.", cmd_db_stop }
 };
 
 static struct debug_id {
