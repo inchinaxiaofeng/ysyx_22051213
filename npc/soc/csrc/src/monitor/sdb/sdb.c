@@ -268,7 +268,7 @@ static int cmd_w(char *args) {
 }
 
 static int cmd_db(char *args) {
-    if (NULL == args) {
+	if (NULL == args) {
 		printf(ANSI_FG_RED"No arg is given"ANSI_NONE"\n");
 		return 0;
 	}
@@ -282,6 +282,8 @@ static int cmd_db(char *args) {
 	}
 
 	debug_bus_req(arg[0], arg[1], arg[2], arg[3], arg[4], arg[5], arg[6]);
+	debug_bus_resp
+
 	return 0;
 }
 
