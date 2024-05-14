@@ -100,7 +100,7 @@ class DebugBus(
 }
 
 object DebugFunc {
-	def xbar(in: Flipped(DebugBus), outs: Seq[DebugBus]) = {
+	def xbar(in: DebugBus, outs: Seq[DebugBus]) = {
 		// req
 		for (out <- outs) {
 			out.req.valid := in.req.valid
