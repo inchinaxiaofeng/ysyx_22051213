@@ -8,7 +8,7 @@ import defs._
 import units._
 import utils._
 import bus.cacheBus._
-import bus.debugBus.{DebugBus, DebugFunc}
+import bus.debugBus.{DebugBus, DebugFunc, DebugBusCrossbar1toN}
 import module.cache._
 
 class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
