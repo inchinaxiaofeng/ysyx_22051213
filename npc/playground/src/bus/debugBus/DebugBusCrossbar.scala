@@ -5,7 +5,7 @@ import chisel3.util._
 
 import defs._
 import utils._
-import bus.debugBus.{DebugBus, DebugFunc}
+import bus.debugBus.{DebugBus}
 
 class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 	val io = IO(new Bundle {

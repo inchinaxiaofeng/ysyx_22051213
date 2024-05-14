@@ -8,7 +8,7 @@ import defs._
 import units._
 import utils._
 import bus.cacheBus._
-import bus.debugBus.{DebugBus, DebugFunc, DebugBusCrossbar1toN}
+import bus.debugBus.{DebugBus, DebugBusCrossbar1toN}
 import module.cache._
 
 class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
@@ -50,12 +50,12 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 //		val icacheDebugBus = Wire(new DebugBus)
 //		val dcacheDebugBus = Wire(new DebugBus)
 		val xbarDebug = Module(new DebugBusCrossbar1toN(2))
-		xbarDebug := io.debugBus
+		xbarDebug.io.in := io.debugBus
 //		icacheDebugBus := xbarDebug.outs(0)
 //		dcacheDebugBus := xbarDebug.outs(1)
 
-		io.dmem <> Cache(in = backend.io.dmem, mmio = mmioXbar.io.in.drop(1), flush = "b00".U, empty = dtlb, swapPolicy = Settings.getString("DCacheSwapPolicy"), enable = HasDCache, statistic_hm = statistic_hmd, debugBus = xbarDebug.outs(1))(CacheConfig(ro = false, name = "dcache", userBits = DCacheUserBundleWidth, cacheLevel = 2))
-		io.imem <> Cache(in = frontend.io.imem, mmio = mmioXbar.io.in.take(1), flush = Fill(2, frontend.io.flushVec(0)), empty = itlb, swapPolicy = Settings.getString("ICacheSwapPolicy"), enable = HasICache, statistic_hm = statistic_hmi, debugBus = xbarDebug.outs(0))(CacheConfig(ro = true, name = "icache", userBits = ICacheUserBundleWidth, cacheLevel = 2))
+		io.dmem <> Cache(in = backend.io.dmem, mmio = mmioXbar.io.in.drop(1), flush = "b00".U, empty = dtlb, swapPolicy = Settings.getString("DCacheSwapPolicy"), enable = HasDCache, statistic_hm = statistic_hmd, debugBus = xbarDebug.io.outs(1))(CacheConfig(ro = false, name = "dcache", userBits = DCacheUserBundleWidth, cacheLevel = 2))
+		io.imem <> Cache(in = frontend.io.imem, mmio = mmioXbar.io.in.take(1), flush = Fill(2, frontend.io.flushVec(0)), empty = itlb, swapPolicy = Settings.getString("ICacheSwapPolicy"), enable = HasICache, statistic_hm = statistic_hmi, debugBus = xbarDebug.io.outs(0))(CacheConfig(ro = true, name = "icache", userBits = ICacheUserBundleWidth, cacheLevel = 2))
 
 		io.statistic_hm2 := Cat(statistic_hmi, statistic_hmd)
 
