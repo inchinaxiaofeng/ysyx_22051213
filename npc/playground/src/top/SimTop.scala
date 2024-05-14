@@ -22,7 +22,7 @@ class SimTopIO extends Bundle {
 	val icacheMissCnt	= Output(UInt(64.W))
 	val dcacheHitCnt	= Output(UInt(64.W))
 	val dcacheMissCnt	= Output(UInt(64.W))
-	val debugBus		= new DebugBus
+	val debugBus		= Flipped(new DebugBus)
 }
 
 class SimTop extends Module {
