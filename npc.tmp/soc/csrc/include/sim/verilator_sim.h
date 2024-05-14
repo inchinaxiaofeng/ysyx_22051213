@@ -14,6 +14,5 @@ void sim_init();
 void run_sim_module_cycle();
 void reset_sim_module(int num);
 void sim_final();
-void debug_bus_req(int cmd, int id, uint64_t addr, int len, uint64_t data, int strb, uint64_t user);
 
 #endif
