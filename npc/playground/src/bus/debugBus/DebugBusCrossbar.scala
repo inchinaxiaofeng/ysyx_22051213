@@ -18,7 +18,6 @@ class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 		out.req.valid := io.in.req.valid
 		out.req.bits := io.in.req.bits
 	}
-
 	io.in.req.ready := io.outs.map(_.req.ready).reduce(_ || _)
 
 	// resp
