@@ -282,7 +282,7 @@ static int cmd_db(char *args) {
 	}
 
 	debug_bus_req(arg[0], arg[1], arg[2], arg[3], arg[4], arg[5], arg[6]);
-	debug_bus_resp
+//	debug_bus_resp
 
 	return 0;
 }
