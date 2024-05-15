@@ -57,7 +57,6 @@ static struct {
     { "p", "[p EXPR]. Figure out the value of EXPR", cmd_p },
 	{ "w", "[w EXPR]. Pause program execution when the value of the expression EXPR changes", cmd_w },
     { "db", "[db SUBCMD(start)->(CMD ID ADDR LEN DATA STRB USER) SUBCMD(stop) SUBCMD(help)]. Through DebugBus.req, send a comand to module that is founded by id, and send the addr, len, data, strb user as args", cmd_db },
-	{ "db_stop", "[dbf]. Final Debug Bus trans.", cmd_db }
 };
 
 static int db_start(char *);
@@ -310,6 +309,8 @@ static int db_start(char *args) {
 		return 0;
 	}
 	char *arg = strtok(NULL, " ");
+
+    if (NULL == arg[1] || NULL == arg[2]) { }
 
 	int bus_cmd = -1;
 	for (size_t i = 0; NR_BUS_CMD > i; i++) {
