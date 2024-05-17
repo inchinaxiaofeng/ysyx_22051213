@@ -325,6 +325,7 @@ static int db_start(char *sub_str) {
 
 	printf("\"%s\", ptr %p\n", sub_str, sub_str);
 	printf("\"%s\", ptr %p\n", sub_args_end, sub_args_end);
+	printf("\"%s\", ptr %p\n", bus_user_token, bus_user_token);
 	printf("cmd %s id %s addr %s len %s data %s strb %s user %s\n", bus_cmd_token, bus_id_token, bus_addr_token, bus_len_token, bus_len_token, bus_data_token, bus_strb_token, bus_user_token);
 	if (bus_user_token >= sub_args_end) { printf(ANSI_FG_RED"Not enough args"ANSI_NONE"\n"); return 0; }
 
