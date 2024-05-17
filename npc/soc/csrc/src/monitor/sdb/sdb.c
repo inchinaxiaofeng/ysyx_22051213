@@ -321,14 +321,6 @@ static int db_start(char *sub_str) {
 	char *bus_strb_tok	= strtok(NULL, " ");
 	char *bus_user_tok	= strtok(NULL, " ");
 
-//	char *bus_cmd_token		= arg;
-//	char *bus_id_token		= arg				+ strlen(arg) + 1;
-//	char *bus_addr_token	= bus_id_token		+ strlen(bus_id_token) + 1;
-//	char *bus_len_token		= bus_addr_token	+ strlen(bus_addr_token) + 1;
-//	char *bus_data_token	= bus_len_token		+ strlen(bus_len_token) + 1;
-//	char *bus_strb_token	= bus_data_token	+ strlen(bus_data_token) + 1;
-//	char *bus_user_token	= bus_strb_token	+ strlen(bus_strb_token) + 1;
-
 	printf("\"%s\", ptr %p\n", sub_str, sub_str);
 	printf("\"%s\", ptr %p\n", sub_args_end, sub_args_end);
 	printf("\"%s\", ptr %p\n", bus_user_tok, bus_user_tok);
@@ -354,7 +346,7 @@ static int db_start(char *sub_str) {
 	}
 	if (NR_BUS_ID == i) { printf("Unknown bus id '%s'\n", bus_id_tok); return 0; }
 
-	debug_bus_req(bus_cmd, bus_id, arg[3], arg[4], arg[5], arg[6], arg[7]);
+	debug_bus_req(bus_cmd, bus_id, 0, 0, 0, 0, 0);
 	printf("Send a trans req by debug bus.\n");
 	return 0;
 }
