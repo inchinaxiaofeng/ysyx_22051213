@@ -327,7 +327,7 @@ static int db_start(char *sub_str) {
 			break;
 		}
 	}
-	if (NR_BUS_CMD == i) { printf("Unknown bus cmd '%s'\n", &arg[0]); return 0; }
+	if (NR_BUS_CMD == i) { printf("Unknown bus cmd '%s'\n", bus_cmd_token); return 0; }
 
 	int bus_id = 0;
 	for (i = 0; NR_BUS_ID > i; i++) {
@@ -336,7 +336,7 @@ static int db_start(char *sub_str) {
 			break;
 		}
 	}
-	if (NR_BUS_ID == i) { printf("Unknown bus id '%s'\n", &arg[1]); return 0; }
+	if (NR_BUS_ID == i) { printf("Unknown bus id '%s'\n", bus_id_token); return 0; }
 
 	debug_bus_req(bus_cmd, bus_id, arg[3], arg[4], arg[5], arg[6], arg[7]);
 	printf("Send a trans req by debug bus.\n");
