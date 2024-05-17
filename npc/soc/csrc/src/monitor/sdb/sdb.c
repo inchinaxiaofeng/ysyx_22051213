@@ -318,10 +318,10 @@ static int db_start(char *sub_str) {
 	size_t i;
 	int bus_cmd = 0;
 	strcmp(&arg[0], bus_cmd_table[i].name);
-	printf("NR_BUS_CMD: %d\n", NR_BUS_CMD);
 	assert(0);
 
 	for (i = 0; NR_BUS_CMD > i; i++) {
+		printf("i: %d\n", i);
 		if (0 == strcmp(&arg[0], bus_cmd_table[i].name)) {
 			bus_cmd = bus_cmd_table[i].cmd;
 			break;
