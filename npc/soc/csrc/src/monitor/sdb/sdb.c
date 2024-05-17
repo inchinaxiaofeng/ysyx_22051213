@@ -324,7 +324,7 @@ static int db_start(char *sub_str) {
 			break;
 		}
 	}
-	if (NR_BUS_CMD == i) { printf("Unknown bus cmd '%s'\n", arg[0]); return 0; }
+	if (NR_BUS_CMD == i) { printf("Unknown bus cmd '%s'\n", &arg[0]); return 0; }
 	assert(0);
 
 	int bus_id = 0;
