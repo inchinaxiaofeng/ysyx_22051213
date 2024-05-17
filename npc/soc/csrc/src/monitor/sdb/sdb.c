@@ -347,7 +347,7 @@ static int db_start(char *sub_str) {
 
 	int bus_id = 0;
 	for (i = 0; NR_BUS_ID > i; i++) {
-		if (0 == strcmp(bus_id_token, bus_id_table[i].name)) {
+		if (0 == strcmp(bus_id_tok, bus_id_table[i].name)) {
 			bus_id = bus_id_table[i].id;
 			break;
 		}
