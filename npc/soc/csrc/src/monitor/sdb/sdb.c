@@ -316,12 +316,18 @@ static int db_start(char *sub_str) {
 	char *arg = strtok(NULL, " ");
 
 	char *bus_cmd_token = arg;
-	char *bus_id_token = arg + strlen(arg) + 1;
+	char *bus_id_token		= arg + strlen(arg)				+ 1;
+	char *bus_addr_token	= arg + strlen(bus_id_token)	+ 1;
+	char *bus_len_token		= arg + strlen(bus_addr_token)	+ 1;
+	char *bus_data_token	= arg + strlen(bus_len_token)	+ 1;
+	char *bus_strb_token	= arg + strlen(bus_data_token)	+ 1;
+	char *bus_user_token	= arg + strlen(bus_strb_token)	+ 1;
+
+	if (bus_user_token >= sub_args_end) { printf(ANSI_FG_RED"Not enough args"ANSI_NONE"\n"); return 0; }
 
 	size_t i;
 	int bus_cmd = 0;
 	for (i = 0; NR_BUS_CMD > i; i++) {
-		printf("i: %d\n", i);
 		if (0 == strcmp(bus_cmd_token, bus_cmd_table[i].name)) {
 			bus_cmd = bus_cmd_table[i].cmd;
 			break;
