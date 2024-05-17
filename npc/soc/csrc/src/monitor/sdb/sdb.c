@@ -317,7 +317,6 @@ static int db_start(char *sub_str) {
 
 	size_t i;
 	int bus_cmd = 0;
-
 	for (i = 0; NR_BUS_CMD > i; i++) {
 		printf("i: %d\n", i);
 		if (0 == strcmp(&arg[0], bus_cmd_table[i].name)) {
@@ -325,6 +324,7 @@ static int db_start(char *sub_str) {
 			break;
 		}
 	}
+	assert(0);
 	if (NR_BUS_CMD == i) { printf("Unknown bus cmd '%s'\n", arg[0]); return 0; }
 
 	int bus_id = 0;
