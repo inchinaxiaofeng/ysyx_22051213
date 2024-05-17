@@ -316,7 +316,7 @@ static int db_start(char *sub_str) {
 	char *arg = strtok(NULL, " ");
 
 	char *bus_cmd_token		= arg;
-	char *bus_id_token		= arg				+ strlen(arg);
+	char *bus_id_token		= arg				+ strlen(arg) + 1;
 	char *bus_addr_token	= bus_id_token		+ strlen(bus_id_token) + 1;
 	char *bus_len_token		= bus_addr_token	+ strlen(bus_addr_token) + 1;
 	char *bus_data_token	= bus_len_token		+ strlen(bus_len_token) + 1;
