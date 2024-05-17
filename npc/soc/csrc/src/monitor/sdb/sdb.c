@@ -331,19 +331,19 @@ static int db_start(char *sub_str) {
 
 	printf("\"%s\", ptr %p\n", sub_str, sub_str);
 	printf("\"%s\", ptr %p\n", sub_args_end, sub_args_end);
-	printf("\"%s\", ptr %p\n", bus_user_token, bus_user_token);
-	printf("cmd %s id %s addr %s len %s data %s strb %s user %s\n", bus_cmd_token, bus_id_token, bus_addr_token, bus_len_token, bus_len_token, bus_data_token, bus_strb_token, bus_user_token);
-	if (bus_user_token >= sub_args_end) { printf(ANSI_FG_RED"Not enough args"ANSI_NONE"\n"); return 0; }
+	printf("\"%s\", ptr %p\n", bus_user_tok, bus_user_tok);
+	printf("cmd %s id %s addr %s len %s data %s strb %s user %s\n", bus_cmd_tok, bus_id_tok, bus_addr_tok, bus_len_tok, bus_len_tok, bus_data_tok, bus_strb_tok, bus_user_tok);
+	if (bus_user_tok >= sub_args_end) { printf(ANSI_FG_RED"Not enough args"ANSI_NONE"\n"); return 0; }
 
 	size_t i;
 	int bus_cmd = 0;
 	for (i = 0; NR_BUS_CMD > i; i++) {
-		if (0 == strcmp(bus_cmd_token, bus_cmd_table[i].name)) {
+		if (0 == strcmp(bus_cmd_tok, bus_cmd_table[i].name)) {
 			bus_cmd = bus_cmd_table[i].cmd;
 			break;
 		}
 	}
-	if (NR_BUS_CMD == i) { printf("Unknown bus cmd '%s'\n", bus_cmd_token); return 0; }
+	if (NR_BUS_CMD == i) { printf("Unknown bus cmd '%s'\n", bus_cmd_tok); return 0; }
 
 	int bus_id = 0;
 	for (i = 0; NR_BUS_ID > i; i++) {
@@ -352,7 +352,7 @@ static int db_start(char *sub_str) {
 			break;
 		}
 	}
-	if (NR_BUS_ID == i) { printf("Unknown bus id '%s'\n", bus_id_token); return 0; }
+	if (NR_BUS_ID == i) { printf("Unknown bus id '%s'\n", bus_id_tok); return 0; }
 
 	debug_bus_req(bus_cmd, bus_id, arg[3], arg[4], arg[5], arg[6], arg[7]);
 	printf("Send a trans req by debug bus.\n");
