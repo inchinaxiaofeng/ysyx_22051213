@@ -323,6 +323,7 @@ static int db_start(char *sub_str) {
 	char *bus_strb_token	= bus_data_token	+ strlen(bus_data_token) + 1;
 	char *bus_user_token	= bus_strb_token	+ strlen(bus_strb_token) + 1;
 
+	printf("\"%s\"\n", sub_str);
 	printf("cmd %s id %s addr %s len %s data %s strb %s user %s\n", bus_cmd_token, bus_id_token, bus_addr_token, bus_len_token, bus_len_token, bus_data_token, bus_strb_token, bus_user_token);
 	if (bus_user_token >= sub_args_end) { printf(ANSI_FG_RED"Not enough args"ANSI_NONE"\n"); return 0; }
 
