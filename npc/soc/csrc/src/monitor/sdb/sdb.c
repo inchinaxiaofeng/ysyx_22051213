@@ -320,11 +320,6 @@ static int db_start(char *sub_str) {
 	char *bus_data_tok	= strtok(NULL, " ");
 	char *bus_strb_tok	= strtok(NULL, " ");
 	char *bus_user_tok	= strtok(NULL, " ");
-
-	printf("\"%s\", ptr %p\n", sub_str, sub_str);
-	printf("\"%s\", ptr %p\n", sub_args_end, sub_args_end);
-	printf("\"%s\", ptr %p\n", bus_user_tok, bus_user_tok);
-	printf("cmd %s id %s addr %s len %s data %s strb %s user %s\n", bus_cmd_tok, bus_id_tok, bus_addr_tok, bus_len_tok, bus_len_tok, bus_data_tok, bus_strb_tok, bus_user_tok);
 	if (bus_user_tok >= sub_args_end) { printf(ANSI_FG_RED"Not enough args"ANSI_NONE"\n"); return 0; }
 
 	size_t i;
@@ -346,7 +341,7 @@ static int db_start(char *sub_str) {
 	}
 	if (NR_BUS_ID == i) { printf("Unknown bus id '%s'\n", bus_id_tok); return 0; }
 
-	debug_bus_req(bus_cmd, bus_id, 0, 0, 0, 0, 0);
+	debug_bus_req(bus_cmd, bus_id, atoi(bus_addr_tok), atoi(bus_len_tok), atoi(bus_data_tok), atoi(bus_strb_tok), atoi(bus_user_tok));
 	printf("Send a trans req by debug bus.\n");
 	return 0;
 }
