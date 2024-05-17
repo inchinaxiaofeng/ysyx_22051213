@@ -315,11 +315,14 @@ static int db_start(char *sub_str) {
 	/* extrace all the token as the args */
 	char *arg = strtok(NULL, " ");
 
+	char *bus_cmd_token = arg;
+	char *bus_id_token = arg + strlen(arg) + 1;
+
 	size_t i;
 	int bus_cmd = 0;
 	for (i = 0; NR_BUS_CMD > i; i++) {
 		printf("i: %d\n", i);
-		if (0 == strcmp(&arg[0], bus_cmd_table[i].name)) {
+		if (0 == strcmp(bus_cmd_token, bus_cmd_table[i].name)) {
 			bus_cmd = bus_cmd_table[i].cmd;
 			break;
 		}
@@ -328,7 +331,7 @@ static int db_start(char *sub_str) {
 
 	int bus_id = 0;
 	for (i = 0; NR_BUS_ID > i; i++) {
-		if (0 == strcmp(&arg[1], bus_id_table[i].name)) {
+		if (0 == strcmp(bus_id_token, bus_id_table[i].name)) {
 			bus_id = bus_id_table[i].id;
 			break;
 		}
