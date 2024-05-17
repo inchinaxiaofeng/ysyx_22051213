@@ -304,7 +304,7 @@ static int cmd_db(char *str) {
 			return 0;
 		}
 	}
-	if (NR_DB_CMD == i) { printf("Unknown sub command '%s' = Try these\n", sub_cmd); }
+	if (NR_DB_CMD == i) { printf("Unknown sub command '%s'. Try these:\n", sub_cmd); }
 	assert(!db_help(sub_args));
 	return 0;
 }
@@ -323,7 +323,7 @@ static int db_start(char *sub_str) {
 			break;
 		}
 	}
-	if (NR_BUS_CMD == i) { printf("Unknown bus cmd '%s' =\n", arg[0]); return 0; }
+	if (NR_BUS_CMD == i) { printf("Unknown bus cmd '%s'\n", arg[0]); return 0; }
 
 	int bus_id = 0;
 	for (i = 0; NR_BUS_ID > i; i++) {
@@ -332,7 +332,7 @@ static int db_start(char *sub_str) {
 			break;
 		}
 	}
-	if (NR_BUS_ID == i) { printf("Unknown bus id '%s' =\n", arg[1]); return 0; }
+	if (NR_BUS_ID == i) { printf("Unknown bus id '%s'\n", arg[1]); return 0; }
 
 	debug_bus_req(bus_cmd, bus_id, arg[3], arg[4], arg[5], arg[6], arg[7]);
 	printf("Send a trans req by debug bus.\n");
@@ -346,14 +346,15 @@ static int db_stop(char *sub_str) {
 }
 
 static int db_help(char *sub_str) {
+	printf("Debug Bus sub cmd:\n");
 	for (size_t i = 0; i < NR_DB_CMD; i++) {
 		printf("%s - %s\n", db_cmd_table[i].name, db_cmd_table[i].description);
 	}
-
+	printf("Bus cmd:\n");
 	for (size_t i = 0; i < NR_BUS_CMD; i++) {
 		printf("%s - %s\n", bus_cmd_table[i].name, bus_cmd_table[i].description);
 	}
-
+	printf("Bus id:\n");
 	for (size_t i = 0; i < NR_BUS_ID; i++) {
 		printf("%s - %s\n", bus_id_table[i].name, bus_id_table[i].description);
 	}
