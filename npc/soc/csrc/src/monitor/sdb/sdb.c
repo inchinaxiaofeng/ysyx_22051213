@@ -313,13 +313,13 @@ static int db_start(char *sub_str) {
 	if (NULL == sub_str) { printf(ANSI_FG_RED"No sub arg is given"ANSI_NONE"\n"); return 0; }
 	char *sub_args_end = sub_str + strlen(sub_str);
 	/* extrace all the token as the args */
-	char *bus_cmd_tok	= strtok(NULL, " ");
-	char *bus_id_tok	= strtok(NULL, " ");
-	char *bus_addr_tok	= strtok(NULL, " ");
-	char *bus_len_tok	= strtok(NULL, " ");
-	char *bus_data_tok	= strtok(NULL, " ");
-	char *bus_strb_tok	= strtok(NULL, " ");
-	char *bus_user_tok	= strtok(NULL, " ");
+	char *bus_cmd_tok	= strtok(NULL, " "); if (NULL == bus_cmd_tok) { printf(ANSI_FG_RED"Need bus cmd"ANSI_NONE"\n"); return 0; }
+	char *bus_id_tok	= strtok(NULL, " "); if (NULL == bus_id_tok) { printf(ANSI_FG_RED"Need bus id"ANSI_NONE"\n"); return 0; }
+	char *bus_addr_tok	= strtok(NULL, " "); if (NULL == bus_addr_tok) { printf(ANSI_FG_RED"Need bus addr"ANSI_NONE"\n"); return 0; }
+	char *bus_len_tok	= strtok(NULL, " "); if (NULL == bus_len_tok) { printf(ANSI_FG_RED"Need bus len"ANSI_NONE"\n"); return 0; }
+	char *bus_data_tok	= strtok(NULL, " "); if (NULL == bus_data_tok) { printf(ANSI_FG_RED"Need bus data"ANSI_NONE"\n"); return 0; }
+	char *bus_strb_tok	= strtok(NULL, " "); if (NULL == bus_strb_tok) { printf(ANSI_FG_RED"Need bus strb"ANSI_NONE"\n"); return 0; }
+	char *bus_user_tok	= strtok(NULL, " "); if (NULL == bus_user_tok) { printf(ANSI_FG_RED"Need bus user"ANSI_NONE"\n"); return 0; }
 	if (bus_user_tok >= sub_args_end) { printf(ANSI_FG_RED"Not enough args"ANSI_NONE"\n"); return 0; }
 
 	size_t i;
