@@ -11,7 +11,7 @@ VSimTop *sim_cpu = NULL;
 extern CPU_state env_cpu;
 
 void debug_bus_req(int cmd, int id, uint64_t addr, int len, uint64_t data, int strb, uint64_t user) {
-	printf("%d %d %x %x %x %x %x", cmd, id, addr, len, data, strb, user);
+	printf("%d %d %lx %lx %x %x %lx", cmd, id, addr, len, data, strb, user);
 	sim_cpu->io_debugBus_req_valid		= 1		;
 	sim_cpu->io_debugBus_resp_ready		= 1		;
 	sim_cpu->io_debugBus_req_bits_cmd	= cmd	;

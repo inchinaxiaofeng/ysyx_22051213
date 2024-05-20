@@ -294,11 +294,11 @@ static int cmd_w(char *args) {
 }
 
 static int cmd_db(char *str) {
-	if (NULL == str) { printf(ANSI_FG_RED"No arg is given"ANSI_NONE"\n"); return 0; }
+	if (NULL == str) { printf(ANSI_FG_RED "No arg is given" ANSI_NONE "\n"); return 0; }
 	char *str_end = str + strlen(str);
 	/* extrace the first token as the sub command */
 	char *sub_cmd = strtok(NULL, " ");
-	if (NULL == sub_cmd) { printf(ANSI_FG_RED"No SUB CMD is given"ANSI_NONE"\n"); return 0; }
+	if (NULL == sub_cmd) { printf(ANSI_FG_RED "No SUB CMD is given" ANSI_NONE "\n"); return 0; }
 
 	/* treat the remaining string as the sub arguments, 
 	 * which may need further parsing
@@ -335,13 +335,13 @@ static int db_start(char *sub_str) {
 //		}
 //	}
 
-	char *bus_cmd_tok  = strtok(NULL, " "); if (NULL == bus_cmd_tok ) { printf(ANSI_FG_RED"Need bus cmd" ANSI_NONE"\n"); return 0; }
-	char *bus_id_tok   = strtok(NULL, " "); if (NULL == bus_id_tok  ) { printf(ANSI_FG_RED"Need bus id"  ANSI_NONE"\n"); return 0; }
-	char *bus_addr_tok = strtok(NULL, " "); if (NULL == bus_addr_tok) { printf(ANSI_FG_RED"Need bus addr"ANSI_NONE"\n"); return 0; }
-	char *bus_len_tok  = strtok(NULL, " "); if (NULL == bus_len_tok ) { printf(ANSI_FG_RED"Need bus len" ANSI_NONE"\n"); return 0; }
-	char *bus_data_tok = strtok(NULL, " "); if (NULL == bus_data_tok) { printf(ANSI_FG_RED"Need bus data"ANSI_NONE"\n"); return 0; }
-	char *bus_strb_tok = strtok(NULL, " "); if (NULL == bus_strb_tok) { printf(ANSI_FG_RED"Need bus strb"ANSI_NONE"\n"); return 0; }
-	char *bus_user_tok = strtok(NULL, " "); if (NULL == bus_user_tok) { printf(ANSI_FG_RED"Need bus user"ANSI_NONE"\n"); return 0; }
+	char *bus_cmd_tok  = strtok(NULL, " "); if (NULL == bus_cmd_tok ) { printf(ANSI_FG_RED "Need bus cmd" ANSI_NONE "\n");  return 0; }
+	char *bus_id_tok   = strtok(NULL, " "); if (NULL == bus_id_tok  ) { printf(ANSI_FG_RED "Need bus id" ANSI_NONE "\n");   return 0; }
+	char *bus_addr_tok = strtok(NULL, " "); if (NULL == bus_addr_tok) { printf(ANSI_FG_RED "Need bus addr" ANSI_NONE "\n"); return 0; }
+	char *bus_len_tok  = strtok(NULL, " "); if (NULL == bus_len_tok ) { printf(ANSI_FG_RED "Need bus len" ANSI_NONE "\n");  return 0; }
+	char *bus_data_tok = strtok(NULL, " "); if (NULL == bus_data_tok) { printf(ANSI_FG_RED "Need bus data" ANSI_NONE "\n"); return 0; }
+	char *bus_strb_tok = strtok(NULL, " "); if (NULL == bus_strb_tok) { printf(ANSI_FG_RED "Need bus strb" ANSI_NONE "\n"); return 0; }
+	char *bus_user_tok = strtok(NULL, " "); if (NULL == bus_user_tok) { printf(ANSI_FG_RED "Need bus user" ANSI_NONE "\n"); return 0; }
 //	for (size_t i = 0; NR_REGEX > i; i++) { ret = regexec(&re[i], bus_cmd_tok, 1, &pmatch, 0); if (0 == ret & 0 == pmatch.rm_so)}
 
 	size_t i;
