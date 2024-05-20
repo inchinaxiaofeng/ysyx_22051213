@@ -319,7 +319,7 @@ static int cmd_db(char *str) {
 }
 
 static int db_start(char *sub_str) {
-	if (NULL == sub_str) { printf(ANSI_FG_RED"No sub arg is given"ANSI_NONE"\n"); return 0; }
+	if (NULL == sub_str) { printf(ANSI_FG_RED "No sub arg is given" ANSI_NONE "\n"); return 0; }
 //	char *sub_args_end = sub_str + strlen(sub_str);
 	/* extrace all the token as the args */
 
@@ -375,15 +375,15 @@ static int db_stop(char *sub_str) {
 }
 
 static int db_help(char *sub_str) {
-	printf(ANSI_FG_CYAN"Debug Bus sub cmd:"ANSI_NONE"\n");
+	printf(ANSI_FG_CYAN "Debug Bus sub cmd:" ANSI_NONE "\n");
 	for (size_t i = 0; i < NR_DB_CMD; i++) {
 		printf("%s - %s\n", db_cmd_table[i].name, db_cmd_table[i].description);
 	}
-	printf(ANSI_FG_CYAN"Bus cmd:"ANSI_NONE"\n");
+	printf(ANSI_FG_CYAN "Bus cmd:" ANSI_NONE "\n");
 	for (size_t i = 0; i < NR_BUS_CMD; i++) {
 		printf("%s - %s\n", bus_cmd_table[i].name, bus_cmd_table[i].description);
 	}
-	printf(ANSI_FG_CYAN"Bus id:"ANSI_NONE"\n");
+	printf(ANSI_FG_CYAN "Bus id:" ANSI_NONE "\n");
 	for (size_t i = 0; i < NR_BUS_ID; i++) {
 		printf("%s - %s\n", bus_id_table[i].name, bus_id_table[i].description);
 	}
