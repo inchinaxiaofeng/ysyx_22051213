@@ -320,9 +320,8 @@ static int cmd_db(char *str) {
 
 static int db_start(char *sub_str) {
 	if (NULL == sub_str) { printf(ANSI_FG_RED "No sub arg is given" ANSI_NONE "\n"); return 0; }
-//	char *sub_args_end = sub_str + strlen(sub_str);
 	/* extrace all the token as the args */
-
+//TODO: 解码十六进制
 //	regex_t reg;
 //	int ret, nm;
 //	char error_msg[128];
@@ -342,7 +341,6 @@ static int db_start(char *sub_str) {
 	char *bus_data_tok = strtok(NULL, " "); if (NULL == bus_data_tok) { printf(ANSI_FG_RED "Need bus data" ANSI_NONE "\n"); return 0; }
 	char *bus_strb_tok = strtok(NULL, " "); if (NULL == bus_strb_tok) { printf(ANSI_FG_RED "Need bus strb" ANSI_NONE "\n"); return 0; }
 	char *bus_user_tok = strtok(NULL, " "); if (NULL == bus_user_tok) { printf(ANSI_FG_RED "Need bus user" ANSI_NONE "\n"); return 0; }
-//	for (size_t i = 0; NR_REGEX > i; i++) { ret = regexec(&re[i], bus_cmd_tok, 1, &pmatch, 0); if (0 == ret & 0 == pmatch.rm_so)}
 
 	size_t i;
 	int bus_cmd = 0;
