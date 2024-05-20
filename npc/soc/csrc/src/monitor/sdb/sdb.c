@@ -327,13 +327,13 @@ static int db_start(char *sub_str) {
 //	int ret, nm;
 //	char error_msg[128];
 //	regmatch_t pmatch;
-	for (size_t i = 0; NR_REGEX > i; i++) {
-		ret = regcomp(&re[i], rules[i].regex, REG_EXTENDED);
-		if (0 != ret) {
-			regerror(ret, &re[i], error_msg, 128);
-			panic("regex compilation failed: %s\n%s", error_msg, rules[i].regex);
-		}
-	}
+//	for (size_t i = 0; NR_REGEX > i; i++) {
+//		ret = regcomp(&re[i], rules[i].regex, REG_EXTENDED);
+//		if (0 != ret) {
+//			regerror(ret, &re[i], error_msg, 128);
+//			panic("regex compilation failed: %s\n%s", error_msg, rules[i].regex);
+//		}
+//	}
 
 	char *bus_cmd_tok  = strtok(NULL, " "); if (NULL == bus_cmd_tok ) { printf(ANSI_FG_RED"Need bus cmd" ANSI_NONE"\n"); return 0; }
 	char *bus_id_tok   = strtok(NULL, " "); if (NULL == bus_id_tok  ) { printf(ANSI_FG_RED"Need bus id"  ANSI_NONE"\n"); return 0; }
