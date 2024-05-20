@@ -8,6 +8,7 @@
 #include <sim/verilator_sim.h>
 #include <isa.h>
 #include <utils.h>
+#include <regex.h>
 
 static int is_batch_mode = false;
 
@@ -94,10 +95,18 @@ static struct bus_cmd {
     { "Write", "Write data, require addr, len, data, strb", 3 }
 };
 
+static struct rule {
+	const char *regex;
+} rules[] = {
+	{"0x[0-9A-Fa-f]+"},	// hex
+	{"[0-9]+"}			// num
+};
+
 #define NR_CMD		ARRLEN(cmd_table)
 #define NR_DB_CMD	ARRLEN(db_cmd_table)
 #define NR_BUS_ID	ARRLEN(bus_id_table)
 #define NR_BUS_CMD	ARRLEN(bus_cmd_table)
+#define NR_REGEX	ARRLEN(rules)
 
 static int cmd_c(char *args) {
     cpu_exec(-1);
@@ -311,16 +320,29 @@ static int cmd_db(char *str) {
 
 static int db_start(char *sub_str) {
 	if (NULL == sub_str) { printf(ANSI_FG_RED"No sub arg is given"ANSI_NONE"\n"); return 0; }
-	char *sub_args_end = sub_str + strlen(sub_str);
+//	char *sub_args_end = sub_str + strlen(sub_str);
 	/* extrace all the token as the args */
-	char *bus_cmd_tok	= strtok(NULL, " "); if (NULL == bus_cmd_tok) { printf(ANSI_FG_RED"Need bus cmd"ANSI_NONE"\n"); return 0; }
-	char *bus_id_tok	= strtok(NULL, " "); if (NULL == bus_id_tok) { printf(ANSI_FG_RED"Need bus id"ANSI_NONE"\n"); return 0; }
-	char *bus_addr_tok	= strtok(NULL, " "); if (NULL == bus_addr_tok) { printf(ANSI_FG_RED"Need bus addr"ANSI_NONE"\n"); return 0; }
-	char *bus_len_tok	= strtok(NULL, " "); if (NULL == bus_len_tok) { printf(ANSI_FG_RED"Need bus len"ANSI_NONE"\n"); return 0; }
-	char *bus_data_tok	= strtok(NULL, " "); if (NULL == bus_data_tok) { printf(ANSI_FG_RED"Need bus data"ANSI_NONE"\n"); return 0; }
-	char *bus_strb_tok	= strtok(NULL, " "); if (NULL == bus_strb_tok) { printf(ANSI_FG_RED"Need bus strb"ANSI_NONE"\n"); return 0; }
-	char *bus_user_tok	= strtok(NULL, " "); if (NULL == bus_user_tok) { printf(ANSI_FG_RED"Need bus user"ANSI_NONE"\n"); return 0; }
-	if (bus_user_tok >= sub_args_end) { printf(ANSI_FG_RED"Not enough args"ANSI_NONE"\n"); return 0; }
+
+//	regex_t reg;
+//	int ret, nm;
+//	char error_msg[128];
+//	regmatch_t pmatch;
+	for (size_t i = 0; NR_REGEX > i; i++) {
+		ret = regcomp(&re[i], rules[i].regex, REG_EXTENDED);
+		if (0 != ret) {
+			regerror(ret, &re[i], error_msg, 128);
+			panic("regex compilation failed: %s\n%s", error_msg, rules[i].regex);
+		}
+	}
+
+	char *bus_cmd_tok  = strtok(NULL, " "); if (NULL == bus_cmd_tok ) { printf(ANSI_FG_RED"Need bus cmd" ANSI_NONE"\n"); return 0; }
+	char *bus_id_tok   = strtok(NULL, " "); if (NULL == bus_id_tok  ) { printf(ANSI_FG_RED"Need bus id"  ANSI_NONE"\n"); return 0; }
+	char *bus_addr_tok = strtok(NULL, " "); if (NULL == bus_addr_tok) { printf(ANSI_FG_RED"Need bus addr"ANSI_NONE"\n"); return 0; }
+	char *bus_len_tok  = strtok(NULL, " "); if (NULL == bus_len_tok ) { printf(ANSI_FG_RED"Need bus len" ANSI_NONE"\n"); return 0; }
+	char *bus_data_tok = strtok(NULL, " "); if (NULL == bus_data_tok) { printf(ANSI_FG_RED"Need bus data"ANSI_NONE"\n"); return 0; }
+	char *bus_strb_tok = strtok(NULL, " "); if (NULL == bus_strb_tok) { printf(ANSI_FG_RED"Need bus strb"ANSI_NONE"\n"); return 0; }
+	char *bus_user_tok = strtok(NULL, " "); if (NULL == bus_user_tok) { printf(ANSI_FG_RED"Need bus user"ANSI_NONE"\n"); return 0; }
+//	for (size_t i = 0; NR_REGEX > i; i++) { ret = regexec(&re[i], bus_cmd_tok, 1, &pmatch, 0); if (0 == ret & 0 == pmatch.rm_so)}
 
 	size_t i;
 	int bus_cmd = 0;
