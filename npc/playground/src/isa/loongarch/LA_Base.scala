@@ -36,15 +36,15 @@
 //		ADDW		-> List(Instr3R		, FuType.alu, ALUCtrl.add  ),
 //		SUBW		-> List(Instr3R		, FuType.alu, ALUCtrl.sub  ),
 //		ADDIW		-> List(Instr2RI12	, FuType.alu, ALUCtrl.addw ),
-//		LU12IW		-> List(Instr1RI20	, FuType.alu, ALUCtrl.),
+//		LU12IW		-> List(Instr1RI20	, FuType.alu, ALUCtrl.), // Fixme maybe
 //		SLT			-> List(Instr3R		, FuType.alu, ALUCtrl.slt  ),
 //		SLTU		-> List(Instr3R		, FuType.alu, ALUCtrl.sltu ),
 //		SLTI		-> List(Instr2RI12	, FuType.alu, ALUCtrl.slt  ),
 //		SLTUI		-> List(Instr2RI12	, FuType.alu, ALUCtrl.sltu ),
-//		PCADDU12I	-> List(Instr1RI20	, FuType.alu, ALUCtrl.),
+//		PCADDU12I	-> List(Instr1RI20	, FuType.alu, ALUCtrl.), // Fixme maybe
 //		AND			-> List(Instr3R		, FuType.alu, ALUCtrl.and  ),
 //		OR			-> List(Instr3R		, FuType.alu, ALUCtrl.or   ),
-//		NOR			-> List(Instr3R		, FuType.alu, ALUCtrl.		),
+//		NOR			-> List(Instr3R		, FuType.alu, ALUCtrl.		), // Fixme maybe
 //		XOR			-> List(Instr3R		, FuType.alu, ALUCtrl.xor  ),
 //		ANDI		-> List(Instr2RI12	, FuType.alu, ALUCtrl.and  ),
 //		ORI			-> List(Instr2RI12	, FuType.alu, ALUCtrl.or   ),
@@ -121,19 +121,19 @@
 //		STB			-> List(Instr2RI12, FuType.lsu, LSUCtrl.sb ),
 //		STH			-> List(Instr2RI12, FuType.lsu, LSUCtrl.sh ),
 //		STW			-> List(Instr2RI12, FuType.lsu, LSUCtrl.sw ),
-//		PRELD		-> List(???, )
+//		PRELD		-> List(???, ) // Fixme maybe
 //	)
 //}
 //
-//object LA32R_AtomInstr extends HasInstrType {
-//	def LLW			= BitPat("00_10000_0????_?????_?????_?????_?????")
-//	def SCW			= BitPat("00_10000_1????_?????_?????_?????_?????")
-//
-//	val table	= Array (
-//		LLW			-> List(Instr2RI14, FuType.)
-//		SCW			-> List(Instr2RI14, FuType.)
-//	)
-//}
+////object LA32R_AtomInstr extends HasInstrType {
+////	def LLW			= BitPat("00_10000_0????_?????_?????_?????_?????")
+////	def SCW			= BitPat("00_10000_1????_?????_?????_?????_?????")
+////
+////	val table	= Array (
+////		LLW			-> List(Instr2RI14, FuType.)
+////		SCW			-> List(Instr2RI14, FuType.)
+////	)
+////}
 //
 //object LA32R_BarrierInstr extends HasInstrType {
 //	def DBAR		= BitPat("00_11100_00111_00100_?????_?????_?????")
