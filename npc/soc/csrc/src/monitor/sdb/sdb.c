@@ -400,7 +400,8 @@ static int db_start(char *sub_str) {
 
 	debug_bus_req(bus_cmd, bus_id, bus_arg[2], bus_arg[3], bus_arg[4], bus_arg[5], bus_arg[6]);
 	printf("Send a trans req by debug bus.\n");
-	regfree(&re);
+	regfree(&(re[0]));
+	regfree(&(re[1]));
 	return 0;
 }
 
