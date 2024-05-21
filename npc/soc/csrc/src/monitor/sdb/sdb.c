@@ -352,7 +352,6 @@ static int db_start(char *sub_str) {
 		}
 	}
 
-	assert(0);
 
 	for (size_t i = 0; NR_BUS_ARG > i; i++) {
 		bus_tok[i] = strtok(NULL, " ");
@@ -375,6 +374,7 @@ static int db_start(char *sub_str) {
 				default: break; // For 1st and 2nd
 				}
 			}
+			free(token);
 		}		
 	}
 
