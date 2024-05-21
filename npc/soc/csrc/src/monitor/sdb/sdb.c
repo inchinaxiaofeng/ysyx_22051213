@@ -95,9 +95,9 @@ static struct bus_cmd {
     { "Write", "Write data, require addr, len, data, strb", 3 }
 };
 
-static struct bus_arg {
+static struct bus_tok_descrip {
 	const char *description;
-} bus_arg[] = {
+} bus_tok_descrip[] = {
 	{ "Need bus cmd, 4 bits\n" },
 	{ "Need bus id, 4 bits\n" },
 	{ "Need bus addr, HEX val\n" },
@@ -122,7 +122,7 @@ static struct rule {
 #define NR_BUS_ID	ARRLEN(bus_id_table)
 #define NR_BUS_CMD	ARRLEN(bus_cmd_table)
 #define NR_REGEX	ARRLEN(rules)
-#define NR_BUS_ARG	ARRLEN(bus_arg)
+#define NR_BUS_DES	ARRLEN(bus_tok_descrip)
 static regex_t re[NR_REGEX] = {};
 
 static int cmd_c(char *args) {
@@ -353,9 +353,9 @@ static int db_start(char *sub_str) {
 	}
 
 
-	for (size_t i = 0; NR_BUS_ARG > i; i++) {
+	for (size_t i = 0; NR_BUS_DES > i; i++) {
 		bus_tok[i] = strtok(NULL, " ");
-		if (NULL == bus_tok[i]) { printf(ANSI_FG_RED "%s" ANSI_NONE "\n"); return 0; }
+		if (NULL == bus_tok[i]) { printf(ANSI_FG_RED "%s" ANSI_NONE "\n", bus_tok_descrip[i].description); return 0; }
 
 		for (size_t j = 0; NR_REGEX > j; j++) {
 			printf("TEST\n");
