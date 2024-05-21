@@ -342,10 +342,11 @@ static int db_start(char *sub_str) {
 	int bus_arg[7];
 	regex_t re[NR_REGEX] = {};
 	regmatch_t pmatch;
+	printf("BBB");
 	for (size_t i = 0; NR_REGEX > i; i++) {
-		char error_msg[128];
 		int ret = regcomp(&re[i], rules[i].regex, REG_EXTENDED);
 		if (0 != ret) {
+			char error_msg[128];
 			regerror(ret, &re[i], error_msg, 128);
 			panic("regex compilation failed: %s\n%s", error_msg, rules[i].regex);
 		}
@@ -355,7 +356,7 @@ static int db_start(char *sub_str) {
 		bus_tok[i] = strtok(NULL, " ");
 		if (NULL == bus_tok[i]) { printf(ANSI_FG_RED "%s" ANSI_NONE "\n", bus_tok_descrip[i].description); return 0; }
 		
-		printf("AAA");
+		printf("EEE");
 
 		for (size_t j = 0; NR_REGEX > j; j++) {
 			int ret = regexec(&re[j], bus_tok[i], 1, &pmatch, 0);
