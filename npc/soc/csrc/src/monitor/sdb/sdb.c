@@ -384,16 +384,6 @@ static int db_start(char *sub_str) {
 		}		
 	}
 
-//	for (size_t i = 0; NR_REGEX > i; i++) {
-//		ret = regexec(&re[i], bus_cmd_tok, 1, pmatch, 0);
-//		if (0 == ret) {
-//			reg = 
-//			char *substring = malloc(substring_length + 1);
-//			strncpy(substring, bus_cmd_tok + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so);
-//			substring[pmatch.rm_eo-pmatch.rm_so] = '\0';
-//		}
-//	}
-
 	size_t i;
 	int bus_cmd = 0;
 	for (i = 0; NR_BUS_CMD > i; i++) {
