@@ -357,7 +357,7 @@ static int db_start(char *sub_str) {
 		if (NULL == bus_tok[i]) { printf(ANSI_FG_RED "%s" ANSI_NONE "\n"); return 0; }
 
 		for (size_t j = 0; NR_REGEX > j; j++) {
-			int ret = regexec(&re[j], bus_tok[i], 1, pmatch, 0);
+			int ret = regexec(&re[j], bus_tok[i], 1, &pmatch, 0);
 			char *token = (char *)malloc(pmatch.rm_eo - pmatch.rm_so);
 			strncpy(token, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so);
 			token[pmatch.rm_eo - pmatch.rm_so] = '\0';
