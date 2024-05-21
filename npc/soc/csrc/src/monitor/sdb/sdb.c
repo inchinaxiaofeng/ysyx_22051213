@@ -370,6 +370,7 @@ static int db_start(char *sub_str) {
 					break;
 				case HEX:
 					// Hexadecimal conversion
+					printf("Trans\n");
 					bus_arg[i] = strtol(token, NULL, 0);
 					break;	
 				default: break; // For 1st and 2nd
