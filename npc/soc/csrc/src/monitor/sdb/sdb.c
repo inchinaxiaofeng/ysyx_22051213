@@ -95,18 +95,36 @@ static struct bus_cmd {
     { "Write", "Write data, require addr, len, data, strb", 3 }
 };
 
+static struct bus_arg {
+	const char *description;
+} bus_arg[] = {
+	{ "Need bus cmd, 4 bits\n" },
+	{ "Need bus id, 4 bits\n" },
+	{ "Need bus addr, HEX val\n" },
+	{ "Need bus len, 8 bits\n" },
+	{ "Need bus data, HEX val\n" },
+	{ "Need bus strb, DataBits/8\n" },
+	{ "Need bus user\n" }
+};
+
+enum { HEX, NUM };
+
 static struct rule {
 	const char *regex;
+	int token_type;
 } rules[] = {
-	{"0x[0-9A-Fa-f]+"},	// hex
-	{"[0-9]+"}			// num
+	{"0x[0-9A-Fa-f]+", HEX},	// hex
+	{"[0-9]+", NUM}			// num
 };
+
+static regex_t re[NR_REGEX] = {};
 
 #define NR_CMD		ARRLEN(cmd_table)
 #define NR_DB_CMD	ARRLEN(db_cmd_table)
 #define NR_BUS_ID	ARRLEN(bus_id_table)
 #define NR_BUS_CMD	ARRLEN(bus_cmd_table)
 #define NR_REGEX	ARRLEN(rules)
+#define NR_BUS_ARG	ARRLEN(bus_arg)
 
 static int cmd_c(char *args) {
     cpu_exec(-1);
@@ -320,48 +338,75 @@ static int cmd_db(char *str) {
 
 static int db_start(char *sub_str) {
 	if (NULL == sub_str) { printf(ANSI_FG_RED "No sub arg is given" ANSI_NONE "\n"); return 0; }
+
 	/* extrace all the token as the args */
-//TODO: 解码十六进制
-//	regex_t reg;
-//	int ret, nm;
-//	char error_msg[128];
-//	regmatch_t pmatch;
+	char *bus_tok[7];
+	int bus_arg[7];
+//	int nm;
+	regmatch_t pmatch;
+	for (size_t i = 0; NR_REGEX > i; i++) {
+		char error_msg[128];
+		int ret = regcomp(&re[i], rules[i].regex, REG_EXTENDED);
+		if (0 != ret) {
+			regerror(ret, &re[i], error_msg, 128);
+			panic("regex compilation failed: %s\n%s", error_msg, rules[i].regex);
+		}
+	}
+
+	for (size_t i = 0; NR_BUS_ARG > i; i++) {
+		bus_tok[i] = strtok(NULL, " ");
+		if (NULL == bus_tok[i]) { printf(ANSI_FG_RED "%s" ANSI_NONE "\n"); return 0; }
+
+		for (size_t j = 0; NR_REGEX > j; j++) {
+			int ret = regexec(&re[j], bus_tok[i], 1, pmatch, 0);
+			char *token = malloc(pmatch.rm_eo - pmatch.rm_so);
+			strncpy(token, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so);
+			token[pmatch.rm_eo - pmatch.rm_so] = '\0';
+			if (0 == ret) {
+				switch (rules.[j]->token_type) {
+				case NUM:
+					bus_arg[i] = atoi(bus_tok[i]);
+					break;
+				case HEX:
+					// Hexadecimal conversion
+					bus_arg[i] = strtol(token, NULL, 0);
+					break;	
+				default: break; // For 1st and 2nd
+				}
+			}
+		}		
+	}
+
 //	for (size_t i = 0; NR_REGEX > i; i++) {
-//		ret = regcomp(&re[i], rules[i].regex, REG_EXTENDED);
-//		if (0 != ret) {
-//			regerror(ret, &re[i], error_msg, 128);
-//			panic("regex compilation failed: %s\n%s", error_msg, rules[i].regex);
+//		ret = regexec(&re[i], bus_cmd_tok, 1, pmatch, 0);
+//		if (0 == ret) {
+//			reg = 
+//			char *substring = malloc(substring_length + 1);
+//			strncpy(substring, bus_cmd_tok + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so);
+//			substring[pmatch.rm_eo-pmatch.rm_so] = '\0';
 //		}
 //	}
-
-	char *bus_cmd_tok  = strtok(NULL, " "); if (NULL == bus_cmd_tok ) { printf(ANSI_FG_RED "Need bus cmd" ANSI_NONE "\n");  return 0; }
-	char *bus_id_tok   = strtok(NULL, " "); if (NULL == bus_id_tok  ) { printf(ANSI_FG_RED "Need bus id" ANSI_NONE "\n");   return 0; }
-	char *bus_addr_tok = strtok(NULL, " "); if (NULL == bus_addr_tok) { printf(ANSI_FG_RED "Need bus addr" ANSI_NONE "\n"); return 0; }
-	char *bus_len_tok  = strtok(NULL, " "); if (NULL == bus_len_tok ) { printf(ANSI_FG_RED "Need bus len" ANSI_NONE "\n");  return 0; }
-	char *bus_data_tok = strtok(NULL, " "); if (NULL == bus_data_tok) { printf(ANSI_FG_RED "Need bus data" ANSI_NONE "\n"); return 0; }
-	char *bus_strb_tok = strtok(NULL, " "); if (NULL == bus_strb_tok) { printf(ANSI_FG_RED "Need bus strb" ANSI_NONE "\n"); return 0; }
-	char *bus_user_tok = strtok(NULL, " "); if (NULL == bus_user_tok) { printf(ANSI_FG_RED "Need bus user" ANSI_NONE "\n"); return 0; }
 
 	size_t i;
 	int bus_cmd = 0;
 	for (i = 0; NR_BUS_CMD > i; i++) {
-		if (0 == strcmp(bus_cmd_tok, bus_cmd_table[i].name)) {
+		if (0 == strcmp(bus_tok[0], bus_cmd_table[i].name)) {
 			bus_cmd = bus_cmd_table[i].cmd;
 			break;
 		}
 	}
-	if (NR_BUS_CMD == i) { printf("Unknown bus cmd '%s'\n", bus_cmd_tok); return 0; }
+	if (NR_BUS_CMD == i) { printf("Unknown bus cmd '%s'\n", bus_tok[0]); return 0; }
 
 	int bus_id = 0;
 	for (i = 0; NR_BUS_ID > i; i++) {
-		if (0 == strcmp(bus_id_tok, bus_id_table[i].name)) {
+		if (0 == strcmp(bus_tok[1], bus_id_table[i].name)) {
 			bus_id = bus_id_table[i].id;
 			break;
 		}
 	}
 	if (NR_BUS_ID == i) { printf("Unknown bus id '%s'\n", bus_id_tok); return 0; }
 
-	debug_bus_req(bus_cmd, bus_id, atoi(bus_addr_tok), atoi(bus_len_tok), atoi(bus_data_tok), atoi(bus_strb_tok), atoi(bus_user_tok));
+	debug_bus_req(bus_cmd, bus_id, bus_arg[2], bus_arg[3], bus_arg[4], bus_arg[5], bus_arg[6]);
 	printf("Send a trans req by debug bus.\n");
 	return 0;
 }
