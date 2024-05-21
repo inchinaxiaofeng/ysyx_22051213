@@ -352,6 +352,8 @@ static int db_start(char *sub_str) {
 		}
 	}
 
+	assert(0);
+
 	for (size_t i = 0; NR_BUS_ARG > i; i++) {
 		bus_tok[i] = strtok(NULL, " ");
 		if (NULL == bus_tok[i]) { printf(ANSI_FG_RED "%s" ANSI_NONE "\n"); return 0; }
