@@ -342,7 +342,6 @@ static int db_start(char *sub_str) {
 	int bus_arg[7];
 	printf("AAA");
 	regex_t re[NR_REGEX] = {};
-	assert(0);
 	regmatch_t pmatch;
 	printf("BBB");
 	for (size_t i = 0; NR_REGEX > i; i++) {
@@ -353,7 +352,7 @@ static int db_start(char *sub_str) {
 			panic("regex compilation failed: %s\n%s", error_msg, rules[i].regex);
 		}
 	}
-
+assert(0);
 	for (size_t i = 0; NR_BUS_DES > i; i++) {
 		bus_tok[i] = strtok(NULL, " ");
 		if (NULL == bus_tok[i]) { printf(ANSI_FG_RED "%s" ANSI_NONE "\n", bus_tok_descrip[i].description); return 0; }
