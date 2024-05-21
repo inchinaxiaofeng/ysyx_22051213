@@ -364,6 +364,7 @@ static int db_start(char *sub_str) {
 			printf("FFF\n");
 			char *token = (char *)malloc(pmatch.rm_eo - pmatch.rm_so + 1);
 			printf("GGG\n");
+			printf("%d + %d = %d\n", bus_tok[i], pmatch.rm_so, bus_tok[i] + pmatch.rm_so);
 			strncpy(token, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so);
 			printf("HHH\n");
 			token[pmatch.rm_eo - pmatch.rm_so] = '\0';
