@@ -335,7 +335,6 @@ static int cmd_db(char *str) {
 }
 
 static int db_start(char *sub_str) {
-	assert(0);
 	if (NULL == sub_str) { printf(ANSI_FG_RED "No sub arg is given" ANSI_NONE "\n"); return 0; }
 
 	/* extrace all the token as the args */
