@@ -359,11 +359,11 @@ static int db_start(char *sub_str) {
 
 		for (size_t j = 0; NR_REGEX > j; j++) {
 			int ret = regexec(&re[j], bus_tok[i], 1, pmatch, 0);
-			char *token = malloc(pmatch.rm_eo - pmatch.rm_so);
+			char *token = (char *)malloc(pmatch.rm_eo - pmatch.rm_so);
 			strncpy(token, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so);
 			token[pmatch.rm_eo - pmatch.rm_so] = '\0';
 			if (0 == ret) {
-				switch (rules.[j]->token_type) {
+				switch (rules[j]->token_type) {
 				case NUM:
 					bus_arg[i] = atoi(bus_tok[i]);
 					break;
@@ -404,7 +404,7 @@ static int db_start(char *sub_str) {
 			break;
 		}
 	}
-	if (NR_BUS_ID == i) { printf("Unknown bus id '%s'\n", bus_id_tok); return 0; }
+	if (NR_BUS_ID == i) { printf("Unknown bus id '%s'\n", bus_tok[1]); return 0; }
 
 	debug_bus_req(bus_cmd, bus_id, bus_arg[2], bus_arg[3], bus_arg[4], bus_arg[5], bus_arg[6]);
 	printf("Send a trans req by debug bus.\n");
