@@ -358,9 +358,13 @@ static int db_start(char *sub_str) {
 
 		for (size_t j = 0; NR_REGEX > j; j++) {
 			int ret = regexec(&re[j], bus_tok[i], 1, &pmatch, 0);
+			printf("FFF");
 			char *token = (char *)malloc(pmatch.rm_eo - pmatch.rm_so + 1);
+			printf("GGG");
 			strncpy(token, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so);
+			printf("HHH");
 			token[pmatch.rm_eo - pmatch.rm_so] = '\0';
+			printf("III");
 
 			if (0 == ret) {
 				switch (rules[j].token_type) {
