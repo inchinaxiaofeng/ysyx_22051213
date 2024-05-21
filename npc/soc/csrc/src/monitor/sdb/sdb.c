@@ -351,10 +351,11 @@ static int db_start(char *sub_str) {
 		}
 	}
 
-
 	for (size_t i = 0; NR_BUS_DES > i; i++) {
 		bus_tok[i] = strtok(NULL, " ");
 		if (NULL == bus_tok[i]) { printf(ANSI_FG_RED "%s" ANSI_NONE "\n", bus_tok_descrip[i].description); return 0; }
+		
+		printf("AAA");
 
 		for (size_t j = 0; NR_REGEX > j; j++) {
 			int ret = regexec(&re[j], bus_tok[i], 1, &pmatch, 0);
