@@ -123,7 +123,6 @@ static struct rule {
 #define NR_BUS_CMD	ARRLEN(bus_cmd_table)
 #define NR_REGEX	ARRLEN(rules)
 #define NR_BUS_DES	ARRLEN(bus_tok_descrip)
-static regex_t re[NR_REGEX] = {};
 
 static int cmd_c(char *args) {
     cpu_exec(-1);
@@ -341,7 +340,7 @@ static int db_start(char *sub_str) {
 	/* extrace all the token as the args */
 	char *bus_tok[7];
 	int bus_arg[7];
-//	int nm;
+	regex_t re[NR_REGEX] = {};
 	regmatch_t pmatch;
 	for (size_t i = 0; NR_REGEX > i; i++) {
 		char error_msg[128];
@@ -401,6 +400,7 @@ static int db_start(char *sub_str) {
 
 	debug_bus_req(bus_cmd, bus_id, bus_arg[2], bus_arg[3], bus_arg[4], bus_arg[5], bus_arg[6]);
 	printf("Send a trans req by debug bus.\n");
+	regfree(&re);
 	return 0;
 }
 
