@@ -362,7 +362,7 @@ static int db_start(char *sub_str) {
 			strncpy(token, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so);
 			token[pmatch.rm_eo - pmatch.rm_so] = '\0';
 			if (0 == ret) {
-				switch (rules[j]->token_type) {
+				switch (rules[j].token_type) {
 				case NUM:
 					bus_arg[i] = atoi(bus_tok[i]);
 					break;
