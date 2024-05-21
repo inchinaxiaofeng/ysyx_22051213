@@ -360,8 +360,11 @@ static int db_start(char *sub_str) {
 		for (size_t j = 0; NR_REGEX > j; j++) {
 			printf("TEST\n");
 			int ret = regexec(&re[j], bus_tok[i], 1, &pmatch, 0);
+			printf("test1\n");
 			char *token = (char *)malloc(pmatch.rm_eo - pmatch.rm_so);
+			printf("test2\n");
 			strncpy(token, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so);
+			printf("test3\n");
 			token[pmatch.rm_eo - pmatch.rm_so] = '\0';
 			printf("TEST2\n");
 
