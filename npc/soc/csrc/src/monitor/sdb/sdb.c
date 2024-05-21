@@ -339,6 +339,7 @@ static int db_start(char *sub_str) {
 
 	/* extrace all the token as the args */
 	char *bus_tok[7];
+	assert(0);
 	int bus_arg[7];
 	printf("AAA");
 	regex_t re[NR_REGEX] = {};
