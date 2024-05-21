@@ -117,14 +117,13 @@ static struct rule {
 	{"[0-9]+", NUM}			// num
 };
 
-static regex_t re[NR_REGEX] = {};
-
 #define NR_CMD		ARRLEN(cmd_table)
 #define NR_DB_CMD	ARRLEN(db_cmd_table)
 #define NR_BUS_ID	ARRLEN(bus_id_table)
 #define NR_BUS_CMD	ARRLEN(bus_cmd_table)
 #define NR_REGEX	ARRLEN(rules)
 #define NR_BUS_ARG	ARRLEN(bus_arg)
+static regex_t re[NR_REGEX] = {};
 
 static int cmd_c(char *args) {
     cpu_exec(-1);
