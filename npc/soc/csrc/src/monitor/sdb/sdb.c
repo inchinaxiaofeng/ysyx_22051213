@@ -352,7 +352,7 @@ static int db_start(char *sub_str) {
 			panic("regex compilation failed: %s\n%s", error_msg, rules[i].regex);
 		}
 	}
-assert(0);
+
 	for (size_t i = 0; NR_BUS_DES > i; i++) {
 		bus_tok[i] = strtok(NULL, " ");
 		if (NULL == bus_tok[i]) { printf(ANSI_FG_RED "%s" ANSI_NONE "\n", bus_tok_descrip[i].description); return 0; }
