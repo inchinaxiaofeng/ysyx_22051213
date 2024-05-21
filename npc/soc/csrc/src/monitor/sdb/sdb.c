@@ -340,10 +340,10 @@ static int db_start(char *sub_str) {
 	/* extrace all the token as the args */
 	char *bus_tok[7];
 	int bus_arg[7];
-	printf("AAA");
+	printf("AAA\n");
 	regex_t re[NR_REGEX] = {};
 	regmatch_t pmatch;
-	printf("BBB");
+	printf("BBB\n");
 	for (size_t i = 0; NR_REGEX > i; i++) {
 		int ret = regcomp(&re[i], rules[i].regex, REG_EXTENDED);
 		if (0 != ret) {
@@ -357,17 +357,17 @@ assert(0);
 		bus_tok[i] = strtok(NULL, " ");
 		if (NULL == bus_tok[i]) { printf(ANSI_FG_RED "%s" ANSI_NONE "\n", bus_tok_descrip[i].description); return 0; }
 		
-		printf("EEE");
+		printf("EEE\n");
 
 		for (size_t j = 0; NR_REGEX > j; j++) {
 			int ret = regexec(&re[j], bus_tok[i], 1, &pmatch, 0);
-			printf("FFF");
+			printf("FFF\n");
 			char *token = (char *)malloc(pmatch.rm_eo - pmatch.rm_so + 1);
-			printf("GGG");
+			printf("GGG\n");
 			strncpy(token, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so);
-			printf("HHH");
+			printf("HHH\n");
 			token[pmatch.rm_eo - pmatch.rm_so] = '\0';
-			printf("III");
+			printf("III\n");
 
 			if (0 == ret) {
 				switch (rules[j].token_type) {
