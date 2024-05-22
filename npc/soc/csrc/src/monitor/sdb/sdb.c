@@ -374,7 +374,7 @@ static int db_start(char *sub_str) {
 				default: break; // For 1st and 2nd
 				}
 
-				printf("Org token \"%s\", Arg: %u\n", token, bus_arg[i]);
+				printf("Org token \"%s\", Arg[%d]: %u\n", token, i, bus_arg[i]);
 
 				free(token);
 			}
