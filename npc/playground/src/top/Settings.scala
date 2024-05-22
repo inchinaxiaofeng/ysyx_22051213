@@ -42,7 +42,7 @@ object DefaultSettings {
 		"TraceLoadStore"			-> false,
 		"TraceMMIO"					-> false,
 		// Trace Cache
-		"TraceCache"				-> true,
+		"TraceCache"				-> false,
 		// Tmp, should remove as quickly.
 		"TmpSet"					-> true,
 		// Difftest
