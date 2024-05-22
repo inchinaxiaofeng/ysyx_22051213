@@ -364,7 +364,7 @@ static int db_start(char *sub_str) {
 //				printf("%d + %d = %d, len = %d\n", bus_tok[i], pmatch.rm_so, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so);
 				strncpy(token, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so); // FIXME：不能修正这里的问题，在这个函数处报错
 				token[pmatch.rm_eo - pmatch.rm_so] = '\0';
-				printf("%s\n", token);
+				printf("\"%s\"\n", token);
 
 				switch (rules[j].token_type) {
 				case NUM:
