@@ -354,18 +354,18 @@ static int db_start(char *sub_str) {
 	for (size_t i = 0; NR_BUS_DES > i; i++) {
 		bus_tok[i] = strtok(NULL, " ");
 		if (NULL == bus_tok[i]) { printf(ANSI_FG_RED "%s" ANSI_NONE "\n", bus_tok_descrip[i].description); return 0; }
-		
+
 		for (size_t j = 0; NR_REGEX > j; j++) {
 			int ret = regexec(&re[j], bus_tok[i], 1, &pmatch, 0);
 			if (0 == ret && pmatch.rm_so == 0) {
 				char *token = (char *)malloc(pmatch.rm_eo - pmatch.rm_so + 1);
-				printf("GGG\n");
+//				printf("GGG\n");
 				printf("so %d, eo %d\n", pmatch.rm_so, pmatch.rm_eo);
 				printf("%d + %d = %d, len = %d\n", bus_tok[i], pmatch.rm_so, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so);
 				strncpy(token, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so); // FIXME：不能修正这里的问题，在这个函数处报错
-				printf("HHH\n");
+//				printf("HHH\n");
 				token[pmatch.rm_eo - pmatch.rm_so] = '\0';
-				printf("III\n");
+//				printf("III\n");
 
 				switch (rules[j].token_type) {
 				case NUM:
