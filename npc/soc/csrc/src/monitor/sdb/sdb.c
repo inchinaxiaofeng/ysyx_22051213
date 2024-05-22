@@ -359,12 +359,8 @@ static int db_start(char *sub_str) {
 			int ret = regexec(&re[j], bus_tok[i], 1, &pmatch, 0);
 			if (0 == ret && pmatch.rm_so == 0) {
 				char *token = (char *)malloc(pmatch.rm_eo - pmatch.rm_so + 1);
-//				printf("GGG\n");
-//				printf("so %d, eo %d\n", pmatch.rm_so, pmatch.rm_eo);
-//				printf("%d + %d = %d, len = %d\n", bus_tok[i], pmatch.rm_so, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so);
 				strncpy(token, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so); // FIXME：不能修正这里的问题，在这个函数处报错
 				token[pmatch.rm_eo - pmatch.rm_so] = '\0';
-				printf("\"%s\"\n", token);
 
 				switch (rules[j].token_type) {
 				case NUM:
@@ -378,7 +374,7 @@ static int db_start(char *sub_str) {
 				default: break; // For 1st and 2nd
 				}
 
-				printf("Arg: %d\n", bus_arg[i]);
+				printf("Org token \"%s\", Arg: %u\n", token, bus_arg[i]);
 
 				free(token);
 			}
