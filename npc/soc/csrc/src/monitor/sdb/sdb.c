@@ -379,8 +379,9 @@ static int db_start(char *sub_str) {
 					break;	
 				default: break; // For 1st and 2nd
 				}
+				
+				free(token);
 			}
-			free(token);
 		}		
 	}
 
