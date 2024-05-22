@@ -363,17 +363,11 @@ static int db_start(char *sub_str) {
 				token[pmatch.rm_eo - pmatch.rm_so] = '\0';
 
 				switch (rules[j].token_type) {
-				case NUM:
-					bus_arg[i] = atoi(bus_tok[i]);
-					break;
-				case HEX:
-					// Hexadecimal conversion
-					printf("Trans\n");
-					bus_arg[i] = strtol(token, NULL, 0);
-					break;	
+				case NUM: bus_arg[i] = atoi(bus_tok[i]); break;
+				case HEX: bus_arg[i] = strtol(token, NULL, 0); break;	
 				default: break; // For 1st and 2nd
 				}
-//				printf("Org token \"%s\", Arg[%d]: %u\n", token, i, bus_arg[i]);
+
 				free(token);
 			}
 		}		
