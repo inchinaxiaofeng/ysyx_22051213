@@ -33,7 +33,7 @@ object DefaultSettings {
 		// BasicInfo
 		"TraceBasicInfo"			-> true,
 		// Trace Func Unit
-		"TraceLSU"					-> true,
+		"TraceLSU"					-> false,
 		"TraceALU"					-> false,
 		"TraceMDU"					-> false,
 		// Trace Pipeline Level
@@ -44,14 +44,14 @@ object DefaultSettings {
 		// Trace Cache
 		"TraceCache"				-> false,
 		// Tmp, should remove as quickly.
-		"TmpSet"					-> true,
+		"TmpSet"					-> true, // 
 		// Difftest
 		"DiffTestGPR"				-> true,
 		"DiffTestCSR"				-> true,
 		// Statistics
 		"Statistic"					-> true,
 		// DebugBus
-		"EnableDebugBus"			-> true
+		"EnableDebugBus"			-> true //TODO
 	)
 }
 
