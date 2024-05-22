@@ -339,7 +339,7 @@ static int db_start(char *sub_str) {
 
 	/* extrace all the token as the args */
 	char *bus_tok[7];
-	int bus_arg[7];
+	word_t bus_arg[7];
 	regex_t re[NR_REGEX] = {};
 	regmatch_t pmatch;
 	for (size_t i = 0; NR_REGEX > i; i++) {
