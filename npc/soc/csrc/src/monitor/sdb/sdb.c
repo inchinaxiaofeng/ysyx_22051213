@@ -113,8 +113,8 @@ static struct rule {
 	const char *regex;
 	int token_type;
 } rules[] = {
-	{"[0-9]+", NUM}				// num
-	{"0x[0-9A-Fa-f]+", HEX},	// hex
+	{"[0-9]+", NUM},		// num
+	{"0x[0-9A-Fa-f]+", HEX}	// hex
 };
 
 #define NR_CMD		ARRLEN(cmd_table)
