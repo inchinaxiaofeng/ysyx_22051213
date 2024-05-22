@@ -369,7 +369,6 @@ static int db_start(char *sub_str) {
 
 				switch (rules[j].token_type) {
 				case NUM:
-					memcpy()
 					bus_arg[i] = atoi(bus_tok[i]);
 					break;
 				case HEX:
@@ -379,7 +378,7 @@ static int db_start(char *sub_str) {
 					break;	
 				default: break; // For 1st and 2nd
 				}
-				
+
 				free(token);
 			}
 		}		
