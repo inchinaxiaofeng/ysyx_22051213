@@ -378,6 +378,8 @@ static int db_start(char *sub_str) {
 				default: break; // For 1st and 2nd
 				}
 
+				printf("Arg: %d\n", bus_arg[i]);
+
 				free(token);
 			}
 		}		
