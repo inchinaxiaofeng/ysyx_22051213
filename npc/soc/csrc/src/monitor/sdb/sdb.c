@@ -113,8 +113,8 @@ static struct rule {
 	const char *regex;
 	int token_type;
 } rules[] = {
-	{"0x[0-9A-Fa-f]+", HEX},	// hex
 	{"[0-9]+", NUM}				// num
+	{"0x[0-9A-Fa-f]+", HEX},	// hex
 };
 
 #define NR_CMD		ARRLEN(cmd_table)
@@ -359,7 +359,7 @@ static int db_start(char *sub_str) {
 			int ret = regexec(&re[j], bus_tok[i], 1, &pmatch, 0);
 			if (0 == ret && pmatch.rm_so == 0) {
 				char *token = (char *)malloc(pmatch.rm_eo - pmatch.rm_so + 1);
-				strncpy(token, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so); // FIXME：不能修正这里的问题，在这个函数处报错
+				strncpy(token, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so);
 				token[pmatch.rm_eo - pmatch.rm_so] = '\0';
 
 				switch (rules[j].token_type) {
