@@ -340,10 +340,8 @@ static int db_start(char *sub_str) {
 	/* extrace all the token as the args */
 	char *bus_tok[7];
 	int bus_arg[7];
-	printf("AAA\n");
 	regex_t re[NR_REGEX] = {};
 	regmatch_t pmatch;
-	printf("BBB\n");
 	for (size_t i = 0; NR_REGEX > i; i++) {
 		int ret = regcomp(&re[i], rules[i].regex, REG_EXTENDED);
 		if (0 != ret) {
@@ -357,23 +355,21 @@ static int db_start(char *sub_str) {
 		bus_tok[i] = strtok(NULL, " ");
 		if (NULL == bus_tok[i]) { printf(ANSI_FG_RED "%s" ANSI_NONE "\n", bus_tok_descrip[i].description); return 0; }
 		
-		printf("EEE\n");
-
 		for (size_t j = 0; NR_REGEX > j; j++) {
 			int ret = regexec(&re[j], bus_tok[i], 1, &pmatch, 0);
-			printf("FFF\n");
-			char *token = (char *)malloc(pmatch.rm_eo - pmatch.rm_so + 1);
-			printf("GGG\n");
-			printf("so %d, eo %d\n", pmatch.rm_so, pmatch.rm_eo);
-			printf("%d + %d = %d, len = %d\n", bus_tok[i], pmatch.rm_so, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so);
-			strncpy(token, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so); // FIXME：不能修正这里的问题，在这个函数处报错
-			printf("HHH\n");
-			token[pmatch.rm_eo - pmatch.rm_so] = '\0';
-			printf("III\n");
+			if (0 == ret && pmatch.rm_so == 0) {
+				char *token = (char *)malloc(pmatch.rm_eo - pmatch.rm_so + 1);
+				printf("GGG\n");
+				printf("so %d, eo %d\n", pmatch.rm_so, pmatch.rm_eo);
+				printf("%d + %d = %d, len = %d\n", bus_tok[i], pmatch.rm_so, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so);
+				strncpy(token, bus_tok[i] + pmatch.rm_so, pmatch.rm_eo - pmatch.rm_so); // FIXME：不能修正这里的问题，在这个函数处报错
+				printf("HHH\n");
+				token[pmatch.rm_eo - pmatch.rm_so] = '\0';
+				printf("III\n");
 
-			if (0 == ret) {
 				switch (rules[j].token_type) {
 				case NUM:
+					memcpy()
 					bus_arg[i] = atoi(bus_tok[i]);
 					break;
 				case HEX:
