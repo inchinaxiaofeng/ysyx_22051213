@@ -76,7 +76,7 @@ VL_ATTR_COLD void VSimTop___024root___eval_settle(VSimTop___024root* vlSelf) {
 #ifdef VL_DEBUG
                 VSimTop___024root___dump_triggers__stl(vlSelf);
 #endif
-                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 7118, "", "Settle region did not converge.");
+                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 6899, "", "Settle region did not converge.");
             }
             vlSelf->__VstlIterCount = ((IData)(1U) 
                                        + vlSelf->__VstlIterCount);
@@ -395,6 +395,7 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
                                                 == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state));
     vlSelf->SimTop__DOT__arbiter__DOT___T_34 = (2U 
                                                 == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state));
+    vlSelf->SimTop__DOT__TP_SRAM__DOT___GEN = vlSelf->SimTop__DOT__TP_SRAM__DOT__readBeatCnt_value;
     vlSelf->SimTop__DOT__MMIO__DOT___GEN = vlSelf->SimTop__DOT__MMIO__DOT__readBeatCnt_value;
     vlSelf->io_icacheHitCnt = vlSelf->SimTop__DOT__icacheHitCnt;
     vlSelf->io_icacheMissCnt = vlSelf->SimTop__DOT__icacheMissCnt;
@@ -3515,12 +3516,10 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__TP_SRAM__DOT__writeBeatCnt_value = 0;
     vlSelf->SimTop__DOT__TP_SRAM__DOT__state_load = 0;
     vlSelf->SimTop__DOT__TP_SRAM__DOT__state_store = 0;
-    vlSelf->SimTop__DOT__TP_SRAM__DOT__c = 0;
-    vlSelf->SimTop__DOT__TP_SRAM__DOT__c_1 = 0;
-    vlSelf->SimTop__DOT__TP_SRAM__DOT__c_2 = 0;
-    vlSelf->SimTop__DOT__TP_SRAM__DOT__c_3 = 0;
+    vlSelf->SimTop__DOT__TP_SRAM__DOT___GEN = 0;
     vlSelf->SimTop__DOT__TP_SRAM__DOT__iReadAddr = 0;
     vlSelf->SimTop__DOT__TP_SRAM__DOT__iWriteAddr = 0;
+    vlSelf->SimTop__DOT__TP_SRAM__DOT__iWriteData = 0;
     vlSelf->SimTop__DOT__TP_SRAM__DOT__iByteMask = 0;
     vlSelf->SimTop__DOT__TP_SRAM__DOT__rBeatSize = 0;
     vlSelf->SimTop__DOT__TP_SRAM__DOT__wBeatSize = 0;
@@ -3528,11 +3527,7 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__MMIO__DOT__writeBeatCnt_value = 0;
     vlSelf->SimTop__DOT__MMIO__DOT__state_load = 0;
     vlSelf->SimTop__DOT__MMIO__DOT__state_store = 0;
-    vlSelf->SimTop__DOT__MMIO__DOT__c = 0;
-    vlSelf->SimTop__DOT__MMIO__DOT__c_1 = 0;
     vlSelf->SimTop__DOT__MMIO__DOT___GEN = 0;
-    vlSelf->SimTop__DOT__MMIO__DOT__c_2 = 0;
-    vlSelf->SimTop__DOT__MMIO__DOT__c_3 = 0;
     vlSelf->SimTop__DOT__MMIO__DOT__iReadAddr = 0;
     vlSelf->SimTop__DOT__MMIO__DOT__iWriteAddr = 0;
     vlSelf->SimTop__DOT__MMIO__DOT__iWriteData = 0;
