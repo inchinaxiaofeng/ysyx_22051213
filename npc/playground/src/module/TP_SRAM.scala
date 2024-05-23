@@ -40,7 +40,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 
 	switch (state_load) {
 		is (s_idle) {
-			Debug("[State Load] s_idle\n")
+//			Debug("[State Load] s_idle\n")
 			readBeatCnt.reset()
 			when (io.ar.fire) {
 				state_load := s_exec
@@ -48,7 +48,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 		}
 
 		is (s_exec) {
-			Debug("[State Load] s_exec\n")
+//			Debug("[State Load] s_exec\n")
 			readBeatCnt.inc()
 			when (io.r.fire && (readBeatCnt.value === (io.ar.bits.len - 1.U))) { state_load := s_idle }
 		}
@@ -56,7 +56,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 
 	switch (state_store) {
 		is (s_idle) {
-			Debug("[State Store] s_idle\n")
+//			Debug("[State Store] s_idle\n")
 			writeBeatCnt.reset()
 			when (io.aw.fire && io.w.fire) {
 				state_store := s_exec
@@ -64,7 +64,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 		}
 
 		is (s_exec) {
-			Debug("[State Store] s_exec\n")
+//			Debug("[State Store] s_exec\n")
 			writeBeatCnt.inc()
 			when (io.b.fire && (writeBeatCnt.value === (io.aw.bits.len - 1.U))) { state_store := s_idle }
 		}
