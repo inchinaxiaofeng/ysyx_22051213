@@ -7,7 +7,6 @@ import chisel3.util.experimental.BoringUtils
 import defs._
 import top.Settings
 import utils._
-import java.rmi.server.UID
 
 object CSRCtrl {
 	def jmp  = "b000".U

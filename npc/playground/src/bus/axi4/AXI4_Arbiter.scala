@@ -113,7 +113,7 @@ class AXI4_Arbiter extends MarCoreModule {
 	switch (state) {
 		is (s_idle) {
 			when (InstFetch.ar.valid && LoadStore.ar.valid) {
-				Info("[LoadStore <===> SRAM] idle ifvr%x,%x lsvr%x,%x\n", InstFetch.ar.valid, InstFetch.ar.ready, LoadStore.ar.valid, LoadStore.ar.ready)
+				Info("[LoadStore <=-=> SRAM] idle ifvr%x,%x lsvr%x,%x\n", InstFetch.ar.valid, InstFetch.ar.ready, LoadStore.ar.valid, LoadStore.ar.ready)
 				LoadStore.ar <> Arbiter.ar
 				LoadStore.r  <> Arbiter.r
 				InstFetch.ar.ready := false.B
@@ -121,7 +121,7 @@ class AXI4_Arbiter extends MarCoreModule {
 				InstFetch.r.bits.apply()
 				state := s_ls_exec
 			}.elsewhen (InstFetch.ar.valid && !LoadStore.ar.valid) {
-				Info("[InstFetch <===> SRAM] idle ifvr%x,%x lsvr%x,%x\n", InstFetch.ar.valid, InstFetch.ar.ready, LoadStore.ar.valid, LoadStore.ar.ready)
+				Info("[InstFetch <=-=> SRAM] idle ifvr%x,%x lsvr%x,%x\n", InstFetch.ar.valid, InstFetch.ar.ready, LoadStore.ar.valid, LoadStore.ar.ready)
 				InstFetch.ar <> Arbiter.ar
 				InstFetch.r  <> Arbiter.r
 				LoadStore.ar.ready := false.B
@@ -129,7 +129,7 @@ class AXI4_Arbiter extends MarCoreModule {
 				LoadStore.r.bits.apply()
 				state := s_if_exec
 			}.elsewhen (!InstFetch.ar.valid && LoadStore.ar.valid) {
-				Info("[LoadStore <===> SRAM] idle ifvr%x,%x lsvr%x,%x\n", InstFetch.ar.valid, InstFetch.ar.ready, LoadStore.ar.valid, LoadStore.ar.ready)
+				Info("[LoadStore <=-=> SRAM] idle ifvr%x,%x lsvr%x,%x\n", InstFetch.ar.valid, InstFetch.ar.ready, LoadStore.ar.valid, LoadStore.ar.ready)
 				LoadStore.ar <> Arbiter.ar
 				LoadStore.r  <> Arbiter.r
 				InstFetch.ar.ready := false.B
@@ -154,7 +154,7 @@ class AXI4_Arbiter extends MarCoreModule {
 			LoadStore.ar.ready := false.B
 			LoadStore.r.valid := false.B
 			LoadStore.r.bits.apply()
-			when (InstFetch.r.fire) { state := s_idle }
+			when (InstFetch.r.fire && InstFetch.r.bits.last) { state := s_idle }
 		}
 
 		is (s_ls_exec) {
@@ -164,8 +164,7 @@ class AXI4_Arbiter extends MarCoreModule {
 			InstFetch.ar.ready := false.B
 			InstFetch.r.valid := false.B
 			InstFetch.r.bits.apply()
-			when (LoadStore.r.fire) { state := s_idle }
+			when (LoadStore.r.fire && LoadStore.r.bits.last) { state := s_idle }
 		}
 	}
-
 }

@@ -8,6 +8,7 @@ import defs._
 import units._
 import utils._
 import bus.cacheBus._
+import bus.debugBus.{DebugBus, DebugBusCrossbar1toN}
 import module.cache._
 
 class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
@@ -21,6 +22,8 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val difftest_commit = Decoupled(new CommitIO)
 		val difftest_instr = Output(UInt(XLEN.W))
 		val difftest_redirect = new RedirectIO
+		val statistic_hm2 = Output(UInt(4.W))
+		val debugBus = Flipped(new DebugBus)
 	}
 	val io = IO(new MarCoreIO)
 
@@ -40,12 +43,24 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val itlb = Reg(Bool())
 		val dtlb = Reg(Bool())
 
-		io.dmem <> Cache(in = backend.io.dmem, mmio = mmioXbar.io.in.drop(1), flush = "b00".U, empty = dtlb, swapPolicy = Settings.getString("DCacheSwapPolicy"), enable = HasDCache)(CacheConfig(ro = false, name = "dcache", userBits = DCacheUserBundleWidth, cacheLevel = 2))
-		io.imem <> Cache(in = frontend.io.imem, mmio = mmioXbar.io.in.take(1), flush = Fill(2, frontend.io.flushVec(0)), empty = itlb, swapPolicy = Settings.getString("ICacheSwapPolicy"), enable = HasICache)(CacheConfig(ro = true, name = "icache", userBits = ICacheUserBundleWidth, cacheLevel = 2))
+		val statistic_hmi = Wire(UInt(2.W))
+		val statistic_hmd = Wire(UInt(2.W))
+
+		// Debug Bus
+//		val icacheDebugBus = Wire(new DebugBus)
+//		val dcacheDebugBus = Wire(new DebugBus)
+		val xbarDebug = Module(new DebugBusCrossbar1toN(2))
+		xbarDebug.io.in <> io.debugBus
+//		icacheDebugBus := xbarDebug.outs(0)
+//		dcacheDebugBus := xbarDebug.outs(1)
+
+		io.dmem <> Cache(in = backend.io.dmem, mmio = mmioXbar.io.in.drop(1), flush = "b00".U, empty = dtlb, swapPolicy = Settings.getString("DCacheSwapPolicy"), enable = HasDCache, statistic_hm = statistic_hmd, debugBus = xbarDebug.io.outs(1))(CacheConfig(ro = false, name = "dcache", userBits = DCacheUserBundleWidth, cacheLevel = 2))
+		io.imem <> Cache(in = frontend.io.imem, mmio = mmioXbar.io.in.take(1), flush = Fill(2, frontend.io.flushVec(0)), empty = itlb, swapPolicy = Settings.getString("ICacheSwapPolicy"), enable = HasICache, statistic_hm = statistic_hmi, debugBus = xbarDebug.io.outs(0))(CacheConfig(ro = true, name = "icache", userBits = ICacheUserBundleWidth, cacheLevel = 2))
+
+		io.statistic_hm2 := Cat(statistic_hmi, statistic_hmd)
 
 		PipelineVector2Connect(new DecodeIO, frontend.io.out(0), frontend.io.out(1), backend.io.in(0), backend.io.in(1), frontend.io.flushVec(1), 1)
 
-		io.imem <> Cache(in = frontend.io.imem, mmio = mmioXbar.io.in.take(1), flush = Fill(2, frontend.io.flushVec(0)), empty = false.B, swapPolicy = Settings.getString("ICacheSwapPolicy"), enable = HasICache)(CacheConfig(ro = true, name = "icache", userBits = ICacheUserBundleWidth))
 		frontend.io.ipf := false.B // Fixme maybe
 
 		// redirect

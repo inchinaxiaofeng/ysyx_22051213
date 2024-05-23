@@ -23,18 +23,6 @@ typedef struct {
 	vaddr_t pc; // Reg
 	int commit;
 	// Pipeline Debug
-	vaddr_t ls_wb_pc; uint32_t ls_wb_instr; int ls_wb_pcEnable;
-	vaddr_t ex_ls_pc; uint32_t ex_ls_instr; int ex_ls_pcEnable;
-	vaddr_t id_ex_pc; uint32_t id_ex_instr; int id_ex_pcEnable;
-	vaddr_t if_id_pc; uint32_t if_id_instr; int if_id_pcEnable;
-	vaddr_t rf_pc;    uint32_t rf_instr;    int rf_pcEnable;
-
-#ifdef JUMP_TRACE
-   	vaddr_t dnpc; 
-   	int instr_jump; int instr_branch; int instr_pcPlusSrc;
-	int idu_pcSrc;
-   	word_t bruSrcA; word_t bruSrcB; int bruOutC; int bruCtrl;
-#endif
 
    	uint32_t instr; // same cycle with pc_commit
    	// Debug
@@ -42,6 +30,14 @@ typedef struct {
    	bool stallF, stallD, flushE;
    	int8_t exu_forwardA, exu_forwardB, 
 			idu_forwardA, idu_forwardB;
+
+	uint64_t icacheHit, icacheMiss, dcacheHit, dcacheMiss;
+
+	// Debug Bus
+	// Req
+	int req_ready;
+	// Resp
+	int resp_valid; uint64_t data[8], user; int id, resp, len;
 } CPU_state;
 
 // decode

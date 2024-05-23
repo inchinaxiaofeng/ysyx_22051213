@@ -50,7 +50,7 @@ static void trace_and_difftest() {
 #endif
     if (g_print_step) { IFDEF(CONFIG_ITRACE, puts(_this->logbuf)); }
 #ifdef CONFIG_DIFFTEST
-    if (env_cpu.commit && EBREAK != env_cpu.instr&INSTR_MASK) {
+    if (env_cpu.commit && EBREAK != (env_cpu.instr&INSTR_MASK)) {
 		difftest_step(env_cpu.pc, env_cpu.pc_commit);
 	} else if (RESET_VECTOR == env_cpu.pc_commit) {
 		difftest_reg_init();
@@ -80,7 +80,7 @@ static void trace_and_difftest() {
 static void exec_once() {
     isa_exec_once();
 //    printf("0x%x\n", env_cpu.instr);
-    if (EBREAK == env_cpu.instr & INSTR_MASK) { SIMTRAP(env_cpu.pc_commit, 0); }// a0
+    if (EBREAK == (env_cpu.instr & INSTR_MASK)) { SIMTRAP(env_cpu.pc_commit, 0); }// a0
 }
 
 static void execute(uint64_t n) {
@@ -101,6 +101,7 @@ static void statistic() {
     Log("total guest instructions = " NUMBERIC_FMT, g_nr_guest_inst);
     Log("total guest cycle = " NUMBERIC_FMT, g_nr_guest_cycle_num);
     Log("commit rate = %f", (float)g_nr_guest_inst/(float)g_nr_guest_cycle_num);
+    Log("L1 ICache Total %ld Hit %ld Miss %ld DCache Total %ld Hit %ld Miss %ld", env_cpu.icacheHit+env_cpu.icacheMiss, env_cpu.icacheHit, env_cpu.icacheMiss, env_cpu.dcacheHit+env_cpu.dcacheMiss, env_cpu.dcacheHit, env_cpu.dcacheMiss);
     if (0 < g_timer) Log("simulation frequency = " NUMBERIC_FMT " inst/s", g_nr_guest_inst * 1000000 / g_timer);
     else Log("Finish running in less than 1 us and can not calculate the simulation frequency");
 }

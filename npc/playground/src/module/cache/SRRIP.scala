@@ -8,6 +8,7 @@ import defs._
 import utils._
 import top.Settings
 import bus.cacheBus._
+import bus.debugBus._
 import module.cache._
 
 sealed class SRRIPMetaBundle(ageBits: Int)(implicit cacheConfig: CacheConfig) extends MetaBundle {
@@ -117,7 +118,6 @@ sealed class SRRIPCacheStage2(implicit val cacheConfig: CacheConfig) extends Cac
 
 	/* 驱动命中向量信号 */
 	val hitVec = VecInit(metaWay.map(m => m.valid && (m.tag === addr.tag) && io.in.valid)).asUInt
-	Debug("Hit Vec: %b\n", hitVec)
 	val victimWaymask = if (Ways > 1) (1.U << victimIdx) else "b1".U
 
 	/* 找到非法值行 */
@@ -153,9 +153,10 @@ sealed class SRRIPCacheStage2(implicit val cacheConfig: CacheConfig) extends Cac
 	io.out.bits.req <> req
 	io.out.valid := io.in.valid
 	io.in.ready := !io.in.valid || io.out.fire
-
-	Debug("[isFD:%d isFDreg:%d inFire:%d invalid:%d\n", isForwardData, isForwardDataReg, io.in.fire, io.in.valid)
-	Debug("[isFM:%d isFMreg:%d metawreq:%x widx:%x ridx:%x\n", isForwardMeta, isForwardMetaReg, io.metaWriteBus.req.valid, io.metaWriteBus.req.bits.setIdx, getMetaIdx(req.addr))
+	if (Settings.get("TraceCache")) {
+		Debug("[isFD:%d isFDreg:%d inFire:%d invalid:%d\n", isForwardData, isForwardDataReg, io.in.fire, io.in.valid)
+		Debug("[isFM:%d isFMreg:%d metawreq:%x widx:%x ridx:%x\n", isForwardMeta, isForwardMetaReg, io.metaWriteBus.req.valid, io.metaWriteBus.req.bits.setIdx, getMetaIdx(req.addr))
+	}
 }
 
 // Write Back
@@ -177,6 +178,8 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 		// use to distinguish prefetch request and normal request
 		val dataReadRespToL1 = Output(Bool())
 		val forwardRRPVBios = Output(UInt(ageBits.W))
+
+		val statistic_hm = Output(UInt(2.W))
 	}
 	val io = IO(new CacheStage3IO)
 
@@ -190,18 +193,30 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	val hit		= io.in.valid && io.in.bits.hit
 	val miss	= io.in.valid && !io.in.bits.hit
 	val hitReadBurst = hit && !req.write && req.len =/= 1.U
-	Debug("read burst %x\n", hitReadBurst)
 	val meta = Mux1H(io.in.bits.waymask, io.in.bits.metas) // 一个Meta Bundle
 	assert(!(mmio && hit), "MMIO request should not hit in cache")
+
+	io.statistic_hm := Cat(hit, miss)
 
 	if (cacheName == "dcache") {
 		BoringUtils.addSource(WireInit(mmio), "lsuMMIO")
 	}
 
+//	if (Settings.get("Statistic") && cacheName == "icache") {
+//		BoringUtils.addSource(WireInit(hit), "icacheHit")
+//		BoringUtils.addSource(WireInit(miss), "icacheMiss")
+//		Debug("Hit %d Miss %d\n", hit, miss)
+//	}
+//
+//	if (Settings.get("Statistic") && cacheName == "dcache") {
+//		BoringUtils.addSource(WireInit(hit), "dcacheHit")
+//		BoringUtils.addSource(WireInit(miss), "dcacheMiss")
+//		Debug("Hit %d Miss %d\n", hit, miss)
+//	}
+
 	/* 驱动数据线，驱动字掩码 */
 	val useForwardData = io.in.bits.isForwardData && io.in.bits.waymask === io.in.bits.forwardData.waymask.getOrElse("b1".U)
 	val dataReadArray = Mux1H(io.in.bits.waymask, io.in.bits.datas).data // Fixme:或许是Mask的问题，导致不能正确的读出对应的通道
-//	Debug("Waymask: %b\n", io.in.bits.waymask)
 	val dataRead = Mux(useForwardData, io.in.bits.forwardData.data.data, dataReadArray)
 	val wordMask = Mux(!ro.B && req.write, MaskExpend(req.strb), 0.U(DataBits.W)) // 得到供MaskData需要的以字为粒度的位掩码
 
@@ -211,8 +226,18 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	}
 
 	val hitWrite = hit && req.write
-	val dataHitWriteBus = Wire(CacheDataArrayWriteBus()).apply(data = Wire(new DataBundle).apply(MaskData(dataRead, req.data, wordMask)), valid = hitWrite, setIdx = Cat(addr.index, Mux(req.write && req.len =/= 1.U, writeL2BeatCnt.value, addr.wordIndex)), waymask = io.in.bits.waymask)
-	val metaHitWriteBus = Wire(CacheMetaArrayWriteBus()).apply(valid = hit, setIdx = getMetaIdx(req.addr), waymask = io.in.bits.waymask, data = Wire(new SRRIPMetaBundle(ageBits = ageBits)).apply(tag = meta.tag, valid = true.B, dirty = Mux(req.write, (!ro).B, meta.dirty), rrpv = 0.U))
+	val dataHitWriteBus = Wire(CacheDataArrayWriteBus()).apply(
+		valid = hitWrite,
+		setIdx = Cat(addr.index, Mux(req.write && req.len =/= 1.U, writeL2BeatCnt.value, addr.wordIndex)), 
+		waymask = io.in.bits.waymask,
+		data = Wire(new DataBundle).apply(MaskData(dataRead, req.data, wordMask))
+	)
+	val metaHitWriteBus = Wire(CacheMetaArrayWriteBus()).apply(
+		valid = hitWrite && !meta.dirty,
+		setIdx = getMetaIdx(req.addr),
+		waymask = io.in.bits.waymask,
+		data = Wire(new SRRIPMetaBundle(ageBits = ageBits)).apply(tag = meta.tag, valid = true.B, dirty = Mux(req.write, (!ro).B, meta.dirty), rrpv = 0.U)
+	)
 
 	val s_idle :: s_memReadReq :: s_memReadResp :: s_memWriteReq :: s_memWriteResp :: s_mmioReq :: s_mmioResp :: s_wait_resp :: s_release :: Nil = Enum(9)
 	val state = RegInit(s_idle)
@@ -241,7 +266,15 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 							else Cat(req.addr(PAddrBits-1, 2), 0.U(2.W)))
 	// dirty block address
 	val waddr = Cat(meta.tag, addr.index, 0.U(OffsetBits.W))
-	io.mem.req.bits.apply(addr = Mux(state === s_memReadReq, raddr, waddr), size = (if (XLEN == 64) "b11".U else "b10".U), data = dataHitWay, strb = Fill(DataBytes, 1.U), write = state=/=s_memReadReq, last = writeBeatCnt.value===(LineBeats-1).U, len = LineBeats.U)
+	io.mem.req.bits.apply(
+		addr = Mux(state === s_memReadReq, raddr, waddr),
+		size = (if (XLEN == 64) "b11".U else "b10".U),
+		data = dataHitWay,
+		strb = Fill(DataBytes, 1.U),
+		write = state =/= s_memReadReq,
+		last = writeBeatCnt.value === (LineBeats-1).U,
+		len = LineBeats.U
+	)
 
 	/* Mem通道握手信号 */
 	io.mem.resp.ready := true.B
@@ -273,22 +306,22 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 			}.elsewhen ((miss || mmio) && !io.flush) {
 				state := Mux(mmio, s_mmioReq, Mux(!ro.B && meta.dirty, s_memWriteReq, s_memReadReq))
 			}
-			if (Settings.get("TraceCache")) Debug("s_idle\n")
+			if (Settings.get("TraceCache")) Debug("[State1 s_idle]\n")
 		}
 
-		is (s_mmioReq) { when (io.mmio.req.fire) { state := s_mmioResp; if (Settings.get("TraceCache")) Debug("s_mmioReq\n") } }
-		is (s_mmioResp) { when (io.mmio.resp.fire) { state := s_wait_resp; if (Settings.get("TraceCache")) Debug("s_mmioResp\n") } }
+		is (s_mmioReq) { when (io.mmio.req.fire) { state := s_mmioResp; if (Settings.get("TraceCache")) Debug("[State1 s_mmioReq]\n") } }
+		is (s_mmioResp) { when (io.mmio.resp.fire) { state := s_wait_resp; if (Settings.get("TraceCache")) Debug("[State1 s_mmioResp]\n") } }
 
 		is (s_release) {
 			when (respToL1Fire) { readBeatCnt.inc() }
 			when (releaseLast || respToL1Fire && respToL1Last) { state := s_idle }
-			if (Settings.get("TraceCache")) Debug("s_release\n")
+			if (Settings.get("TraceCache")) Debug("[State1 s_release]\n")
 		}
 
 		is (s_memReadReq) { when (io.mem.req.fire) {
 			state := s_memReadResp
 			readBeatCnt.value := addr.wordIndex
-			if (Settings.get("TraceCache")) Debug("s_memReadReq\n")
+			if (Settings.get("TraceCache")) Debug("[State1 s_memReadReq]\n")
 		}}
 
 		is (s_memReadResp) {
@@ -298,39 +331,51 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 				when (req.write && req.len =/= 1.U) { writeL2BeatCnt.value := 0.U}
 				when (io.mem.resp.bits.last) { state := s_wait_resp }
 			}
-			if (Settings.get("TraceCache")) Debug("s_memReadResp\n")
+			if (Settings.get("TraceCache")) Debug("[State1 s_memReadResp]\n")
 		}
 
 		is (s_memWriteReq) {
 			when (io.mem.req.fire) { writeBeatCnt.inc() }
 			when (io.mem.req.bits.last && io.mem.req.fire) { state := s_memWriteResp }
-			if (Settings.get("TraceCache")) Debug("s_memWriteReq\n")
+			if (Settings.get("TraceCache")) Debug("[State1 s_memWriteReq]\n")
 		}
 
-		is (s_memWriteResp) { when (io.mem.resp.fire) { state := s_memReadReq }; if (Settings.get("TraceCache")) Debug("s_memWriteResp\n") }
-		is (s_wait_resp) { when (io.out.fire || needFlush || alreadyOutFire) { state := s_idle }; if (Settings.get("TraceCache")) Debug("s_wait_resp\n") }
+		is (s_memWriteResp) { when (io.mem.resp.fire) { state := s_memReadReq }; if (Settings.get("TraceCache")) Debug("[State1 s_memWriteResp]\n") }
+		is (s_wait_resp) { when (io.out.fire || needFlush || alreadyOutFire) { state := s_idle }; if (Settings.get("TraceCache")) Debug("[State1 s_wait_resp]\n") }
 	}
 
 	// dataRefill
 	val dataRefill = MaskData(io.mem.resp.bits.data, req.data, Mux(readingFirst, wordMask, 0.U(DataBits.W)))
-	val dataRefillWriteBus = Wire(CacheDataArrayWriteBus()).apply(valid = (state === s_memReadResp) && io.mem.resp.fire, setIdx = Cat(addr.index, readBeatCnt.value), data = Wire(new DataBundle).apply(dataRefill), waymask = io.in.bits.waymask)
+	val dataRefillWriteBus = Wire(CacheDataArrayWriteBus()).apply(
+		valid = (state === s_memReadResp) && io.mem.resp.fire,
+		setIdx = Cat(addr.index, readBeatCnt.value),
+		data = Wire(new DataBundle).apply(dataRefill),
+		waymask = io.in.bits.waymask
+	)
 
-	dataWriteArb.io.in(0) <> dataHitWriteBus.req
-	dataWriteArb.io.in(1) <> dataRefillWriteBus.req
-	io.dataWriteBus.req <> dataWriteArb.io.out // Forwarding
+	dataWriteArb.io.in(0)	<> dataHitWriteBus.req
+	dataWriteArb.io.in(1)	<> dataRefillWriteBus.req
+	io.dataWriteBus.req		<> dataWriteArb.io.out // Forwarding
 
-	val metaRefillWriteBus = Wire(CacheMetaArrayWriteBus()).apply(valid = (state === s_memReadResp) && io.mem.resp.fire && io.mem.resp.bits.last && !io.mem.resp.bits.write, data = Wire(new SRRIPMetaBundle(ageBits = ageBits)).apply(valid = true.B, tag = addr.tag, dirty = !ro.B && req.write, rrpv = (1.U << ageBits) - 2.U), setIdx = getMetaIdx(req.addr), waymask = io.in.bits.waymask)
-
-	metaWriteArb.io.in(0) <> metaHitWriteBus.req
-	metaWriteArb.io.in(1) <> metaRefillWriteBus.req
-	io.metaWriteBus.req <> metaWriteArb.io.out // Forwarding and Write to SRAM
+	val metaRefillWriteBus = Wire(CacheMetaArrayWriteBus()).apply(
+		valid = (state === s_memReadResp) && io.mem.resp.fire && io.mem.resp.bits.last && !io.mem.resp.bits.write,
+		data = Wire(new SRRIPMetaBundle(ageBits = ageBits)).apply(valid = true.B, tag = addr.tag, dirty = !ro.B && req.write, rrpv = (1.U << ageBits) - 2.U),
+		setIdx = getMetaIdx(req.addr),
+		waymask = io.in.bits.waymask
+	)
+	metaWriteArb.io.in(0)	<> metaHitWriteBus.req
+	metaWriteArb.io.in(1)	<> metaRefillWriteBus.req
+	io.metaWriteBus.req		<> metaWriteArb.io.out // Forwarding and Write to SRAM
 	io.forwardRRPVBios := maxRRPV - io.in.bits.crtMaxRRPV
 
-	val metaFlushWriteBus = Wire(CacheMetaArrayFlushBus()).apply(valid = io.in.bits.crtMaxRRPV =/= maxRRPV, waymask = io.in.bits.flushWaymask, data = Wire(new SRRIPMetaBundle(ageBits = ageBits)).apply(rrpv = io.in.bits.crtMaxRRPV), cmd = FlushCmd.PLUS)
+	val metaFlushWriteBus = Wire(CacheMetaArrayFlushBus()).apply(
+		valid = io.in.bits.crtMaxRRPV =/= maxRRPV,
+		waymask = io.in.bits.flushWaymask,
+		data = Wire(new SRRIPMetaBundle(ageBits = ageBits)).apply(rrpv = io.in.bits.crtMaxRRPV),
+		cmd = FlushCmd.PLUS
+	)
 	io.flushBus <> metaFlushWriteBus // Forwarding and Write to SRAM
-	// Watch me:
-//		io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand) >> req.addr(2, 0) * 8.U // 临时写法，避免出现读取位宽与指令宽度不对齐的错误
-//		// TODO: 为非多发射配置数据BIOS
+//	TODO: 为非多发射配置数据BIOS
 
 	if (cacheLevel == 2) {
 		when ((state === s_memReadResp) && io.mem.resp.fire && req.len =/= 1.U) {
@@ -370,7 +415,6 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 		Mux(req.write && (hit || !hit && state === s_wait_resp), true.B, (state === s_memReadResp && io.mem.resp.fire && !req.write)) || (respToL1Fire && respToL1Last && state === s_release),
 		Mux(hit, true.B, Mux(req.write || mmio, state === s_wait_resp, afterFirstRead && !alreadyOutFire))
 	)
-//	io.out.valid := io.in.valid && Mux((req.len =/= 1.U), Mux(req.write && (hit || !hit && state === s_wait_resp, true.B, (state === s_memReadResp && io.mem.resp.fire && !req.write)) || (respToL1Fire && respToL1Last && state === s_release))) // Mux(hit, true.B, Mux(req.write || mmio, state === s_wait_resp, afterFirstRead && !alreadyOutFire)) // Fixme
 
 	// 在使用关键字优先技术时，s2和s3之间的流水线寄存器在处理完一个miss req之前不能被重写。使用io.isFinish来指req结束的时候。
 	io.isFinish := Mux(hit || req.write, io.out.fire, (state === s_wait_resp) && (io.out.fire || alreadyOutFire))
@@ -378,17 +422,37 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	io.in.ready := io.out.ready && (state === s_idle && !hitReadBurst) && !miss
 	io.dataReadRespToL1 := hitReadBurst && (state === s_idle && io.out.ready || state === s_release && state2 === s2_dataOK)
 
-	Debug(hit, "[HIT]\n")
-	Debug(miss, "[MISS]\n")
-
 	assert(!(metaHitWriteBus.req.valid && metaRefillWriteBus.req.valid))
 	assert(!(dataHitWriteBus.req.valid && dataRefillWriteBus.req.valid))
 	assert(!(!ro.B && io.flush), "only allow to flush icache")
+	if (Settings.get("TraceCache")) {
+//		Debug(io.metaWriteBus.req.fire, "%d: [" + cacheName + "S3]: metaWrite idx %x wmask %b meta %x%x:%x\n", GTimer(), io.metaWriteBus.req.bits.setIdx, io.metaWriteBus.req.bits.waymask.get, io.metaWriteBus.req.bits.data.valid, io.metaWriteBus.req.bits.data.dirty, io.metaWriteBus.req.bits.data.tag)
+		Debug("in.vr (%d,%d) hit = %x state = %d addr = %x isFinish %d\n", io.in.valid, io.in.ready, hit, state, req.addr, io.isFinish)
+		Debug("out.valid %d rdata %x user %x id %x\n", io.out.valid, io.out.bits.data, io.out.bits.user.getOrElse(0.U), io.out.bits.id.getOrElse(0.U))
+		Debug("DHW (%d,%d) data %x setIdx %x MHW (%d,%d)\n", dataHitWriteBus.req.valid, dataHitWriteBus.req.ready, dataHitWriteBus.req.bits.data.asUInt, dataHitWriteBus.req.bits.setIdx, dataHitWriteBus.req.valid, metaHitWriteBus.req.ready)
+//		Debug("DreadCache %x\n", io.in.bits.datas.asUInt)
+		Debug("useFD %d isFD %d FD %x DreadArray %x dataRead %x inwaymask %x FDwaymask %x\n", useForwardData, io.in.bits.isForwardData, io.in.bits.forwardData.data.data, dataReadArray, dataRead, io.in.bits.waymask, io.in.bits.forwardData.waymask.getOrElse("b1".U))
+		Debug(io.dataWriteBus.req.fire, "[WB] waymask %b data %x setIdx %x\n", io.dataWriteBus.req.bits.waymask.get.asUInt, io.dataWriteBus.req.bits.data.asUInt, io.dataWriteBus.req.bits.setIdx)
+		Debug((state === s_memWriteReq) && io.mem.req.fire,  "[COUTW] cnt %x addr %x data %x last %b write %b len %d size %x strb %x tag %x idx %x waymask %b\n", writeBeatCnt.value, io.mem.req.bits.addr, io.mem.req.bits.data, io.mem.req.bits.last, io.mem.req.bits.write, io.mem.req.bits.len, io.mem.req.bits.size, io.mem.req.bits.strb, addr.tag, getMetaIdx(req.addr), io.in.bits.waymask)
+		Debug((state === s_memReadReq)  && io.mem.req.fire,  "[COUTR] addr %x tag %x idx %x waymask %b\n", io.mem.req.bits.addr, addr.tag, getMetaIdx(req.addr), io.in.bits.waymask)
+		Debug((state === s_memReadResp) && io.mem.resp.fire, "[COUTR] cnt %x data %x tag %x idx %x waymask %b\n", readBeatCnt.value, io.mem.resp.bits.data, addr.tag, getMetaIdx(req.addr), io.in.bits.waymask)
+	}
 }
 
 class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO with HasSRRIPConst {
 	implicit val moduleName: String = cacheName
 	val io = IO(new CacheIO)
+	val statistic_hm = IO(Output(UInt(2.W)))
+	val debugBus = IO(Flipped(new DebugBus))
+
+	debugBus.req.ready := true.B
+	debugBus.resp.bits := DontCare
+	if (cacheName == "icache") {
+		debugBus.resp.valid := (debugBus.req.valid && debugBus.req.bits.id === DebugBusParameters.L1ICache)
+	} else if (cacheName == "dcache") {
+		debugBus.resp.valid := (debugBus.req.valid && debugBus.req.bits.id === DebugBusParameters.L1DCache)
+	}
+	debugBus.resp.bits.resp := DebugBusParameters.SLAVE_DONTCARE
 
 	// CPU pipeline
 	val s1 = Module(new SRRIPCacheStage1)
@@ -396,6 +460,8 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	val s3 = Module(new SRRIPCacheStage3)
 	val metaArray = Module(new SRAMTemplateWithArbiter(nRead = 1, new SRRIPMetaBundle(ageBits = ageBits), set = Sets, way = Ways, shouldReset = true, flushSet = true))
 	val dataArray = Module(new SRAMTemplateWithArbiter(nRead = 2, new DataBundle, set = Sets * LineBeats, way = Ways, shouldReset = false, flushSet = false))
+
+	statistic_hm := s3.io.statistic_hm
 
 	if (cacheName == "icache") {
 		// flush icache when executing fence.i
@@ -415,8 +481,6 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	io.empty	:= !s2.io.in.valid && !s3.io.in.valid // s2没有有效输入，s3没有有效输入，当然Cache为空
 
 	io.in.resp.valid := s3.io.out.valid || s3.io.dataReadRespToL1
-	Info("Resp Valid %x s3.io.out.valid %x s3.io.dataReadRespToL1 %x\n", io.in.resp.valid, s3.io.out.valid, s3.io.dataReadRespToL1)
-	// Fixme: Here get Wrong
 
 	metaArray.io.r(0) <> s1.io.metaReadBus
 	dataArray.io.r(0) <> s1.io.dataReadBus // Hit, return data directly
@@ -444,9 +508,8 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 
 	if (Settings.get("TraceCache")) {
 		Debug("Req @<%x---%x>[S1]<%x---%x>[S2]<%x---%x>[S3]<%x---%x>@ Resp\n", s1.io.in.valid, s1.io.in.ready, s1.io.out.valid, s2.io.in.ready, s2.io.out.valid, s3.io.in.ready, s3.io.out.valid, s3.io.out.ready)
-		Debug("[Meta Read ] [S1]<%x---%x>[Array][S2 Read]\n", s1.io.metaReadBus.req.valid, metaArray.io.r(0).req.ready)
-		Debug("[Data Read ] [S1]<%x---%x>[Array][S2 Read] [S3]<%x---%x>[SRAM][S2 Write]\n", s1.io.dataReadBus.req.valid, dataArray.io.r(0).req.ready, s3.io.dataReadBus.req.valid, dataArray.io.r(1).req.ready)
-		Debug("[Meta Write] [s3]<%x---%x>[Array] [Data Write] [s3]<%x---%x>[Array]\n", s3.io.metaWriteBus.req.valid, metaArray.io.w.req.ready, s3.io.dataWriteBus.req.valid, dataArray.io.w.req.ready)
+		Debug("[Mread] [S1]<%x---%x>[Array][S2 Read]; [Dread] [S1]<%x---%x>[Array][S2 Read] [S3]<%x---%x>[SRAM][S2 Write]\n", s1.io.metaReadBus.req.valid, metaArray.io.r(0).req.ready, s1.io.dataReadBus.req.valid, dataArray.io.r(0).req.ready, s3.io.dataReadBus.req.valid, dataArray.io.r(1).req.ready)
+		Debug("[Mwrite] [s3]<%x---%x>[Array] [Dwrite] [s3]<%x---%x>[Array]\n", s3.io.metaWriteBus.req.valid, metaArray.io.w.req.ready, s3.io.dataWriteBus.req.valid, dataArray.io.w.req.ready)
 	}
 	when (s1.io.in.valid) { Debug(p"[${cacheName}.S1]: ${s1.io.in.bits}\n") }
 	when (s2.io.in.valid) { Debug(p"[${cacheName}.S2]: ${s2.io.in.bits.req}\n") }

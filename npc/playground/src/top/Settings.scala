@@ -8,6 +8,8 @@ object DefaultSettings {
 		"MMIOBase"					-> 0x0000000040000000L,
 		"MMIOSize"					-> 0x0000000040000000L,
 
+		"Arch"						-> "RISCV", // RISC V, LoongArch
+
 		"HasL2Cache"				-> false,
 		"HasPrefetch"				-> false,
 		"EnableMultiIssue"			-> false,
@@ -37,15 +39,19 @@ object DefaultSettings {
 		// Trace Pipeline Level
 		"TraceEXU"					-> false,
 		// Trace Top IO
-		"TraceLoadStore"			-> true,
-		"TraceMMIO"					-> true,
+		"TraceLoadStore"			-> false,
+		"TraceMMIO"					-> false,
 		// Trace Cache
-		"TraceCache"				-> true,
+		"TraceCache"				-> false,
 		// Tmp, should remove as quickly.
-		"TmpSet"					-> true,
+		"TmpSet"					-> true, // 
 		// Difftest
 		"DiffTestGPR"				-> true,
-		"DiffTestCSR"				-> true
+		"DiffTestCSR"				-> true,
+		// Statistics
+		"Statistic"					-> true,
+		// DebugBus
+		"EnableDebugBus"			-> true //TODO
 	)
 }
 

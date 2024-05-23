@@ -8,6 +8,7 @@ import defs._
 import utils._
 import top.Settings
 import bus.cacheBus._
+import bus.debugBus.{DebugBus}
 import module.cache._
 
 case class CacheConfig (
@@ -215,7 +216,7 @@ class Cache_fake(implicit val cacheConfig: CacheConfig) extends CacheModule with
 //}
 
 object Cache {
-	def apply(in: CacheBus, mmio: Seq[CacheBus], flush: UInt, empty: Bool, enable: Boolean = true, swapPolicy: String = "SRRIP")(implicit cacheConfig: CacheConfig) = {
+	def apply(in: CacheBus, mmio: Seq[CacheBus], flush: UInt, empty: Bool, enable: Boolean = true, swapPolicy: String = "SRRIP", statistic_hm: UInt, debugBus: DebugBus)(implicit cacheConfig: CacheConfig) = {
 //		val cache = if (!enable) (Module(new Cache_fake))
 //					else (swapPolicy match {
 //						case "SRRIP"	=> (Module(new SRRIPCache))
@@ -227,6 +228,8 @@ object Cache {
 		cache.io.in <> in
 		mmio(0) <> cache.io.mmio
 		empty := cache.io.empty
+		statistic_hm := cache.statistic_hm
+		cache.debugBus <> debugBus
 		cache.io.mem
 	}
 }
