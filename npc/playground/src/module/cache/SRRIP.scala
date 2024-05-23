@@ -153,9 +153,10 @@ sealed class SRRIPCacheStage2(implicit val cacheConfig: CacheConfig) extends Cac
 	io.out.bits.req <> req
 	io.out.valid := io.in.valid
 	io.in.ready := !io.in.valid || io.out.fire
-
-	Debug("[isFD:%d isFDreg:%d inFire:%d invalid:%d\n", isForwardData, isForwardDataReg, io.in.fire, io.in.valid)
-	Debug("[isFM:%d isFMreg:%d metawreq:%x widx:%x ridx:%x\n", isForwardMeta, isForwardMetaReg, io.metaWriteBus.req.valid, io.metaWriteBus.req.bits.setIdx, getMetaIdx(req.addr))
+	if (Settings.get("TraceCache")) {
+		Debug("[isFD:%d isFDreg:%d inFire:%d invalid:%d\n", isForwardData, isForwardDataReg, io.in.fire, io.in.valid)
+		Debug("[isFM:%d isFMreg:%d metawreq:%x widx:%x ridx:%x\n", isForwardMeta, isForwardMetaReg, io.metaWriteBus.req.valid, io.metaWriteBus.req.bits.setIdx, getMetaIdx(req.addr))
+	}
 }
 
 // Write Back
