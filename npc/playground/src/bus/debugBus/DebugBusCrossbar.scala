@@ -44,7 +44,7 @@ class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 
 
 	io.in.resp.valid := validCnt =/= 0.U
-	io.in.resp.bits := Mux1H(io.outs.map(DebugBusParameters.isNormal().resp.valid), io.outs.map(_.resp.bits))
+//	io.in.resp.bits := Mux1H(io.outs.map(DebugBusParameters.isNormal().resp.valid), io.outs.map(_.resp.bits))
 
 	// Should last
 	io.in.resp.bits := Mux(errorCnt =/= 0.U, errorBits, Mux(prioCnt =/= 0.U, prioBits, Mux(normalCnt =/= 0.U, normalBits, Mux(ignoreCnt =/= 0.U, ignoreBits, DebugBusParameters.UNDEFINED))))
