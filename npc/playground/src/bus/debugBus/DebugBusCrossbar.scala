@@ -37,7 +37,7 @@ class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 	val errorResp	= Mux(errorCnt === 1.U, errorBits.resp, Mux(errorCnt =/= 0.U, DebugBusParameters.MULTI_ERROR, DebugBusParameters.UNDEFINED))
 	val prioResp	= Mux(validCnt =/= n.U,
 		DebugBusParameters.WAIT_NEED_VALID,
-		Mux(prioCnt === 1.U, prioBits.resp, Mux(prioResp =/= 0.U, DebugBusParameters.MULTI_PRIO, DebugBusParameters.UNDEFINED))
+		Mux(prioCnt === 1.U, prioBits.resp, Mux(prioCnt =/= 0.U, DebugBusParameters.MULTI_PRIO, DebugBusParameters.UNDEFINED))
 	)
 	val normalResp	= Mux(normalCnt === 1.U, normalBits.resp, Mux(normalCnt =/= 0.U, DebugBusParameters.MULTI_NORMAL, DebugBusParameters.UNDEFINED))
 	val ignoreResp	= Mux(ignoreCnt === n.U, DebugBusParameters.SLAVE_NOT_ME, DebugBusParameters.UNDEFINED)
