@@ -34,7 +34,7 @@ VL_ATTR_COLD void VSimTop___024root___eval_initial__TOP(VSimTop___024root* vlSel
     vlSelf->io_debugBus_resp_valid = 0U;
     vlSelf->io_debugBus_resp_bits_user = 0ULL;
     vlSelf->io_debugBus_resp_bits_id = 0U;
-    vlSelf->io_debugBus_resp_bits_resp = 0xfU;
+    vlSelf->io_debugBus_resp_bits_resp = 0x1fU;
     vlSelf->io_debugBus_resp_bits_data0 = 0ULL;
     vlSelf->io_debugBus_resp_bits_data1 = 0ULL;
     vlSelf->io_debugBus_resp_bits_data2 = 0ULL;
