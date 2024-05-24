@@ -54,10 +54,10 @@ object DebugBusParameters extends HasMarCoreParameter {
 	def MULTI_ERROR		= "b11_010".U // If more than one slave at Error Level resp, set MULTI_ERROR resp in Resp.
 	def UNDEFINED		= "b11_111".U
 
-	def isError(resp: UInt): Bool	= (resp(4) & resp(3)).B		// 11
-	def isPrio(resp: UInt): Bool	= (resp(4) & !resp(3)).B	// 10
-	def isNormal(resp: UInt): Bool	= (!resp(4) & resp(3)).B	// 01
-	def isIgnore(resp: UInt): Bool	= (!resp(4) & !resp(3)).B	// 00
+	def isError(resp: UInt): Bool	= resp(4) & resp(3)		// 11
+	def isPrio(resp: UInt): Bool	= resp(4) & !resp(3)		// 10
+	def isNormal(resp: UInt): Bool	= !resp(4) & resp(3)	// 01
+	def isIgnore(resp: UInt): Bool	= !resp(4) & !resp(3)	// 00
 }
 
 sealed abstract class DebugBusBundle extends Bundle with HasMarCoreParameter
