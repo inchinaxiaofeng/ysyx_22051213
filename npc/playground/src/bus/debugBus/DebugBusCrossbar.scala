@@ -29,9 +29,9 @@ class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 	val ignoreCnt	= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isIgnore(_).litToBoolean).U
 
 	val errorBits	= Mux1H(io.outs.map(out => DebugBusParameters.isError(out.resp.bits.resp)) , io.outs.map(_.resp.bits))
-	val prioBits	= Mux1H(io.outs.map(DebugBusParameters.isPrio(_.resp.bits.resp))  , io.outs.map(_.resp.bits))
-	val normalBits	= Mux1H(io.outs.map(DebugBusParameters.isNormal(_.resp.bits.resp)), io.outs.map(_.resp.bits))
-	val ignoreBits	= Mux1H(io.outs.map(DebugBusParameters.isIgnore(_.resp.bits.resp)), io.outs.map(_.resp.bits))
+	val prioBits	= Mux1H(io.outs.map(out => DebugBusParameters.isPrio(out.resp.bits.resp))  , io.outs.map(_.resp.bits))
+	val normalBits	= Mux1H(io.outs.map(out => DebugBusParameters.isNormal(out.resp.bits.resp)), io.outs.map(_.resp.bits))
+	val ignoreBits	= Mux1H(io.outs.map(out => DebugBusParameters.isIgnore(out.resp.bits.resp)), io.outs.map(_.resp.bits))
 
 	// Every UNDEFINED Error should not be reach.
 	val errorResp	= Mux(errorCnt === 1.U, errorBits.resp, Mux(errorCnt =/= 0.U, DebugBusParameters.MULTI_ERROR, DebugBusParameters.UNDEFINED))
