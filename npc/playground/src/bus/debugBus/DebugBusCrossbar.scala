@@ -22,9 +22,33 @@ class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 
 	// resp
 	val validCnt = io.outs.map(_.resp.valid).count(_ == true.B).U
+
+	val errorCnt	= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isError(_) == true.B).U
+	val prioCnt		= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isPrio(_) == true.B).U
+	val normalCnt	= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isNormal(_) == true.B).U
+	val ignoreCnt	= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isIgnore(_) == true.B).U
+
+	val errorBits	= Mux1H(io.outs.map(out => DebugBusParameters.isError(out.resp.bits.resp)) , io.outs.map(_.resp.bits))
+	val prioBits	= Mux1H(io.outs.map(out => DebugBusParameters.isPrio(out.resp.bits.resp))  , io.outs.map(_.resp.bits))
+	val normalBits	= Mux1H(io.outs.map(out => DebugBusParameters.isNormal(out.resp.bits.resp)), io.outs.map(_.resp.bits))
+	val ignoreBits	= Mux1H(io.outs.map(out => DebugBusParameters.isIgnore(out.resp.bits.resp)), io.outs.map(_.resp.bits))
+
+	// Every UNDEFINED Error should not be reach.
+	val errorResp	= Mux(errorCnt === 1.U, errorBits.resp, Mux(errorCnt =/= 0.U, DebugBusParameters.MULTI_ERROR, DebugBusParameters.UNDEFINED))
+	val prioResp	= Mux(validCnt =/= n.U,
+		DebugBusParameters.WAIT_NEED_VALID,
+		Mux(prioCnt === 1.U, prioBits.resp, Mux(prioCnt =/= 0.U, DebugBusParameters.MULTI_PRIO, DebugBusParameters.UNDEFINED))
+	)
+	val normalResp	= Mux(normalCnt === 1.U, normalBits.resp, Mux(normalCnt =/= 0.U, DebugBusParameters.MULTI_NORMAL, DebugBusParameters.UNDEFINED))
+	val ignoreResp	= Mux(ignoreCnt === n.U, DebugBusParameters.SLAVE_NOT_ME, DebugBusParameters.UNDEFINED)
+
+
 	io.in.resp.valid := validCnt =/= 0.U
-	io.in.resp.bits := Mux1H(io.outs.map(_.resp.valid), io.outs.map(_.resp.bits))
-	io.in.resp.bits.resp := Mux(validCnt === 1.U, Mux1H(io.outs.map(_.resp.valid), io.outs.map(_.resp.bits.resp)), DebugBusParameters.MULTI_RESP)
+//	io.in.resp.bits := Mux1H(io.outs.map(DebugBusParameters.isNormal().resp.valid), io.outs.map(_.resp.bits))
+
+	// Should last
+	io.in.resp.bits := Mux(errorCnt =/= 0.U, errorBits, Mux(prioCnt =/= 0.U, prioBits, Mux(normalCnt =/= 0.U, normalBits, Mux(ignoreCnt =/= 0.U, ignoreBits, ignoreBits))))
+	io.in.resp.bits.resp := Mux(errorCnt =/= 0.U, errorResp, Mux(prioCnt =/= 0.U, prioResp, Mux(normalCnt =/= 0.U, normalResp, Mux(ignoreCnt =/= 0.U, ignoreResp, DebugBusParameters.UNDEFINED))))
 	for (out <- io.outs) {
 		out.resp.ready := io.in.resp.ready
 	}

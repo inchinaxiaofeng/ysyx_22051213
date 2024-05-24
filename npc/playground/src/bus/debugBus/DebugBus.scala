@@ -7,15 +7,16 @@ import defs._
 import utils._
 
 object DebugBusParameters extends HasMarCoreParameter {
+	/* valid ready 握手信号仅仅用于信号是否通信，在正常情况下，无论能否找到，都应该有valid信号拉高  */
 	val addrBits = VAddrBits
 	val dataBits = DataBits
 	val userBits = DataBits
 	val lenBits = 3
 
 	val idBits	= 4
-	def L1ICache = "b0000".U
-	def L1DCache = "b0001".U
-	def L2Cache = "b0010".U
+	def L1ICache	= "b0000".U
+	def L1DCache	= "b0001".U
+	def L2Cache		= "b0010".U
 
 	val cmdBits = 4
 	// Cache
@@ -23,16 +24,40 @@ object DebugBusParameters extends HasMarCoreParameter {
 	def SCAN_DATA		= "b0001".U	// Scan Data Array
 	def SHOW_CTRL		= "b0010".U // Show Ctrl Signal
 	def WRITE			= "b0011".U // TODO
-	def USER_CMD0		= "b1110".U
-	def USER_CMD1		= "b1111".U
+	def STOP			= "b0100".U // STOP Current thing.
 
-	val respBits = 4
-	def SLAVE_OKAY		= "b0000".U
-	def SLAVE_DONTCARE	= "b0010".U // Dont Care, Placeholder for TODO module or default resp
-	def SLAVE_ADDR_OOB	= "b0011".U // Addr Out Of Bound
-	def SLAVE_NON_CMD	= "b0100".U // Cmd dont exist
-	def SLAVE_UNSPT_CMD	= "b0101".U // Unsupport Cmd at current time, but will support in future
-	def MULTI_RESP		= "b1111".U // If more than on slave is valid, set valid for this module and set Multi resp in Resp.
+	/* We have four prio level: (1)error, (2)prio, (3)normal bad and (4)ignore. 
+	 * For Level Error, Prio, Normal, every cycle only should has one resp at same level.
+	 * If has multi Normal resp, set Error Level resp: MULTI_NORMAL.
+	 * If has multi Prio resp, set Error Level resp: MULTI_PRIO.
+	 * If has multi Error resp, set Error Level resp: MULTI_ERROR.
+	 * If every slave set resp: SLAVE_NOT_ME, set Ingore Level resp: SLAVE_NOT_ME.
+	 * If Any Higher prio level resp exist, set current slave as the highest level resp.
+	 * If have multi error, set Error Level resp: MULTI_ERROR.
+	 */
+	val respBits = 5
+	/* General resp. Should be ignore if other resp exist. Level ignore. */
+	def SLAVE_NOT_ME	= "b00_000".U
+	/* Everything is good, only in this resp state, data is valid. Level normal */
+	def SLAVE_OKAY		= "b01_000".U
+	/* Find me but. Level normal */
+	def SLAVE_DONTCARE	= "b01_001".U // Dont Care, Placeholder for TODO module or default resp
+	def SLAVE_ADDR_OOB	= "b01_010".U // Addr Out Of Bound
+	def SLAVE_NON_CMD	= "b01_011".U // Cmd dont exist
+	def SLAVE_UNSPT_CMD	= "b01_100".U // Unsupport Cmd at current time, but will support in future. TODO Placeholder.
+	/* Wait me, Level prio. */
+	def WAIT_FOR_DATA	= "b10_000".U // Wait for Preparing some data.
+	def WAIT_NEED_VALID	= "b10_001".U // Wait for all slave is valid.
+	/* Error, error level */
+	def MULTI_NORMAL	= "b11_000".U // If more than one slave at Normal Level resp, set MULTI_NORMAL resp in Resp.
+	def MULTI_PRIO		= "b11_001".U // If more than one slave at Prio Level resp, set MULTI_PRIO resp in Resp.
+	def MULTI_ERROR		= "b11_010".U // If more than one slave at Error Level resp, set MULTI_ERROR resp in Resp.
+	def UNDEFINED		= "b11_111".U
+
+	def isError(resp: UInt): Bool	= resp(4) & resp(3)		// 11
+	def isPrio(resp: UInt): Bool	= resp(4) & !resp(3)		// 10
+	def isNormal(resp: UInt): Bool	= !resp(4) & resp(3)	// 01
+	def isIgnore(resp: UInt): Bool	= !resp(4) & !resp(3)	// 00
 }
 
 sealed abstract class DebugBusBundle extends Bundle with HasMarCoreParameter
@@ -98,24 +123,3 @@ class DebugBus(
 		lenBits		= lenBits
 	)))
 }
-
-//object DebugFunc {
-//	def xbar(in: DebugBus, outs: Seq[DebugBus]) = {
-//		// req
-//		for (out <- outs) {
-//			out.req.valid := in.req.valid
-//			out.req.bits := in.req.bits
-//		}
-//
-//		in.req.ready := (outs.map(_.req.ready).count(_ == true.B).U =/= 0.U)
-//
-//		// resp
-//		val validCnt = outs.map(_.resp.valid).count(_ == true.B).U // Count the number of valid respInputs
-//		in.resp.valid := validCnt =/= 0.U // Set resp.valid based on the number of valid respInputs
-//		in.resp.bits := Mux1H(outs.map(_.resp.valid), outs.map(_.resp.bits)) // If not one hot signal, UB
-//		in.resp.bits.resp := Mux(validCnt === 1.U, Mux1H(outs.map(_.resp.valid), outs.map(_.resp.bits.resp)), DebugBusParameters.MULTI_RESP)
-//		for (out <- outs) {
-//			out.resp.ready := in.resp.ready
-//		}
-//	}
-//}

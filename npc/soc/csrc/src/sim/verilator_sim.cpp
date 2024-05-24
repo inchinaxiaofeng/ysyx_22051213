@@ -24,6 +24,7 @@ void debug_bus_req(int cmd, int id, uint64_t addr, int len, uint64_t data, int s
 
 	return;
 }
+
 void debug_bus_stop() {
 	sim_cpu->io_debugBus_req_valid = 0;
 	sim_cpu->io_debugBus_resp_ready = 0;
