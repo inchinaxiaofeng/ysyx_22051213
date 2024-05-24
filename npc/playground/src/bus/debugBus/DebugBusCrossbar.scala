@@ -25,7 +25,7 @@ class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 
 	val errorCnt	= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isError(_) == true.B).U
 	val prioCnt		= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isPrio(_) == true.B).U
-	val normalCnt	= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isNormal(_) == true.B.U
+	val normalCnt	= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isNormal(_) == true.B).U
 	val ignoreCnt	= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isIgnore(_) == true.B).U
 
 	val errorBits	= Mux1H(io.outs.map(out => DebugBusParameters.isError(out.resp.bits.resp)) , io.outs.map(_.resp.bits))
