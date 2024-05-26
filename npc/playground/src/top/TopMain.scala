@@ -51,7 +51,7 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 //		val dcacheDebugBus = Wire(new DebugBus)
 		val xbarDebug = Module(new DebugBusCrossbar1toN(2))
 		xbarDebug.io.in <> io.debugBus
-		Debug("DebugBusCrossbar1toN: in(%d,%d) outi(%d,%d) outd(%d,%d)\n", xbarDebug.io.in.valid, xbarDebug.io.in.ready, xbarDebug.io.outs(0).valid, xbarDebug.io.outs(0).ready, xbarDebug.io.outs(1).valid, xbarDebug.io.outs(1).ready)
+		Debug("DebugBusCrossbar1toN: in.req(%d,%d) outi.req(%d,%d) outd.req(%d,%d)\n", xbarDebug.io.in.req.valid, xbarDebug.io.in.req.ready, xbarDebug.io.outs(0).req.valid, xbarDebug.io.outs(0).req.ready, xbarDebug.io.outs(1).req.valid, xbarDebug.io.outs(1).req.ready)
 //		icacheDebugBus := xbarDebug.outs(0)
 //		dcacheDebugBus := xbarDebug.outs(1)
 
