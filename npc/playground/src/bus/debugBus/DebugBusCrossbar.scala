@@ -8,6 +8,7 @@ import utils._
 import bus.debugBus.{DebugBus}
 
 class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
+	implicit val moduleName: String = this.name
 	val io = IO(new Bundle {
 		val in = Flipped(new DebugBus(userBits))
 		val outs = Vec(n, new DebugBus(userBits))
