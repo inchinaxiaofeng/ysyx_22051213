@@ -558,11 +558,12 @@ class VSimTop___024root final : public VerilatedModule {
         QData/*63:0*/ SimTop__DOT__core__DOT___io_dmem_cache_io_in_resp_bits_data;
         QData/*63:0*/ SimTop__DOT__core__DOT___frontend_io_out_0_bits_data_imm;
         QData/*63:0*/ SimTop__DOT__core__DOT__c;
+        QData/*63:0*/ SimTop__DOT__core__DOT__c_1;
         QData/*63:0*/ SimTop__DOT__core__DOT__dataBuffer_0_cf_instr;
         QData/*63:0*/ SimTop__DOT__core__DOT__dataBuffer_0_cf_pc;
         QData/*63:0*/ SimTop__DOT__core__DOT__dataBuffer_0_cf_pnpc;
         QData/*63:0*/ SimTop__DOT__core__DOT__dataBuffer_0_data_imm;
-        QData/*63:0*/ SimTop__DOT__core__DOT__c_1;
+        QData/*63:0*/ SimTop__DOT__core__DOT__c_2;
         QData/*63:0*/ SimTop__DOT__core__DOT__frontend__DOT__idu_io_in_0_bits_r_instr;
         QData/*63:0*/ SimTop__DOT__core__DOT__frontend__DOT__idu_io_in_0_bits_r_pc;
         QData/*63:0*/ SimTop__DOT__core__DOT__frontend__DOT__idu_io_in_0_bits_r_pnpc;
@@ -606,9 +607,9 @@ class VSimTop___024root final : public VerilatedModule {
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__mcause;
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__mepc;
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__mstatus;
-        QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__satp;
     };
     struct {
+        QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__satp;
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT___wdata_T_22;
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__wbu__DOT__c;
         QData/*63:0*/ SimTop__DOT__core__DOT__io_dmem_cache__DOT___s3_io_dataWriteBus_req_bits_data_data;
@@ -672,9 +673,9 @@ class VSimTop___024root final : public VerilatedModule {
         QData/*63:0*/ SimTop__DOT__arbiter__DOT__c_3;
         QData/*63:0*/ SimTop__DOT__arbiter__DOT__c_4;
         QData/*63:0*/ SimTop__DOT__arbiter__DOT__c_5;
-        QData/*63:0*/ SimTop__DOT__TP_SRAM__DOT__iWriteData;
     };
     struct {
+        QData/*63:0*/ SimTop__DOT__TP_SRAM__DOT__iWriteData;
         QData/*63:0*/ SimTop__DOT__MMIO__DOT__iWriteData;
         VlUnpacked<QData/*63:0*/, 32> SimTop__DOT__core__DOT__backend__DOT__isu__DOT__rf_ext__DOT__Memory;
         VlUnpacked<IData/*27:0*/, 8> SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_0_ext__DOT__Memory;
