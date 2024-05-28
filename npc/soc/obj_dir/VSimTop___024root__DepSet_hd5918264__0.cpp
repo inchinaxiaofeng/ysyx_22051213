@@ -12,8 +12,7 @@ VL_INLINE_OPT void VSimTop___024root___ico_sequent__TOP__0(VSimTop___024root* vl
     VSimTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VSimTop___024root___ico_sequent__TOP__0\n"); );
     // Body
-    vlSelf->io_debugBus_resp_valid = (1U & ((IData)(vlSelf->io_debugBus_req_valid) 
-                                            + (IData)(vlSelf->io_debugBus_req_valid)));
+    vlSelf->io_debugBus_resp_valid = vlSelf->io_debugBus_req_valid;
     vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h4ce631c9__0 
         = ((IData)(vlSelf->io_debugBus_req_valid) & 
            (0U == (IData)(vlSelf->io_debugBus_req_bits_id)));
