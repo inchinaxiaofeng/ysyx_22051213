@@ -2668,7 +2668,7 @@ module DebugBusCrossbar1toN(	// @[<stdin>:3991:10]
   output [3:0] io_outs_1_req_bits_id,
   output       io_outs_1_resp_ready);
 
-  wire        validCnt = io_outs_0_resp_valid + io_outs_1_resp_valid;	// @[DebugBusCrossbar.scala:25:78]
+  wire        validCnt = io_outs_0_resp_valid + io_outs_1_resp_valid;	// @[DebugBusCrossbar.scala:26:69]
   reg  [63:0] c;	// @[GTimer.scala:8:32]
   reg  [63:0] c_1;	// @[GTimer.scala:8:32]
   reg  [63:0] c_2;	// @[GTimer.scala:8:32]
@@ -2696,7 +2696,7 @@ module DebugBusCrossbar1toN(	// @[<stdin>:3991:10]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] DebugBusCrossbar1toN: ", c_1);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "n %d validCnt %d errorCnt %d prioCnt %d normalCnt %d ignoreCnt %d\n", 2'h2, validCnt, 1'h0, 1'h0, 1'h0, 1'h0);	// @[Debug.scala:34:43, :35:31, DebugBus.scala:59:52, DebugBusCrossbar.scala:25:78]
+        $fwrite(32'h80000002, "n %d validCnt %d errorCnt %d prioCnt %d normalCnt %d ignoreCnt %d\n", 2'h2, validCnt, 1'h0, 1'h0, 1'h0, 1'h0);	// @[Debug.scala:34:43, :35:31, DebugBus.scala:59:52, DebugBusCrossbar.scala:26:69]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] DebugBusCrossbar1toN: ", c_2);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
@@ -2740,7 +2740,7 @@ module DebugBusCrossbar1toN(	// @[<stdin>:3991:10]
       `FIRRTL_AFTER_INITIAL	// @[<stdin>:3991:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
-  assign io_in_resp_valid = validCnt;	// @[<stdin>:3991:10, DebugBusCrossbar.scala:25:78]
+  assign io_in_resp_valid = validCnt;	// @[<stdin>:3991:10, DebugBusCrossbar.scala:26:69]
   assign io_outs_0_req_valid = io_in_req_valid;	// @[<stdin>:3991:10]
   assign io_outs_0_req_bits_id = io_in_req_bits_id;	// @[<stdin>:3991:10]
   assign io_outs_0_resp_ready = io_in_resp_ready;	// @[<stdin>:3991:10]
