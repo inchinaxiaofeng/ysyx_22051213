@@ -31,7 +31,8 @@ class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 	val ignoreCnt	= io.outs.map(out => DebugBusParameters.isIgnore(out.resp.bits.resp).asUInt).reduce(_ + _)
 
 	val numbers = Seq(1.U, 2.U, 3.U, 4.U)
-	Debug("Test sum: %d\n", numbers.reduce(_+_))
+	val sum = numbers.reduce(_ + _)
+	Debug("Test sum: %d\n", )
 
 	Debug("outs(0).resp (%d,%d) outs(1).resp (%d,%d)\n", io.outs(0).resp.valid, io.outs(0).resp.ready, io.outs(1).resp.valid, io.outs(1).resp.ready)
 	Debug("n %d validCnt %d errorCnt %d prioCnt %d normalCnt %d ignoreCnt %d\n", n.U, validCnt, errorCnt, prioCnt, normalCnt, ignoreCnt)
