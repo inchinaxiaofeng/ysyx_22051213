@@ -25,11 +25,10 @@ class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 	// resp
 //	val validCnt	= io.outs.map(_.resp.valid.asUInt).reduce(_ + _) // FIXME: Overflow but dont know how to fix it
 	val validCnt	= io.outs.count(_.resp.valid)
-//	val errorCnt	= io.outs.map(out => DebugBusParameters.isError(out.resp.bits.resp).asUInt).reduce(_ + _)
 	val errorCnt	= io.outs.count(out => DebugBusParameters.isError(out.resp.bits.resp).asBool)
-	val prioCnt		= io.outs.map(out => DebugBusParameters.isPrio(out.resp.bits.resp).asUInt).reduce(_ + _)
-	val normalCnt	= io.outs.map(out => DebugBusParameters.isNormal(out.resp.bits.resp).asUInt).reduce(_ + _)
-	val ignoreCnt	= io.outs.map(out => DebugBusParameters.isIgnore(out.resp.bits.resp).asUInt).reduce(_ + _)
+	val prioCnt		= io.outs.count(out => DebugBusParameters.isPrio(out.resp.bits.resp).asBool)
+	val normalCnt	= io.outs.count(out => DebugBusParameters.isNormal(out.resp.bits.resp).asBool)
+	val ignoreCnt	= io.outs.count(out => DebugBusParameters.isIgnore(out.resp.bits.resp).asBool)
 
 //	val numbers = Seq(1.U, 2.U, 3.U, 4.U)
 //	val sum = numbers.reduce(_ + _)
