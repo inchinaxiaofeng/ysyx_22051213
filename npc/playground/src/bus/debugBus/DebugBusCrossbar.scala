@@ -23,11 +23,10 @@ class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 	io.in.req.ready := io.outs.map(_.req.ready).reduce(_ || _)
 
 	// resp
-	// TODO: Try for loop.
-	// FIXME: Wrong cnt
 //	val validCnt	= io.outs.map(_.resp.valid.asUInt).reduce(_ + _) // FIXME: Overflow but dont know how to fix it
 	val validCnt	= io.outs.count(_.resp.valid)
-	val errorCnt	= io.outs.map(out => DebugBusParameters.isError(out.resp.bits.resp).asUInt).reduce(_ + _)
+//	val errorCnt	= io.outs.map(out => DebugBusParameters.isError(out.resp.bits.resp).asUInt).reduce(_ + _)
+	val errorCnt	= io.outs.count(out => DebugBusParameters.isError(out.resp.bits.resp).toBool)
 	val prioCnt		= io.outs.map(out => DebugBusParameters.isPrio(out.resp.bits.resp).asUInt).reduce(_ + _)
 	val normalCnt	= io.outs.map(out => DebugBusParameters.isNormal(out.resp.bits.resp).asUInt).reduce(_ + _)
 	val ignoreCnt	= io.outs.map(out => DebugBusParameters.isIgnore(out.resp.bits.resp).asUInt).reduce(_ + _)
