@@ -22,11 +22,11 @@ class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 	io.in.req.ready := io.outs.map(_.req.ready).reduce(_ || _)
 
 	// resp
-	val validCnt	= io.outs.map(_.resp.valid.asUInt).reduce(_+_)
-	val errorCnt	= io.outs.map(out => DebugBusParameters.isError(out.resp.bits.resp).asUInt).reduce(_+_)
-	val prioCnt		= io.outs.map(out => DebugBusParameters.isPrio(out.resp.bits.resp).asUInt).reduce(_+_)
-	val normalCnt	= io.outs.map(out => DebugBusParameters.isNormal(out.resp.bits.resp).asUInt).reduce(_+_)
-	val ignoreCnt	= io.outs.map(out => DebugBusParameters.isIgnore(out.resp.bits.resp).asUInt).reduce(_+_)
+	val validCnt	= io.outs.map(out => out.resp.valid.asUInt).reduce(_ + _)
+	val errorCnt	= io.outs.map(out => DebugBusParameters.isError(out.resp.bits.resp).asUInt).reduce(_ + _)
+	val prioCnt		= io.outs.map(out => DebugBusParameters.isPrio(out.resp.bits.resp).asUInt).reduce(_ + _)
+	val normalCnt	= io.outs.map(out => DebugBusParameters.isNormal(out.resp.bits.resp).asUInt).reduce(_ + _)
+	val ignoreCnt	= io.outs.map(out => DebugBusParameters.isIgnore(out.resp.bits.resp).asUInt).reduce(_ + _)
 
 	Debug("outs(0).resp (%d,%d) outs(1).resp (%d,%d)\n", io.outs(0).resp.valid, io.outs(0).resp.ready, io.outs(1).resp.valid, io.outs(1).resp.ready)
 	Debug("n %d validCnt %d errorCnt %d prioCnt %d normalCnt %d ignoreCnt %d\n", n.U, validCnt, errorCnt, prioCnt, normalCnt, ignoreCnt)
