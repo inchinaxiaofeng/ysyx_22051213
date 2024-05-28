@@ -467,7 +467,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    64,vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_1);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"n 2 validCnt %1# errorCnt 2 prioCnt 2 normalCnt 2 ignoreCnt 2\n",
+        VL_FWRITEF(0x80000002U,"n 2 validCnt %1# errorCnt 0 prioCnt 0 normalCnt 0 ignoreCnt 0\n",
                    1,vlSelf->io_debugBus_resp_valid);
     }
     __Vdly__SimTop__DOT__dcacheMissCnt = vlSelf->SimTop__DOT__dcacheMissCnt;
