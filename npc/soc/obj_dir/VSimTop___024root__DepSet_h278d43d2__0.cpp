@@ -455,64 +455,14 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     __Vdly__SimTop__DOT__icacheHitCnt = vlSelf->SimTop__DOT__icacheHitCnt;
     __Vdly__SimTop__DOT__MMIO__DOT__readBeatCnt_value 
         = vlSelf->SimTop__DOT__MMIO__DOT__readBeatCnt_value;
-    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"[%20#] DebugBusCrossbar1toN: ",
-                   64,vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c);
-    }
-    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"bits 2\n");
-    }
-    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"[%20#] DebugBusCrossbar1toN: ",
-                   64,vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_1);
-    }
-    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"outs(0).resp (%1#,%1#) outs(1).resp (%1#,%1#)\n",
-                   1,vlSelf->io_debugBus_req_valid,
-                   1,(IData)(vlSelf->io_debugBus_resp_ready),
-                   1,vlSelf->io_debugBus_req_valid,
-                   1,(IData)(vlSelf->io_debugBus_resp_ready));
-    }
-    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"[%20#] DebugBusCrossbar1toN: ",
-                   64,vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_2);
-    }
-    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"n 2 validCnt %1# errorCnt 0 prioCnt 0 normalCnt %1# ignoreCnt %1#\n",
-                   2,(3U & ((IData)(vlSelf->io_debugBus_req_valid) 
-                            + (IData)(vlSelf->io_debugBus_req_valid))),
-                   2,(IData)(vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__normalCnt),
-                   2,vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__ignoreCnt);
-    }
-    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"[%20#] DebugBusCrossbar1toN: ",
-                   64,vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_3);
-    }
-    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"resp: %b,%b\n",5,((IData)(vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h4ce631c9__0) 
-                                                  << 3U),
-                   5,((IData)(vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h6531621c__0) 
-                      << 3U));
-    }
-    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"[%20#] DebugBusCrossbar1toN: ",
-                   64,vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_4);
-    }
-    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"outs.error          0,         0 outs.prio          0,         0 outs.normal %1#,%1# outs.ignore %1#,%1#\n",
-                   1,(1U & (IData)(vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h4ce631c9__0)),
-                   1,(1U & (IData)(vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h6531621c__0)),
-                   1,(1U & (~ (0x1fffffffU & (IData)(vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h4ce631c9__0)))),
-                   1,(1U & (~ (0x1fffffffU & (IData)(vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h6531621c__0)))));
-    }
     if (VL_UNLIKELY((((~ (IData)(vlSelf->reset)) & (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__mmio)) 
                      & (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__hit)))) {
-        VL_WRITEF("[%0t] %%Error: SimTop.v:5314: Assertion failed in %NSimTop.core.io_imem_cache.s3: Assertion failed: MMIO request should not hit in cache\n    at SRRIP.scala:197 assert(!(mmio && hit), \"MMIO request should not hit in cache\")\n\n",
+        VL_WRITEF("[%0t] %%Error: SimTop.v:5229: Assertion failed in %NSimTop.core.io_imem_cache.s3: Assertion failed: MMIO request should not hit in cache\n    at SRRIP.scala:197 assert(!(mmio && hit), \"MMIO request should not hit in cache\")\n\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 5314, "");
-        VL_WRITEF("[%0t] %%Error: SimTop.v:5316: Assertion failed in %NSimTop.core.io_imem_cache.s3\n",
+        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 5229, "");
+        VL_WRITEF("[%0t] %%Error: SimTop.v:5231: Assertion failed in %NSimTop.core.io_imem_cache.s3\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 5316, "");
+        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 5231, "");
     }
     __Vdly__SimTop__DOT__MMIO__DOT__state_load = vlSelf->SimTop__DOT__MMIO__DOT__state_load;
     __Vdly__SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT___resetSet 
@@ -821,12 +771,12 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                   & ((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___s2_io_out_bits_waymask) 
                                                      >> 3U))))) 
                                      >> 1U)))))) {
-        VL_WRITEF("[%0t] %%Error: SimTop.v:3080: Assertion failed in %NSimTop.core.io_dmem_cache.s2: Assertion failed\n    at SRRIP.scala:134 assert(!(io.in.valid && PopCount(waymask) > 1.U))\n\n",
+        VL_WRITEF("[%0t] %%Error: SimTop.v:2995: Assertion failed in %NSimTop.core.io_dmem_cache.s2: Assertion failed\n    at SRRIP.scala:134 assert(!(io.in.valid && PopCount(waymask) > 1.U))\n\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3080, "");
-        VL_WRITEF("[%0t] %%Error: SimTop.v:3082: Assertion failed in %NSimTop.core.io_dmem_cache.s2\n",
+        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 2995, "");
+        VL_WRITEF("[%0t] %%Error: SimTop.v:2997: Assertion failed in %NSimTop.core.io_dmem_cache.s2\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3082, "");
+        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 2997, "");
     }
     __Vdlyvset__SimTop__DOT__core__DOT__io_dmem_cache__DOT__dataArray__DOT__ram__DOT__array_3_ext__DOT__Memory__v0 = 0U;
     __Vdlyvset__SimTop__DOT__core__DOT__io_dmem_cache__DOT__dataArray__DOT__ram__DOT__array_2_ext__DOT__Memory__v0 = 0U;
@@ -1105,12 +1055,12 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                   & ((IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s2_io_out_bits_waymask) 
                                                      >> 3U))))) 
                                      >> 1U)))))) {
-        VL_WRITEF("[%0t] %%Error: SimTop.v:5011: Assertion failed in %NSimTop.core.io_imem_cache.s2: Assertion failed\n    at SRRIP.scala:134 assert(!(io.in.valid && PopCount(waymask) > 1.U))\n\n",
+        VL_WRITEF("[%0t] %%Error: SimTop.v:4926: Assertion failed in %NSimTop.core.io_imem_cache.s2: Assertion failed\n    at SRRIP.scala:134 assert(!(io.in.valid && PopCount(waymask) > 1.U))\n\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 5011, "");
-        VL_WRITEF("[%0t] %%Error: SimTop.v:5013: Assertion failed in %NSimTop.core.io_imem_cache.s2\n",
+        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 4926, "");
+        VL_WRITEF("[%0t] %%Error: SimTop.v:4928: Assertion failed in %NSimTop.core.io_imem_cache.s2\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 5013, "");
+        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 4928, "");
     }
     __Vdly__SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__writeL2BeatCnt_value 
         = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__writeL2BeatCnt_value;
@@ -1118,7 +1068,6 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__readBeatCnt_value;
     __Vdly__SimTop__DOT__core__DOT__frontend__DOT__idu_io_in_0_bits_r_pc 
         = vlSelf->SimTop__DOT__core__DOT__frontend__DOT__idu_io_in_0_bits_r_pc;
-    __Vdly__SimTop__DOT__arbiter__DOT__state = vlSelf->SimTop__DOT__arbiter__DOT__state;
     if (VL_UNLIKELY((1U & (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT___idu_io_in_0_ready)) 
                               | ((IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s2_io_in_ready) 
                                  & (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s1_io_out_valid))) 
@@ -1150,6 +1099,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    32,(IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__pc),
                    128,__Vtemp_he35abb34__0.data());
     }
+    __Vdly__SimTop__DOT__arbiter__DOT__state = vlSelf->SimTop__DOT__arbiter__DOT__state;
     __Vdly__SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__releaseLast_c_value 
         = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__releaseLast_c_value;
     __Vdly__SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__writeBeatCnt_value 
@@ -1158,32 +1108,32 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__alreadyOutFire;
     if (VL_UNLIKELY((((~ (IData)(vlSelf->reset)) & (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT___WIRE)) 
                      & (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__hit)))) {
-        VL_WRITEF("[%0t] %%Error: SimTop.v:3456: Assertion failed in %NSimTop.core.io_dmem_cache.s3: Assertion failed: MMIO request should not hit in cache\n    at SRRIP.scala:197 assert(!(mmio && hit), \"MMIO request should not hit in cache\")\n\n",
+        VL_WRITEF("[%0t] %%Error: SimTop.v:3371: Assertion failed in %NSimTop.core.io_dmem_cache.s3: Assertion failed: MMIO request should not hit in cache\n    at SRRIP.scala:197 assert(!(mmio && hit), \"MMIO request should not hit in cache\")\n\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3456, "");
-        VL_WRITEF("[%0t] %%Error: SimTop.v:3458: Assertion failed in %NSimTop.core.io_dmem_cache.s3\n",
+        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3371, "");
+        VL_WRITEF("[%0t] %%Error: SimTop.v:3373: Assertion failed in %NSimTop.core.io_dmem_cache.s3\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3458, "");
+        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3373, "");
     }
     if (VL_UNLIKELY((((~ (IData)(vlSelf->reset)) & (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__metaHitWriteBus_x5)) 
                      & ((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__dataRefillWriteBus_x18) 
                         & ((~ (IData)(vlSelf->SimTop__DOT__bridge_1__DOT__wen)) 
                            & (3U == (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__readBeatCnt_value))))))) {
-        VL_WRITEF("[%0t] %%Error: SimTop.v:3462: Assertion failed in %NSimTop.core.io_dmem_cache.s3: Assertion failed\n    at SRRIP.scala:425 assert(!(metaHitWriteBus.req.valid && metaRefillWriteBus.req.valid))\n\n",
+        VL_WRITEF("[%0t] %%Error: SimTop.v:3377: Assertion failed in %NSimTop.core.io_dmem_cache.s3: Assertion failed\n    at SRRIP.scala:425 assert(!(metaHitWriteBus.req.valid && metaRefillWriteBus.req.valid))\n\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3462, "");
-        VL_WRITEF("[%0t] %%Error: SimTop.v:3464: Assertion failed in %NSimTop.core.io_dmem_cache.s3\n",
+        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3377, "");
+        VL_WRITEF("[%0t] %%Error: SimTop.v:3379: Assertion failed in %NSimTop.core.io_dmem_cache.s3\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3464, "");
+        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3379, "");
     }
     if (VL_UNLIKELY((((~ (IData)(vlSelf->reset)) & (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__hitWrite)) 
                      & (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__dataRefillWriteBus_x18)))) {
-        VL_WRITEF("[%0t] %%Error: SimTop.v:3468: Assertion failed in %NSimTop.core.io_dmem_cache.s3: Assertion failed\n    at SRRIP.scala:426 assert(!(dataHitWriteBus.req.valid && dataRefillWriteBus.req.valid))\n\n",
+        VL_WRITEF("[%0t] %%Error: SimTop.v:3383: Assertion failed in %NSimTop.core.io_dmem_cache.s3: Assertion failed\n    at SRRIP.scala:426 assert(!(dataHitWriteBus.req.valid && dataRefillWriteBus.req.valid))\n\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3468, "");
-        VL_WRITEF("[%0t] %%Error: SimTop.v:3470: Assertion failed in %NSimTop.core.io_dmem_cache.s3\n",
+        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3383, "");
+        VL_WRITEF("[%0t] %%Error: SimTop.v:3385: Assertion failed in %NSimTop.core.io_dmem_cache.s3\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3470, "");
+        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 3385, "");
     }
     __Vdly__SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__readBeatCnt_value 
         = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__readBeatCnt_value;
@@ -2223,11 +2173,6 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__c_2 = 0ULL;
         vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__c_1 = 0ULL;
         vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__c = 0ULL;
-        vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_4 = 0ULL;
-        vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_3 = 0ULL;
-        vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_2 = 0ULL;
-        vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_1 = 0ULL;
-        vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c = 0ULL;
         vlSelf->SimTop__DOT__core__DOT__backend__DOT__wbu__DOT__c = 0ULL;
         vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__c_1 = 0ULL;
         vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__c = 0ULL;
@@ -2327,16 +2272,6 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
             = (1ULL + vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__c_1);
         vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__c 
             = (1ULL + vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__c);
-        vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_4 
-            = (1ULL + vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_4);
-        vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_3 
-            = (1ULL + vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_3);
-        vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_2 
-            = (1ULL + vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_2);
-        vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_1 
-            = (1ULL + vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_1);
-        vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c 
-            = (1ULL + vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c);
         vlSelf->SimTop__DOT__core__DOT__backend__DOT__wbu__DOT__c 
             = (1ULL + vlSelf->SimTop__DOT__core__DOT__backend__DOT__wbu__DOT__c);
         vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__c_1 
