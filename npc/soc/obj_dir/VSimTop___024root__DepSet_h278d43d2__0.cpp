@@ -458,7 +458,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    64,vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"bits 1\n");
+        VL_FWRITEF(0x80000002U,"bits 2\n");
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
         VL_FWRITEF(0x80000002U,"[%20#] DebugBusCrossbar1toN: ",
@@ -477,7 +477,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
         VL_FWRITEF(0x80000002U,"n 2 validCnt %1# errorCnt 0 prioCnt 0 normalCnt %1# ignoreCnt %1#\n",
-                   1,vlSelf->io_debugBus_resp_valid,
+                   2,vlSelf->io_debugBus_resp_valid,
                    1,(1U & ((IData)(vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h4ce631c9__0) 
                             + (IData)(vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h6531621c__0))),
                    1,(1U & ((~ (0x1fffffffU & (IData)(vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h4ce631c9__0))) 

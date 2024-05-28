@@ -2704,7 +2704,7 @@ module DebugBusCrossbar1toN(	// @[<stdin>:3991:10]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] DebugBusCrossbar1toN: ", c);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "bits %d\n", 1'h1);	// @[<stdin>:3991:10, Debug.scala:34:43, :35:31]
+        $fwrite(32'h80000002, "bits %d\n", 2'h2);	// @[Debug.scala:34:43, :35:31]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] DebugBusCrossbar1toN: ", c_1);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
@@ -2712,8 +2712,8 @@ module DebugBusCrossbar1toN(	// @[<stdin>:3991:10]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] DebugBusCrossbar1toN: ", c_2);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "n %d validCnt %d errorCnt %d prioCnt %d normalCnt %d ignoreCnt %d\n", 2'h2, _validCnt_T_1, _errorCnt_T_7, prioCnt, normalCnt, (~(io_outs_0_resp_bits_resp[4]) & ~(io_outs_0_resp_bits_resp[3])) +
-                                                                (~(io_outs_1_resp_bits_resp[4]) & ~(io_outs_1_resp_bits_resp[3])));	// @[Debug.scala:34:43, :35:31, DebugBus.scala:57:{47,58}, :60:{43,52,55}, DebugBusCrossbar.scala:29:70, :30:111, :31:117, :32:111, :33:111]
+        $fwrite(32'h80000002, "n %d validCnt %d errorCnt %d prioCnt %d normalCnt %d ignoreCnt %d\n", 2'h2, {1'h0, _validCnt_T_1}, {1'h0, _errorCnt_T_7}, prioCnt, normalCnt, (~(io_outs_0_resp_bits_resp[4]) & ~(io_outs_0_resp_bits_resp[3])) +
+                                                                (~(io_outs_1_resp_bits_resp[4]) & ~(io_outs_1_resp_bits_resp[3])));	// @[Debug.scala:34:43, :35:31, DebugBus.scala:57:{47,58}, :60:{43,52,55}, DebugBusCrossbar.scala:29:{25,70}, :30:{25,111}, :31:117, :32:111, :33:111]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] DebugBusCrossbar1toN: ", c_3);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
@@ -2768,7 +2768,7 @@ module DebugBusCrossbar1toN(	// @[<stdin>:3991:10]
                 io_outs_1_resp_bits_resp[3] ? io_outs_1_resp_bits_resp : 5'h0) : prioCnt ? 5'h11 :
                 normalCnt ? (~(io_outs_0_resp_bits_resp[4]) & io_outs_0_resp_bits_resp[3] ?
                 io_outs_0_resp_bits_resp : 5'h0) | (~(io_outs_1_resp_bits_resp[4]) &
-                io_outs_1_resp_bits_resp[3] ? io_outs_1_resp_bits_resp : 5'h0) : 5'h1F;	// @[<stdin>:3991:10, DebugBus.scala:57:{47,51,58}, :59:{43,52}, DebugBusCrossbar.scala:30:111, :31:117, :32:111, :51:{30,68}, :52:30, :56:{30,70}, :65:{36,69,100}, Mux.scala:27:73]
+                io_outs_1_resp_bits_resp[3] ? io_outs_1_resp_bits_resp : 5'h0) : 5'h1F;	// @[<stdin>:3991:10, DebugBus.scala:57:{47,51,58}, :59:{43,52}, DebugBusCrossbar.scala:30:111, :31:117, :32:111, :51:68, :52:30, :56:{30,70}, :65:{36,69,100}, Mux.scala:27:73]
   assign io_outs_0_req_valid = io_in_req_valid;	// @[<stdin>:3991:10]
   assign io_outs_0_req_bits_id = io_in_req_bits_id;	// @[<stdin>:3991:10]
   assign io_outs_0_resp_ready = io_in_resp_ready;	// @[<stdin>:3991:10]
