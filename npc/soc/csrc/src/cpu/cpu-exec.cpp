@@ -1,10 +1,10 @@
 #include <common.h>
-#include <isa.h>
-#include <memory/paddr.h>
-#include <isa/riscv64/riscv64.h>
-#include <sim/verilator_sim.h>
 #include <cpu/exec.h>
 #include <device/device.h>
+#include <isa.h>
+#include <isa/riscv64/riscv64.h>
+#include <memory/paddr.h>
+#include <sim/verilator_sim.h>
 // #include <cpu/cpu.h>
 // #include <cpu/decode.h>
 #include <cpu/difftest.h>
@@ -28,13 +28,14 @@ typedef struct {
     uint32_t instr;
 } PC_Instr;
 
-PC_Instr pc_instr_ringbuf[RINGBUF_SIZE] = { 0 };
+PC_Instr pc_instr_ringbuf[RINGBUF_SIZE] = {0};
 uint64_t ringbuf_index = 0;
 
 void ringbuf_load(PC_Instr _this) {
     strcpy(pc_instr_ringbuf[ringbuf_index], _this);
     ringbuf_index++;
-    if (ringbuf_index = RINGBUF_SIZE) ringbuf_index = 0;
+    if (ringbuf_index = RINGBUF_SIZE)
+        ringbuf_index = 0;
     return;
 }
 
@@ -46,21 +47,27 @@ void ringbuf_display() {
 
 static void trace_and_difftest() {
 #ifdef CONFIG_ITRACE_COND
-    if (ITRACE_COND) { log_write("%s\n", _this->logbuf); }
+    if (ITRACE_COND) {
+        log_write("%s\n", _this->logbuf);
+    }
 #endif
-    if (g_print_step) { IFDEF(CONFIG_ITRACE, puts(_this->logbuf)); }
+    if (g_print_step) {
+        IFDEF(CONFIG_ITRACE, puts(_this->logbuf));
+    }
 #ifdef CONFIG_DIFFTEST
-    if (env_cpu.commit && EBREAK != (env_cpu.instr&INSTR_MASK)) {
-		difftest_step(env_cpu.pc, env_cpu.pc_commit);
-	} else if (RESET_VECTOR == env_cpu.pc_commit) {
-		difftest_reg_init();
-	} else {
-//        printf("SKIP\n");
-	}
-	update_delay_bit();
+    if (env_cpu.commit && EBREAK != (env_cpu.instr & INSTR_MASK)) {
+        difftest_step(env_cpu.pc, env_cpu.pc_commit);
+    } else if (RESET_VECTOR == env_cpu.pc_commit) {
+        difftest_reg_init();
+    } else {
+        //        printf("SKIP\n");
+    }
+    update_delay_bit();
 #endif
 #ifdef CONFIG_WATCHPOINT
-    if (check_watchpoint()) { sim_state.state = SIM_STOP; }
+    if (check_watchpoint()) {
+        sim_state.state = SIM_STOP;
+    }
 #endif
 }
 // uint64_t g_nr_guest_inst = 0;
@@ -68,28 +75,35 @@ static void trace_and_difftest() {
 // static bool g_print_step = false;
 
 // void device_update();
-// 
+//
 // static void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
 // #ifdef CONFIG_ITRACE_COND
 //     if (ITRACE_COND) { log_write("%s\n", _this->logbuf); }
 // #endif
 //     if (g_print_step) { IFDEF(CONFIG_ITRACE, puts(_this->logbuf)); }
-//     IFDEF(CONFIG_DIFFTEST, difftest_step(_this->pc, dnpc)); 
+//     IFDEF(CONFIG_DIFFTEST, difftest_step(_this->pc, dnpc));
 // }
 
 static void exec_once() {
     isa_exec_once();
-    if (env_cpu.resp_valid) { printf("FFF\n"); }
-    if (EBREAK == (env_cpu.instr & INSTR_MASK)) { SIMTRAP(env_cpu.pc_commit, 0); }// a0
+    printf("Exec\n");
+    if (env_cpu.resp_valid) {
+        printf("resp_valid\n");
+    }
+    if (EBREAK == (env_cpu.instr & INSTR_MASK)) {
+        SIMTRAP(env_cpu.pc_commit, 0);
+    } // a0
 }
 
 static void execute(uint64_t n) {
     for (; n > 0; n--) {
         exec_once();
-        if(env_cpu.commit) g_nr_guest_inst++;
+        if (env_cpu.commit)
+            g_nr_guest_inst++;
         g_nr_guest_cycle_num++;
         trace_and_difftest();
-        if (SIM_RUNNING != sim_state.state) break;
+        if (SIM_RUNNING != sim_state.state)
+            break;
         IFDEF(CONFIG_DEVICE, device_update());
         IFDEF(BETTER_OUTPUT, printf("\n"));
     }
@@ -100,10 +114,19 @@ static void statistic() {
     Log("host time spent = " NUMBERIC_FMT " us", g_timer);
     Log("total guest instructions = " NUMBERIC_FMT, g_nr_guest_inst);
     Log("total guest cycle = " NUMBERIC_FMT, g_nr_guest_cycle_num);
-    Log("commit rate = %f", (float)g_nr_guest_inst/(float)g_nr_guest_cycle_num);
-    Log("L1 ICache Total %ld Hit %ld Miss %ld DCache Total %ld Hit %ld Miss %ld", env_cpu.icacheHit+env_cpu.icacheMiss, env_cpu.icacheHit, env_cpu.icacheMiss, env_cpu.dcacheHit+env_cpu.dcacheMiss, env_cpu.dcacheHit, env_cpu.dcacheMiss);
-    if (0 < g_timer) Log("simulation frequency = " NUMBERIC_FMT " inst/s", g_nr_guest_inst * 1000000 / g_timer);
-    else Log("Finish running in less than 1 us and can not calculate the simulation frequency");
+    Log("commit rate = %f",
+        (float)g_nr_guest_inst / (float)g_nr_guest_cycle_num);
+    Log("L1 ICache Total %ld Hit %ld Miss %ld DCache Total %ld Hit %ld Miss "
+        "%ld",
+        env_cpu.icacheHit + env_cpu.icacheMiss, env_cpu.icacheHit,
+        env_cpu.icacheMiss, env_cpu.dcacheHit + env_cpu.dcacheMiss,
+        env_cpu.dcacheHit, env_cpu.dcacheMiss);
+    if (0 < g_timer)
+        Log("simulation frequency = " NUMBERIC_FMT " inst/s",
+            g_nr_guest_inst * 1000000 / g_timer);
+    else
+        Log("Finish running in less than 1 us and can not calculate the "
+            "simulation frequency");
 }
 
 void assert_fail_msg() {
@@ -113,33 +136,41 @@ void assert_fail_msg() {
 
 /* Simulate how the CPU works */
 void cpu_exec(uint64_t n) {
-	switch (sim_state.state) {
-	case SIM_END: case SIM_ABORT:
-	    printf("Program execution has ended. To restart the program, exit SIM and run again.\n");
-	    return;
-	default: sim_state.state = SIM_RUNNING;
-	}
+    switch (sim_state.state) {
+    case SIM_END:
+    case SIM_ABORT:
+        printf("Program execution has ended. To restart the program, exit SIM "
+               "and run again.\n");
+        return;
+    default:
+        sim_state.state = SIM_RUNNING;
+    }
 
-	uint64_t timer_start = get_time();
+    uint64_t timer_start = get_time();
 
-	execute(n);
+    execute(n);
 
-	uint64_t timer_end = get_time();
-	g_timer += timer_end - timer_start;
+    uint64_t timer_end = get_time();
+    g_timer += timer_end - timer_start;
 
-	switch (sim_state.state) {
-	case SIM_RUNNING: sim_state.state = SIM_STOP; break;
-	case SIM_ABORT:
-//	printf("ABORT:\n");
-//	isa_reg_display();
-	case SIM_END:
-//        printf("ret %d\n", sim_state.halt_ret);
-		Log("sim: %s at pc = " FMT_WORD,
-			(SIM_ABORT == sim_state.state ? ANSI_FMT("ABORT", ANSI_FG_RED) :
-			 (0 == sim_state.halt_ret ? ANSI_FMT("HIT GOOD TRAP", ANSI_FG_GREEN) :
-			  ANSI_FMT("HIT BAD TRAP", ANSI_FG_RED))),
-			sim_state.halt_pc);
-		// fall through
-	case SIM_QUIT: statistic();
-	}
+    switch (sim_state.state) {
+    case SIM_RUNNING:
+        sim_state.state = SIM_STOP;
+        break;
+    case SIM_ABORT:
+        //	printf("ABORT:\n");
+        //	isa_reg_display();
+    case SIM_END:
+        //        printf("ret %d\n", sim_state.halt_ret);
+        Log("sim: %s at pc = " FMT_WORD,
+            (SIM_ABORT == sim_state.state
+                 ? ANSI_FMT("ABORT", ANSI_FG_RED)
+                 : (0 == sim_state.halt_ret
+                        ? ANSI_FMT("HIT GOOD TRAP", ANSI_FG_GREEN)
+                        : ANSI_FMT("HIT BAD TRAP", ANSI_FG_RED))),
+            sim_state.halt_pc);
+        // fall through
+    case SIM_QUIT:
+        statistic();
+    }
 }

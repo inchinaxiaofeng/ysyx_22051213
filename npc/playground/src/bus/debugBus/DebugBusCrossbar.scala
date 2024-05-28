@@ -8,6 +8,7 @@ import utils._
 import bus.debugBus.{DebugBus}
 
 class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
+	implicit val moduleName: String = this.name
 	val io = IO(new Bundle {
 		val in = Flipped(new DebugBus(userBits))
 		val outs = Vec(n, new DebugBus(userBits))
@@ -21,12 +22,18 @@ class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 	io.in.req.ready := io.outs.map(_.req.ready).reduce(_ || _)
 
 	// resp
-	val validCnt = io.outs.map(_.resp.valid).count(_ == true.B).U
+	val validCnt	= io.outs.count(_.resp.valid)
+	val errorCnt	= io.outs.count(out => DebugBusParameters.isError(out.resp.bits.resp).asBool)
+	val prioCnt		= io.outs.count(out => DebugBusParameters.isPrio(out.resp.bits.resp).asBool)
+	val normalCnt	= io.outs.count(out => DebugBusParameters.isNormal(out.resp.bits.resp).asBool)
+	val ignoreCnt	= io.outs.count(out => DebugBusParameters.isIgnore(out.resp.bits.resp).asBool)
 
-	val errorCnt	= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isError(_) == true.B).U
-	val prioCnt		= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isPrio(_) == true.B).U
-	val normalCnt	= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isNormal(_) == true.B).U
-	val ignoreCnt	= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isIgnore(_) == true.B).U
+
+//	Debug("bits %d\n", cntBits.U)
+//	Debug("outs(0).resp (%d,%d) outs(1).resp (%d,%d)\n", io.outs(0).resp.valid, io.outs(0).resp.ready, io.outs(1).resp.valid, io.outs(1).resp.ready)
+//	Debug("n %d validCnt %d errorCnt %d prioCnt %d normalCnt %d ignoreCnt %d\n", n.U, validCnt, errorCnt, prioCnt, normalCnt, ignoreCnt)
+//	Debug("resp: %b,%b\n", io.outs(0).resp.bits.resp, io.outs(1).resp.bits.resp)
+//	Debug("outs.error %d,%d outs.prio %d,%d outs.normal %d,%d outs.ignore %d,%d\n", DebugBusParameters.isError(io.outs(0).resp.bits.resp), DebugBusParameters.isError(io.outs(1).resp.bits.resp), DebugBusParameters.isPrio(io.outs(0).resp.bits.resp), DebugBusParameters.isPrio(io.outs(1).resp.bits.resp), DebugBusParameters.isNormal(io.outs(0).resp.bits.resp), DebugBusParameters.isNormal(io.outs(1).resp.bits.resp), DebugBusParameters.isIgnore(io.outs(0).resp.bits.resp), DebugBusParameters.isIgnore(io.outs(1).resp.bits.resp))
 
 	val errorBits	= Mux1H(io.outs.map(out => DebugBusParameters.isError(out.resp.bits.resp)) , io.outs.map(_.resp.bits))
 	val prioBits	= Mux1H(io.outs.map(out => DebugBusParameters.isPrio(out.resp.bits.resp))  , io.outs.map(_.resp.bits))
