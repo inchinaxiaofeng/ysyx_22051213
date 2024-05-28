@@ -2671,13 +2671,13 @@ module DebugBusCrossbar1toN(	// @[<stdin>:3991:10]
   output [3:0] io_outs_1_req_bits_id,
   output       io_outs_1_resp_ready);
 
-  wire        validCnt = io_outs_0_resp_valid + io_outs_1_resp_valid;	// @[DebugBusCrossbar.scala:27:69]
+  wire        validCnt = io_outs_0_resp_valid + io_outs_1_resp_valid;	// @[DebugBusCrossbar.scala:28:69]
   wire        errorCnt = (io_outs_0_resp_bits_resp[4] & io_outs_0_resp_bits_resp[3]) + (io_outs_1_resp_bits_resp[4]
-                & io_outs_1_resp_bits_resp[3]);	// @[DebugBus.scala:57:{47,51,58}, DebugBusCrossbar.scala:29:110]
+                & io_outs_1_resp_bits_resp[3]);	// @[DebugBus.scala:57:{47,51,58}, DebugBusCrossbar.scala:30:110]
   wire        prioCnt = (io_outs_0_resp_bits_resp[4] & ~(io_outs_0_resp_bits_resp[3])) +
-                (io_outs_1_resp_bits_resp[4] & ~(io_outs_1_resp_bits_resp[3]));	// @[DebugBus.scala:57:{47,58}, :58:{51,54}, DebugBusCrossbar.scala:30:117]
+                (io_outs_1_resp_bits_resp[4] & ~(io_outs_1_resp_bits_resp[3]));	// @[DebugBus.scala:57:{47,58}, :58:{51,54}, DebugBusCrossbar.scala:31:117]
   wire        normalCnt = (~(io_outs_0_resp_bits_resp[4]) & io_outs_0_resp_bits_resp[3]) +
-                (~(io_outs_1_resp_bits_resp[4]) & io_outs_1_resp_bits_resp[3]);	// @[DebugBus.scala:57:{47,58}, :59:{43,52}, DebugBusCrossbar.scala:31:111]
+                (~(io_outs_1_resp_bits_resp[4]) & io_outs_1_resp_bits_resp[3]);	// @[DebugBus.scala:57:{47,58}, :59:{43,52}, DebugBusCrossbar.scala:32:111]
   reg  [63:0] c;	// @[GTimer.scala:8:32]
   reg  [63:0] c_1;	// @[GTimer.scala:8:32]
   reg  [63:0] c_2;	// @[GTimer.scala:8:32]
@@ -2706,7 +2706,7 @@ module DebugBusCrossbar1toN(	// @[<stdin>:3991:10]
         $fwrite(32'h80000002, "[%d] DebugBusCrossbar1toN: ", c_1);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
         $fwrite(32'h80000002, "n %d validCnt %d errorCnt %d prioCnt %d normalCnt %d ignoreCnt %d\n", 2'h2, validCnt, errorCnt, prioCnt, normalCnt, (~(io_outs_0_resp_bits_resp[4]) & ~(io_outs_0_resp_bits_resp[3])) +
-                                                                (~(io_outs_1_resp_bits_resp[4]) & ~(io_outs_1_resp_bits_resp[3])));	// @[Debug.scala:34:43, :35:31, DebugBus.scala:57:{47,58}, :60:{43,52,55}, DebugBusCrossbar.scala:27:69, :29:110, :30:117, :31:111, :32:111]
+                                                                (~(io_outs_1_resp_bits_resp[4]) & ~(io_outs_1_resp_bits_resp[3])));	// @[Debug.scala:34:43, :35:31, DebugBus.scala:57:{47,58}, :60:{43,52,55}, DebugBusCrossbar.scala:28:69, :30:110, :31:117, :32:111, :33:111]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] DebugBusCrossbar1toN: ", c_2);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & ~reset)	// @[Debug.scala:34:43, :35:31]
@@ -2750,13 +2750,13 @@ module DebugBusCrossbar1toN(	// @[<stdin>:3991:10]
       `FIRRTL_AFTER_INITIAL	// @[<stdin>:3991:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
-  assign io_in_resp_valid = validCnt;	// @[<stdin>:3991:10, DebugBusCrossbar.scala:27:69]
+  assign io_in_resp_valid = validCnt;	// @[<stdin>:3991:10, DebugBusCrossbar.scala:28:69]
   assign io_in_resp_bits_resp = errorCnt ? (io_outs_0_resp_bits_resp[4] & io_outs_0_resp_bits_resp[3] ?
                 io_outs_0_resp_bits_resp : 5'h0) | (io_outs_1_resp_bits_resp[4] &
                 io_outs_1_resp_bits_resp[3] ? io_outs_1_resp_bits_resp : 5'h0) : prioCnt ? 5'h11 :
                 normalCnt ? (~(io_outs_0_resp_bits_resp[4]) & io_outs_0_resp_bits_resp[3] ?
                 io_outs_0_resp_bits_resp : 5'h0) | (~(io_outs_1_resp_bits_resp[4]) &
-                io_outs_1_resp_bits_resp[3] ? io_outs_1_resp_bits_resp : 5'h0) : 5'h1F;	// @[<stdin>:3991:10, DebugBus.scala:57:{47,51,58}, :59:{43,52}, DebugBusCrossbar.scala:29:110, :30:117, :31:111, :49:{30,68}, :50:30, :54:{30,70}, :63:{36,69,100}, Mux.scala:27:73]
+                io_outs_1_resp_bits_resp[3] ? io_outs_1_resp_bits_resp : 5'h0) : 5'h1F;	// @[<stdin>:3991:10, DebugBus.scala:57:{47,51,58}, :59:{43,52}, DebugBusCrossbar.scala:30:110, :31:117, :32:111, :50:{30,68}, :51:30, :55:{30,70}, :64:{36,69,100}, Mux.scala:27:73]
   assign io_outs_0_req_valid = io_in_req_valid;	// @[<stdin>:3991:10]
   assign io_outs_0_req_bits_id = io_in_req_bits_id;	// @[<stdin>:3991:10]
   assign io_outs_0_resp_ready = io_in_resp_ready;	// @[<stdin>:3991:10]
