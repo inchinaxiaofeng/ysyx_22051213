@@ -447,12 +447,12 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 
 	debugBus.req.ready := true.B
 	debugBus.resp.bits := DontCare
+	debugBus.resp.valid := debugBus.req.valid
 	if (cacheName == "icache") {
-		debugBus.resp.valid := (debugBus.req.valid && debugBus.req.bits.id === DebugBusParameters.L1ICache)
+		debugBus.resp.bits.resp := Mux(debugBus.req.valid && debugBus.req.bits.id === DebugBusParameters.L1ICache, DebugBusParameters.SLAVE_OKAY, DebugBusParameters.SLAVE_NOT_ME)
 	} else if (cacheName == "dcache") {
-		debugBus.resp.valid := (debugBus.req.valid && debugBus.req.bits.id === DebugBusParameters.L1DCache)
+		debugBus.resp.bits.resp := Mux(debugBus.req.valid && debugBus.req.bits.id === DebugBusParameters.L1DCache, DebugBusParameters.SLAVE_OKAY, DebugBusParameters.SLAVE_NOT_ME)
 	}
-	debugBus.resp.bits.resp := DebugBusParameters.SLAVE_NOT_ME
 
 	// CPU pipeline
 	val s1 = Module(new SRRIPCacheStage1)
