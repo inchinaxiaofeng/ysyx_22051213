@@ -24,8 +24,8 @@ class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 	// resp
 	// TODO: Try for loop.
 	// FIXME: Wrong cnt
-//	val validCnt	= io.outs.map(_.resp.valid.asUInt).reduce(_ + _) // should be 2 but 1
-	val validCnt	= io.outs.reduce(_.resp.valid.asUInt + _.resp.valid.asUInt)
+	val validCnt	= io.outs.map(_.resp.valid.asUInt).reduce(_ + _) // should be 2 but 1
+//	val validCnt	= io.outs.reduce(_.resp.valid.asUInt + _.resp.valid.asUInt)
 	val errorCnt	= io.outs.map(out => DebugBusParameters.isError(out.resp.bits.resp).asUInt).reduce(_ + _)
 	val prioCnt		= io.outs.map(out => DebugBusParameters.isPrio(out.resp.bits.resp).asUInt).reduce(_ + _)
 	val normalCnt	= io.outs.map(out => DebugBusParameters.isNormal(out.resp.bits.resp).asUInt).reduce(_ + _)
