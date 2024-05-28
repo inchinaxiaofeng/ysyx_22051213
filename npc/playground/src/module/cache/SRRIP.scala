@@ -383,30 +383,30 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 			io.out.bits.data := dataRefill
 			io.out.bits.last := io.mem.resp.bits.last
 			io.out.bits.write := false.B
-			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
+			io.out.bits.resp := CacheBusParameters.RESP_NOT_ME
 		}.elsewhen (req.write) {
 			// write burst or last request, no matter hit or miss
 			io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
 			io.out.bits.write := true.B
-			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
+			io.out.bits.resp := CacheBusParameters.RESP_NOT_ME
 			io.out.bits.last := DontCare
 		}.elsewhen (hitReadBurst && state === s_release) {
 			// readBurst request hit
 			io.out.bits.data := dataHitWay
 			io.out.bits.write := false.B
-			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
+			io.out.bits.resp := CacheBusParameters.RESP_NOT_ME
 			io.out.bits.last := respToL1Last
 		}.otherwise {
 			io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
 			io.out.bits.write := req.write
-			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
+			io.out.bits.resp := CacheBusParameters.RESP_NOT_ME
 			io.out.bits.last := req.last
 		}
 	} else {
 		io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
 		io.out.bits.write := io.in.bits.req.write
 		io.out.bits.last := true.B
-		io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
+		io.out.bits.resp := CacheBusParameters.RESP_NOT_ME
 	}
 	io.out.bits.user.zip(req.user).map { case(o,i) => o := i }
 	io.out.bits.id.zip(req.id).map { case(o,i) => o := i }
@@ -452,7 +452,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	} else if (cacheName == "dcache") {
 		debugBus.resp.valid := (debugBus.req.valid && debugBus.req.bits.id === DebugBusParameters.L1DCache)
 	}
-	debugBus.resp.bits.resp := DebugBusParameters.SLAVE_DONTCARE
+	debugBus.resp.bits.resp := DebugBusParameters.SLAVE_NOT_ME
 
 	// CPU pipeline
 	val s1 = Module(new SRRIPCacheStage1)
