@@ -30,7 +30,7 @@ class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 	val normalCnt	= io.outs.map(out => DebugBusParameters.isNormal(out.resp.bits.resp).asUInt).reduce(_ + _)
 	val ignoreCnt	= io.outs.map(out => DebugBusParameters.isIgnore(out.resp.bits.resp).asUInt).reduce(_ + _)
 
-	val numbers = Vec(4, Wire(2.U(4.W)))
+	val numbers = Vec(4, WireInit(2.U(4.W)))
 	Debug("Test sum: %d\n", numbers.reduce(_+_))
 
 	Debug("outs(0).resp (%d,%d) outs(1).resp (%d,%d)\n", io.outs(0).resp.valid, io.outs(0).resp.ready, io.outs(1).resp.valid, io.outs(1).resp.ready)
