@@ -489,6 +489,7 @@ class VSimTop___024root final : public VerilatedModule {
         IData/*31:0*/ SimTop__DOT__MMIO__DOT__iReadAddr;
         IData/*31:0*/ SimTop__DOT__MMIO__DOT__iWriteAddr;
         IData/*31:0*/ __VstlIterCount;
+        IData/*31:0*/ __VicoIterCount;
         IData/*31:0*/ __VactIterCount;
         VL_IN64(io_debugBus_req_bits_user,63,0);
         VL_IN64(io_debugBus_req_bits_addr,63,0);
@@ -540,9 +541,9 @@ class VSimTop___024root final : public VerilatedModule {
         VL_OUT64(io_debugBus_resp_bits_data1,63,0);
         VL_OUT64(io_debugBus_resp_bits_data2,63,0);
         VL_OUT64(io_debugBus_resp_bits_data3,63,0);
-        VL_OUT64(io_debugBus_resp_bits_data4,63,0);
     };
     struct {
+        VL_OUT64(io_debugBus_resp_bits_data4,63,0);
         VL_OUT64(io_debugBus_resp_bits_data5,63,0);
         VL_OUT64(io_debugBus_resp_bits_data6,63,0);
         VL_OUT64(io_debugBus_resp_bits_data7,63,0);
@@ -606,9 +607,9 @@ class VSimTop___024root final : public VerilatedModule {
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__mtvec;
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__mcause;
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__mepc;
-        QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__mstatus;
     };
     struct {
+        QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__mstatus;
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__satp;
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT___wdata_T_22;
         QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__wbu__DOT__c;
@@ -672,9 +673,9 @@ class VSimTop___024root final : public VerilatedModule {
         QData/*63:0*/ SimTop__DOT__arbiter__DOT__c;
         QData/*63:0*/ SimTop__DOT__arbiter__DOT__c_1;
         QData/*63:0*/ SimTop__DOT__arbiter__DOT__c_2;
-        QData/*63:0*/ SimTop__DOT__arbiter__DOT__c_3;
     };
     struct {
+        QData/*63:0*/ SimTop__DOT__arbiter__DOT__c_3;
         QData/*63:0*/ SimTop__DOT__arbiter__DOT__c_4;
         QData/*63:0*/ SimTop__DOT__arbiter__DOT__c_5;
         QData/*63:0*/ SimTop__DOT__TP_SRAM__DOT__iWriteData;
@@ -698,6 +699,7 @@ class VSimTop___024root final : public VerilatedModule {
         VlUnpacked<QData/*63:0*/, 32> SimTop__DOT__core__DOT__io_imem_cache__DOT__dataArray__DOT__ram__DOT__array_3_ext__DOT__Memory;
     };
     VlTriggerVec<1> __VstlTriggered;
+    VlTriggerVec<1> __VicoTriggered;
     VlTriggerVec<2> __VactTriggered;
     VlTriggerVec<2> __VnbaTriggered;
 

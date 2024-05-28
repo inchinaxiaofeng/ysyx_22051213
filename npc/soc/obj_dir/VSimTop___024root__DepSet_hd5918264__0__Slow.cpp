@@ -31,7 +31,6 @@ VL_ATTR_COLD void VSimTop___024root___eval_initial__TOP(VSimTop___024root* vlSel
     // Body
     vlSelf->io_gpr_regs_0 = 0ULL;
     vlSelf->io_debugBus_req_ready = 1U;
-    vlSelf->io_debugBus_resp_valid = 1U;
     vlSelf->io_debugBus_resp_bits_user = 0ULL;
     vlSelf->io_debugBus_resp_bits_id = 0U;
     vlSelf->io_debugBus_resp_bits_resp = 0x1aU;
@@ -76,7 +75,7 @@ VL_ATTR_COLD void VSimTop___024root___eval_settle(VSimTop___024root* vlSelf) {
 #ifdef VL_DEBUG
                 VSimTop___024root___dump_triggers__stl(vlSelf);
 #endif
-                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 7033, "", "Settle region did not converge.");
+                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 7040, "", "Settle region did not converge.");
             }
             vlSelf->__VstlIterCount = ((IData)(1U) 
                                        + vlSelf->__VstlIterCount);
@@ -401,6 +400,12 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
     vlSelf->io_icacheMissCnt = vlSelf->SimTop__DOT__icacheMissCnt;
     vlSelf->io_dcacheHitCnt = vlSelf->SimTop__DOT__dcacheHitCnt;
     vlSelf->io_dcacheMissCnt = vlSelf->SimTop__DOT__dcacheMissCnt;
+    vlSelf->io_debugBus_resp_valid = (1U & (((IData)(vlSelf->io_debugBus_req_valid) 
+                                             & (0U 
+                                                == (IData)(vlSelf->io_debugBus_req_bits_id))) 
+                                            + ((IData)(vlSelf->io_debugBus_req_valid) 
+                                               & (1U 
+                                                  == (IData)(vlSelf->io_debugBus_req_bits_id)))));
     if (vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT___resetState) {
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__wdataword = 0U;
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__setIdx 
@@ -2821,6 +2826,21 @@ VL_ATTR_COLD void VSimTop___024root___eval_stl(VSimTop___024root* vlSelf) {
         VSimTop___024root___stl_sequent__TOP__0(vlSelf);
     }
 }
+
+#ifdef VL_DEBUG
+VL_ATTR_COLD void VSimTop___024root___dump_triggers__ico(VSimTop___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    VSimTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    VSimTop___024root___dump_triggers__ico\n"); );
+    // Body
+    if ((1U & (~ (IData)(vlSelf->__VicoTriggered.any())))) {
+        VL_DBG_MSGF("         No triggers active\n");
+    }
+    if (vlSelf->__VicoTriggered.at(0U)) {
+        VL_DBG_MSGF("         'ico' region trigger index 0 is active: Internal 'ico' trigger - first iteration\n");
+    }
+}
+#endif  // VL_DEBUG
 
 #ifdef VL_DEBUG
 VL_ATTR_COLD void VSimTop___024root___dump_triggers__act(VSimTop___024root* vlSelf) {
