@@ -33,7 +33,6 @@ VL_ATTR_COLD void VSimTop___024root___eval_initial__TOP(VSimTop___024root* vlSel
     vlSelf->io_debugBus_req_ready = 1U;
     vlSelf->io_debugBus_resp_bits_user = 0ULL;
     vlSelf->io_debugBus_resp_bits_id = 0U;
-    vlSelf->io_debugBus_resp_bits_resp = 0x1fU;
     vlSelf->io_debugBus_resp_bits_data0 = 0ULL;
     vlSelf->io_debugBus_resp_bits_data1 = 0ULL;
     vlSelf->io_debugBus_resp_bits_data2 = 0ULL;
@@ -75,7 +74,7 @@ VL_ATTR_COLD void VSimTop___024root___eval_settle(VSimTop___024root* vlSelf) {
 #ifdef VL_DEBUG
                 VSimTop___024root___dump_triggers__stl(vlSelf);
 #endif
-                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 7064, "", "Settle region did not converge.");
+                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 7092, "", "Settle region did not converge.");
             }
             vlSelf->__VstlIterCount = ((IData)(1U) 
                                        + vlSelf->__VstlIterCount);
@@ -283,6 +282,8 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
     VlWide<5>/*159:0*/ __Vtemp_h6296c0b1__0;
     VlWide<5>/*159:0*/ __Vtemp_h3f565da7__0;
     // Body
+    vlSelf->io_debugBus_resp_valid = (1U & ((IData)(vlSelf->io_debugBus_req_valid) 
+                                            + (IData)(vlSelf->io_debugBus_req_valid)));
     vlSelf->io_commit = vlSelf->SimTop__DOT__io_commit_REG;
     vlSelf->io_pc = vlSelf->SimTop__DOT__io_pc_REG;
     vlSelf->io_instr = vlSelf->SimTop__DOT__io_instr_REG;
@@ -400,12 +401,6 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
     vlSelf->io_icacheMissCnt = vlSelf->SimTop__DOT__icacheMissCnt;
     vlSelf->io_dcacheHitCnt = vlSelf->SimTop__DOT__dcacheHitCnt;
     vlSelf->io_dcacheMissCnt = vlSelf->SimTop__DOT__dcacheMissCnt;
-    vlSelf->io_debugBus_resp_valid = (1U & (((IData)(vlSelf->io_debugBus_req_valid) 
-                                             & (0U 
-                                                == (IData)(vlSelf->io_debugBus_req_bits_id))) 
-                                            + ((IData)(vlSelf->io_debugBus_req_valid) 
-                                               & (1U 
-                                                  == (IData)(vlSelf->io_debugBus_req_bits_id)))));
     if (vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT___resetState) {
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__wdataword = 0U;
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__setIdx 
@@ -489,6 +484,12 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
                            : ((1U & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__wbu_io_in_bits_r_decode_ctrl_fuType))
                                ? vlSelf->SimTop__DOT__core__DOT__backend__DOT__wbu_io_in_bits_r_commits_1
                                : vlSelf->SimTop__DOT__core__DOT__backend__DOT__wbu_io_in_bits_r_commits_0))));
+    vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h4ce631c9__0 
+        = ((IData)(vlSelf->io_debugBus_req_valid) & 
+           (0U == (IData)(vlSelf->io_debugBus_req_bits_id)));
+    vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h6531621c__0 
+        = ((IData)(vlSelf->io_debugBus_req_valid) & 
+           (1U == (IData)(vlSelf->io_debugBus_req_bits_id)));
     vlSelf->SimTop__DOT___bridge_io_out_aw_bits_addr 
         = ((1U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state))
             ? (0xfffffff8U & vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3_io_in_bits_r_req_addr)
@@ -799,6 +800,18 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
                                                             == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state)));
     vlSelf->SimTop__DOT___bridge_1_io_out_ar_valid 
         = (IData)((1U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__state)));
+    vlSelf->io_debugBus_resp_bits_resp = ((1U & ((IData)(vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h4ce631c9__0) 
+                                                 + (IData)(vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h6531621c__0)))
+                                           ? (((IData)(vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h4ce631c9__0)
+                                                ? ((IData)(vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h4ce631c9__0) 
+                                                   << 3U)
+                                                : 0U) 
+                                              | ((IData)(vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h6531621c__0)
+                                                  ? 
+                                                 ((IData)(vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h6531621c__0) 
+                                                  << 3U)
+                                                  : 0U))
+                                           : 0x1fU);
     vlSelf->SimTop__DOT__bridge_1__DOT___wSend_T = 
         ((~ (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__state_store)) 
          & (IData)(vlSelf->SimTop__DOT___bridge_1_io_out_aw_valid));
@@ -3134,6 +3147,8 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_1 = 0;
     vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_2 = 0;
     vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_3 = 0;
+    vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h4ce631c9__0 = 0;
+    vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h6531621c__0 = 0;
     vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___s3_io_in_ready = 0;
     vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___s3_io_out_valid = 0;
     vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___s3_io_dataWriteBus_req_valid = 0;
