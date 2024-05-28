@@ -9,6 +9,7 @@ import bus.debugBus.{DebugBus}
 
 class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 	implicit val moduleName: String = this.name
+	val cntBits = log2Ceil(n)
 	val io = IO(new Bundle {
 		val in = Flipped(new DebugBus(userBits))
 		val outs = Vec(n, new DebugBus(userBits))
@@ -24,7 +25,7 @@ class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 	// resp
 	// TODO: Try for loop.
 	// FIXME: Wrong cnt
-	val validCnt	= io.outs.map(_.resp.valid.asUInt).reduce(_ + _)(log2Ceil(n).W) // should be 2 but 1
+	val validCnt	= io.outs.map(_.resp.valid.asUInt).reduce(_ + _) // should be 2 but 1
 //	val validCnt	= io.outs.reduce(_.resp.valid.asUInt + _.resp.valid.asUInt)
 	val errorCnt	= io.outs.map(out => DebugBusParameters.isError(out.resp.bits.resp).asUInt).reduce(_ + _)
 	val prioCnt		= io.outs.map(out => DebugBusParameters.isPrio(out.resp.bits.resp).asUInt).reduce(_ + _)
