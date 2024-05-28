@@ -26,7 +26,6 @@ class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 	// TODO: Try for loop.
 	// FIXME: Wrong cnt
 	val validCnt = Wire(UInt(cntBits.W)); val errorCnt = Wire(UInt(cntBits.W))
-	Debug("bits %d\n", cntBits)
 	validCnt	:= io.outs.map(_.resp.valid.asUInt).reduce(_ + _) // should be 2 but 1
 	errorCnt	:= io.outs.map(out => DebugBusParameters.isError(out.resp.bits.resp).asUInt).reduce(_ + _)
 	val prioCnt		= io.outs.map(out => DebugBusParameters.isPrio(out.resp.bits.resp).asUInt).reduce(_ + _)
@@ -37,6 +36,7 @@ class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 //	val sum = numbers.reduce(_ + _)
 //	Debug("Test sum: %d\n", sum)
 
+	Debug("bits %d\n", cntBits.U)
 	Debug("outs(0).resp (%d,%d) outs(1).resp (%d,%d)\n", io.outs(0).resp.valid, io.outs(0).resp.ready, io.outs(1).resp.valid, io.outs(1).resp.ready)
 	Debug("n %d validCnt %d errorCnt %d prioCnt %d normalCnt %d ignoreCnt %d\n", n.U, validCnt, errorCnt, prioCnt, normalCnt, ignoreCnt)
 	Debug("resp: %b,%b\n", io.outs(0).resp.bits.resp, io.outs(1).resp.bits.resp)
