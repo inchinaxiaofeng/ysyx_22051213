@@ -3,6 +3,8 @@ package bus.debugBus
 import chisel3._
 import chisel3.util._
 
+
+
 import defs._
 import utils._
 import bus.debugBus.{DebugBus}
@@ -24,10 +26,15 @@ class DebugBusCrossbar1toN(n: Int, userBits: Int = 0) extends Module {
 	// resp
 	val validCnt = io.outs.map(_.resp.valid).count(_ == true.B).U
 
-	val errorCnt	= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isError(_) == true.B).U
-	val prioCnt		= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isPrio(_) == true.B).U
-	val normalCnt	= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isNormal(_) == true.B).U
-	val ignoreCnt	= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isIgnore(_) == true.B).U
+//	val errorCnt	= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isError(_) == true.B).U
+//	val prioCnt		= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isPrio(_) == true.B).U
+//	val normalCnt	= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isNormal(_) == true.B).U
+//	val ignoreCnt	= io.outs.map(_.resp.bits.resp).count(DebugBusParameters.isIgnore(_) == true.B).U
+
+	val errorCnt	= io.outs.map(out => DebugBusParameters.isError(out.resp.bits.resp)).size
+	val prioCnt		= io.outs.map(out => DebugBusParameters.isPrio(out.resp.bits.resp)).size
+	val normalCnt	= io.outs.map(out => DebugBusParameters.isNormal(out.resp.bits.resp)).size
+	val ignoreCnt	= io.outs.map(out => DebugBusParameters.isIgnore(out.resp.bits.reps)).size
 
 	Debug("n %d validCnt %d errorCnt %d prioCnt %d normalCnt %d ignoreCnt %d\n", n.U, validCnt, errorCnt, prioCnt, normalCnt, ignoreCnt)
 
