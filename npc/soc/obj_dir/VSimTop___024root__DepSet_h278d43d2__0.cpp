@@ -479,14 +479,14 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    64,vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_2);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"resp: 01001,01001\n");
+        VL_FWRITEF(0x80000002U,"resp: 00000,00000\n");
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
         VL_FWRITEF(0x80000002U,"[%20#] DebugBusCrossbar1toN: ",
                    64,vlSelf->SimTop__DOT__core__DOT__xbarDebug__DOT__c_3);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"outs.error 0,0 outs.prio 0,0 outs.normal 1,1 outs.ignore 0,0\n");
+        VL_FWRITEF(0x80000002U,"outs.error 0,0 outs.prio 0,0 outs.normal 0,0 outs.ignore 1,1\n");
     }
     __Vdly__SimTop__DOT__MMIO__DOT__readBeatCnt_value 
         = vlSelf->SimTop__DOT__MMIO__DOT__readBeatCnt_value;
