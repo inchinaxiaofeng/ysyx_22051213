@@ -98,7 +98,7 @@ static void db_resp_display() {
            db_resp_table[i].description);
 
     for (j = 0; env_cpu.len > j; j++) {
-        printf("data%d %x", j, env_cpu.data[j]);
+        printf("data%ld %lx", j, env_cpu.data[j]);
     }
     if (j)
         printf("\n");
