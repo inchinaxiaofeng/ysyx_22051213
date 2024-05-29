@@ -141,10 +141,9 @@ static void trace_and_difftest() {
 
 static void exec_once() {
     isa_exec_once();
-    if (env_cpu.resp_valid) { // TODO:Here to call resp func
+    if (env_cpu.resp_valid)
         db_resp_display();
-        printf("resp_valid\n");
-    }
+
     if (EBREAK == (env_cpu.instr & INSTR_MASK)) {
         SIMTRAP(env_cpu.pc_commit, 0);
     } // a0
