@@ -97,6 +97,12 @@ static void db_resp_display() {
            db_resp_table[i].level_log_fmt, db_resp_table[i].name,
            db_resp_table[i].description);
 
+    printf(
+        "len %d data0 %x data1 %x data2 %x data3 %x data4 %x data5 %x data6 %x "
+        "data7 %x\n",
+        env_cpu.len, env_cpu.data0, env_cpu.data1, env_cpu.data2, env_cpu.data3,
+        env_cpu.data4, env_cpu.data5, env_cpu.data6, env_cpu.data7);
+
     return;
 }
 
