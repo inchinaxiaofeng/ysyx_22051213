@@ -141,6 +141,7 @@ static void trace_and_difftest() {
 
 static void exec_once() {
     isa_exec_once();
+    db_resp_display();
     if (env_cpu.resp_valid) { // TODO:Here to call resp func
         printf("resp_valid\n");
     }
