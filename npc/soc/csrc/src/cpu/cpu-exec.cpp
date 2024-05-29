@@ -84,7 +84,7 @@ static struct id {
 #define NR_ID ARRLEN(id_table)
 
 static void db_resp_display() {
-    size_t i;
+    size_t i, j;
     for (i = 0; NR_RESP > i; i++)
         if (env_cpu.resp == db_resp_table[i].id)
             break;
@@ -97,10 +97,10 @@ static void db_resp_display() {
            db_resp_table[i].level_log_fmt, db_resp_table[i].name,
            db_resp_table[i].description);
 
-    for (size_t d = 0; env_cpu.len > d; d++) {
-        printf("data%d %x", d, env_cpu.data[d]);
+    for (j = 0; env_cpu.len > j; j++) {
+        printf("data%d %x", j, env_cpu.data[j]);
     }
-    if (d)
+    if (j)
         printf("\n");
 
     return;
