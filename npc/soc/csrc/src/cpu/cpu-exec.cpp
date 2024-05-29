@@ -93,7 +93,7 @@ static void db_resp_display() {
         return;
     }
     printf("DB.resp valid %d id %x resp %s%s:%s" ANSI_NONE "\n",
-           env_cpu.resp_valid, id_table[env_cpu.id],
+           env_cpu.resp_valid, id_table[env_cpu.id].description,
            db_resp_table[i].level_log_fmt, db_resp_table[i].name,
            db_resp_table[i].description);
 
