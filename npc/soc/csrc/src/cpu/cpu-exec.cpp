@@ -72,7 +72,33 @@ static struct db_resp {
     {"MULTI_ERROR", "Too many Error level responses.", ANSI_FG_RED, 26},
     {"UNDEFINED", "Find an undefined situation", ANSI_FG_RED, 31}};
 
-static void db_resp_display() { printf("DB resp(%d,%d): id %x resp %d") }
+static struct id {
+    const char *name;
+    const char *description;
+    int id;
+} id_table[] = {{"L1ICache", "L1 Inst Cache", 0},
+                {"L1DCache", "L1 Data Cache", 1},
+                {"L2Cache", "L2 Cache", 2}};
+
+#define NR_RESP ARRLEN(db_resp_table)
+#define NR_ID ARRLEN(id_table)
+
+static void db_resp_display() {
+    size_t i;
+    for (i = 0; NR_RESP > i; i++)
+        if (env_cpu.resp == db_resp_table[i].id)
+            break;
+    if (NR_RESP == i) {
+        printf(ANSI_FG_RED "Unknown resp" ANSI_NONE "\n");
+        return;
+    }
+    printf("DB resp(%d,%d): id %x resp %s%s:%s" ANSI_NONE "\n",
+           env_cpu.resp_valid, env_cpu.resp_ready, id_table[env_cpu.id],
+           db_resp_table[i].level_log_fmt, db_resp_table[i].name,
+           db_resp_table[i].description);
+
+    return;
+}
 
 static void trace_and_difftest() {
 #ifdef CONFIG_ITRACE_COND
@@ -144,7 +170,8 @@ static void statistic() {
     Log("total guest cycle = " NUMBERIC_FMT, g_nr_guest_cycle_num);
     Log("commit rate = %f",
         (float)g_nr_guest_inst / (float)g_nr_guest_cycle_num);
-    Log("L1 ICache Total %ld Hit %ld Miss %ld DCache Total %ld Hit %ld Miss "
+    Log("L1 ICache Total %ld Hit %ld Miss %ld DCache Total %ld Hit %ld "
+        "Miss "
         "%ld",
         env_cpu.icacheHit + env_cpu.icacheMiss, env_cpu.icacheHit,
         env_cpu.icacheMiss, env_cpu.dcacheHit + env_cpu.dcacheMiss,

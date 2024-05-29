@@ -14,6 +14,7 @@ typedef struct watchpoint {
     struct watchpoint *next;
     word_t cur_value;
 } WP;
+
 void init_wp_pool();
 WP *new_wp(char *condation, bool *success);
 void free_wp_NO(int NO);
