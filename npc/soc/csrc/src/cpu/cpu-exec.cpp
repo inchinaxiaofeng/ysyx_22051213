@@ -1,5 +1,6 @@
 #include <common.h>
 #include <cpu/exec.h>
+#include <cstdio>
 #include <device/device.h>
 #include <isa.h>
 #include <isa/riscv64/riscv64.h>
@@ -45,6 +46,34 @@ void ringbuf_display() {
 }
 #endif
 
+/* Resp info */
+static struct db_resp {
+    const char *name;
+    const char *description;
+    const char *level_log_fmt;
+    int id;
+} db_resp_table[] = {
+    {"SLAVE_NOT_ME", "Can't find target.", ANSI_FG_CYAN, 0},
+    {"SLAVE_OKAY", "Everything is okay.", ANSI_FG_GREEN, 8},
+    {"SLAVE_DONTCARE",
+     "The search target has not been achieved or the response "
+     "has been refused.",
+     ANSI_FG_GREEN, 9},
+    {"SLAVE_ADDR_OOB", "Seach address out of bounds.", ANSI_FG_GREEN, 10},
+    {"SLAVE_NON_CMD", "The current command does not exist.", ANSI_FG_GREEN, 11},
+    {"SLAVE_UNSPT_CMD", "The current command dost not support.", ANSI_FG_GREEN,
+     12},
+    {"WAIT_FOR_DATA", "Need to wait for data to be ready", ANSI_FG_YELLOW, 16},
+    {"WAIT_NEED_VALID",
+     "Wait until all submodules have established valid communication.",
+     ANSI_FG_YELLOW, 17},
+    {"MULTI_NORMAL", "Too many Normal level responses.", ANSI_FG_RED, 24},
+    {"MULTI_PRIO", "Too many Prio level responses.", ANSI_FG_RED, 25},
+    {"MULTI_ERROR", "Too many Error level responses.", ANSI_FG_RED, 26},
+    {"UNDEFINED", "Find an undefined situation", ANSI_FG_RED, 31}};
+
+static void db_resp_display() { printf("DB resp(%d,%d): id %x resp %d") }
+
 static void trace_and_difftest() {
 #ifdef CONFIG_ITRACE_COND
     if (ITRACE_COND) {
@@ -86,8 +115,7 @@ static void trace_and_difftest() {
 
 static void exec_once() {
     isa_exec_once();
-    printf("Exec\n");
-    if (env_cpu.resp_valid) {
+    if (env_cpu.resp_valid) { // TODO:Here to call resp func
         printf("resp_valid\n");
     }
     if (EBREAK == (env_cpu.instr & INSTR_MASK)) {
