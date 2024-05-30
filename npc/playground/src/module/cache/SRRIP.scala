@@ -459,7 +459,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 		when (i <= io.len) {
 			debugBus.resp.bits.datas(i) := 0xff.U // TODO: Set datas
 		}.otherwise {
-			io.datas(i) := 0.U // Set 0.U as default val.
+			debugBus.resp.bits.datas(i) := 0.U // Set 0.U as default val.
 		}
 	}
 
