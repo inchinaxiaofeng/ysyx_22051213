@@ -36,7 +36,7 @@ class Frontend_embedded(implicit val p: MarCoreConfig) extends MarCoreModule {
 		userIO := ifu.io.imem.req.bits.user.get
 	}
 
-	Debug("---------------------- Frontend ----------------------\n")
+	Debug("------------------------ Frontend ------------------------\n")
 	Debug("flush = %b, {{{ [ifu]<%x--=%x%x>[idu]<%x%x== }}}\n",
 		ifu.io.flushVec.asUInt, ifu.io.out.valid,
 		idu.io.in(0).ready, idu.io.in(1).ready,
