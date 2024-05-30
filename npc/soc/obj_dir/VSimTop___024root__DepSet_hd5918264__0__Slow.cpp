@@ -74,7 +74,7 @@ VL_ATTR_COLD void VSimTop___024root___eval_settle(VSimTop___024root* vlSelf) {
 #ifdef VL_DEBUG
                 VSimTop___024root___dump_triggers__stl(vlSelf);
 #endif
-                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 7023, "", "Settle region did not converge.");
+                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 7040, "", "Settle region did not converge.");
             }
             vlSelf->__VstlIterCount = ((IData)(1U) 
                                        + vlSelf->__VstlIterCount);
@@ -263,6 +263,8 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
     SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT____Vcellinp__metaWriteArb__io_in_1_valid = 0;
     CData/*0:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__wen;
     SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__wen = 0;
+    CData/*3:0*/ __VdfgTmp_h57734986__0;
+    __VdfgTmp_h57734986__0 = 0;
     IData/*27:0*/ __VdfgTmp_hbcf96670__0;
     __VdfgTmp_hbcf96670__0 = 0;
     IData/*27:0*/ __VdfgTmp_hfc9cc16a__0;
@@ -509,6 +511,9 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
     vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT____Vcellinp__dataWriteArb__io_in_1_bits_setIdx 
         = ((0x1cU & (vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3_io_in_bits_r_req_addr 
                      >> 3U)) | (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__readBeatCnt_value));
+    __VdfgTmp_h57734986__0 = (((1U == (IData)(vlSelf->io_debugBus_req_bits_cmd)) 
+                               | (0U == (IData)(vlSelf->io_debugBus_req_bits_cmd)))
+                               ? 8U : 0xbU);
     vlSelf->SimTop__DOT__bridge_1__DOT___io_out_w_bits_last_T 
         = ((3U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__writeBeatCnt_value)) 
            & (1U != (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__state)));
@@ -1218,13 +1223,15 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
                                                      ? 
                                                     (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h4ce631c9__0)
                                                        ? 
-                                                      ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h4ce631c9__0) 
-                                                       << 3U)
+                                                      ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h4ce631c9__0)
+                                                        ? (IData)(__VdfgTmp_h57734986__0)
+                                                        : 0U)
                                                        : 0U) 
                                                      | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h6531621c__0)
                                                          ? 
-                                                        ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h6531621c__0) 
-                                                         << 3U)
+                                                        ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h6531621c__0)
+                                                          ? (IData)(__VdfgTmp_h57734986__0)
+                                                          : 0U)
                                                          : 0U))
                                                      : 
                                                     ((0U 
