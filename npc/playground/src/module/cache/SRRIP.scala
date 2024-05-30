@@ -454,7 +454,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 		DebugBusParameters.SCAN_DATA	-> DebugBusParameters.SLAVE_UNSPT_CMD
 		))
 
-	debugBus.resp.bits.data
+//	debugBus.resp.bits.data
 
 	if (cacheName == "icache") {
 		debugBus.resp.bits.resp := Mux(debugBus.req.valid && debugBus.req.bits.id === DebugBusParameters.L1ICache, resp, DebugBusParameters.SLAVE_NOT_ME)
