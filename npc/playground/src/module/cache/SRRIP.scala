@@ -456,7 +456,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 
 	debugBus.resp.bits.len := debugBus.req.bits.len
 	for (i <- 0 until 8) {
-		when (i <= debugBus.req.bits.len) {
+		when (i.U <= debugBus.req.bits.len) {
 			debugBus.resp.bits.datas(i) := 0xff.U // TODO: Set datas
 		}.otherwise {
 			debugBus.resp.bits.datas(i) := 0.U // Set 0.U as default val.
