@@ -79,14 +79,14 @@ inline void get_debug(CPU_state *state) {
 
     env_cpu.resp_valid = sim_cpu->io_debugBus_resp_valid;
     env_cpu.req_ready = sim_cpu->io_debugBus_req_ready;
-    env_cpu.data[0] = sim_cpu->io_debugBus_resp_bits_data_0;
-    env_cpu.data[1] = sim_cpu->io_debugBus_resp_bits_data_1;
-    env_cpu.data[2] = sim_cpu->io_debugBus_resp_bits_data_2;
-    env_cpu.data[3] = sim_cpu->io_debugBus_resp_bits_data_3;
-    env_cpu.data[4] = sim_cpu->io_debugBus_resp_bits_data_4;
-    env_cpu.data[5] = sim_cpu->io_debugBus_resp_bits_data_5;
-    env_cpu.data[6] = sim_cpu->io_debugBus_resp_bits_data_6;
-    env_cpu.data[7] = sim_cpu->io_debugBus_resp_bits_data_7;
+    env_cpu.data[0] = sim_cpu->io_debugBus_resp_bits_datas_0;
+    env_cpu.data[1] = sim_cpu->io_debugBus_resp_bits_datas_1;
+    env_cpu.data[2] = sim_cpu->io_debugBus_resp_bits_datas_2;
+    env_cpu.data[3] = sim_cpu->io_debugBus_resp_bits_datas_3;
+    env_cpu.data[4] = sim_cpu->io_debugBus_resp_bits_datas_4;
+    env_cpu.data[5] = sim_cpu->io_debugBus_resp_bits_datas_5;
+    env_cpu.data[6] = sim_cpu->io_debugBus_resp_bits_datas_6;
+    env_cpu.data[7] = sim_cpu->io_debugBus_resp_bits_datas_7;
     env_cpu.user = sim_cpu->io_debugBus_resp_bits_user;
     env_cpu.id = sim_cpu->io_debugBus_resp_bits_id;
     env_cpu.resp = sim_cpu->io_debugBus_resp_bits_resp;
