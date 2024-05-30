@@ -33,6 +33,14 @@ VL_ATTR_COLD void VSimTop___024root___eval_initial__TOP(VSimTop___024root* vlSel
     vlSelf->io_debugBus_req_ready = 1U;
     vlSelf->io_debugBus_resp_bits_user = 0ULL;
     vlSelf->io_debugBus_resp_bits_id = 0U;
+    vlSelf->io_debugBus_resp_bits_datas_0 = 0ULL;
+    vlSelf->io_debugBus_resp_bits_datas_1 = 0ULL;
+    vlSelf->io_debugBus_resp_bits_datas_2 = 0ULL;
+    vlSelf->io_debugBus_resp_bits_datas_3 = 0ULL;
+    vlSelf->io_debugBus_resp_bits_datas_4 = 0ULL;
+    vlSelf->io_debugBus_resp_bits_datas_5 = 0ULL;
+    vlSelf->io_debugBus_resp_bits_datas_6 = 0ULL;
+    vlSelf->io_debugBus_resp_bits_datas_7 = 0ULL;
 }
 
 VL_ATTR_COLD void VSimTop___024root___eval_final(VSimTop___024root* vlSelf) {
@@ -65,7 +73,7 @@ VL_ATTR_COLD void VSimTop___024root___eval_settle(VSimTop___024root* vlSelf) {
 #ifdef VL_DEBUG
                 VSimTop___024root___dump_triggers__stl(vlSelf);
 #endif
-                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 7241, "", "Settle region did not converge.");
+                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 7079, "", "Settle region did not converge.");
             }
             vlSelf->__VstlIterCount = ((IData)(1U) 
                                        + vlSelf->__VstlIterCount);
@@ -609,6 +617,12 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
                                          | ((8U & (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_waymask))
                                              ? vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_datas_3_data
                                              : 0ULL)))));
+    SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3 
+        = ((IData)(vlSelf->io_debugBus_req_valid) & 
+           (0U == (IData)(vlSelf->io_debugBus_req_bits_id)));
+    SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7 
+        = ((IData)(vlSelf->io_debugBus_req_valid) & 
+           (1U == (IData)(vlSelf->io_debugBus_req_bits_id)));
     vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT___wordMask_T_26 
         = (((QData)((IData)((0xffU & (- (IData)((1U 
                                                  & ((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_req_strb) 
@@ -741,12 +755,6 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
                      != (IData)(vlSelf->SimTop__DOT__core__DOT__ringBufferTail)) 
                     & ((3U & ((IData)(vlSelf->SimTop__DOT__core__DOT__ringBufferHead) 
                               - (IData)(2U))) != (IData)(vlSelf->SimTop__DOT__core__DOT__ringBufferTail)))));
-    SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3 
-        = ((IData)(vlSelf->io_debugBus_req_valid) & 
-           (0U == (IData)(vlSelf->io_debugBus_req_bits_id)));
-    SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7 
-        = ((IData)(vlSelf->io_debugBus_req_valid) & 
-           (1U == (IData)(vlSelf->io_debugBus_req_bits_id)));
     __VdfgTmp_h2cf6ed01__0 = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT__Memory
         [vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT___GEN_0];
     __VdfgTmp_h311644d0__0 = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT__Memory
@@ -871,6 +879,12 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
         SimTop__DOT__core__DOT__backend__DOT__exu__DOT__mdu__DOT____Vcellinp__div__io_in_bits_1 
             = vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_data_srcB;
     }
+    SimTop__DOT__core__DOT__xbarDebug__DOT__ignoreCnt 
+        = (3U & ((1U & (~ (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3))) 
+                 + (1U & (~ (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)))));
+    SimTop__DOT__core__DOT__xbarDebug__DOT__normalCnt 
+        = (3U & ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3) 
+                 + (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__slt 
         = (1U & ((~ vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__adderRes[2U]) 
                  ^ (IData)((SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__xorRes 
@@ -933,12 +947,6 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
         = (1U & ((~ (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__valid)) 
                  | ((IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__valid) 
                     & (IData)(vlSelf->SimTop__DOT__core__DOT___frontend_io_out_0_ready_T_1))));
-    SimTop__DOT__core__DOT__xbarDebug__DOT__ignoreCnt 
-        = (3U & ((1U & (~ (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3))) 
-                 + (1U & (~ (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)))));
-    SimTop__DOT__core__DOT__xbarDebug__DOT__normalCnt 
-        = (3U & ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3) 
-                 + (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)));
     if (vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT___GEN) {
         vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT___ram_io_r_resp_data_3_dirty 
             = (1U & (__VdfgTmp_h2cf6ed01__0 >> 2U));
@@ -1205,6 +1213,48 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
         = __Vtemp_h3f565da7__0[3U];
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__mdu__DOT___mul_io_out_bits[4U] 
         = (3U & __Vtemp_h3f565da7__0[4U]);
+    if ((0U != (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT__normalCnt))) {
+        vlSelf->io_debugBus_resp_bits_len = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
+                                               ? (IData)(vlSelf->io_debugBus_req_bits_len)
+                                               : 0U) 
+                                             | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
+                                                 ? (IData)(vlSelf->io_debugBus_req_bits_len)
+                                                 : 0U));
+        vlSelf->io_debugBus_resp_bits_resp = (0x1fU 
+                                              & ((1U 
+                                                  == (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT__normalCnt))
+                                                  ? 
+                                                 (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
+                                                    ? 
+                                                   ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
+                                                     ? (IData)(__VdfgTmp_h48829eec__0)
+                                                     : 0U)
+                                                    : 0U) 
+                                                  | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
+                                                      ? 
+                                                     ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
+                                                       ? (IData)(__VdfgTmp_h48829eec__0)
+                                                       : 0U)
+                                                      : 0U))
+                                                  : 
+                                                 ((0U 
+                                                   != (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT__normalCnt))
+                                                   ? 0x18U
+                                                   : 0x1fU)));
+    } else {
+        vlSelf->io_debugBus_resp_bits_len = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
+                                               ? 0U
+                                               : (IData)(vlSelf->io_debugBus_req_bits_len)) 
+                                             | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
+                                                 ? 0U
+                                                 : (IData)(vlSelf->io_debugBus_req_bits_len)));
+        vlSelf->io_debugBus_resp_bits_resp = (0x1fU 
+                                              & (- (IData)(
+                                                           ((0U 
+                                                             == (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT__ignoreCnt)) 
+                                                            | (2U 
+                                                               != (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT__ignoreCnt))))));
+    }
     vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT____VdfgTmp_h7d608887__0 
         = (1U & ((~ ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl) 
                      >> 3U)) & ((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl)) 
@@ -1275,268 +1325,6 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
     vlSelf->SimTop__DOT__core__DOT___frontend_io_imem_resp_ready 
         = ((IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT___idu_io_in_0_ready) 
            | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT____Vcellinp__isu__io_flush));
-    if ((0U != (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT__normalCnt))) {
-        vlSelf->io_debugBus_resp_bits_datas_0 = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                                   ? 0xffULL
-                                                   : 0ULL) 
-                                                 | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                     ? 0xffULL
-                                                     : 0ULL));
-        vlSelf->io_debugBus_resp_bits_datas_1 = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                                   ? 
-                                                  ((0U 
-                                                    != (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                    ? 0xffULL
-                                                    : 0ULL)
-                                                   : 0ULL) 
-                                                 | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                     ? 
-                                                    ((0U 
-                                                      != (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                      ? 0xffULL
-                                                      : 0ULL)
-                                                     : 0ULL));
-        vlSelf->io_debugBus_resp_bits_datas_2 = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                                   ? 
-                                                  ((0U 
-                                                    != 
-                                                    (3U 
-                                                     & ((IData)(vlSelf->io_debugBus_req_bits_len) 
-                                                        >> 1U)))
-                                                    ? 0xffULL
-                                                    : 0ULL)
-                                                   : 0ULL) 
-                                                 | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                     ? 
-                                                    ((0U 
-                                                      != 
-                                                      (3U 
-                                                       & ((IData)(vlSelf->io_debugBus_req_bits_len) 
-                                                          >> 1U)))
-                                                      ? 0xffULL
-                                                      : 0ULL)
-                                                     : 0ULL));
-        vlSelf->io_debugBus_resp_bits_datas_3 = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                                   ? 
-                                                  ((2U 
-                                                    < (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                    ? 0xffULL
-                                                    : 0ULL)
-                                                   : 0ULL) 
-                                                 | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                     ? 
-                                                    ((2U 
-                                                      < (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                      ? 0xffULL
-                                                      : 0ULL)
-                                                     : 0ULL));
-        vlSelf->io_debugBus_resp_bits_datas_4 = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                                   ? 
-                                                  ((4U 
-                                                    & (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                    ? 0xffULL
-                                                    : 0ULL)
-                                                   : 0ULL) 
-                                                 | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                     ? 
-                                                    ((4U 
-                                                      & (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                      ? 0xffULL
-                                                      : 0ULL)
-                                                     : 0ULL));
-        vlSelf->io_debugBus_resp_bits_datas_5 = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                                   ? 
-                                                  ((4U 
-                                                    < (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                    ? 0xffULL
-                                                    : 0ULL)
-                                                   : 0ULL) 
-                                                 | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                     ? 
-                                                    ((4U 
-                                                      < (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                      ? 0xffULL
-                                                      : 0ULL)
-                                                     : 0ULL));
-        vlSelf->io_debugBus_resp_bits_datas_6 = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                                   ? 
-                                                  ((5U 
-                                                    < (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                    ? 0xffULL
-                                                    : 0ULL)
-                                                   : 0ULL) 
-                                                 | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                     ? 
-                                                    ((5U 
-                                                      < (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                      ? 0xffULL
-                                                      : 0ULL)
-                                                     : 0ULL));
-        vlSelf->io_debugBus_resp_bits_datas_7 = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                                   ? 
-                                                  ((7U 
-                                                    == (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                    ? 0xffULL
-                                                    : 0ULL)
-                                                   : 0ULL) 
-                                                 | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                     ? 
-                                                    ((7U 
-                                                      == (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                      ? 0xffULL
-                                                      : 0ULL)
-                                                     : 0ULL));
-        vlSelf->io_debugBus_resp_bits_len = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                               ? (IData)(vlSelf->io_debugBus_req_bits_len)
-                                               : 0U) 
-                                             | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                 ? (IData)(vlSelf->io_debugBus_req_bits_len)
-                                                 : 0U));
-        vlSelf->io_debugBus_resp_bits_resp = (0x1fU 
-                                              & ((1U 
-                                                  == (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT__normalCnt))
-                                                  ? 
-                                                 (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                                    ? 
-                                                   ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                                     ? (IData)(__VdfgTmp_h48829eec__0)
-                                                     : 0U)
-                                                    : 0U) 
-                                                  | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                      ? 
-                                                     ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                       ? (IData)(__VdfgTmp_h48829eec__0)
-                                                       : 0U)
-                                                      : 0U))
-                                                  : 
-                                                 ((0U 
-                                                   != (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT__normalCnt))
-                                                   ? 0x18U
-                                                   : 0x1fU)));
-    } else {
-        vlSelf->io_debugBus_resp_bits_datas_0 = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                                   ? 0ULL
-                                                   : 0xffULL) 
-                                                 | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                     ? 0ULL
-                                                     : 0xffULL));
-        vlSelf->io_debugBus_resp_bits_datas_1 = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                                   ? 0ULL
-                                                   : 
-                                                  ((0U 
-                                                    != (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                    ? 0xffULL
-                                                    : 0ULL)) 
-                                                 | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                     ? 0ULL
-                                                     : 
-                                                    ((0U 
-                                                      != (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                      ? 0xffULL
-                                                      : 0ULL)));
-        vlSelf->io_debugBus_resp_bits_datas_2 = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                                   ? 0ULL
-                                                   : 
-                                                  ((0U 
-                                                    != 
-                                                    (3U 
-                                                     & ((IData)(vlSelf->io_debugBus_req_bits_len) 
-                                                        >> 1U)))
-                                                    ? 0xffULL
-                                                    : 0ULL)) 
-                                                 | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                     ? 0ULL
-                                                     : 
-                                                    ((0U 
-                                                      != 
-                                                      (3U 
-                                                       & ((IData)(vlSelf->io_debugBus_req_bits_len) 
-                                                          >> 1U)))
-                                                      ? 0xffULL
-                                                      : 0ULL)));
-        vlSelf->io_debugBus_resp_bits_datas_3 = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                                   ? 0ULL
-                                                   : 
-                                                  ((2U 
-                                                    < (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                    ? 0xffULL
-                                                    : 0ULL)) 
-                                                 | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                     ? 0ULL
-                                                     : 
-                                                    ((2U 
-                                                      < (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                      ? 0xffULL
-                                                      : 0ULL)));
-        vlSelf->io_debugBus_resp_bits_datas_4 = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                                   ? 0ULL
-                                                   : 
-                                                  ((4U 
-                                                    & (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                    ? 0xffULL
-                                                    : 0ULL)) 
-                                                 | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                     ? 0ULL
-                                                     : 
-                                                    ((4U 
-                                                      & (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                      ? 0xffULL
-                                                      : 0ULL)));
-        vlSelf->io_debugBus_resp_bits_datas_5 = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                                   ? 0ULL
-                                                   : 
-                                                  ((4U 
-                                                    < (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                    ? 0xffULL
-                                                    : 0ULL)) 
-                                                 | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                     ? 0ULL
-                                                     : 
-                                                    ((4U 
-                                                      < (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                      ? 0xffULL
-                                                      : 0ULL)));
-        vlSelf->io_debugBus_resp_bits_datas_6 = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                                   ? 0ULL
-                                                   : 
-                                                  ((5U 
-                                                    < (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                    ? 0xffULL
-                                                    : 0ULL)) 
-                                                 | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                     ? 0ULL
-                                                     : 
-                                                    ((5U 
-                                                      < (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                      ? 0xffULL
-                                                      : 0ULL)));
-        vlSelf->io_debugBus_resp_bits_datas_7 = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                                   ? 0ULL
-                                                   : 
-                                                  ((7U 
-                                                    == (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                    ? 0xffULL
-                                                    : 0ULL)) 
-                                                 | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                     ? 0ULL
-                                                     : 
-                                                    ((7U 
-                                                      == (IData)(vlSelf->io_debugBus_req_bits_len))
-                                                      ? 0xffULL
-                                                      : 0ULL)));
-        vlSelf->io_debugBus_resp_bits_len = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                               ? 0U
-                                               : (IData)(vlSelf->io_debugBus_req_bits_len)) 
-                                             | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                 ? 0U
-                                                 : (IData)(vlSelf->io_debugBus_req_bits_len)));
-        vlSelf->io_debugBus_resp_bits_resp = (0x1fU 
-                                              & (- (IData)(
-                                                           ((0U 
-                                                             == (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT__ignoreCnt)) 
-                                                            | (2U 
-                                                               != (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT__ignoreCnt))))));
-    }
     vlSelf->SimTop__DOT___core_io_mmio_req_valid = 
         ((IData)(SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_out_valid) 
          & (0U == (IData)(vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT__state)));
