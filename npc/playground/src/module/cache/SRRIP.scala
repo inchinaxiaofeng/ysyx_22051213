@@ -454,7 +454,14 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 		DebugBusParameters.SCAN_DATA	-> DebugBusParameters.SLAVE_UNSPT_CMD
 		))
 
-//	debugBus.resp.bits.data
+	debugBus.resp.bits.len := debugBus.req.bits.len
+	for (i <- 0 until 8) {
+		when (i <= io.len) {
+			debugBus.resp.bits.datas(i) := 0xff.U // TODO: Set datas
+		}.otherwise {
+			io.datas(i) := 0.U // Set 0.U as default val.
+		}
+	}
 
 	if (cacheName == "icache") {
 		debugBus.resp.bits.resp := Mux(debugBus.req.valid && debugBus.req.bits.id === DebugBusParameters.L1ICache, resp, DebugBusParameters.SLAVE_NOT_ME)

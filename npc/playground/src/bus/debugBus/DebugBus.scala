@@ -90,14 +90,6 @@ class DebugBusRespBundle(
 	val id		= Output(UInt(idBits.W))
 	val resp	= Output(UInt(respBits.W))
 	val datas	= Vec(8, Output(UInt(dataBits.W)))
-//	val data0	= Output(UInt(dataBits.W))
-//	val data1	= Output(UInt(dataBits.W))
-//	val data2	= Output(UInt(dataBits.W))
-//	val data3	= Output(UInt(dataBits.W))
-//	val data4	= Output(UInt(dataBits.W))
-//	val data5	= Output(UInt(dataBits.W))
-//	val data6	= Output(UInt(dataBits.W))
-//	val data7	= Output(UInt(dataBits.W))
 	val len		= Output(UInt(lenBits.W))
 }
 
