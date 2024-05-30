@@ -20,14 +20,14 @@ VL_INLINE_OPT void VSimTop___024root___ico_sequent__TOP__0(VSimTop___024root* vl
     SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h4ce631c9__0 = 0;
     CData/*0:0*/ SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h6531621c__0;
     SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h6531621c__0 = 0;
-    CData/*3:0*/ __VdfgTmp_h57734986__0;
-    __VdfgTmp_h57734986__0 = 0;
+    CData/*3:0*/ __VdfgTmp_h48829eec__0;
+    __VdfgTmp_h48829eec__0 = 0;
     // Body
     vlSelf->io_debugBus_resp_valid = (0U != (3U & ((IData)(vlSelf->io_debugBus_req_valid) 
                                                    + (IData)(vlSelf->io_debugBus_req_valid))));
-    __VdfgTmp_h57734986__0 = (((1U == (IData)(vlSelf->io_debugBus_req_bits_cmd)) 
+    __VdfgTmp_h48829eec__0 = (((1U == (IData)(vlSelf->io_debugBus_req_bits_cmd)) 
                                | (0U == (IData)(vlSelf->io_debugBus_req_bits_cmd)))
-                               ? 8U : 0xbU);
+                               ? 0xcU : 0xbU);
     SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h4ce631c9__0 
         = ((IData)(vlSelf->io_debugBus_req_valid) & 
            (0U == (IData)(vlSelf->io_debugBus_req_bits_id)));
@@ -50,13 +50,13 @@ VL_INLINE_OPT void VSimTop___024root___ico_sequent__TOP__0(VSimTop___024root* vl
                                                     (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h4ce631c9__0)
                                                        ? 
                                                       ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h4ce631c9__0)
-                                                        ? (IData)(__VdfgTmp_h57734986__0)
+                                                        ? (IData)(__VdfgTmp_h48829eec__0)
                                                         : 0U)
                                                        : 0U) 
                                                      | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h6531621c__0)
                                                          ? 
                                                         ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT____VdfgTmp_h6531621c__0)
-                                                          ? (IData)(__VdfgTmp_h57734986__0)
+                                                          ? (IData)(__VdfgTmp_h48829eec__0)
                                                           : 0U)
                                                          : 0U))
                                                      : 

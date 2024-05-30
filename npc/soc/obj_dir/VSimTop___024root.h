@@ -537,16 +537,16 @@ class VSimTop___024root final : public VerilatedModule {
         VL_OUT64(io_dcacheHitCnt,63,0);
         VL_OUT64(io_dcacheMissCnt,63,0);
         VL_OUT64(io_debugBus_resp_bits_user,63,0);
-        VL_OUT64(io_debugBus_resp_bits_data0,63,0);
-        VL_OUT64(io_debugBus_resp_bits_data1,63,0);
-        VL_OUT64(io_debugBus_resp_bits_data2,63,0);
-        VL_OUT64(io_debugBus_resp_bits_data3,63,0);
+        VL_OUT64(io_debugBus_resp_bits_datas_0,63,0);
+        VL_OUT64(io_debugBus_resp_bits_datas_1,63,0);
+        VL_OUT64(io_debugBus_resp_bits_datas_2,63,0);
+        VL_OUT64(io_debugBus_resp_bits_datas_3,63,0);
     };
     struct {
-        VL_OUT64(io_debugBus_resp_bits_data4,63,0);
-        VL_OUT64(io_debugBus_resp_bits_data5,63,0);
-        VL_OUT64(io_debugBus_resp_bits_data6,63,0);
-        VL_OUT64(io_debugBus_resp_bits_data7,63,0);
+        VL_OUT64(io_debugBus_resp_bits_datas_4,63,0);
+        VL_OUT64(io_debugBus_resp_bits_datas_5,63,0);
+        VL_OUT64(io_debugBus_resp_bits_datas_6,63,0);
+        VL_OUT64(io_debugBus_resp_bits_datas_7,63,0);
         QData/*63:0*/ SimTop__DOT___bridge_1_io_in_resp_bits_data;
         QData/*63:0*/ SimTop__DOT___MMIO_io_r_bits_data;
         QData/*63:0*/ SimTop__DOT___TP_SRAM_io_r_bits_data;
