@@ -449,7 +449,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	debugBus.req.ready := true.B
 	debugBus.resp.bits := DontCare
 	debugBus.resp.valid := debugBus.req.valid
-	val resp = MuxLookup(debug.req.bits.cmd, DebugBusParameters.SLAVE_NON_CMD, Seq(
+	val resp = MuxLookup(debugBus.req.bits.cmd, DebugBusParameters.SLAVE_NON_CMD, Seq(
 		DebugBusParameters.SCAN_META	-> DebugBusParameters.SLAVE_OKAY,
 		DebugBusParameters.SCAN_DATA	-> DebugBusParameters.SLAVE_OKAY
 		))
