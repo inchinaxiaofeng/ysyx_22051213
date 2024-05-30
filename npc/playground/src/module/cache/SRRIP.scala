@@ -445,6 +445,16 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	val statistic_hm = IO(Output(UInt(2.W)))
 	val debugBus = IO(Flipped(new DebugBus))
 
+	// CPU pipeline
+	val s1 = Module(new SRRIPCacheStage1)
+	val s2 = Module(new SRRIPCacheStage2)
+	val s3 = Module(new SRRIPCacheStage3)
+	// Here, We need add another read port to support debugBus. FIXME when remove debugBus. Dont remove FIXME tag until you need build a FPGA code.
+	val metaArray = Module(new SRAMTemplateWithArbiter(nRead = 1, new SRRIPMetaBundle(ageBits = ageBits), set = Sets, way = Ways, shouldReset = true, flushSet = true))
+	val dataArray = Module(new SRAMTemplateWithArbiter(nRead = 2, new DataBundle, set = Sets * LineBeats, way = Ways, shouldReset = false, flushSet = false))
+
+	statistic_hm := s3.io.statistic_hm
+
 	/* DebugBus */
 	debugBus.req.ready := true.B
 	debugBus.resp.bits := DontCare
@@ -455,28 +465,22 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 		))
 
 	debugBus.resp.bits.len := debugBus.req.bits.len
-	for (i <- 0 until 8) {
-		when (i.U <= debugBus.req.bits.len) {
-			debugBus.resp.bits.datas(i) := 0xff.U // TODO: Set datas
-		}.otherwise {
-			debugBus.resp.bits.datas(i) := 0.U // Set 0.U as default val.
-		}
-	}
+//	for (i <- 0 until 8) {
+//		when (i.U <= debugBus.req.bits.len) {
+//			debugBus.resp.bits.datas(i) := MuxLookup(debugBus.req.bits.cmd, 0.U, Seq(
+//				DebugBusParameters.SCAN_META	-> metaArray.io.r,
+//				DebugBusParameters.SCAN_DATA	-> dataArray()
+//				))
+//		}.otherwise {
+//			debugBus.resp.bits.datas(i) := 0.U // Set 0.U as default val.
+//		}
+//	}
 
 	if (cacheName == "icache") {
 		debugBus.resp.bits.resp := Mux(debugBus.req.valid && debugBus.req.bits.id === DebugBusParameters.L1ICache, resp, DebugBusParameters.SLAVE_NOT_ME)
 	} else if (cacheName == "dcache") {
 		debugBus.resp.bits.resp := Mux(debugBus.req.valid && debugBus.req.bits.id === DebugBusParameters.L1DCache, resp, DebugBusParameters.SLAVE_NOT_ME)
 	}
-
-	// CPU pipeline
-	val s1 = Module(new SRRIPCacheStage1)
-	val s2 = Module(new SRRIPCacheStage2)
-	val s3 = Module(new SRRIPCacheStage3)
-	val metaArray = Module(new SRAMTemplateWithArbiter(nRead = 1, new SRRIPMetaBundle(ageBits = ageBits), set = Sets, way = Ways, shouldReset = true, flushSet = true))
-	val dataArray = Module(new SRAMTemplateWithArbiter(nRead = 2, new DataBundle, set = Sets * LineBeats, way = Ways, shouldReset = false, flushSet = false))
-
-	statistic_hm := s3.io.statistic_hm
 
 	if (cacheName == "icache") {
 		// flush icache when executing fence.i
