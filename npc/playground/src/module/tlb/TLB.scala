@@ -1,12 +1,13 @@
 package tlb
 
-import chisel3._
-import chisel3.util._
+//import chisel3._
+//import chisel3.util._
 
 import defs._
 import utils._
 import bus.cacheBus.{CacheBus, CacheBusReqBundle}
 import module.fu._
+import top.Settings
 
 sealed case class TLBConfig (
 	name: String = "tlb",
