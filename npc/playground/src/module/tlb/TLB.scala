@@ -195,7 +195,7 @@ sealed class TLBEmpty(implicit val tlbConfig: TLBConfig) extends TlbModule {
 
 object TLB {
 	def apply(in: CacheBus, mem: CacheBus, flush: Bool, csrMMU: MMUIO)(implicit tlbConfig: TLBConfig) = {
-		val tlb = Module(new TLB)
+		val tlb = Module(new TLBEmpty)
 		tlb.io.in <> in
 		tlb.io.mem <> mem
 		tlb.io.flush := flush
