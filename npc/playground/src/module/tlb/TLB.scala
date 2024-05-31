@@ -181,8 +181,8 @@ trait HasTlbConst extends Sv39Const {
 	}
 }
 
-abstract class TlbBundle(implicit tlbConfig: TLBConfig) extends MarCoreConfig with HasMarCoreParameter with HasTlbConst with Sv39Const
-abstract class TlbModule(implicit tlbConfig: TLBConfig) extends MarCoreConfig with HasMarCoreParameter with HasTlbConst with Sv39Const with HasCSRConst
+abstract class TlbBundle(implicit tlbConfig: TLBConfig) extends MarCoreBundle with HasMarCoreParameter with HasTlbConst with Sv39Const
+abstract class TlbModule(implicit tlbConfig: TLBConfig) extends MarCoreModule with HasMarCoreParameter with HasTlbConst with Sv39Const with HasCSRConst
 
 sealed class TLBEmpty(implicit val tlbConfig: TLBConfig) extends TlbModule {
 	class TLBEmptyIO extends Bundle {
