@@ -71,14 +71,14 @@ VSimTop::VSimTop(VerilatedContext* _vcontextp__, const char* _vcname__)
     , io_dcacheHitCnt{vlSymsp->TOP.io_dcacheHitCnt}
     , io_dcacheMissCnt{vlSymsp->TOP.io_dcacheMissCnt}
     , io_debugBus_resp_bits_user{vlSymsp->TOP.io_debugBus_resp_bits_user}
-    , io_debugBus_resp_bits_data0{vlSymsp->TOP.io_debugBus_resp_bits_data0}
-    , io_debugBus_resp_bits_data1{vlSymsp->TOP.io_debugBus_resp_bits_data1}
-    , io_debugBus_resp_bits_data2{vlSymsp->TOP.io_debugBus_resp_bits_data2}
-    , io_debugBus_resp_bits_data3{vlSymsp->TOP.io_debugBus_resp_bits_data3}
-    , io_debugBus_resp_bits_data4{vlSymsp->TOP.io_debugBus_resp_bits_data4}
-    , io_debugBus_resp_bits_data5{vlSymsp->TOP.io_debugBus_resp_bits_data5}
-    , io_debugBus_resp_bits_data6{vlSymsp->TOP.io_debugBus_resp_bits_data6}
-    , io_debugBus_resp_bits_data7{vlSymsp->TOP.io_debugBus_resp_bits_data7}
+    , io_debugBus_resp_bits_datas_0{vlSymsp->TOP.io_debugBus_resp_bits_datas_0}
+    , io_debugBus_resp_bits_datas_1{vlSymsp->TOP.io_debugBus_resp_bits_datas_1}
+    , io_debugBus_resp_bits_datas_2{vlSymsp->TOP.io_debugBus_resp_bits_datas_2}
+    , io_debugBus_resp_bits_datas_3{vlSymsp->TOP.io_debugBus_resp_bits_datas_3}
+    , io_debugBus_resp_bits_datas_4{vlSymsp->TOP.io_debugBus_resp_bits_datas_4}
+    , io_debugBus_resp_bits_datas_5{vlSymsp->TOP.io_debugBus_resp_bits_datas_5}
+    , io_debugBus_resp_bits_datas_6{vlSymsp->TOP.io_debugBus_resp_bits_datas_6}
+    , io_debugBus_resp_bits_datas_7{vlSymsp->TOP.io_debugBus_resp_bits_datas_7}
     , rootp{&(vlSymsp->TOP)}
 {
     // Register model with the context

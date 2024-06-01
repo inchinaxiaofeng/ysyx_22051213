@@ -1,5 +1,6 @@
 #include <common.h>
 #include <cpu/exec.h>
+#include <cstdio>
 #include <device/device.h>
 #include <isa.h>
 #include <isa/riscv64/riscv64.h>
@@ -45,6 +46,66 @@ void ringbuf_display() {
 }
 #endif
 
+/* Resp info */
+static struct db_resp {
+    const char *name;
+    const char *description;
+    const char *level_log_fmt;
+    int id;
+} db_resp_table[] = {
+    {"SLAVE_NOT_ME", "Can't find target.", ANSI_FG_CYAN, 0},
+    {"SLAVE_OKAY", "Everything is okay.", ANSI_FG_GREEN, 8},
+    {"SLAVE_DONTCARE",
+     "The search target has not been achieved or the response "
+     "has been refused.",
+     ANSI_FG_GREEN, 9},
+    {"SLAVE_ADDR_OOB", "Seach address out of bounds.", ANSI_FG_GREEN, 10},
+    {"SLAVE_NON_CMD", "The current command does not exist.", ANSI_FG_GREEN, 11},
+    {"SLAVE_UNSPT_CMD", "The current command dost not support.", ANSI_FG_GREEN,
+     12},
+    {"WAIT_FOR_DATA", "Need to wait for data to be ready", ANSI_FG_YELLOW, 16},
+    {"WAIT_NEED_VALID",
+     "Wait until all submodules have established valid communication.",
+     ANSI_FG_YELLOW, 17},
+    {"MULTI_NORMAL", "Too many Normal level responses.", ANSI_FG_RED, 24},
+    {"MULTI_PRIO", "Too many Prio level responses.", ANSI_FG_RED, 25},
+    {"MULTI_ERROR", "Too many Error level responses.", ANSI_FG_RED, 26},
+    {"UNDEFINED", "Find an undefined situation", ANSI_FG_RED, 31}};
+
+static struct id {
+    const char *name;
+    const char *description;
+    int id;
+} id_table[] = {{"L1ICache", "L1 Inst Cache", 0},
+                {"L1DCache", "L1 Data Cache", 1},
+                {"L2Cache", "L2 Cache", 2}};
+
+#define NR_RESP ARRLEN(db_resp_table)
+#define NR_ID ARRLEN(id_table)
+
+static void db_resp_display() {
+    size_t i, j;
+    for (i = 0; NR_RESP > i; i++)
+        if (env_cpu.resp == db_resp_table[i].id)
+            break;
+    if (NR_RESP == i) {
+        printf(ANSI_FG_RED "Unknown resp" ANSI_NONE "\n");
+        return;
+    }
+    printf("DB.resp valid %d id %s resp %s%s:%s" ANSI_NONE "\n",
+           env_cpu.resp_valid, id_table[env_cpu.id].description,
+           db_resp_table[i].level_log_fmt, db_resp_table[i].name,
+           db_resp_table[i].description);
+
+    for (j = 0; env_cpu.len > j; j++) {
+        printf("D%ld 0x%lx ", j, env_cpu.data[j]);
+    }
+    if (j)
+        printf("\n");
+
+    return;
+}
+
 static void trace_and_difftest() {
 #ifdef CONFIG_ITRACE_COND
     if (ITRACE_COND) {
@@ -86,10 +147,9 @@ static void trace_and_difftest() {
 
 static void exec_once() {
     isa_exec_once();
-    printf("Exec\n");
-    if (env_cpu.resp_valid) {
-        printf("resp_valid\n");
-    }
+    if (env_cpu.resp_valid)
+        db_resp_display();
+
     if (EBREAK == (env_cpu.instr & INSTR_MASK)) {
         SIMTRAP(env_cpu.pc_commit, 0);
     } // a0
@@ -116,7 +176,8 @@ static void statistic() {
     Log("total guest cycle = " NUMBERIC_FMT, g_nr_guest_cycle_num);
     Log("commit rate = %f",
         (float)g_nr_guest_inst / (float)g_nr_guest_cycle_num);
-    Log("L1 ICache Total %ld Hit %ld Miss %ld DCache Total %ld Hit %ld Miss "
+    Log("L1 ICache Total %ld Hit %ld Miss %ld DCache Total %ld Hit %ld "
+        "Miss "
         "%ld",
         env_cpu.icacheHit + env_cpu.icacheMiss, env_cpu.icacheHit,
         env_cpu.icacheMiss, env_cpu.dcacheHit + env_cpu.dcacheMiss,

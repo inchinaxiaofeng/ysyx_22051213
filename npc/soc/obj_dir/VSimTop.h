@@ -85,14 +85,14 @@ class VSimTop VL_NOT_FINAL : public VerilatedModel {
     VL_OUT64(&io_dcacheHitCnt,63,0);
     VL_OUT64(&io_dcacheMissCnt,63,0);
     VL_OUT64(&io_debugBus_resp_bits_user,63,0);
-    VL_OUT64(&io_debugBus_resp_bits_data0,63,0);
-    VL_OUT64(&io_debugBus_resp_bits_data1,63,0);
-    VL_OUT64(&io_debugBus_resp_bits_data2,63,0);
-    VL_OUT64(&io_debugBus_resp_bits_data3,63,0);
-    VL_OUT64(&io_debugBus_resp_bits_data4,63,0);
-    VL_OUT64(&io_debugBus_resp_bits_data5,63,0);
-    VL_OUT64(&io_debugBus_resp_bits_data6,63,0);
-    VL_OUT64(&io_debugBus_resp_bits_data7,63,0);
+    VL_OUT64(&io_debugBus_resp_bits_datas_0,63,0);
+    VL_OUT64(&io_debugBus_resp_bits_datas_1,63,0);
+    VL_OUT64(&io_debugBus_resp_bits_datas_2,63,0);
+    VL_OUT64(&io_debugBus_resp_bits_datas_3,63,0);
+    VL_OUT64(&io_debugBus_resp_bits_datas_4,63,0);
+    VL_OUT64(&io_debugBus_resp_bits_datas_5,63,0);
+    VL_OUT64(&io_debugBus_resp_bits_datas_6,63,0);
+    VL_OUT64(&io_debugBus_resp_bits_datas_7,63,0);
 
     // CELLS
     // Public to allow access to /* verilator public */ items.

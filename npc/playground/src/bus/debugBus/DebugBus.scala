@@ -41,7 +41,7 @@ object DebugBusParameters extends HasMarCoreParameter {
 	/* Everything is good, only in this resp state, data is valid. Level normal */
 	def SLAVE_OKAY		= "b01_000".U
 	/* Find me but. Level normal */
-	def SLAVE_DONTCARE	= "b01_001".U // Dont Care, Placeholder for TODO module or default resp
+	def SLAVE_DONTCARE	= "b01_001".U // Dont Care, Placeholder for TODO module
 	def SLAVE_ADDR_OOB	= "b01_010".U // Addr Out Of Bound
 	def SLAVE_NON_CMD	= "b01_011".U // Cmd dont exist
 	def SLAVE_UNSPT_CMD	= "b01_100".U // Unsupport Cmd at current time, but will support in future. TODO Placeholder.
@@ -89,14 +89,7 @@ class DebugBusRespBundle(
 	val user	= Output(UInt(userBits.W))
 	val id		= Output(UInt(idBits.W))
 	val resp	= Output(UInt(respBits.W))
-	val data0	= Output(UInt(dataBits.W))
-	val data1	= Output(UInt(dataBits.W))
-	val data2	= Output(UInt(dataBits.W))
-	val data3	= Output(UInt(dataBits.W))
-	val data4	= Output(UInt(dataBits.W))
-	val data5	= Output(UInt(dataBits.W))
-	val data6	= Output(UInt(dataBits.W))
-	val data7	= Output(UInt(dataBits.W))
+	val datas	= Vec(8, Output(UInt(dataBits.W)))
 	val len		= Output(UInt(lenBits.W))
 }
 
