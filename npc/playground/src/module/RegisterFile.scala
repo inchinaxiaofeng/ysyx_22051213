@@ -6,6 +6,7 @@ import chisel3.util.experimental.BoringUtils
 
 import defs._
 import top.Settings
+import utils._
 
 trait HasRegFileParameter {
 	val NRReg = 32
