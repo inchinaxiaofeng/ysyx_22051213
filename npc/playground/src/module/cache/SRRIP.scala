@@ -218,7 +218,8 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 
 	/* 驱动数据线，驱动字掩码 */
 	val useForwardData = io.in.bits.isForwardData && io.in.bits.waymask === io.in.bits.forwardData.waymask.getOrElse("b1".U)
-	val dataReadArray = Mux1H(io.in.bits.waymask, io.in.bits.datas).data // Fixme:或许是Mask的问题，导致不能正确的读出对应的通道
+	val dataReadArray = Mux1H(io.in.bits.waymask, io.in.bits.datas).data
+	Debug("useForwardData %d data %x dataReadArray %x\n", useForwardData, io.in.bits.forwardData.data.data, dataReadArray)
 	val dataRead = Mux(useForwardData, io.in.bits.forwardData.data.data, dataReadArray)
 	val wordMask = Mux(!ro.B && req.write, MaskExpend(req.strb), 0.U(DataBits.W)) // 得到供MaskData需要的以字为粒度的位掩码
 
@@ -402,8 +403,8 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
 			io.out.bits.last := respToL1Last
 		}.otherwise {
-			Debug("Other wise\n") // FIXME: MAYBE hit here
-			Debug("Hit %d data read %x inRdataRegDemand %x\n", hit, dataRead, inRdataRegDemand)
+			Debug("Other wise\n")
+			Debug("Hit %d data read %x inRdataRegDemand %x\n", hit, dataRead, inRdataRegDemand) // FIXME: dataRead wrong
 			io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
 			io.out.bits.write := req.write
 			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
