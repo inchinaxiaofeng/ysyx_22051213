@@ -533,4 +533,6 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	when (s1.io.in.valid) { Debug(p"[${cacheName}.S1]: ${s1.io.in.bits}\n") }
 	when (s2.io.in.valid) { Debug(p"[${cacheName}.S2]: ${s2.io.in.bits.req}\n") }
 	when (s3.io.in.valid) { Debug(p"[${cacheName}.S3]: ${s3.io.in.bits.req}\n") }
+
+	when (io.in.resp.valid) { Debug(p"[${cacheName}.resp]: ${io.in.resp.bits}\n")}
 }
