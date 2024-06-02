@@ -80,5 +80,5 @@ class ISU(implicit val p: MarCoreConfig) extends MarCoreModule with HasRegFilePa
 		for (i <- 0 until 32) io.gpr.regs(i) := rf.read(i.U)
 	}
 
-	Debug(io.forward.valid, "[Forward] RfWen %d RfDest %d RfData %x FuType %d\n", io.forward.wb.rfWen, io.forward.wb.rfDest, io.forward.wb.rdData, io.forward.fuType)
+	Debug(io.forward.valid, "[Forward] RfWen %d RfDest %d RfData %x FuType %d\n", io.forward.wb.rfWen, io.forward.wb.rfDest, io.forward.wb.rfData, io.forward.fuType)
 }
