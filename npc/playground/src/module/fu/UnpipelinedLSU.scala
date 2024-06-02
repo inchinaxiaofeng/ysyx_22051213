@@ -28,7 +28,7 @@ class UnpipelinedLSU extends MarCoreModule with HasLSUConst {
 		this.srcA := srcA
 		this.srcB := srcB
 		this.ctrl := ctrl
-		io.out.bits // FIXME: Current: There maybe Wrong
+		io.out.bits
 	}
 	val lsExecUnit = Module(new LSExecUnit)
 	lsExecUnit.io.instr := DontCare

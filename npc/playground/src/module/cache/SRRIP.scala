@@ -141,6 +141,8 @@ sealed class SRRIPCacheStage2(implicit val cacheConfig: CacheConfig) extends Cac
 	io.out.bits.datas := io.dataReadResp // Fixme: 在这里可能给错了值，没有正确的给出高八个的值
 	io.out.bits.mmio := AddressSpace.isMMIO(req.addr)
 
+	Debug("Hit or Miss: %d\n", io.out.bits.hit)
+
 	// 写回数据，由第三流水级写回
 	val isForwardData = io.in.valid && (io.dataWriteBus.req match { case r => r.valid && r.bits.setIdx === getDataIdx(req.addr) }) // 一个Line中有多个可以寻找的量
 	val isForwardDataReg = RegInit(false.B)
@@ -503,6 +505,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 
 	metaArray.io.r(0) <> s1.io.metaReadBus
 	dataArray.io.r(0) <> s1.io.dataReadBus // Hit, return data directly
+	Debug("")
 	dataArray.io.r(1) <> s3.io.dataReadBus // Miss, and refill correct line at stage3
 
 	metaArray.io.w <> s3.io.metaWriteBus
@@ -534,5 +537,5 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	when (s2.io.in.valid) { Debug(p"[${cacheName}.S2]: ${s2.io.in.bits.req}\n") }
 	when (s3.io.in.valid) { Debug(p"[${cacheName}.S3]: ${s3.io.in.bits.req}\n") }
 
-	when (io.in.resp.valid) { Debug(p"[${cacheName}.resp]: ${io.in.resp.bits}\n")}
+	when (io.in.resp.valid) { Debug(p"[${cacheName}.resp]: ${io.in.resp.bits}\n")} // FIXME: Can't read correct'
 }
