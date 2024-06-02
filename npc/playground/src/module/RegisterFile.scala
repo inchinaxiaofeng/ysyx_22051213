@@ -6,7 +6,6 @@ import chisel3.util.experimental.BoringUtils
 
 import defs._
 import top.Settings
-import utils._
 
 trait HasRegFileParameter {
 	val NRReg = 32
@@ -25,7 +24,6 @@ class RegFile extends HasRegFileParameter with HasMarCoreParameter {
 }
 
 class ScoreBoard extends HasRegFileParameter {
-	implicit val moduleName: String = this.name
 	val busy = RegInit(0.U(NRReg.W))
 	def isBusy(idx: UInt): Bool = busy(idx)
 	def mask(idx: UInt) = (1.U(NRReg.W) << idx)(NRReg-1, 0)
@@ -36,5 +34,4 @@ class ScoreBoard extends HasRegFileParameter {
 		// Note that rf(0) is always free.
 		busy := Cat(((busy & ~clearMask) | setMask)(NRReg-1, 1), 0.U(1.W))
 	}
-	Debug("Busy table %b\n", busy)
 }
