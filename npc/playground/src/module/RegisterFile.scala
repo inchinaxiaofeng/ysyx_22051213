@@ -13,7 +13,6 @@ trait HasRegFileParameter {
 }
 
 class RegFile extends HasRegFileParameter with HasMarCoreParameter {
-	implicit val moduleName: String = this.name
 	val rf = Mem(NRReg, UInt(XLEN.W))
 	def read(addr: UInt): UInt = Mux(addr === 0.U, 0.U, rf(addr))
 	def write(addr: UInt, data: UInt) = { rf(addr) := data(XLEN-1, 0)}
@@ -26,6 +25,7 @@ class RegFile extends HasRegFileParameter with HasMarCoreParameter {
 }
 
 class ScoreBoard extends HasRegFileParameter {
+	implicit val moduleName: String = this.name
 	val busy = RegInit(0.U(NRReg.W))
 	def isBusy(idx: UInt): Bool = busy(idx)
 	def mask(idx: UInt) = (1.U(NRReg.W) << idx)(NRReg-1, 0)
