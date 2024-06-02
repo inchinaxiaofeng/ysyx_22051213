@@ -1477,7 +1477,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     }
     if (VL_UNLIKELY((1U & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__valid) 
                            & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"[Forward] RfWen %1# RfDest %2# RfData %x FuType %1#\n",
+        VL_FWRITEF(0x80000002U,"[Forward] RfWen %1# RfDest %2# RfData %x FuType %1#(alu lsu mdu csr mou)\n",
                    1,vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_rfWen,
                    5,(IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_rfDest),
                    64,vlSelf->SimTop__DOT__core__DOT__backend__DOT___exu_io_forward_wb_rfData,

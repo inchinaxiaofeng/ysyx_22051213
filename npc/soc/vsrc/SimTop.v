@@ -1298,7 +1298,7 @@ module ISU(	// @[<stdin>:1855:10]
       if ((`PRINTF_COND_) & io_forward_valid & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] ISU: ", c);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & io_forward_valid & ~reset)	// @[Debug.scala:34:43, :35:31]
-        $fwrite(32'h80000002, "[Forward] RfWen %d RfDest %d RfData %x FuType %d\n", io_forward_wb_rfWen, io_forward_wb_rfDest, io_forward_wb_rfData, io_forward_fuType);	// @[Debug.scala:34:43, :35:31]
+        $fwrite(32'h80000002, "[Forward] RfWen %d RfDest %d RfData %x FuType %d(alu lsu mdu csr mou)\n", io_forward_wb_rfWen, io_forward_wb_rfDest, io_forward_wb_rfData, io_forward_fuType);	// @[Debug.scala:34:43, :35:31]
     end // always @(posedge)
     `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:1855:10]
       `FIRRTL_BEFORE_INITIAL	// @[<stdin>:1855:10]
