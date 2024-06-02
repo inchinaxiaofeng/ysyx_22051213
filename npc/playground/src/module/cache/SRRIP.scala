@@ -382,23 +382,27 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	if (cacheLevel == 2) {
 		when ((state === s_memReadResp) && io.mem.resp.fire && req.len =/= 1.U) {
 			// readBusrt request miss
+			Debug("Read burst request miss\n")
 			io.out.bits.data := dataRefill
 			io.out.bits.last := io.mem.resp.bits.last
 			io.out.bits.write := false.B
 			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
 		}.elsewhen (req.write) {
 			// write burst or last request, no matter hit or miss
+			Debug("Write burst or last request, no matter hit or miss\n")
 			io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
 			io.out.bits.write := true.B
 			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
 			io.out.bits.last := DontCare
 		}.elsewhen (hitReadBurst && state === s_release) {
 			// readBurst request hit
+			Debug("Read burst request hit\n")
 			io.out.bits.data := dataHitWay
 			io.out.bits.write := false.B
 			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
 			io.out.bits.last := respToL1Last
 		}.otherwise {
+			Debug("Other wise\n")
 			io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
 			io.out.bits.write := req.write
 			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
@@ -505,7 +509,6 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 
 	metaArray.io.r(0) <> s1.io.metaReadBus
 	dataArray.io.r(0) <> s1.io.dataReadBus // Hit, return data directly
-	Debug("")
 	dataArray.io.r(1) <> s3.io.dataReadBus // Miss, and refill correct line at stage3
 
 	metaArray.io.w <> s3.io.metaWriteBus
@@ -536,6 +539,4 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	when (s1.io.in.valid) { Debug(p"[${cacheName}.S1]: ${s1.io.in.bits}\n") }
 	when (s2.io.in.valid) { Debug(p"[${cacheName}.S2]: ${s2.io.in.bits.req}\n") }
 	when (s3.io.in.valid) { Debug(p"[${cacheName}.S3]: ${s3.io.in.bits.req}\n") }
-
-	when (io.in.resp.valid) { Debug(p"[${cacheName}.resp]: ${io.in.resp.bits}\n")} // FIXME: Can't read correct'
 }
