@@ -402,7 +402,8 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
 			io.out.bits.last := respToL1Last
 		}.otherwise {
-			Debug("Other wise\n")
+			Debug("Other wise\n") // FIXME: MAYBE hit here
+			Debug("Hit %d data read %x inRdataRegDemand %x\n", hit, dataRead, inRdataRegDemand)
 			io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
 			io.out.bits.write := req.write
 			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
