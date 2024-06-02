@@ -208,36 +208,6 @@ class CSRDEBUG extends MarCoreBundle {
 	val mcause	= Output(UInt(XLEN.W))
 }
 
-//class HazardDebugIO extends MarCoreBundle {
-//    val stallF = Output(Bool())
-//    val stallD = Output(Bool())
-//    val flushE = Output(Bool())
-//    val hu_exu_ctrl = new ForwardIO(ForwardE.WIDTH)
-//    val hu_idu_ctrl = new ForwardIO(ForwardD.WIDTH)
-//}
-
-//class DebugIO extends MarCoreBundle {
-//    val instr = new Instr()
-//    val commit = new PC()
-//    val dynamic = new PC()
-//    
-//    val hazard = new HazardDebugIO()
-//
-//    val probe = new ProbeIO(XLEN)
-//    val alu_data_E = new ProbeIO(XLEN)
-//    val alu_data_W = new ProbeIO(XLEN)
-//    val forwardA = new ProbeIO(ForwardE.WIDTH)
-//    val forwardB = new ProbeIO(ForwardE.WIDTH)
-//    val forward_idu_A = new ProbeIO(ForwardD.WIDTH)
-//    val forward_idu_B = new ProbeIO(ForwardD.WIDTH)
-//    val alu_srcA = new ProbeIO(XLEN)
-//    val alu_srcB = new ProbeIO(XLEN)
-//    val rdD = new ProbeIO(RegIDWidth)
-//    val rdE = new ProbeIO(RegIDWidth)
-//    val rdM = new ProbeIO(RegIDWidth)
-//    val rdW = new ProbeIO(RegIDWidth)
-//}
-
 class JumpTrace extends MarCoreBundle {
     val dynamic         = new PC()
     val instr_jump      = Output(UInt(1.W))

@@ -12,15 +12,14 @@ import top.Settings
 // Sequential Inst Issue Unit
 class ISU(implicit val p: MarCoreConfig) extends MarCoreModule with HasRegFileParameter {
 	implicit val moduleName: String = this.name
-	val io = IO(new Bundle {
-        val in = Vec(2, Flipped(Decoupled(new DecodeIO))) // make in-order backend compatible with high performance frontend
-        val out = Decoupled(new DecodeIO)
-        val wb = Flipped(new WriteBackIO)
-        val forward = Flipped(new ForwardIO)
+		val io = IO(new Bundle {
+	        val in = Vec(2, Flipped(Decoupled(new DecodeIO))) // make in-order backend compatible with high performance frontend
+		val out = Decoupled(new DecodeIO)
+		val wb = Flipped(new WriteBackIO)
+		val forward = Flipped(new ForwardIO)
 		val flush = Input(Bool())
 		val gpr = new RegsDiffIO(num = 32)
-//		val difftest_decode_isu = Decoupled(new DecodeIO)
-    })
+	})
 
 	io.out.bits := DontCare
 	val rfSrcA = io.in(0).bits.ctrl.rfSrcA
@@ -80,4 +79,6 @@ class ISU(implicit val p: MarCoreConfig) extends MarCoreModule with HasRegFilePa
 	if (!Settings.get("IsChiselTest")) {
 		for (i <- 0 until 32) io.gpr.regs(i) := rf.read(i.U)
 	}
+
+	Debug(io.forward.valid, "[Forward] WB: RfWen %d RfDest %d RfData %x FuType: %d\n", io.forward.wb.rfWen, io.forward.wb.rfDest, io.forward.wb.rdData, io.forward.fuType)
 }
