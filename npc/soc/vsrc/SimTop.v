@@ -1306,7 +1306,7 @@ module ISU(	// @[<stdin>:1855:10]
       if ((`PRINTF_COND_) & _T_3 & ~reset)	// @[Debug.scala:34:43, Decoupled.scala:52:35]
         $fwrite(32'h80000002, "[%d] ISU: ", c);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & _T_3 & ~reset)	// @[Debug.scala:34:43, :35:31, Decoupled.scala:52:35]
-        $fwrite(32'h80000002, "issue: pc %x npc %x instr %x srcA %x srcB %x imm %x\n", io_in_0_bits_cf_pc, io_in_0_bits_cf_pnpc, io_in_0_bits_cf_instr, _io_out_bits_data_srcA_T_17, _io_out_bits_data_srcB_T_16, io_in_0_bits_data_imm);	// @[Debug.scala:34:43, :35:31, Mux.scala:27:73]
+        $fwrite(32'h80000002, "[ISSUE] pc %x npc %x instr %x srcA %x srcB %x imm %x\n", io_in_0_bits_cf_pc, io_in_0_bits_cf_pnpc, io_in_0_bits_cf_instr, _io_out_bits_data_srcA_T_17, _io_out_bits_data_srcB_T_16, io_in_0_bits_data_imm);	// @[Debug.scala:34:43, :35:31, Mux.scala:27:73]
     end // always @(posedge)
     `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:1855:10]
       `FIRRTL_BEFORE_INITIAL	// @[<stdin>:1855:10]

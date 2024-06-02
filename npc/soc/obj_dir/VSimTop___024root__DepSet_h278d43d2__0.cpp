@@ -1654,7 +1654,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     }
     if (VL_UNLIKELY((1U & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__isu__DOT___T_3) 
                            & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"issue: pc %x npc %x instr %x srcA %x srcB %x imm %x\n",
+        VL_FWRITEF(0x80000002U,"[ISSUE] pc %x npc %x instr %x srcA %x srcB %x imm %x\n",
                    64,vlSelf->SimTop__DOT__core__DOT__dataBuffer_0_cf_pc,
                    64,vlSelf->SimTop__DOT__core__DOT__dataBuffer_0_cf_pnpc,
                    64,vlSelf->SimTop__DOT__core__DOT__dataBuffer_0_cf_instr,
