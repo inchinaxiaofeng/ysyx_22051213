@@ -36,8 +36,7 @@ sealed class Stage1IO(implicit val cacheConfig: CacheConfig) extends CacheBundle
 	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
 }
 
-sealed class SRRIPCacheStage1(implicit val cacheConfig: CacheConfig) extends CacheModule with HasSRRIPConst {
-	implicit val moduleName:String = cacheName
+sealed class SRRIPCacheStage1(implicit val cacheConfig: CacheConfig) extends CacheModule with HasSRRIPConst { implicit val moduleName:String = cacheName
 	class CacheStage1IO extends Bundle {
 		val in = Flipped(Decoupled(new CacheBusReqBundle(userBits = userBits, idBits = idBits)))
 		val out = Decoupled(new Stage1IO)
@@ -349,9 +348,6 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	dataWriteArb.io.in(1)	<> dataRefillWriteBus.req
 	io.dataWriteBus.req		<> dataWriteArb.io.out // Forwarding
 
-//	when (io.dataWriteBus.req.valid) { Debug(p"[${cacheName}.WrtieBus.req]: ${io.dataWriteBus.req.bits}\n")}
-	Debug(io.dataWriteBus.req.valid, "Write Bus Req: data 0x%x set %d waymask %b\n", io.dataWriteBus.req.bits.data.data, io.dataWriteBus.req.bits.setIdx, io.dataWriteBus.req.bits.waymask.getOrElse("b1".U))
-
 	val metaRefillWriteBus = Wire(CacheMetaArrayWriteBus()).apply(
 		valid = (state === s_memReadResp) && io.mem.resp.fire && io.mem.resp.bits.last && !io.mem.resp.bits.write,
 		data = Wire(new SRRIPMetaBundle(ageBits = ageBits)).apply(valid = true.B, tag = addr.tag, dirty = !ro.B && req.write, rrpv = (1.U << ageBits) - 2.U),
@@ -370,7 +366,7 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 		cmd = FlushCmd.PLUS
 	)
 	io.flushBus <> metaFlushWriteBus // Forwarding and Write to SRAM
-//	TODO: 为非多发射配置数据BIOS
+// TODO 为非多发射配置数据BIOS
 
 	if (cacheLevel == 2) {
 		when ((state === s_memReadResp) && io.mem.resp.fire && req.len =/= 1.U) {
@@ -504,9 +500,11 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	metaArray.io.r(0) <> s1.io.metaReadBus
 	dataArray.io.r(0) <> s1.io.dataReadBus // Hit, return data directly
 	dataArray.io.r(1) <> s3.io.dataReadBus // Miss, and refill correct line at stage3
-
 	metaArray.io.w <> s3.io.metaWriteBus
 	dataArray.io.w <> s3.io.dataWriteBus
+
+	Debug(s3.io.metaWriteBus && s3.io.dataWriteBus, "[Cache Write] setIdx %d way %d data 0x%x\n", s3.io.dataWriteBus.req.bits.setIdx, s3.io.dataWriteBus.req.bits.waymask, s3.io.dataWriteBus.req.bits.data.data)
+//	Debug(io.dataWriteBus.req.valid, "Write Bus Req: data 0x%x set %d waymask %b\n", io.dataWriteBus.req.bits.data.data, io.dataWriteBus.req.bits.setIdx, io.dataWriteBus.req.bits.waymask.getOrElse("b1".U))
 
 //	metaArray.io.flush <> s3.io.flushSRAM
 	metaArray.io.flush.foreach { flushIO =>
