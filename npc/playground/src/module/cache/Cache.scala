@@ -10,7 +10,6 @@ import top.Settings
 import bus.cacheBus._
 import bus.debugBus.{DebugBus}
 import module.cache._
-
 case class CacheConfig (
 	ro: Boolean = false,
 	name: String = "cache",
