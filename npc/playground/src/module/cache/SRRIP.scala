@@ -506,10 +506,11 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 		s3.io.metaWriteBus.req.bits.setIdx, s3.io.metaWriteBus.req.bits.waymask.getOrElse("b0".U),
 		s3.io.metaWriteBus.req.bits.data.valid, s3.io.metaWriteBus.req.bits.data.rrpv, s3.io.metaWriteBus.req.bits.data.tag,
 		s3.io.metaWriteBus.req.bits.data.dirty, s3.io.dataWriteBus.req.bits.data.data)
-	Debug(s1.io.metaReadBus.req.fire && s1.io.dataReadBus.req.fire, "[Cache Read S1] {Req} setIdx %d {Resp} v%d(rrpv %x tag %x) d%d(data 0x%x)\n",
+	Debug(s1.io.metaReadBus.req.fire && s1.io.dataReadBus.req.fire, "[Cache Read S1] {Req} setIdx %d {Resp} v%d(rrpv %x tag %x) d%d(data0 %x data1 %x data2 %x data3 %x)\n",
 		s1.io.metaReadBus.req.bits.setIdx,
 		s1.io.metaReadBus.resp.data(0).valid, s1.io.metaReadBus.resp.data(0).rrpv, s1.io.metaReadBus.resp.data(0).tag,
-		s1.io.metaReadBus.resp.data(0).dirty, s1.io.dataReadBus.resp.data(0).data)
+		s1.io.metaReadBus.resp.data(0).dirty, 
+		s1.io.dataReadBus.resp.data(0).data, s1.io.dataReadBus.resp.data(1).data, s1.io.dataReadBus.resp.data(2).data, s1.io.dataReadBus.resp.data(3).data)
 
 //	metaArray.io.flush <> s3.io.flushSRAM
 	metaArray.io.flush.foreach { flushIO =>
