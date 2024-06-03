@@ -511,6 +511,9 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 		s1.io.metaReadBus.resp.data(0).valid, s1.io.metaReadBus.resp.data(0).rrpv, s1.io.metaReadBus.resp.data(0).tag,
 		s1.io.metaReadBus.resp.data(0).dirty, 
 		s1.io.dataReadBus.resp.data(0).data, s1.io.dataReadBus.resp.data(1).data, s1.io.dataReadBus.resp.data(2).data, s1.io.dataReadBus.resp.data(3).data)
+	Debug(s3.io.dataReadBus.req.fire, "[Cache Read S3(Refill)] {Req} setIdx %d {Resp} (data0 %x data1 %x data2 %x data3 %x)\n",
+		s3.io.dataReadBus.req.bits.setIdx,
+		s3.io.dataReadBus.resp.data(0).data, s3.io.dataReadBus.resp.data(1).data, s3.io.dataReadBus.resp.data(2).data, s3.io.dataReadBus.resp.data(3).data)
 
 //	metaArray.io.flush <> s3.io.flushSRAM
 	metaArray.io.flush.foreach { flushIO =>
