@@ -206,8 +206,8 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	/* 驱动数据线，驱动字掩码 */
 	val useForwardData = io.in.bits.isForwardData && io.in.bits.waymask === io.in.bits.forwardData.waymask.getOrElse("b1".U)
 	val dataReadArray = Mux1H(io.in.bits.waymask, io.in.bits.datas).data // FIXME: Cant't read correct value, 0 is wrong.
-	Debug("waymask %b data0 %x data1 %x data2 %x data3 %x\n", io.in.bits.waymask, io.in.bits.datas(0).data, io.in.bits.datas(1).data, io.in.bits.datas(2).data, io.in.bits.datas(3).data)
-	Debug("useForwardData %d data %x dataReadArray %x\n", useForwardData, io.in.bits.forwardData.data.data, dataReadArray)
+//	Debug("waymask %b data0 %x data1 %x data2 %x data3 %x\n", io.in.bits.waymask, io.in.bits.datas(0).data, io.in.bits.datas(1).data, io.in.bits.datas(2).data, io.in.bits.datas(3).data)
+//	Debug("useForwardData %d data %x dataReadArray %x\n", useForwardData, io.in.bits.forwardData.data.data, dataReadArray)
 	val dataRead = Mux(useForwardData, io.in.bits.forwardData.data.data, dataReadArray)
 	val wordMask = Mux(!ro.B && req.write, MaskExpend(req.strb), 0.U(DataBits.W)) // 得到供MaskData需要的以字为粒度的位掩码
 
