@@ -36,7 +36,8 @@ sealed class Stage1IO(implicit val cacheConfig: CacheConfig) extends CacheBundle
 	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
 }
 
-sealed class SRRIPCacheStage1(implicit val cacheConfig: CacheConfig) extends CacheModule with HasSRRIPConst { implicit val moduleName:String = cacheName
+sealed class SRRIPCacheStage1(implicit val cacheConfig: CacheConfig) extends CacheModule with HasSRRIPConst {
+	implicit val moduleName:String = cacheName
 	class CacheStage1IO extends Bundle {
 		val in = Flipped(Decoupled(new CacheBusReqBundle(userBits = userBits, idBits = idBits)))
 		val out = Decoupled(new Stage1IO)
@@ -497,18 +498,18 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 
 	io.in.resp.valid := s3.io.out.valid || s3.io.dataReadRespToL1
 
-	metaArray.io.r(0) <> s1.io.metaReadBus
-	dataArray.io.r(0) <> s1.io.dataReadBus // Hit, return data directly
+	metaArray.io.r(0) <> s1.io.metaReadBus; dataArray.io.r(0) <> s1.io.dataReadBus // Hit, return data directly
 	dataArray.io.r(1) <> s3.io.dataReadBus // Miss, and refill correct line at stage3
-	metaArray.io.w <> s3.io.metaWriteBus
-	dataArray.io.w <> s3.io.dataWriteBus
+	metaArray.io.w <> s3.io.metaWriteBus; dataArray.io.w <> s3.io.dataWriteBus
 
-	Debug(s3.io.metaWriteBus.req.valid && s3.io.dataWriteBus.req.valid, "[Cache Write] setIdx %d way %d v%d(rrpv %x tag %x) d%d(data 0x%x)\n",
+	Debug(s3.io.metaWriteBus.req.fire && s3.io.dataWriteBus.req.fire, "[Cache Write] setIdx %d way %d v%d(rrpv %x tag %x) d%d(data 0x%x)\n",
 		s3.io.metaWriteBus.req.bits.setIdx, s3.io.metaWriteBus.req.bits.waymask.getOrElse("b0".U),
 		s3.io.metaWriteBus.req.bits.data.valid, s3.io.metaWriteBus.req.bits.data.rrpv, s3.io.metaWriteBus.req.bits.data.tag,
 		s3.io.metaWriteBus.req.bits.data.dirty, s3.io.dataWriteBus.req.bits.data.data)
-	Debug(s3.io.metaWriteBus.req.valid, "META")
-	Debug(s3.io.dataWriteBus.req.valid, "DATA")
+	Debug(s1.io.metaReadBus.req.fire && s1.io.dataReadBus.req.fire, "[Cache Read S1] {Req} setIdx %d {Resp} v%d(rrpv %x tag %x) d%d(data 0x%x)\n",
+		s1.io.metaReadBus.req.bits.setIdx,
+		s1.io.metaReadBus.resp.bits.data.valid, s1.io.metaReadBus.resp.bits.data.rrpv, s1.io.metaReadBus.req.bits.data.tag,
+		s1.io.metaReadBus.resp.bits.data.dirty, s1.io.dataReadBus.resp.bits.data.data)
 
 //	metaArray.io.flush <> s3.io.flushSRAM
 	metaArray.io.flush.foreach { flushIO =>
