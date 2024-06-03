@@ -204,21 +204,9 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 		BoringUtils.addSource(WireInit(mmio), "lsuMMIO")
 	}
 
-//	if (Settings.get("Statistic") && cacheName == "icache") {
-//		BoringUtils.addSource(WireInit(hit), "icacheHit")
-//		BoringUtils.addSource(WireInit(miss), "icacheMiss")
-//		Debug("Hit %d Miss %d\n", hit, miss)
-//	}
-//
-//	if (Settings.get("Statistic") && cacheName == "dcache") {
-//		BoringUtils.addSource(WireInit(hit), "dcacheHit")
-//		BoringUtils.addSource(WireInit(miss), "dcacheMiss")
-//		Debug("Hit %d Miss %d\n", hit, miss)
-//	}
-
 	/* 驱动数据线，驱动字掩码 */
 	val useForwardData = io.in.bits.isForwardData && io.in.bits.waymask === io.in.bits.forwardData.waymask.getOrElse("b1".U)
-	val dataReadArray = Mux1H(io.in.bits.waymask, io.in.bits.datas).data // FIXME: 
+	val dataReadArray = Mux1H(io.in.bits.waymask, io.in.bits.datas).data // FIXME: Cant't read correct value, 0 is wrong.
 	Debug("waymask %b data0 %x data1 %x data2 %x data3 %x\n", io.in.bits.waymask, io.in.bits.datas(0).data, io.in.bits.datas(1).data, io.in.bits.datas(2).data, io.in.bits.datas(3).data)
 	Debug("useForwardData %d data %x dataReadArray %x\n", useForwardData, io.in.bits.forwardData.data.data, dataReadArray)
 	val dataRead = Mux(useForwardData, io.in.bits.forwardData.data.data, dataReadArray)
@@ -360,6 +348,8 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	dataWriteArb.io.in(0)	<> dataHitWriteBus.req
 	dataWriteArb.io.in(1)	<> dataRefillWriteBus.req
 	io.dataWriteBus.req		<> dataWriteArb.io.out // Forwarding
+
+	when (io.dataWriteBus.req.valid) { Debug(p"[${cacheName}.WrtieBus.req]: ${io.dataWriteBus.req.bits}\n")}
 
 	val metaRefillWriteBus = Wire(CacheMetaArrayWriteBus()).apply(
 		valid = (state === s_memReadResp) && io.mem.resp.fire && io.mem.resp.bits.last && !io.mem.resp.bits.write,
