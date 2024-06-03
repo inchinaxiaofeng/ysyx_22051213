@@ -349,8 +349,8 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	dataWriteArb.io.in(1)	<> dataRefillWriteBus.req
 	io.dataWriteBus.req		<> dataWriteArb.io.out // Forwarding
 
-	when (io.dataWriteBus.req.valid) { Debug(p"[${cacheName}.WrtieBus.req]: ${io.dataWriteBus.req.bits}\n")}
-	Debug(io.dataWriteBus.req.valid, "Write Bus Req: data 0x%x set %d waymask %b\n", io.dataWriteBus.req.bits.data, io.dataWriteBus.req.bits.setIdx, io.dataWriteBus.req.bits.waymask.getOrElse("b1".U))
+//	when (io.dataWriteBus.req.valid) { Debug(p"[${cacheName}.WrtieBus.req]: ${io.dataWriteBus.req.bits}\n")}
+	Debug(io.dataWriteBus.req.valid, "Write Bus Req: data 0x%x set %d waymask %b\n", io.dataWriteBus.req.bits.data.data, io.dataWriteBus.req.bits.setIdx, io.dataWriteBus.req.bits.waymask.getOrElse("b1".U))
 
 	val metaRefillWriteBus = Wire(CacheMetaArrayWriteBus()).apply(
 		valid = (state === s_memReadResp) && io.mem.resp.fire && io.mem.resp.bits.last && !io.mem.resp.bits.write,
