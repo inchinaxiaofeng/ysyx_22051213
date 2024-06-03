@@ -507,6 +507,8 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 		s3.io.metaWriteBus.req.bits.setIdx, s3.io.metaWriteBus.req.bits.waymask.getOrElse("b0".U),
 		s3.io.metaWriteBus.req.bits.data.valid, s3.io.metaWriteBus.req.bits.data.rrpv, s3.io.metaWriteBus.req.bits.data.tag,
 		s3.io.metaWriteBus.req.bits.data.dirty, s3.io.dataWriteBus.req.bits.data.data)
+	Debug(s3.io.metaWriteBus.req.valid, "META")
+	Debug(s3.io.dataWriteBus.req.valid, "DATA")
 
 //	metaArray.io.flush <> s3.io.flushSRAM
 	metaArray.io.flush.foreach { flushIO =>
