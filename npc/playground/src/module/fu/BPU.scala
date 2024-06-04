@@ -62,7 +62,7 @@ class BPU_embedded extends MarCoreModule {
 		val target = UInt(VAddrBits.W)
 	}
 
-	val btb = Module(new SRAMTemplete(btbEntry(), set = NRbtb, shouldReset = true, holdRead = true, singlePort = true))
+	val btb = Module(new SRAMTemplate(btbEntry(), set = NRbtb, shouldReset = true, holdRead = true, singlePort = true))
 	btb.io.r.req.valid := io.in.pc.valid
 	btb.io.r.req.bits.setIdx := btbAddr.getIdx(io.in.pc.bits)
 
