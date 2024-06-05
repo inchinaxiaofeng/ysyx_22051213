@@ -38,7 +38,7 @@ class IFU_embedded extends MarCoreModule with HasResetVector {
 
 	// predict next pc
 	val pnpc = bpu.io.out.target
-	val npc = Mux(io.redirect.valid, io.redirect.target, Mux(bpu.io.out.valid, pnpc, snpc))
+	val npc = Mux(io.redirect.valid, io.redirect.target, Mux(false.B, pnpc, snpc)/*Mux(bpu.io.out.valid, pnpc, snpc)*/)
 
 	when (pcUpdate) { pc := npc }
 
