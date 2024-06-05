@@ -34,6 +34,7 @@ class IFU_embedded extends MarCoreModule with HasResetVector {
 	bpu.io.in.pc.valid := io.imem.req.fire // only predict when ICache accepts a request
 	bpu.io.in.pc.bits := npc // predict one cycle early
 	bpu.io.flush := io.redirect.valid
+	bpu.io.bpuUpdate <> io.bpuUpdate
 
 	// predict next pc
 	val pnpc = bpu.io.out.target
