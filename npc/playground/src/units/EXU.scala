@@ -20,7 +20,7 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val forward = new ForwardIO
 //		val memMMU = Flipped(new MemMMUIO)
 		val csr = new RegsDiffIO(num = 4)
-		val bpuUpdate = Output(new BPUUpdate)
+		val bpuUpdate = new BPUUpdate
 	})
 	
 	val srcA = io.in.bits.data.srcA(XLEN-1, 0)

@@ -63,6 +63,7 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 
 		// redirect
 		frontend.io.redirect <> backend.io.redirect
+		frontend.io.bpuUpdate <> backend.io.bpuUpdate
 		backend.io.flush := frontend.io.flushVec(3, 2)
 		Debug("flush = %b, 0: frontend:(%d,%d), backend:(%d,%d); " + "1: frontend:(%d,%d), backend:(%d,%d)\n", frontend.io.flushVec.asUInt, frontend.io.out(0).valid, frontend.io.out(0).ready, backend.io.in(0).valid, backend.io.in(0).ready, frontend.io.out(1).valid, frontend.io.out(1).ready, backend.io.in(1).valid, backend.io.in(1).ready)
 

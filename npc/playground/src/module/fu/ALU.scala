@@ -62,7 +62,7 @@ class ALUIO extends FuCtrlIO {
 	val cfIn = Flipped(new CtrlFlowIO)
 	val redirect = new RedirectIO
 	val offset = Input(UInt(XLEN.W))
-	val bpuUpdate = Output(new BPUUpdate)
+	val bpuUpdate = new BPUUpdate
 }
 
 class ALU extends MarCoreModule {
@@ -133,11 +133,6 @@ class ALU extends MarCoreModule {
 	io.redirect.target := Mux(!taken && isBranch, Mux(isRVC, io.cfIn.pc + 2.U, io.cfIn.pc + 4.U), target)
 	// with branch predictor, this is actually to fix the wrong prediction
 	io.redirect.valid := valid && isBru && predictWrong
-
-//	Info("[BASE Info] pc %x instr %x pnpc %x caculate target %x redirect target %x\n" +
-//		"adderRes %x redirect=valid&isBru&predictWrong(%x&%x&%x)\n",
-//		io.cfIn.pc, io.cfIn.instr, io.cfIn.pnpc, target, io.redirect.target,
-//		adderRes, valid, isBru, predictWrong)
 
 	val redirectRtype = if (EnableOutOfOrderExec) 1.U else 0.U
 	io.redirect.rtype := redirectRtype
