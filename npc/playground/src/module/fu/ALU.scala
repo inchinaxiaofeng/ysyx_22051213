@@ -7,6 +7,7 @@ import chisel3.util.experimental.BoringUtils
 import defs._
 import utils._
 import module.fu.BPUUpdate
+import isa.riscv._
 import top.Settings
 
 object ALUCtrl {
