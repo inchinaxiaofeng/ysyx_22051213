@@ -23,7 +23,7 @@ class IFU_embedded extends MarCoreModule with HasResetVector {
 		val flushVec = Output(UInt(4.W))
 		val bpFlush = Output(Bool())
 		val ipf = Input(Bool())
-		val bpuUpdate = Input(Flipped(new BPUUpdate))
+		val bpuUpdate = Flipped(new BPUUpdate)
 	})
 
 	val pc = RegInit(resetVector.U(VAddrBits.W))
