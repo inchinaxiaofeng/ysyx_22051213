@@ -23,14 +23,20 @@ class IFU_embedded extends MarCoreModule with HasResetVector {
 		val flushVec = Output(UInt(4.W))
 		val bpFlush = Output(Bool())
 		val ipf = Input(Bool())
+		val bpuUpdate = Input(Flipped(new BPUUpdate))
 	})
 
 	val pc = RegInit(resetVector.U(VAddrBits.W))
 	val pcUpdate = io.redirect.valid || io.imem.req.fire
 	val snpc = pc + 4.U // sequential next PC
 
+	val bpu = Module(new BPU_embadded)
+	bpu.io.in.pc.valid := io.imem.req.fire // only predict when ICache accepts a request
+	bpu.io.in.pc.bits := npc // predict one cycle early
+	bpu.io.flush := io.redirect.valid
+
 	// predict next pc
-	val pnpc = pc + 4.U // bpu.io.out.target // static predict pc
+	val pnpc = bpu.io.out.target
 	val npc = Mux(io.redirect.valid, io.redirect.target, Mux(false.B/*bpu.io.out.valid*/, pnpc, snpc))
 
 	when (pcUpdate) { pc := npc }
@@ -63,7 +69,7 @@ class IFU_embedded extends MarCoreModule with HasResetVector {
 	}
 	io.out.valid := io.imem.resp.valid && !io.flushVec(0)
 
-	Debug(io.imem.req.fire, magentaFG+"[IFI]"+resetColor+" pc=%x redirect %x npc %x pc %x pnpc %x\n", io.imem.req.bits.addr, io.redirect.valid, npc, pc, npc)
+	Debug(io.imem.req.fire, magentaFG+"[IFI]"+resetColor+" pc=%x redirect %x npc %x pc %x pnpc %x\n", io.imem.req.bits.addr, io.redirect.valid, npc, pc, bpu.io.out.target)
 	Debug(io.out.fire, magentaFG+"[IFO]"+resetColor+" pc=%x inst=%x npc=%x ipf %x\n", io.out.bits.pc, io.out.bits.instr, io.out.bits.pnpc, io.ipf)
 	Debug(io.redirect.valid, magentaFG+"[Redirect]"+resetColor+" target 0x%x rtype %b\n", io.redirect.target, io.redirect.rtype)
 

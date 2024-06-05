@@ -91,10 +91,10 @@ class BPU_embedded extends MarCoreModule {
 	btbWrite.target := io.bpuUpdate.actualTarget
 	btbWrite._type := io.bpuUpdate.btbType
 	// NOTE: We only update BTB at a miss prediction.
-	// If a miss prediction is found, the pipeline will be flushed.
-	// In the next cycle. Therefore it is safe to use single port
-	// SRAM implement BTB, since write request have higher priority
-	// than read request. Again, since the pipeline will be flushed
+	// If a miss prediction is found, the pipeline will be flushed in the next cycle.
+	// Therefore it is safe to use single port SRAM implement BTB,
+	// since write request have higher priority than read request.
+	// Again, since the pipeline will be flushed
 	// in the next cycle, the read request will be useless.
 	btb.io.w.req.valid := io.bpuUpdate.isMissPredict && io.bpuUpdate.valid
 	btb.io.w.req.bits.setIdx := btbAddr.getIdx(io.bpuUpdate.pc)
