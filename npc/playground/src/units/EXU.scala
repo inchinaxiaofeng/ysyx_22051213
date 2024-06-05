@@ -20,6 +20,7 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val forward = new ForwardIO
 //		val memMMU = Flipped(new MemMMUIO)
 		val csr = new RegsDiffIO(num = 4)
+		val bpuUpdate = Output(new BPUUpdate)
 	})
 	
 	val srcA = io.in.bits.data.srcA(XLEN-1, 0)
@@ -36,6 +37,8 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	alu.io.cfIn := io.in.bits.cf
 	alu.io.offset := io.in.bits.data.imm
 	alu.io.out.ready := true.B
+
+	io.bpuUpdate <> alu.io.bpuUpdate
 
 	def isBru(ctrl: UInt) = ctrl(4)
 

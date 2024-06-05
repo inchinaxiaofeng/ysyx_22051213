@@ -6,6 +6,7 @@ import chisel3.util._
 import defs._
 import module.fu.ALUCtrl
 import module.fu.LSUCtrl
+import module.fu.BTBtype
 
 object RV32I_ALUInstr extends HasInstrType {
 	def ADDI	= BitPat("b???????_?????_?????_000_?????_00100_11")
@@ -82,6 +83,19 @@ object RV32I_BRUInstr extends HasInstrType {
 		BGE		-> List(InstrB, FuType.bru, ALUCtrl.bge ),
 		BLTU	-> List(InstrB, FuType.bru, ALUCtrl.bltu),
 		BGEU	-> List(InstrB, FuType.bru, ALUCtrl.bgeu)
+	)
+
+	val bruCtrl2BtbTypeTable = List (
+		ALUCtrl.beq		-> BTBtype.B,
+		ALUCtrl.bne		-> BTBtype.B,
+		ALUCtrl.blt		-> BTBtype.B,
+		ALUCtrl.bge		-> BTBtype.B,
+		ALUCtrl.bltu	-> BTBtype.B,
+		ALUCtrl.bgeu	-> BTBtype.B,
+		ALUCtrl.call	-> BTBtype.J,
+		ALUCtrl.ret		-> BTBtype.R,
+		ALUCtrl.jal		-> BTBtype.J,
+		ALUCtrl.jalr	-> BTBtype.I
 	)
 }
 

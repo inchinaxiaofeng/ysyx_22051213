@@ -33,7 +33,7 @@ object BTBtype {
 	def apply() = UInt(2.W)
 }
 
-class BPUUpdateReq extends MarCoreBundle {
+class BPUUpdate extends MarCoreBundle {
 	val valid = Output(Bool())
 	val pc = Output(UInt(VAddrBits.W))
 	val isMissPredict = Output(Bool())
@@ -41,7 +41,6 @@ class BPUUpdateReq extends MarCoreBundle {
 	val actualTaken = Output(Bool())
 	val fuCtrl = Output(FuCtrl())
 	val btbType = Output(BTBtype())
-//	val isRVC = Output(Bool()) // for ras, save PC+2 to stack if is RVC
 }
 
 class BPU_embedded extends MarCoreModule {
@@ -49,6 +48,7 @@ class BPU_embedded extends MarCoreModule {
 		val in = new Bundle { val pc = Flipped(Valid(UInt(VAddrBits.W))) }
 		val out = new RedirectIO
 		val flush = Input(Bool())
+		val bpuUpdate = Flipped(new BPUUpdate)
 	})
 
 	val flush = BoolStopWatch(io.flush, io.in.pc.valid, startHighPriority = true)
@@ -84,24 +84,24 @@ class BPU_embedded extends MarCoreModule {
 	val rasTarget = RegEnable(ras.read(sp.value), io.in.pc.valid)
 
 	/* update */
-	val req = WireInit(0.U.asTypeOf(new BPUUpdateReq))
+//	val req = WireInit(0.U.asTypeOf(new BPUUpdate))
 	val btbWrite = WireInit(0.U.asTypeOf(btbEntry()))
 
-	btbWrite.tag := btbAddr.getTag(req.pc)
-	btbWrite.target := req.actualTarget
-	btbWrite._type := req.btbType
+	btbWrite.tag := btbAddr.getTag(io.bpuUpdate.pc)
+	btbWrite.target := io.bpuUpdate.actualTarget
+	btbWrite._type := io.bpuUpdate.btbType
 	// NOTE: We only update BTB at a miss prediction.
-	// If a miss prediction is found, the pipeline will be flushed
+	// If a miss prediction is found, the pipeline will be flushed.
 	// In the next cycle. Therefore it is safe to use single port
 	// SRAM implement BTB, since write request have higher priority
 	// than read request. Again, since the pipeline will be flushed
 	// in the next cycle, the read request will be useless.
-	btb.io.w.req.valid := req.isMissPredict && req.valid
-	btb.io.w.req.bits.setIdx := btbAddr.getIdx(req.pc)
+	btb.io.w.req.valid := io.bpuUpdate.isMissPredict && io.bpuUpdate.valid
+	btb.io.w.req.bits.setIdx := btbAddr.getIdx(io.bpuUpdate.pc)
 	btb.io.w.req.bits.data := btbWrite
 
-	val cnt = RegNext(pht.read(btbAddr.getIdx(req.pc)))
-	val reqLatch = RegNext(req)
+	val cnt = RegNext(pht.read(btbAddr.getIdx(io.bpuUpdate.pc)))
+	val reqLatch = RegNext(io.bpuUpdate)
 	when (reqLatch.valid && ALUCtrl.isBranch(reqLatch.fuCtrl)) {
 		val taken = reqLatch.actualTaken
 		val newCnt = Mux(taken, cnt + 1.U, cnt - 1.U)
@@ -110,11 +110,11 @@ class BPU_embedded extends MarCoreModule {
 			pht.write(btbAddr.getIdx(reqLatch.pc), newCnt)
 		}
 	}
-	when (req.valid) {
-		when (req.fuCtrl === ALUCtrl.call) {
-			ras.write(sp.value + 1.U, req.pc + 4.U)
+	when (io.bpuUpdate.valid) {
+		when (io.bpuUpdate.fuCtrl === ALUCtrl.call) {
+			ras.write(sp.value + 1.U, io.bpuUpdate.pc + 4.U)
 			sp.value := sp.value + 1.U
-		}.elsewhen (req.fuCtrl === ALUCtrl.ret) {
+		}.elsewhen (io.bpuUpdate.fuCtrl === ALUCtrl.ret) {
 			sp.value := sp.value - 1.U
 		}
 	}

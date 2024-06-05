@@ -16,6 +16,7 @@ class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val dmem = new CacheBus
 
 		val redirect = new RedirectIO
+		val bpuUpdate = new BPUUpdate
 		// DiffTest
 		val gpr = new RegsDiffIO(num = 32)
 		val csr = new RegsDiffIO(num = 4)
@@ -40,8 +41,9 @@ class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 	io.redirect <> wbu.io.redirect
 	// forward
 	isu.io.forward <> exu.io.forward
-
 	io.dmem <> exu.io.dmem
+
+	io.bpuUpdate <> exu.io.bpuUpdate
 
 	Debug("------------------------ Backend ------------------------\n")
 	Debug("flush = %b, {{{ ==%x%x>[isu]<%x---%x>[exu]<%x---%x>[wbu] }}}\n", io.flush.asUInt, isu.io.in(0).ready, isu.io.in(1).ready, isu.io.out.valid, exu.io.in.ready, exu.io.out.valid, wbu.io.in.ready)

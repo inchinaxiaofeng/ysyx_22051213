@@ -6,6 +6,7 @@ import chisel3.util.experimental.BoringUtils
 
 import defs._
 import utils._
+import module.fu.BPUUpdate
 import top.Settings
 
 object ALUCtrl {
@@ -60,6 +61,7 @@ class ALUIO extends FuCtrlIO {
 	val cfIn = Flipped(new CtrlFlowIO)
 	val redirect = new RedirectIO
 	val offset = Input(UInt(XLEN.W))
+	val bpuUpdate = Output(new BPUUpdate)
 }
 
 class ALU extends MarCoreModule {
@@ -152,4 +154,12 @@ class ALU extends MarCoreModule {
 
 	io.in.ready := io.out.ready
 	io.out.valid := valid
+
+	io.bpuUpdate.valid := valid && isBru
+	io.bpuUpdate.pc := io.cfIn.pc
+	io.bpuUpdate.isMissPredict := predictWrong
+	io.bpuUpdate.actualTarget := target
+	io.bpuUpdate.actualTaken := taken
+	io.bpuUpdate.fuCtrl := ctrl
+	io.bpuUpdate.btbType := LookupTree(ctrl, RV32I_BRUInstr.bruCtrl2BtbTypeTable)
 }
