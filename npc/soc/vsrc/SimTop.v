@@ -748,32 +748,32 @@ module IFU_embedded(	// @[<stdin>:313:10]
                  io_out_bits_pnpc,
   output [3:0]   io_flushVec);
 
-  wire [63:0] _bpu_io_out_target;	// @[IFU.scala:33:25]
-  wire        _bpu_io_out_valid;	// @[IFU.scala:33:25]
+  wire [63:0] _bpu_io_out_target;	// @[IFU.scala:31:25]
+  wire        _bpu_io_out_valid;	// @[IFU.scala:31:25]
   reg  [63:0] pc;	// @[IFU.scala:29:25]
   wire        _T_1 = io_imem_req_ready & io_out_ready;	// @[Decoupled.scala:52:35]
-  wire [63:0] snpc = pc + 64'h4;	// @[IFU.scala:29:25, :31:23]
-  wire [63:0] npc = io_redirect_valid ? io_redirect_target : _bpu_io_out_valid ? _bpu_io_out_target : snpc;	// @[IFU.scala:31:23, :33:25, :36:{22,65}]
-  wire [63:0] _io_out_bits_instr_T_2 = io_imem_resp_bits_data >> {58'h0, io_imem_resp_bits_user[66:64], 3'h0};	// @[IFU.scala:64:{61,78,85}]
-  wire        _io_out_valid_T_2 = io_imem_resp_valid & ~io_redirect_valid;	// @[IFU.scala:71:{44,47}]
+  wire [63:0] snpc = pc + 64'h4;	// @[IFU.scala:29:25, :32:23]
+  wire [63:0] npc = io_redirect_valid ? io_redirect_target : _bpu_io_out_valid ? _bpu_io_out_target : snpc;	// @[IFU.scala:31:25, :32:23, :34:{22,65}]
+  wire [63:0] _io_out_bits_instr_T_2 = io_imem_resp_bits_data >> {58'h0, io_imem_resp_bits_user[66:64], 3'h0};	// @[IFU.scala:62:{61,78,85}]
+  wire        _io_out_valid_T_2 = io_imem_resp_valid & ~io_redirect_valid;	// @[IFU.scala:69:{44,47}]
   reg  [63:0] c;	// @[GTimer.scala:8:32]
   reg  [63:0] c_1;	// @[GTimer.scala:8:32]
   reg  [63:0] c_2;	// @[GTimer.scala:8:32]
   always @(posedge clock) begin
     if (reset) begin
       pc <= 64'h80000000;	// @[IFU.scala:29:25]
-      c <= 64'h0;	// @[GTimer.scala:8:32, IFU.scala:48:17]
-      c_1 <= 64'h0;	// @[GTimer.scala:8:32, IFU.scala:48:17]
-      c_2 <= 64'h0;	// @[GTimer.scala:8:32, IFU.scala:48:17]
+      c <= 64'h0;	// @[GTimer.scala:8:32, IFU.scala:46:17]
+      c_1 <= 64'h0;	// @[GTimer.scala:8:32, IFU.scala:46:17]
+      c_2 <= 64'h0;	// @[GTimer.scala:8:32, IFU.scala:46:17]
     end
     else begin
       if (io_redirect_valid | _T_1) begin	// @[Decoupled.scala:52:35, IFU.scala:30:42]
         if (io_redirect_valid)
           pc <= io_redirect_target;	// @[IFU.scala:29:25]
-        else if (_bpu_io_out_valid)	// @[IFU.scala:33:25]
-          pc <= _bpu_io_out_target;	// @[IFU.scala:29:25, :33:25]
-        else	// @[IFU.scala:33:25]
-          pc <= snpc;	// @[IFU.scala:29:25, :31:23]
+        else if (_bpu_io_out_valid)	// @[IFU.scala:31:25]
+          pc <= _bpu_io_out_target;	// @[IFU.scala:29:25, :31:25]
+        else	// @[IFU.scala:31:25]
+          pc <= snpc;	// @[IFU.scala:29:25, :32:23]
       end
       c <= c + 64'h1;	// @[GTimer.scala:8:32, :9:24]
       c_1 <= c_1 + 64'h1;	// @[GTimer.scala:8:32, :9:24]
@@ -781,16 +781,16 @@ module IFU_embedded(	// @[<stdin>:313:10]
     end
   end // always @(posedge)
   `ifndef SYNTHESIS	// @[<stdin>:313:10]
-    wire         _T_7 = io_out_ready & _io_out_valid_T_2;	// @[Decoupled.scala:52:35, IFU.scala:71:44]
+    wire         _T_7 = io_out_ready & _io_out_valid_T_2;	// @[Decoupled.scala:52:35, IFU.scala:69:44]
     always @(posedge clock) begin	// @[Debug.scala:34:43]
       if ((`PRINTF_COND_) & _T_1 & ~reset)	// @[Debug.scala:34:43, Decoupled.scala:52:35]
         $fwrite(32'h80000002, "[%d] IFU_embedded: ", c);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & _T_1 & ~reset)	// @[Debug.scala:34:43, :35:31, Decoupled.scala:52:35]
-        $fwrite(32'h80000002, "[IFI] pc=%x redirect %x npc %x pc %x pnpc %x\n", pc, io_redirect_valid, npc, pc, _bpu_io_out_target);	// @[Debug.scala:34:43, :35:31, IFU.scala:29:25, :33:25, :36:22]
+        $fwrite(32'h80000002, "[IFI] pc=%x redirect %x npc %x pc %x pnpc %x\n", pc, io_redirect_valid, npc, pc, _bpu_io_out_target);	// @[Debug.scala:34:43, :35:31, IFU.scala:29:25, :31:25, :34:22]
       if ((`PRINTF_COND_) & _T_7 & ~reset)	// @[Debug.scala:34:43, Decoupled.scala:52:35]
         $fwrite(32'h80000002, "[%d] IFU_embedded: ", c_1);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & _T_7 & ~reset)	// @[Debug.scala:34:43, :35:31, Decoupled.scala:52:35]
-        $fwrite(32'h80000002, "[IFO] pc=%x inst=%x npc=%x ipf %x\n", io_imem_resp_bits_user[127:64], _io_out_bits_instr_T_2, io_imem_resp_bits_user[63:0], 1'h0);	// @[<stdin>:313:10, Debug.scala:34:43, :35:31, IFU.scala:64:61, :68:36, :69:38]
+        $fwrite(32'h80000002, "[IFO] pc=%x inst=%x npc=%x ipf %x\n", io_imem_resp_bits_user[127:64], _io_out_bits_instr_T_2, io_imem_resp_bits_user[63:0], 1'h0);	// @[<stdin>:313:10, Debug.scala:34:43, :35:31, IFU.scala:62:61, :66:36, :67:38]
       if ((`PRINTF_COND_) & io_redirect_valid & ~reset)	// @[Debug.scala:34:43]
         $fwrite(32'h80000002, "[%d] IFU_embedded: ", c_2);	// @[Debug.scala:34:43, GTimer.scala:8:32]
       if ((`PRINTF_COND_) & io_redirect_valid & ~reset)	// @[Debug.scala:34:43, :35:31]
@@ -830,11 +830,11 @@ module IFU_embedded(	// @[<stdin>:313:10]
       `FIRRTL_AFTER_INITIAL	// @[<stdin>:313:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
-  BPU_embedded bpu (	// @[IFU.scala:33:25]
+  BPU_embedded bpu (	// @[IFU.scala:31:25]
     .clock                      (clock),
     .reset                      (reset),
     .io_in_pc_valid             (_T_1),	// @[Decoupled.scala:52:35]
-    .io_in_pc_bits              (npc),	// @[IFU.scala:36:22]
+    .io_in_pc_bits              (npc),	// @[IFU.scala:34:22]
     .io_flush                   (io_redirect_valid),
     .io_bpuUpdate_valid         (io_bpuUpdate_valid),
     .io_bpuUpdate_pc            (io_bpuUpdate_pc),
@@ -847,14 +847,14 @@ module IFU_embedded(	// @[<stdin>:313:10]
     .io_out_valid               (_bpu_io_out_valid)
   );
   assign io_imem_req_valid = io_out_ready;	// @[<stdin>:313:10]
-  assign io_imem_req_bits_user = {pc, npc};	// @[<stdin>:313:10, Cat.scala:33:92, IFU.scala:29:25, :36:22]
+  assign io_imem_req_bits_user = {pc, npc};	// @[<stdin>:313:10, Cat.scala:33:92, IFU.scala:29:25, :34:22]
   assign io_imem_req_bits_addr = pc;	// @[<stdin>:313:10, IFU.scala:29:25]
-  assign io_imem_resp_ready = io_out_ready | io_redirect_valid;	// @[<stdin>:313:10, IFU.scala:58:44]
-  assign io_out_valid = _io_out_valid_T_2;	// @[<stdin>:313:10, IFU.scala:71:44]
-  assign io_out_bits_instr = _io_out_bits_instr_T_2;	// @[<stdin>:313:10, IFU.scala:64:61]
-  assign io_out_bits_pc = io_imem_resp_bits_user[127:64];	// @[<stdin>:313:10, IFU.scala:68:36]
-  assign io_out_bits_pnpc = io_imem_resp_bits_user[63:0];	// @[<stdin>:313:10, IFU.scala:69:38]
-  assign io_flushVec = {4{io_redirect_valid}};	// @[<stdin>:313:10, IFU.scala:45:27]
+  assign io_imem_resp_ready = io_out_ready | io_redirect_valid;	// @[<stdin>:313:10, IFU.scala:56:44]
+  assign io_out_valid = _io_out_valid_T_2;	// @[<stdin>:313:10, IFU.scala:69:44]
+  assign io_out_bits_instr = _io_out_bits_instr_T_2;	// @[<stdin>:313:10, IFU.scala:62:61]
+  assign io_out_bits_pc = io_imem_resp_bits_user[127:64];	// @[<stdin>:313:10, IFU.scala:66:36]
+  assign io_out_bits_pnpc = io_imem_resp_bits_user[63:0];	// @[<stdin>:313:10, IFU.scala:67:38]
+  assign io_flushVec = {4{io_redirect_valid}};	// @[<stdin>:313:10, IFU.scala:43:27]
 endmodule
 
 module Decoder(	// @[<stdin>:468:10, :1157:10]
