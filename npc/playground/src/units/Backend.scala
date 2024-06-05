@@ -7,6 +7,7 @@ import defs._
 import utils._
 import bus.cacheBus._
 import module.cache._
+import module.fu.BPUUpdate
 
 class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 	implicit val moduleName: String = this.name
