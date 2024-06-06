@@ -43,8 +43,7 @@ object DebugBusParameters extends HasMarCoreParameter {
 	/* Find me but. Level normal */
 	def SLAVE_DONTCARE	= "b01_001".U // Dont Care, Placeholder for TODO module
 	def SLAVE_ADDR_OOB	= "b01_010".U // Addr Out Of Bound
-	def SLAVE_NON_CMD	= "b01_011".U // Cmd dont exist
-	def SLAVE_UNSPT_CMD	= "b01_100".U // Unsupport Cmd at current time, but will support in future. TODO Placeholder.
+	def SLAVE_UNSPT_CMD	= "b01_011".U // Unsupport Cmd at current time, but will support in future. TODO Placeholder.
 	/* Wait me, Level prio. */
 	def WAIT_FOR_DATA	= "b10_000".U // Wait for Preparing some data.
 	def WAIT_NEED_VALID	= "b10_001".U // Wait for all slave is valid.

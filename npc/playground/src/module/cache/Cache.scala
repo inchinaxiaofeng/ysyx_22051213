@@ -10,6 +10,7 @@ import top.Settings
 import bus.cacheBus._
 import bus.debugBus.{DebugBus}
 import module.cache._
+
 case class CacheConfig (
 	ro: Boolean = false,
 	name: String = "cache",
@@ -184,35 +185,6 @@ class Cache_fake(implicit val cacheConfig: CacheConfig) extends CacheModule with
 		Debug(io.in.resp.fire,	p"in.resp: ${io.in.resp.bits}\n")
 	}
 }
-
-//class Cache_dummy(implicit val cacheConfig: CacheConfig) extends CacheModule with  HasCacheIO {
-//	val needFlush = RegInit(false.B)
-//	when (io.flush(0)) {
-//		needFlush := true.B
-//	}
-//	when (io.in.req.fire && !io.flush(0)) {
-//		needFlush := false.B
-//	}
-//
-//	io.in.ar.ready := io.out.ar.ready
-//	io.in.aw.ready := io.out.aw.ready
-//	io.in.w.ready := io.out.w.ready
-//	io.in.r.valid := (io.out.r.valid && !needFlush) || io.flush(0)
-//	io.in.b.valid := (io.out.b.valid && !needFlush) || io.flush(0)
-//
-//	io.in.r.bits.data := io.out.r.bits.data
-//	io.in.b.bits.data := io.out.b.bits.data
-//	io.in.r.bits.
-//
-//	io.in.req.ready := io.out.req.ready
-//	io.in.resp.valid := (io.out.mem.resp.valid && !needFlush) || io.flush(0)
-//
-//	io.in.resp.bits.rdata := io.out.mem.resp.
-//
-//	io.empty := false.B
-//	io.mmio := DontCare
-////	io.out.coh := DontCare
-//}
 
 object Cache {
 	def apply(in: CacheBus, mmio: Seq[CacheBus], flush: UInt, empty: Bool, enable: Boolean = true, swapPolicy: String = "SRRIP", statistic_hm: UInt, debugBus: DebugBus)(implicit cacheConfig: CacheConfig) = {
