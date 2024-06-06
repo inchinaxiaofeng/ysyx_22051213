@@ -463,7 +463,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 //
 //	metaArray =
 //
-	debugBus.resp.bits.len := Ways
+	debugBus.resp.bits.len := Ways.U
 //	for (i <- 0 until 8) {
 //		when (i.U <= Ways) {
 //			debugBus.resp.bits.datas(i) := MuxLookup(debugBus.req.bits.cmd, 0.U, Seq(
