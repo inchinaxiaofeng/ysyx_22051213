@@ -20,14 +20,9 @@ VL_INLINE_OPT void VSimTop___024root___ico_sequent__TOP__0(VSimTop___024root* vl
     SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3 = 0;
     CData/*0:0*/ SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7;
     SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7 = 0;
-    CData/*3:0*/ __VdfgTmp_h48829eec__0;
-    __VdfgTmp_h48829eec__0 = 0;
     // Body
     vlSelf->io_debugBus_resp_valid = (0U != (3U & ((IData)(vlSelf->io_debugBus_req_valid) 
                                                    + (IData)(vlSelf->io_debugBus_req_valid))));
-    __VdfgTmp_h48829eec__0 = (((1U == (IData)(vlSelf->io_debugBus_req_bits_cmd)) 
-                               | (0U == (IData)(vlSelf->io_debugBus_req_bits_cmd)))
-                               ? 0xcU : 0xbU);
     SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3 
         = ((IData)(vlSelf->io_debugBus_req_valid) & 
            (0U == (IData)(vlSelf->io_debugBus_req_bits_id)));
@@ -41,12 +36,6 @@ VL_INLINE_OPT void VSimTop___024root___ico_sequent__TOP__0(VSimTop___024root* vl
         = (3U & ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3) 
                  + (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)));
     if ((0U != (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT__normalCnt))) {
-        vlSelf->io_debugBus_resp_bits_len = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                               ? (IData)(vlSelf->io_debugBus_req_bits_len)
-                                               : 0U) 
-                                             | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                 ? (IData)(vlSelf->io_debugBus_req_bits_len)
-                                                 : 0U));
         vlSelf->io_debugBus_resp_bits_resp = (0x1fU 
                                               & ((1U 
                                                   == (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT__normalCnt))
@@ -54,13 +43,13 @@ VL_INLINE_OPT void VSimTop___024root___ico_sequent__TOP__0(VSimTop___024root* vl
                                                  (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
                                                     ? 
                                                    ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                                     ? (IData)(__VdfgTmp_h48829eec__0)
+                                                     ? 0xbU
                                                      : 0U)
                                                     : 0U) 
                                                   | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
                                                       ? 
                                                      ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                       ? (IData)(__VdfgTmp_h48829eec__0)
+                                                       ? 0xbU
                                                        : 0U)
                                                       : 0U))
                                                   : 
@@ -68,19 +57,25 @@ VL_INLINE_OPT void VSimTop___024root___ico_sequent__TOP__0(VSimTop___024root* vl
                                                    != (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT__normalCnt))
                                                    ? 0x18U
                                                    : 0x1fU)));
-    } else {
         vlSelf->io_debugBus_resp_bits_len = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
-                                               ? 0U
-                                               : (IData)(vlSelf->io_debugBus_req_bits_len)) 
+                                               ? (IData)(vlSelf->io_debugBus_req_bits_len)
+                                               : 0U) 
                                              | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
-                                                 ? 0U
-                                                 : (IData)(vlSelf->io_debugBus_req_bits_len)));
+                                                 ? (IData)(vlSelf->io_debugBus_req_bits_len)
+                                                 : 0U));
+    } else {
         vlSelf->io_debugBus_resp_bits_resp = (0x1fU 
                                               & (- (IData)(
                                                            ((0U 
                                                              == (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT__ignoreCnt)) 
                                                             | (2U 
                                                                != (IData)(SimTop__DOT__core__DOT__xbarDebug__DOT__ignoreCnt))))));
+        vlSelf->io_debugBus_resp_bits_len = (((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_3)
+                                               ? 0U
+                                               : (IData)(vlSelf->io_debugBus_req_bits_len)) 
+                                             | ((IData)(SimTop__DOT__core__DOT__xbarDebug__DOT___normalBits_T_7)
+                                                 ? 0U
+                                                 : (IData)(vlSelf->io_debugBus_req_bits_len)));
     }
 }
 
@@ -257,7 +252,7 @@ void VSimTop___024root___eval(VSimTop___024root* vlSelf) {
 #ifdef VL_DEBUG
                 VSimTop___024root___dump_triggers__ico(vlSelf);
 #endif
-                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 8185, "", "Input combinational region did not converge.");
+                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 8168, "", "Input combinational region did not converge.");
             }
             vlSelf->__VicoIterCount = ((IData)(1U) 
                                        + vlSelf->__VicoIterCount);
@@ -280,7 +275,7 @@ void VSimTop___024root___eval(VSimTop___024root* vlSelf) {
 #ifdef VL_DEBUG
                     VSimTop___024root___dump_triggers__act(vlSelf);
 #endif
-                    VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 8185, "", "Active region did not converge.");
+                    VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 8168, "", "Active region did not converge.");
                 }
                 vlSelf->__VactIterCount = ((IData)(1U) 
                                            + vlSelf->__VactIterCount);
@@ -295,7 +290,7 @@ void VSimTop___024root___eval(VSimTop___024root* vlSelf) {
 #ifdef VL_DEBUG
                 VSimTop___024root___dump_triggers__nba(vlSelf);
 #endif
-                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 8185, "", "NBA region did not converge.");
+                VL_FATAL_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/SimTop.v", 8168, "", "NBA region did not converge.");
             }
             __VnbaIterCount = ((IData)(1U) + __VnbaIterCount);
             VSimTop___024root___eval_nba(vlSelf);
