@@ -503,7 +503,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	metaArray.io.w <> s3.io.metaWriteBus; dataArray.io.w <> s3.io.dataWriteBus
 
 	Debug(s3.io.metaWriteBus.req.fire || s3.io.dataWriteBus.req.fire, "[Cache Write meta%d data%d] setIdx %d way %b v%d(rrpv %x tag %x) d%d(data 0x%x)\n",
-		s3.io.metaWriteBus.req.fire, s3.io.dataWriteBus.req.fire
+		s3.io.metaWriteBus.req.fire, s3.io.dataWriteBus.req.fire,
 		s3.io.metaWriteBus.req.bits.setIdx, s3.io.metaWriteBus.req.bits.waymask.getOrElse("b0".U),
 		s3.io.metaWriteBus.req.bits.data.valid, s3.io.metaWriteBus.req.bits.data.rrpv, s3.io.metaWriteBus.req.bits.data.tag,
 		s3.io.metaWriteBus.req.bits.data.dirty, s3.io.dataWriteBus.req.bits.data.data)
