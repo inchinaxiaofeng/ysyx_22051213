@@ -105,7 +105,7 @@ module array_0_combMem(	// @[SRAMTemplate.scala:91:32]
 endmodule
 
 // VCS coverage exclude_file
-module ras_combMem(	// @[BPU.scala:82:22]
+module ras_combMem(	// @[BPU.scala:87:22]
   input  [3:0]  R0_addr,
   input         R0_en,
                 R0_clk,
@@ -115,27 +115,27 @@ module ras_combMem(	// @[BPU.scala:82:22]
   input  [63:0] W0_data,
   output [63:0] R0_data);
 
-  reg [63:0] Memory[0:15];	// @[BPU.scala:82:22]
-  always @(posedge W0_clk) begin	// @[BPU.scala:82:22]
-    if (W0_en)	// @[BPU.scala:82:22]
-      Memory[W0_addr] <= W0_data;	// @[BPU.scala:82:22]
+  reg [63:0] Memory[0:15];	// @[BPU.scala:87:22]
+  always @(posedge W0_clk) begin	// @[BPU.scala:87:22]
+    if (W0_en)	// @[BPU.scala:87:22]
+      Memory[W0_addr] <= W0_data;	// @[BPU.scala:87:22]
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[BPU.scala:82:22]
-    `ifdef RANDOMIZE_MEM_INIT	// @[BPU.scala:82:22]
-      integer initvar;	// @[BPU.scala:82:22]
-      reg [63:0] _RANDOM_MEM;	// @[BPU.scala:82:22]
+  `ifndef SYNTHESIS	// @[BPU.scala:87:22]
+    `ifdef RANDOMIZE_MEM_INIT	// @[BPU.scala:87:22]
+      integer initvar;	// @[BPU.scala:87:22]
+      reg [63:0] _RANDOM_MEM;	// @[BPU.scala:87:22]
     `endif // RANDOMIZE_MEM_INIT
-    initial begin	// @[BPU.scala:82:22]
-      `INIT_RANDOM_PROLOG_	// @[BPU.scala:82:22]
-      `ifdef RANDOMIZE_MEM_INIT	// @[BPU.scala:82:22]
+    initial begin	// @[BPU.scala:87:22]
+      `INIT_RANDOM_PROLOG_	// @[BPU.scala:87:22]
+      `ifdef RANDOMIZE_MEM_INIT	// @[BPU.scala:87:22]
         for (initvar = 0; initvar < 16; initvar = initvar + 1) begin
           _RANDOM_MEM = {{`RANDOM}, {`RANDOM}};
           Memory[initvar] = _RANDOM_MEM[63:0];
-        end	// @[BPU.scala:82:22]
+        end	// @[BPU.scala:87:22]
       `endif // RANDOMIZE_MEM_INIT
     end // initial
   `endif // not def SYNTHESIS
-  assign R0_data = R0_en ? Memory[R0_addr] : 64'bx;	// @[BPU.scala:82:22]
+  assign R0_data = R0_en ? Memory[R0_addr] : 64'bx;	// @[BPU.scala:87:22]
 endmodule
 
 // VCS coverage exclude_file
@@ -235,7 +235,7 @@ module array_0_combMem_1(	// @[SRAMTemplate.scala:91:32]
 endmodule
 
 // VCS coverage exclude_file
-module pht_combMem(	// @[BPU.scala:77:22]
+module pht_combMem(	// @[BPU.scala:82:22]
   input  [8:0] R0_addr,
   input        R0_en,
                R0_clk,
@@ -249,28 +249,28 @@ module pht_combMem(	// @[BPU.scala:77:22]
   output [1:0] R0_data,
                R1_data);
 
-  reg [1:0] Memory[0:511];	// @[BPU.scala:77:22]
-  always @(posedge W0_clk) begin	// @[BPU.scala:77:22]
-    if (W0_en)	// @[BPU.scala:77:22]
-      Memory[W0_addr] <= W0_data;	// @[BPU.scala:77:22]
+  reg [1:0] Memory[0:511];	// @[BPU.scala:82:22]
+  always @(posedge W0_clk) begin	// @[BPU.scala:82:22]
+    if (W0_en)	// @[BPU.scala:82:22]
+      Memory[W0_addr] <= W0_data;	// @[BPU.scala:82:22]
   end // always @(posedge)
-  `ifndef SYNTHESIS	// @[BPU.scala:77:22]
-    `ifdef RANDOMIZE_MEM_INIT	// @[BPU.scala:77:22]
-      integer initvar;	// @[BPU.scala:77:22]
-      reg [31:0] _RANDOM_MEM;	// @[BPU.scala:77:22]
+  `ifndef SYNTHESIS	// @[BPU.scala:82:22]
+    `ifdef RANDOMIZE_MEM_INIT	// @[BPU.scala:82:22]
+      integer initvar;	// @[BPU.scala:82:22]
+      reg [31:0] _RANDOM_MEM;	// @[BPU.scala:82:22]
     `endif // RANDOMIZE_MEM_INIT
-    initial begin	// @[BPU.scala:77:22]
-      `INIT_RANDOM_PROLOG_	// @[BPU.scala:77:22]
-      `ifdef RANDOMIZE_MEM_INIT	// @[BPU.scala:77:22]
+    initial begin	// @[BPU.scala:82:22]
+      `INIT_RANDOM_PROLOG_	// @[BPU.scala:82:22]
+      `ifdef RANDOMIZE_MEM_INIT	// @[BPU.scala:82:22]
         for (initvar = 0; initvar < 512; initvar = initvar + 1) begin
           _RANDOM_MEM = {`RANDOM};
           Memory[initvar] = _RANDOM_MEM[1:0];
-        end	// @[BPU.scala:77:22]
+        end	// @[BPU.scala:82:22]
       `endif // RANDOMIZE_MEM_INIT
     end // initial
   `endif // not def SYNTHESIS
-  assign R0_data = R0_en ? Memory[R0_addr] : 2'bx;	// @[BPU.scala:77:22]
-  assign R1_data = R1_en ? Memory[R1_addr] : 2'bx;	// @[BPU.scala:77:22]
+  assign R0_data = R0_en ? Memory[R0_addr] : 2'bx;	// @[BPU.scala:82:22]
+  assign R1_data = R1_en ? Memory[R1_addr] : 2'bx;	// @[BPU.scala:82:22]
 endmodule
 
 // VCS coverage exclude_file
@@ -585,52 +585,52 @@ module BPU_embedded(	// @[<stdin>:115:10]
   output [63:0] io_out_target,
   output        io_out_valid);
 
-  wire [63:0] _ras_ext_R0_data;	// @[BPU.scala:82:22]
-  wire [1:0]  _pht_ext_R0_data;	// @[BPU.scala:77:22]
-  wire [1:0]  _pht_ext_R1_data;	// @[BPU.scala:77:22]
-  wire        _btb_io_r_req_ready;	// @[BPU.scala:65:25]
-  wire [52:0] _btb_io_r_resp_data_0_tag;	// @[BPU.scala:65:25]
-  wire [1:0]  _btb_io_r_resp_data_0__type;	// @[BPU.scala:65:25]
-  wire [63:0] _btb_io_r_resp_data_0_target;	// @[BPU.scala:65:25]
+  wire [63:0] _ras_ext_R0_data;	// @[BPU.scala:87:22]
+  wire [1:0]  _pht_ext_R0_data;	// @[BPU.scala:82:22]
+  wire [1:0]  _pht_ext_R1_data;	// @[BPU.scala:82:22]
+  wire        _btb_io_r_req_ready;	// @[BPU.scala:70:25]
+  wire [52:0] _btb_io_r_resp_data_0_tag;	// @[BPU.scala:70:25]
+  wire [1:0]  _btb_io_r_resp_data_0__type;	// @[BPU.scala:70:25]
+  wire [63:0] _btb_io_r_resp_data_0_target;	// @[BPU.scala:70:25]
   reg         flush;	// @[StopWatch.scala:8:32]
   reg  [63:0] pcLatch;	// @[Reg.scala:19:16]
-  reg         btbHit_REG;	// @[BPU.scala:74:86]
+  reg         btbHit_REG;	// @[BPU.scala:79:86]
   reg         phtTaken;	// @[Reg.scala:19:16]
   reg  [3:0]  sp_value;	// @[Counter.scala:61:40]
   reg  [63:0] rasTarget;	// @[Reg.scala:19:16]
-  reg  [1:0]  cnt;	// @[BPU.scala:103:26]
-  reg         reqLatch_valid;	// @[BPU.scala:104:31]
-  reg  [63:0] reqLatch_pc;	// @[BPU.scala:104:31]
-  reg         reqLatch_actualTaken;	// @[BPU.scala:104:31]
-  reg  [6:0]  reqLatch_fuCtrl;	// @[BPU.scala:104:31]
-  wire        _T_6 = io_bpuUpdate_fuCtrl == 7'h5C;	// @[BPU.scala:114:43]
-  wire [3:0]  _T_8 = sp_value + 4'h1;	// @[BPU.scala:115:44, Counter.scala:61:40]
+  reg  [1:0]  cnt;	// @[BPU.scala:108:26]
+  reg         reqLatch_valid;	// @[BPU.scala:109:31]
+  reg  [63:0] reqLatch_pc;	// @[BPU.scala:109:31]
+  reg         reqLatch_actualTaken;	// @[BPU.scala:109:31]
+  reg  [6:0]  reqLatch_fuCtrl;	// @[BPU.scala:109:31]
+  wire        _T_6 = io_bpuUpdate_fuCtrl == 7'h5C;	// @[BPU.scala:119:43]
+  wire [3:0]  _T_8 = sp_value + 4'h1;	// @[BPU.scala:120:44, Counter.scala:61:40]
   always @(posedge clock) begin
     if (reset) begin
       flush <= 1'h0;	// @[<stdin>:115:10, StopWatch.scala:8:32]
-      btbHit_REG <= 1'h0;	// @[<stdin>:115:10, BPU.scala:74:86]
+      btbHit_REG <= 1'h0;	// @[<stdin>:115:10, BPU.scala:79:86]
       sp_value <= 4'h0;	// @[Counter.scala:61:40]
     end
     else begin
       flush <= io_flush | ~io_in_pc_valid & flush;	// @[StopWatch.scala:8:32, :10:{36,40}, :11:{37,41}]
-      btbHit_REG <= _btb_io_r_req_ready;	// @[BPU.scala:65:25, :74:86]
+      btbHit_REG <= _btb_io_r_req_ready;	// @[BPU.scala:70:25, :79:86]
       if (io_bpuUpdate_valid) begin
-        if (_T_6)	// @[BPU.scala:114:43]
-          sp_value <= _T_8;	// @[BPU.scala:115:44, Counter.scala:61:40]
-        else if (io_bpuUpdate_fuCtrl == 7'h5E)	// @[BPU.scala:114:43, :117:49]
-          sp_value <= sp_value - 4'h1;	// @[BPU.scala:118:46, Counter.scala:61:40]
+        if (_T_6)	// @[BPU.scala:119:43]
+          sp_value <= _T_8;	// @[BPU.scala:120:44, Counter.scala:61:40]
+        else if (io_bpuUpdate_fuCtrl == 7'h5E)	// @[BPU.scala:119:43, :122:49]
+          sp_value <= sp_value - 4'h1;	// @[BPU.scala:123:46, Counter.scala:61:40]
       end
     end
     if (io_in_pc_valid) begin
       pcLatch <= io_in_pc_bits;	// @[Reg.scala:19:16]
-      phtTaken <= _pht_ext_R1_data[1];	// @[BPU.scala:77:22, :78:73, Reg.scala:19:16]
-      rasTarget <= _ras_ext_R0_data;	// @[BPU.scala:82:22, Reg.scala:19:16]
+      phtTaken <= _pht_ext_R1_data[1];	// @[BPU.scala:82:22, :83:73, Reg.scala:19:16]
+      rasTarget <= _ras_ext_R0_data;	// @[BPU.scala:87:22, Reg.scala:19:16]
     end
-    cnt <= _pht_ext_R0_data;	// @[BPU.scala:77:22, :103:26]
-    reqLatch_valid <= io_bpuUpdate_valid;	// @[BPU.scala:104:31]
-    reqLatch_pc <= io_bpuUpdate_pc;	// @[BPU.scala:104:31]
-    reqLatch_actualTaken <= io_bpuUpdate_actualTaken;	// @[BPU.scala:104:31]
-    reqLatch_fuCtrl <= io_bpuUpdate_fuCtrl;	// @[BPU.scala:104:31]
+    cnt <= _pht_ext_R0_data;	// @[BPU.scala:82:22, :108:26]
+    reqLatch_valid <= io_bpuUpdate_valid;	// @[BPU.scala:109:31]
+    reqLatch_pc <= io_bpuUpdate_pc;	// @[BPU.scala:109:31]
+    reqLatch_actualTaken <= io_bpuUpdate_actualTaken;	// @[BPU.scala:109:31]
+    reqLatch_fuCtrl <= io_bpuUpdate_fuCtrl;	// @[BPU.scala:109:31]
   end // always @(posedge)
   `ifndef SYNTHESIS	// @[<stdin>:115:10]
     `ifdef FIRRTL_BEFORE_INITIAL	// @[<stdin>:115:10]
@@ -661,29 +661,29 @@ module BPU_embedded(	// @[<stdin>:115:10]
         _RANDOM_8 = `RANDOM;	// @[<stdin>:115:10]
         flush = _RANDOM_0[0];	// @[StopWatch.scala:8:32]
         pcLatch = {_RANDOM_0[31:1], _RANDOM_1, _RANDOM_2[0]};	// @[Reg.scala:19:16, StopWatch.scala:8:32]
-        btbHit_REG = _RANDOM_2[1];	// @[BPU.scala:74:86, Reg.scala:19:16]
+        btbHit_REG = _RANDOM_2[1];	// @[BPU.scala:79:86, Reg.scala:19:16]
         phtTaken = _RANDOM_2[2];	// @[Reg.scala:19:16]
         sp_value = _RANDOM_2[6:3];	// @[Counter.scala:61:40, Reg.scala:19:16]
         rasTarget = {_RANDOM_2[31:7], _RANDOM_3, _RANDOM_4[6:0]};	// @[Reg.scala:19:16]
-        cnt = _RANDOM_4[8:7];	// @[BPU.scala:103:26, Reg.scala:19:16]
-        reqLatch_valid = _RANDOM_4[9];	// @[BPU.scala:104:31, Reg.scala:19:16]
-        reqLatch_pc = {_RANDOM_4[31:10], _RANDOM_5, _RANDOM_6[9:0]};	// @[BPU.scala:104:31, Reg.scala:19:16]
-        reqLatch_actualTaken = _RANDOM_8[11];	// @[BPU.scala:104:31]
-        reqLatch_fuCtrl = _RANDOM_8[18:12];	// @[BPU.scala:104:31]
+        cnt = _RANDOM_4[8:7];	// @[BPU.scala:108:26, Reg.scala:19:16]
+        reqLatch_valid = _RANDOM_4[9];	// @[BPU.scala:109:31, Reg.scala:19:16]
+        reqLatch_pc = {_RANDOM_4[31:10], _RANDOM_5, _RANDOM_6[9:0]};	// @[BPU.scala:109:31, Reg.scala:19:16]
+        reqLatch_actualTaken = _RANDOM_8[11];	// @[BPU.scala:109:31]
+        reqLatch_fuCtrl = _RANDOM_8[18:12];	// @[BPU.scala:109:31]
       `endif // RANDOMIZE_REG_INIT
     end // initial
     `ifdef FIRRTL_AFTER_INITIAL	// @[<stdin>:115:10]
       `FIRRTL_AFTER_INITIAL	// @[<stdin>:115:10]
     `endif // FIRRTL_AFTER_INITIAL
   `endif // not def SYNTHESIS
-  SRAMTemplate btb (	// @[BPU.scala:65:25]
+  SRAMTemplate btb (	// @[BPU.scala:70:25]
     .clock                     (clock),
     .reset                     (reset),
     .io_r_req_valid            (io_in_pc_valid),
-    .io_r_req_bits_setIdx      (io_in_pc_bits[10:2]),	// @[BPU.scala:22:71]
-    .io_w_req_valid            (io_bpuUpdate_isMissPredict & io_bpuUpdate_valid),	// @[BPU.scala:99:58]
-    .io_w_req_bits_setIdx      (io_bpuUpdate_pc[10:2]),	// @[BPU.scala:22:71]
-    .io_w_req_bits_data_tag    (io_bpuUpdate_pc[63:11]),	// @[BPU.scala:22:71]
+    .io_r_req_bits_setIdx      (io_in_pc_bits[10:2]),	// @[BPU.scala:27:71]
+    .io_w_req_valid            (io_bpuUpdate_isMissPredict & io_bpuUpdate_valid),	// @[BPU.scala:104:58]
+    .io_w_req_bits_setIdx      (io_bpuUpdate_pc[10:2]),	// @[BPU.scala:27:71]
+    .io_w_req_bits_data_tag    (io_bpuUpdate_pc[63:11]),	// @[BPU.scala:27:71]
     .io_w_req_bits_data__type  (io_bpuUpdate_btbType),
     .io_w_req_bits_data_target (io_bpuUpdate_actualTarget),
     .io_r_req_ready            (_btb_io_r_req_ready),
@@ -691,34 +691,34 @@ module BPU_embedded(	// @[<stdin>:115:10]
     .io_r_resp_data_0__type    (_btb_io_r_resp_data_0__type),
     .io_r_resp_data_0_target   (_btb_io_r_resp_data_0_target)
   );
-  pht_combMem pht_ext (	// @[BPU.scala:77:22]
-    .R0_addr (io_bpuUpdate_pc[10:2]),	// @[BPU.scala:22:71]
+  pht_combMem pht_ext (	// @[BPU.scala:82:22]
+    .R0_addr (io_bpuUpdate_pc[10:2]),	// @[BPU.scala:27:71]
     .R0_en   (1'h1),	// @[<stdin>:115:10]
     .R0_clk  (clock),
-    .R1_addr (io_in_pc_bits[10:2]),	// @[BPU.scala:22:71]
+    .R1_addr (io_in_pc_bits[10:2]),	// @[BPU.scala:27:71]
     .R1_en   (1'h1),	// @[<stdin>:115:10]
     .R1_clk  (clock),
-    .W0_addr (reqLatch_pc[10:2]),	// @[BPU.scala:22:71, :104:31]
+    .W0_addr (reqLatch_pc[10:2]),	// @[BPU.scala:27:71, :109:31]
     .W0_en   (reqLatch_valid & ~(reqLatch_fuCtrl[3]) & (reqLatch_actualTaken & cnt != 2'h3 |
-                ~reqLatch_actualTaken & (|cnt))),	// @[ALU.scala:55:{36,41}, BPU.scala:77:22, :103:26, :104:31, :105:68, :108:{34,42,56,60,67,75}, :109:28]
+                ~reqLatch_actualTaken & (|cnt))),	// @[ALU.scala:55:{36,41}, BPU.scala:82:22, :108:26, :109:31, :110:68, :113:{34,42,56,60,67,75}, :114:28]
     .W0_clk  (clock),
-    .W0_data (reqLatch_actualTaken ? cnt + 2'h1 : cnt - 2'h1),	// @[BPU.scala:103:26, :104:31, :107:{33,45,56}]
+    .W0_data (reqLatch_actualTaken ? cnt + 2'h1 : cnt - 2'h1),	// @[BPU.scala:108:26, :109:31, :112:{33,45,56}]
     .R0_data (_pht_ext_R0_data),
     .R1_data (_pht_ext_R1_data)
   );
-  ras_combMem ras_ext (	// @[BPU.scala:82:22]
+  ras_combMem ras_ext (	// @[BPU.scala:87:22]
     .R0_addr (sp_value),	// @[Counter.scala:61:40]
     .R0_en   (1'h1),	// @[<stdin>:115:10]
     .R0_clk  (clock),
-    .W0_addr (_T_8),	// @[BPU.scala:115:44]
-    .W0_en   (io_bpuUpdate_valid & _T_6),	// @[BPU.scala:82:22, :113:35, :114:{43,61}]
+    .W0_addr (_T_8),	// @[BPU.scala:120:44]
+    .W0_en   (io_bpuUpdate_valid & _T_6),	// @[BPU.scala:87:22, :118:35, :119:{43,61}]
     .W0_clk  (clock),
-    .W0_data (io_bpuUpdate_pc + 64'h4),	// @[BPU.scala:115:67]
+    .W0_data (io_bpuUpdate_pc + 64'h4),	// @[BPU.scala:120:67]
     .R0_data (_ras_ext_R0_data)
   );
-  assign io_out_target = (&_btb_io_r_resp_data_0__type) ? rasTarget : _btb_io_r_resp_data_0_target;	// @[<stdin>:115:10, BPU.scala:65:25, :125:{29,44}, Reg.scala:19:16]
+  assign io_out_target = (&_btb_io_r_resp_data_0__type) ? rasTarget : _btb_io_r_resp_data_0_target;	// @[<stdin>:115:10, BPU.scala:70:25, :130:{29,44}, Reg.scala:19:16]
   assign io_out_valid = _btb_io_r_resp_data_0_tag == pcLatch[63:11] & ~flush & btbHit_REG &
-                ((|_btb_io_r_resp_data_0__type) | phtTaken);	// @[<stdin>:115:10, BPU.scala:22:71, :65:25, :74:{38,69,86}, :126:{32,38,53}, Reg.scala:19:16, StopWatch.scala:8:32]
+                ((|_btb_io_r_resp_data_0__type) | phtTaken);	// @[<stdin>:115:10, BPU.scala:27:71, :70:25, :79:{38,69,86}, :131:{32,38,53}, Reg.scala:19:16, StopWatch.scala:8:32]
 endmodule
 
 module IFU_embedded(	// @[<stdin>:313:10]
