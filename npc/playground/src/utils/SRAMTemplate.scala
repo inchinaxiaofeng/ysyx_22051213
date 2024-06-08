@@ -131,7 +131,7 @@ class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boole
 	val combData = VecInit(Seq.tabulate(way) { i => Mux(!f_waymask(i) || (w_waymask(i) && !flushPriority.asBool), wdata(i), fdata(i)) }) // K-map
 	val combWaymask = f_waymask | w_waymask
 	when (wen || fen) { array.write(setIdx, combData, combWaymask.asBools) }
-	when (wen || fen) { Debug(p"[Write]: ${setIdx} ${combData} waymask %d\n", combWaymask) }
+	when (wen || fen) { Debug(p"[Write]: ${setIdx} ${combData} ${combWaymask}\n") }
 //	Debug(wen || fen, "{$Write} setIdx %d combData 0x%x combWaymask %b\n", setIdx, combData, combWaymask)
 
 	val rdata = (if (holdRead) ReadAndHold(array, io.r.req.bits.setIdx, realRen)
