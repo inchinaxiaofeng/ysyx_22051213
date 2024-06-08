@@ -8,6 +8,11 @@ import utils._
 import top.Settings
 import defs._
 
+// TODO 避免“破坏性别名”问题，对整个PC进行Hash，再用k位数值去寻址entry
+// TODO 通过记录历史，解决复杂问题：BHR（自适应两级分支预测），BHR位数应等与序列里最长单字序列位数
+// TODO 做全局的历史记录器，即GHR，代替BHR寻址PHT
+// TODO 竞争的分支预测：CPHT
+
 // 表示地址的数据结构，并定义了一些方法辅助操作和获取地址字段的值。
 class TableAddr(val idxBits: Int) extends MarCoreBundle {
 	// 填充字段位宽
