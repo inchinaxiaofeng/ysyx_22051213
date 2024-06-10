@@ -21,6 +21,10 @@ class LRUMatrix(entries: Int, shouldReset: Boolean = false) extends Module {
 		val update = Input(Bool())
 	})
 
+	val access = io.access
+	val update = io.update
+	val rst = io.reset
+
 	// Create entries X entries SRAM matrix
 	val matrix = SyncReadMem(entries, Vec(entries, Bool()))
 	matrix.suggestName("matrix")
@@ -29,11 +33,10 @@ class LRUMatrix(entries: Int, shouldReset: Boolean = false) extends Module {
 		// Initial SRAM matrix
 		for (i <- 0 until entries)
 			for (j <- 0 until entries)
-				when (reset) { matrix.write(i.U, j.U, false.B) }
+				when (rst) { matrix.write(i.U, j.U, false.B) }
 	}
 
 	// Update Matrix
-	val access = io.access
 	for (i <- 0 until entries) {
 		// Set the row as 1 but the access col
 		if (i != access)
