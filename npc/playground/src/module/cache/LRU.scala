@@ -43,8 +43,127 @@ sealed class LRUCacheStage1(implicit val cacheConfig: CacheConfig) extends Cache
 	io.in.ready := (!io.in.valid || io.out.fire) && io.metaReadBus.req.ready && io.dataReadBus.req.ready
 }
 
+sealed class Stage2IO(implicit val cacheConfig: CacheConfig) extends CacheBundle with HasLRUConst {
+	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
+	val metas = Vec(Ways, new MetaBundle)
+	val datas = Vec(Ways, new DataBundle)
+	val hit = Output(Bool())
+	val waymask = Output(UInt(Ways.W))
+	val mmio = Output(Bool())
+	val isForwardData = Output(Bool())
+	val forwardData = Output(CacheDataArrayWriteBus().req.bits)
+}
+
+sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends CacheModule with HasLRUConst {
+	implicit val moduleName: String = cacheName
+	class CacheStage2IO extends Bundle {
+		val in = Flipped(Decoupled(new Stage1IO))
+		val out = Decoupled(new Stage2IO)
+		val metaReadResp = Flipped(Vec(Ways, new MetaBundle))
+		val dataReadResp = Flipped(Vec(Ways, new DataBundle))
+		val metaWriteBus = Input(CacheMetaArrayWriteBus()) // Refill
+		val dataWriteBus = Input(CacheDataArrayWriteBus())
+	}
+	val io = IO(new CacheStage2IO)
+
+	val req = io.in.bits.req
+	val addr = req.addr.asTypeOf(addrBundle)
+	// Write back meta from stage 3
+	// 当前使用的Meta在当前Cycle会被前一个访存请求所更新
+	val isForwardMeta = io.in.valid && io.metaWriteBus.req.valid && io.metaWriteBus.req.bits.setIdx === getMetaIdx(req.addr)
+	val isForwardMetaReg = RegInit(false.B)
+	when (isForwardMeta) { isForwardMetaReg := true.B }
+	// 当指令已经装入前端的寄存器中，则下一拍翻转；如果前级根本没有请求，那么值时可以正确读取的，也不需要写Reg
+	when (io.in.fire || !io.in.valid) { isForwardMetaReg := false.B }
+	val forwardMetaReg = RegEnable(io.metaWriteBus.req.bits, isForwardMeta)
+
+	val metaWay = Wire(Vec(Ways, chiselTypeOf(forwardMetaReg.data))) // Meta Data with way
+	val pickForwardMeta = isForwardMetaReg || isForwardMeta // Use forward data
+	val forwardMeta = Mux(isForwardMeta, io.metaWriteBus.req.bits, forwardMetaReg) // 不是当前的Forwarding，认为是旧的forwarding
+	val forwardWaymask = forwardMeta.waymask.getOrElse("1".U).asBools
+	forwardWaymask.zipWithIndex.map { case (w, i) =>
+		metaWay(i) := Mux(pickForwardMeta && w, forwardMeta.data, io.metaReadResp(i))
+	}
+
+	val hitVec = VecInit(metaWay.map(m => m.valid && (m.tag === addr.tag) && io.in.valid)).asUInt // valid且tag相同为命中
+	val hit = io.in.valid && hitVec.orR
+
+	val victimWaymask = if (Ways > 1) (1.U) // FIXME
+
+	val invalidVec = VecInit(metaWay.map(m => !m.valid)).asUInt
+	val hasInvalidWay = invalidVec.orR
+	val refillInvalidWaymask = PriorityEncoder(invalidVec)
+
+	val waymask = Mux(hit, hitVec, Mux(hasInvalidWay, refillInvalidWaymask, victimWaymask))
+	assert(!(io.in.valid && PopCount(waymask) > 1.U))
+
+	io.out.bits.metas	:= metaWay
+	io.out.bits.hit		:= hit
+	io.out.bits.waymask	:= waymask
+	io.out.bits.datas	:= io.dataReadResp
+	io.out.bits.mmio	:= AddressSpace.isMMIO(req.addr)
+
+	val isForwardData = io.in.valid && (io.dataWriteBus.req match { case r =>
+		r.valid && r.bits.setIdx === getDataIdx(req.addr) })
+	val	isForwardDataReg = RegInit(false.B)
+	when (isForwardData) { isForwardDataReg := true.B }
+	when (io.in.fire || !io.in.valid) { isForwardDataReg := false.B }
+	val forwardDataReg = RegEnable(io.dataWriteBus.req.bits, isForwardData)
+	io.out.bits.isForwardData := isForwardDataReg || isForwardData
+	io.out.bits.forwardData := Mux(isForwardData, io.dataWriteBus.req.bits, forwardDataReg)
+
+	io.out.bits.req <> req
+	io.out.valid := io.in.valid
+	io.in.ready := !io.in.valid || io.out.fire
+}
+
+class STATISTIC_CACHE extends BlackBox {
+	val io = IO(new Bundle {
+		val clk = Input(Clock())
+		val rst = Input(Bool())
+		val id = Input(UInt(4.W))
+		val stat = Input(UInt(2.W))
+	})
+}
+
 class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO with HasLRUConst {
 	implicit val moduleName: String = cacheName
 	val io = IO(new CacheIO)
-	val statistic_hm = IO(Output(UInt(2.W)))
+	val statistic_hm = Module(new STATISTIC_CACHE)
+
+	val s1 = Module(new LRUCacheStage1)
+	val s2 = Module(new LRUCacheStage2)
+	val s3 = Module(new LRUCacheStage3)
+	val metaArray = Module(new SRAMTemplateWithArbiter(nRead = 1, new MetaBundle, set = Sets, way = Ways, shouldReset = true, flushSet = false))
+	val dataArray = Module(new SRAMTemplateWithArbiter(nRead = 2, new DataBundle, set = Sets * LineBeats, way = Ways, shouldReset = false, flushSet = false))
+
+	PipelineConnect(s1.io.out, s2.io.in, s2.io.out.fire, io.flush(0))
+	PipelineConnect(s2.io.out, s3.io.in, s3.io.isFinish, io.flush(1))
+	io.in.resp	<> s3.io.out
+	s3.io.flush	:= io.flush(1)
+	io.out.mem	<> s3.io.mem
+	io.mmio		<> s3.io.mmio
+	io.empty	:= !s2.io.in.valid && !s3.io.in.valid
+	//TODO Prefetch
+	io.in.resp.valid := s3.io.out.valid || s3.io.dataReadRespToL1
+
+	metaArray.io.r(0)	<> s1.io.metaReadBus
+	dataArray.io.r(0)	<> s1.io.dataReadBus
+	dataArray.io.r(1)	<> s3.io.dataReadBus
+	metaArray.io.w		<> s3.io.metaWriteBus
+	dataArray.io.w		<> s3.io.dataWriteBus
+
+	s2.io.metaReadResp	:= s1.io.metaReadBus.resp.data
+	s2.io.dataReadResp	:= s1.io.dataReadBus.resp.data
+	s2.io.metaWriteBus	:= s3.io.metaWriteBus
+	s2.io.dataWriteBus	:= s3.io.dataWriteBus
+
+	if (EnableOutOfOrderExec) {
+
+	}
+	Debug("InReq(%d,%d) InResp(%d,%d)\n", io.in.req.valid, io.in.req.ready, io.in.resp.valid, io.in.resp.ready)
+	Debug("{IN: s1:(%d,%d) s2:(%d,%d) s3:(%d,%d)} {OUT: s1:(%d,%d) s2:(%d,%d) s3:(%d,%d)}\n", s1.io.in.valid, s1.io.in.ready, s2.io.in.valid, s2.io.in.ready, s3.io.in.valid, s3.io.in.ready, s1.io.out.valid, s1.io.out.ready, s2.io.out.valid, s2.io.out.ready, s3.io.out.valid, s3.io.out.ready)
+	when (s1.io.in.valid) { Debug(p"[${cacheName}.S1]: ${s1.io.in.bits}\n") }
+	when (s2.io.in.valid) { Debug(p"[${cacheName}.S2]: ${s2.io.in.bits.req}\n") }
+	when (s3.io.in.valid) { Debug(p"[${cacheName}.S3]: ${s3.io.in.bits.req}\n") }
 }

@@ -4,6 +4,8 @@ import chisel3._
 import chisel3.util._
 import module.cache._
 
+TODO: 通过SRAM 实现硬件的矩阵，进而支持LRU的使用
+
 class SRAMBundleA(val set: Int) extends Bundle {
 	val setIdx = Output(UInt(log2Up(set).W))
 
