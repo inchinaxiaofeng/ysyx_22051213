@@ -50,7 +50,7 @@ class LRUMatrix(entries: Int, shouldReset: Boolean = false) extends Module {
 	// Find all zero row, which is lru.
 	val lru = 0.U
 	for (i <- 0 until entries) {
-		val all_zero = !matrix.read(i.U).orR
+		val all_zero = !matrix.read(i.U).asUInt.orR
 		when (all_zero) { lru := i.asUInt }
 	}
 	io.lru := lru
