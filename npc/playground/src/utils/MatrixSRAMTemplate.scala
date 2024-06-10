@@ -29,7 +29,7 @@ class LRUMatrix(entries: Int, shouldReset: Boolean = false) extends Module {
 		// Initial SRAM matrix
 		for (i <- 0 until entries)
 			for (j <- 0 until entries)
-				when (reset) matrix.write(i.U, j.U, false.B)
+				when (reset) { matrix.write(i.U, j.U, false.B) }
 	}
 
 	// Update Matrix
