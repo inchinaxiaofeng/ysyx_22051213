@@ -37,10 +37,10 @@ class LRUMatrix(entries: Int, shouldReset: Boolean = false) extends Module {
 	for (i <- 0 until entries) {
 		// Set the row as 1 but the access col
 		if (i != access)
-			when (update) matrix.write(i.U, access, true.B)
+			when (update) { matrix.write(i.U, access, true.B) }
 		// Set the row as 0
 		for (j <- 0 until entries) {
-			when (update) matrix.write(i.U, j.U, false.B)
+			when (update) { matrix.write(i.U, j.U, false.B) }
 		}
 	}
 
@@ -48,7 +48,7 @@ class LRUMatrix(entries: Int, shouldReset: Boolean = false) extends Module {
 	val lru = 0.U
 	for (i <- 0 until entries) {
 		val all_zero = !matrix.read(i.U).orR
-		when (all_zero) lru := i.asUInt
+		when (all_zero) { lru := i.asUInt }
 	}
 	io.lru := lru
 }
