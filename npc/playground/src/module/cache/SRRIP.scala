@@ -215,6 +215,7 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 
 	if (cacheName == "dcache") {
 		BoringUtils.addSource(WireInit(mmio), "lsuMMIO")
+		assert(0)
 	}
 
 	/* 驱动数据线，驱动字掩码 */
