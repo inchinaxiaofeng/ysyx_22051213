@@ -206,11 +206,11 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	statistic_cache.io.rst := reset
 	statistic_cache.io.stat := Cat(hit, miss)
 	if (cacheName == "icache") 
-		statistic_cache.io.id := 0.U
-	else if (cacheName == "dcache")
 		statistic_cache.io.id := 1.U
+	else if (cacheName == "dcache")
+		statistic_cache.io.id := 2.U
 	else
-		assert(0)
+		statistic_cache.io.id := 0.U
 
 	if (cacheName == "dcache") {
 		BoringUtils.addSource(WireInit(mmio), "lsuMMIO")

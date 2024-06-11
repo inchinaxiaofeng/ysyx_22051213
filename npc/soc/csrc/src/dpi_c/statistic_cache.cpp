@@ -5,7 +5,7 @@
 
 extern CPU_state env_cpu;
 
-enum { L1ICache = 0, L1DCache = 1, L2Cache = 2 };
+enum { Error = 0, L1ICache = 1, L1DCache = 2, L2Cache = 3 };
 
 extern "C" void statistic_cache(int id, int stat) {
     //    Log("Log Statistic from cache %d", id);
@@ -14,6 +14,8 @@ extern "C" void statistic_cache(int id, int stat) {
     //        env_cpu.icacheHit, env_cpu.icacheMiss, env_cpu.dcacheHit,
     //        env_cpu.dcacheMiss);
     switch (id) {
+    case (Error):
+        assert(0);
     case (L1ICache):
         Log("Has ICache");
         if (stat & 2) {
