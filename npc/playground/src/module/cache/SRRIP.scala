@@ -199,7 +199,7 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	val meta = Mux1H(io.in.bits.waymask, io.in.bits.metas) // 一个Meta Bundle
 	assert(!(mmio && hit), "MMIO request should not hit in cache")
 
-	io.statistic_hm := Cat(hit, miss)
+	io.statistic_hm := 0.U
 
 	val statistic_cache = Module(new STATISTIC_CACHE())
 	statistic_cache.io.clk := clock
