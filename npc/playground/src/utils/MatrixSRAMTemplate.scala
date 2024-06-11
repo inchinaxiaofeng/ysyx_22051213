@@ -26,7 +26,7 @@ class MatrixReg(row: Int, col: Int, width: Int) extends Module {
 		}
 	}
 
-	io.lru_row := PriorityEncoder(matrix.map(row => !row.reduce(_&&_)))
+	io.lru_row := PriorityEncoder(matrix.map(row => !row.reduce(_&_)))
 }
 
 //// SRAM模块
