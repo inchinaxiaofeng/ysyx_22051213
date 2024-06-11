@@ -10,8 +10,8 @@ object Elaborate extends App {
   val firtoolOptions = Seq (
     FirtoolOption(
       "--lowering-options=disallowLocalVariables,disallowPackedArrays,locationInfoStyle=wrapInAtSquareBracket"
-    )//,
-//    FirtoolOption("--split-verilog"),
+    ),
+    FirtoolOption("--split-verilog"),
 //    FirtoolOption("-o=build/sv-gen")
   )
   val chiselStageOptions = generator :+ CIRCTTargetAnnotation(CIRCTTarget.Verilog)
