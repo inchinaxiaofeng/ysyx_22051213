@@ -35,8 +35,10 @@ class VSimTop__Syms final : public VerilatedSyms {
     VerilatedScope __Vscope_SimTop__core__backend__exu__alu;
     VerilatedScope __Vscope_SimTop__core__io_dmem_cache__s2;
     VerilatedScope __Vscope_SimTop__core__io_dmem_cache__s3;
+    VerilatedScope __Vscope_SimTop__core__io_dmem_cache__s3__statistic_cache;
     VerilatedScope __Vscope_SimTop__core__io_imem_cache__s2;
     VerilatedScope __Vscope_SimTop__core__io_imem_cache__s3;
+    VerilatedScope __Vscope_SimTop__core__io_imem_cache__s3__statistic_cache;
 
     // CONSTRUCTORS
     VSimTop__Syms(VerilatedContext* contextp, const char* namep, VSimTop* modelp);
