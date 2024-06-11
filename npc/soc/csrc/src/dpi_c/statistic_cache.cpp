@@ -7,7 +7,7 @@ extern CPU_state env_cpu;
 
 enum { L1ICache, L1DCache, L2Cache };
 
-extern "C" statistic_cache(int id, int stat) {
+extern "C" void statistic_cache(int id, int stat) {
     Log("Log Statistic from cache");
     switch (id) {
     case (L1ICache):
