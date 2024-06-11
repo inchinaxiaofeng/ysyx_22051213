@@ -30,10 +30,6 @@ VL_ATTR_COLD void VSimTop___024root___eval_initial__TOP(VSimTop___024root* vlSel
     VL_DEBUG_IF(VL_DBG_MSGF("+    VSimTop___024root___eval_initial__TOP\n"); );
     // Body
     vlSelf->io_gpr_regs_0 = 0ULL;
-    vlSelf->io_icacheHitCnt = 0ULL;
-    vlSelf->io_icacheMissCnt = 0ULL;
-    vlSelf->io_dcacheHitCnt = 0ULL;
-    vlSelf->io_dcacheMissCnt = 0ULL;
     vlSelf->io_debugBus_req_ready = 1U;
     vlSelf->io_debugBus_resp_bits_user = 0ULL;
     vlSelf->io_debugBus_resp_bits_id = 0U;
@@ -3066,10 +3062,6 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->io_csr_regs_1 = 0;
     vlSelf->io_csr_regs_2 = 0;
     vlSelf->io_csr_regs_3 = 0;
-    vlSelf->io_icacheHitCnt = 0;
-    vlSelf->io_icacheMissCnt = 0;
-    vlSelf->io_dcacheHitCnt = 0;
-    vlSelf->io_dcacheMissCnt = 0;
     vlSelf->io_debugBus_req_ready = 0;
     vlSelf->io_debugBus_resp_valid = 0;
     vlSelf->io_debugBus_resp_bits_user = 0;

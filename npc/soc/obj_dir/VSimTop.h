@@ -80,10 +80,6 @@ class VSimTop VL_NOT_FINAL : public VerilatedModel {
     VL_OUT64(&io_csr_regs_1,63,0);
     VL_OUT64(&io_csr_regs_2,63,0);
     VL_OUT64(&io_csr_regs_3,63,0);
-    VL_OUT64(&io_icacheHitCnt,63,0);
-    VL_OUT64(&io_icacheMissCnt,63,0);
-    VL_OUT64(&io_dcacheHitCnt,63,0);
-    VL_OUT64(&io_dcacheMissCnt,63,0);
     VL_OUT64(&io_debugBus_resp_bits_user,63,0);
     VL_OUT64(&io_debugBus_resp_bits_datas_0,63,0);
     VL_OUT64(&io_debugBus_resp_bits_datas_1,63,0);

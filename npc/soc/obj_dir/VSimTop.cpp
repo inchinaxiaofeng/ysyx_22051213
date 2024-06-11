@@ -66,10 +66,6 @@ VSimTop::VSimTop(VerilatedContext* _vcontextp__, const char* _vcname__)
     , io_csr_regs_1{vlSymsp->TOP.io_csr_regs_1}
     , io_csr_regs_2{vlSymsp->TOP.io_csr_regs_2}
     , io_csr_regs_3{vlSymsp->TOP.io_csr_regs_3}
-    , io_icacheHitCnt{vlSymsp->TOP.io_icacheHitCnt}
-    , io_icacheMissCnt{vlSymsp->TOP.io_icacheMissCnt}
-    , io_dcacheHitCnt{vlSymsp->TOP.io_dcacheHitCnt}
-    , io_dcacheMissCnt{vlSymsp->TOP.io_dcacheMissCnt}
     , io_debugBus_resp_bits_user{vlSymsp->TOP.io_debugBus_resp_bits_user}
     , io_debugBus_resp_bits_datas_0{vlSymsp->TOP.io_debugBus_resp_bits_datas_0}
     , io_debugBus_resp_bits_datas_1{vlSymsp->TOP.io_debugBus_resp_bits_datas_1}
