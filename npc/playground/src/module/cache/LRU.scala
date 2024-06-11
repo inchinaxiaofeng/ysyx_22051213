@@ -117,6 +117,62 @@
 //	io.in.ready := !io.in.valid || io.out.fire
 //}
 //
+//sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends CacheModule with HasLRUConst {
+//	implicit val moduleName: String = cacheName
+//	class CacheStage3IO extends Bundle {
+//		val in = Flipped(Decoupled(new Stage2IO))
+//		val out = Decoupled(new CacheBusRespBundle(userBits = userBits, idBits = idBits))
+//		val isFinish = Output(Bool())
+//		val flush = Input(Bool())
+//		val dataReadBus = CacheDataArrayReadBus()
+//		val dataWriteBus = CacheDataArrayWriteBus()
+//		val metaWriteBus = CacheMetaArrayWriteBus()
+//
+//		val mem = new CacheBus()
+//		val mmio = new CacheBus()
+//
+////		// use to distinguish prefetch re
+////		val dataReadRespToL1 = Output(Bool())
+//	}
+//
+//	val io = IO(new CacheStage3IO)
+//	
+//	val metaWriteArb = Module(new Arbiter(CacheMetaArrayWriteBus().req.bits, 2))
+//	val dataWriteArb = Module(new Arbiter(CacheDataArrayWriteBus().req.bits, 2))
+//
+//	val req			= io.in.bits.req
+//	val addr		= req.addr.asTypeOf(addrBundle)
+//	val mmio		= io.in.valid && io.in.bits.mmio
+//	val hit			= io.in.valid && io.in.bits.hit
+//	val miss		= io.in.valid && !io.in.bits.hit
+//	val hitReadBurst	= hit && !req.write && req.len =/= 1.U
+//	assert(!(mmio && hit), "MMIO request should not hit in cache")
+//
+//	val statistic_cache = Module(new STATISTIC_CACHE())
+//	statistic_cache.io.clk	:= clock
+//	statistic_cache.io.rst	:= reset
+//	statistic_cache.io.stat	:= Cat(hit, miss)
+//	if (cachceName == "icache")
+//		statistic_cache.io.id := 1.U
+//	else if (cacheName == "dcache")
+//		statistic_cache.io.id := 2.U
+//	else
+//		statistic_cache.io.id := 0.U
+//
+//	val useForwardData = io.in.bits.isForwardData && io.in.bits.waymask === io.in.bits.forwardData.waymask.getOrElse("b1".U)
+//	val dataReadArray = Mux1H(io.in.bits.waymask, io.in.bits.datas).data
+//	val dataRead = Mux(useForwardData, io.in.bits.forwardData.data.data, dataReadArray)
+//	val wordMask = Mux(!ro.B && req.isWrite(), MaskExpand(req.wmask), 0.U(DataBits.W))
+//
+//	val writeL2BeatCnt = Counter(LineBeats)
+//	when (io.out.fire && req.write&& req.len =/= 1.U) {
+//		writeL2BeatCnt.inc()
+//	}
+//
+//	val hitWrite = hit && req.write
+//	val dataHitWriteBus = Wire()
+//}
+//
 //class STATISTIC_CACHE extends BlackBox {
 //	val io = IO(new Bundle {
 //		val clk = Input(Clock())
@@ -136,6 +192,7 @@
 //	val s3 = Module(new LRUCacheStage3)
 //	val metaArray = Module(new SRAMTemplateWithArbiter(nRead = 1, new MetaBundle, set = Sets, way = Ways, shouldReset = true, flushSet = false))
 //	val dataArray = Module(new SRAMTemplateWithArbiter(nRead = 2, new DataBundle, set = Sets * LineBeats, way = Ways, shouldReset = false, flushSet = false))
+//	val lruMatrix = Module(Vec(Sets, new MatrixReg(Ways, Ways, 1)))
 //
 //	PipelineConnect(s1.io.out, s2.io.in, s2.io.out.fire, io.flush(0))
 //	PipelineConnect(s2.io.out, s3.io.in, s3.io.isFinish, io.flush(1))
@@ -148,6 +205,7 @@
 //	io.in.resp.valid := s3.io.out.valid || s3.io.dataReadRespToL1
 //
 //	metaArray.io.r(0)	<> s1.io.metaReadBus
+//	val lruWay = lruMatrix(s1.io.metaReadBus.req.setIdx).lru_row
 //	dataArray.io.r(0)	<> s1.io.dataReadBus
 //	dataArray.io.r(1)	<> s3.io.dataReadBus
 //	metaArray.io.w		<> s3.io.metaWriteBus
