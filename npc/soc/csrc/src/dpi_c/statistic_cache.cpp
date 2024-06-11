@@ -9,7 +9,7 @@ enum { L1ICache, L1DCache, L2Cache };
 
 extern "C" void statistic_cache(int id, int stat) {
     Log("Log Statistic from cache");
-    Log("stat %d", stat);
+    Log("stat %d hit %d miss %d", stat, stat & 2, stat & 1);
     switch (id) {
     case (L1ICache):
         if (stat & 2)
