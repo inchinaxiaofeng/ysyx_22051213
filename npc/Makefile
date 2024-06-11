@@ -12,8 +12,8 @@ verilog:
 	$(call git_commit, "generate verilog")
 	mkdir -p $(BUILD_DIR) $(VSRC_DIR)
 	mill -i __.test.runMain Elaborate -td $(BUILD_DIR)
-	mv $(BUILD_DIR)/*.v $(VSRC_DIR)/
-#	mv $(BUILD_DIR)/sv-gen/*.sv $(VSRC_DIR)/
+#	mv $(BUILD_DIR)/*.v $(VSRC_DIR)/
+	mv $(BUILD_DIR)/sv-gen/*.sv $(VSRC_DIR)/
 
 help:
 	mill -i __.test.runMain Elaborate --help
