@@ -16,19 +16,23 @@ extern "C" void statistic_cache(int id, int stat) {
     switch (id) {
     case (L1ICache):
         if (stat & 2) {
-            Log("HIT");
+            Log("Instr HIT");
             env_cpu.icacheHit++;
         }
         if (stat & 1) {
-            Log("MISS");
+            Log("Instr MISS");
             env_cpu.icacheMiss++;
         }
         break;
     case (L1DCache):
-        if (stat & 2)
+        if (stat & 2) {
+            Log("Data HIT");
             env_cpu.dcacheHit++;
-        if (stat & 1)
+        }
+        if (stat & 1) {
+            Log("Data MISS");
             env_cpu.dcacheMiss++;
+        }
         break;
     default:
         assert(0);
