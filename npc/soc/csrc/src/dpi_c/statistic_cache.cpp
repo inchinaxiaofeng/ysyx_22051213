@@ -15,10 +15,14 @@ extern "C" void statistic_cache(int id, int stat) {
         env_cpu.dcacheMiss);
     switch (id) {
     case (L1ICache):
-        if (stat & 2)
+        if (stat & 2) {
+            Log("HIT");
             env_cpu.icacheHit++;
-        if (stat & 1)
+        }
+        if (stat & 1) {
+            Log("MISS");
             env_cpu.icacheMiss++;
+        }
         break;
     case (L1DCache):
         if (stat & 2)
