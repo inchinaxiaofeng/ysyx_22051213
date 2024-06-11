@@ -19,10 +19,10 @@ class MatrixReg(row: Int, col: Int, width: Int) extends Module {
 	// Update
 	when (io.access) {
 		for (c <- 0 until col) {
-			matrix(row_addr)(c) := 1.U
+			matrix(io.row_addr)(c) := 1.U
 		}
 		for (r <- 0 until row) {
-			matrix(r)(col_addr) := 0.U
+			matrix(r)(io.col_addr) := 0.U
 		}
 	}
 
