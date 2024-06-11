@@ -15,6 +15,7 @@ extern "C" void statistic_cache(int id, int stat) {
         env_cpu.dcacheMiss);
     switch (id) {
     case (L1ICache):
+        Log("Has ICache");
         if (stat & 2) {
             Log("Instr HIT");
             env_cpu.icacheHit++;
@@ -25,6 +26,7 @@ extern "C" void statistic_cache(int id, int stat) {
         }
         break;
     case (L1DCache):
+        Log("Has DCache");
         if (stat & 2) {
             Log("Data HIT");
             env_cpu.dcacheHit++;

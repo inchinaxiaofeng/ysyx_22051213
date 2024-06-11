@@ -205,7 +205,6 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	statistic_cache.io.clk := clock
 	statistic_cache.io.rst := reset
 	statistic_cache.io.stat := Cat(hit, miss)
-	println(cacheName)
 	if (cacheName == "icache") 
 		statistic_cache.io.id := 0.U
 	else if (cacheName == "dcache")
