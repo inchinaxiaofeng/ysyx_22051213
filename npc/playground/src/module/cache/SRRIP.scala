@@ -181,8 +181,6 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 		// use to distinguish prefetch request and normal request
 		val dataReadRespToL1 = Output(Bool())
 		val forwardRRPVBios = Output(UInt(ageBits.W))
-
-		val statistic_hm = Output(UInt(2.W))
 	}
 	val io = IO(new CacheStage3IO)
 
@@ -198,8 +196,6 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	val hitReadBurst = hit && !req.write && req.len =/= 1.U
 	val meta = Mux1H(io.in.bits.waymask, io.in.bits.metas) // 一个Meta Bundle
 	assert(!(mmio && hit), "MMIO request should not hit in cache")
-
-	io.statistic_hm := 0.U
 
 	val statistic_cache = Module(new STATISTIC_CACHE())
 	statistic_cache.io.clk := clock
@@ -451,7 +447,6 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO with HasSRRIPConst {
 	implicit val moduleName: String = cacheName
 	val io = IO(new CacheIO)
-	val statistic_hm = IO(Output(UInt(2.W)))
 	val debugBus = IO(Flipped(new DebugBus))
 
 	// CPU pipeline
@@ -461,8 +456,6 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	// Here, We need add another read port to support debugBus. FIXME when remove debugBus. Dont remove FIXME tag until you need build a FPGA code.
 	val metaArray = Module(new SRAMTemplateWithArbiter(nRead = 1, new SRRIPMetaBundle(ageBits = ageBits), set = Sets, way = Ways, shouldReset = true, flushSet = true))
 	val dataArray = Module(new SRAMTemplateWithArbiter(nRead = 2, new DataBundle, set = Sets * LineBeats, way = Ways, shouldReset = false, flushSet = false))
-
-	statistic_hm := s3.io.statistic_hm
 
 	/* DebugBus */
 	debugBus.req.ready := true.B
