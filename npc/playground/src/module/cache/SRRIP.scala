@@ -201,6 +201,11 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 
 	io.statistic_hm := Cat(hit, miss)
 
+	val statistic_cache = Module(new STATISTIC_CACHE())
+	statistic_cache.io.clk := clock
+	statistic_cache.io.rst := reset
+	statistic_cache.io.stat := Cat(hit, miss)
+	statistic_cache.io.id := if (cacheName == "L1ICache") 0.U else if (cacheName == "L1DCache") 1.U
 
 	if (cacheName == "dcache") {
 		BoringUtils.addSource(WireInit(mmio), "lsuMMIO")
@@ -444,8 +449,6 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	val statistic_hm = IO(Output(UInt(2.W)))
 	val debugBus = IO(Flipped(new DebugBus))
 
-	val statistic_cache = Module(new STATISTIC_CACHE())
-
 	// CPU pipeline
 	val s1 = Module(new SRRIPCacheStage1)
 	val s2 = Module(new SRRIPCacheStage2)
@@ -455,6 +458,7 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	val dataArray = Module(new SRAMTemplateWithArbiter(nRead = 2, new DataBundle, set = Sets * LineBeats, way = Ways, shouldReset = false, flushSet = false))
 
 	statistic_hm := s3.io.statistic_hm
+	statistic_cache.
 
 	/* DebugBus */
 	debugBus.req.ready := true.B
