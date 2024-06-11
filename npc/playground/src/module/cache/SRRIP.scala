@@ -461,7 +461,6 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	val dataArray = Module(new SRAMTemplateWithArbiter(nRead = 2, new DataBundle, set = Sets * LineBeats, way = Ways, shouldReset = false, flushSet = false))
 
 	statistic_hm := s3.io.statistic_hm
-	statistic_cache.
 
 	/* DebugBus */
 	debugBus.req.ready := true.B
