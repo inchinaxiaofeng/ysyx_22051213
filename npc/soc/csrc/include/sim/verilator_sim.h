@@ -4,7 +4,7 @@
 #ifndef __VERILATOR_SIM_H__
 #define __VERILATOR_SIM_H__
 
-#include "VCore.h"
+#include "VSimTop.h"
 #include <common.h>
 #include <memory/cache.h>
 #include <stdio.h>

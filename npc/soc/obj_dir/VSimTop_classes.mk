@@ -2,7 +2,7 @@
 # DESCRIPTION: Verilator output: Make include file with class lists
 #
 # This file lists generated Verilated files, for including in higher level makefiles.
-# See VCore.mk for the caller.
+# See VSimTop.mk for the caller.
 
 ### Switches...
 # C11 constructs required?  0/1 (always on now)
@@ -23,24 +23,24 @@ VM_TRACE_FST = 0
 ### Object file lists...
 # Generated module classes, fast-path, compile with highest optimization
 VM_CLASSES_FAST += \
-	VCore \
-	VCore___024root__DepSet_h4a076b33__0 \
-	VCore___024root__DepSet_h889bdcc7__0 \
+	VSimTop \
+	VSimTop___024root__DepSet_h278d43d2__0 \
+	VSimTop___024root__DepSet_hd5918264__0 \
 
 # Generated module classes, non-fast-path, compile with low/medium optimization
 VM_CLASSES_SLOW += \
-	VCore__ConstPool_0 \
-	VCore___024root__Slow \
-	VCore___024root__DepSet_h4a076b33__0__Slow \
-	VCore___024root__DepSet_h889bdcc7__0__Slow \
+	VSimTop__ConstPool_0 \
+	VSimTop___024root__Slow \
+	VSimTop___024root__DepSet_h278d43d2__0__Slow \
+	VSimTop___024root__DepSet_hd5918264__0__Slow \
 
 # Generated support classes, fast-path, compile with highest optimization
 VM_SUPPORT_FAST += \
-	VCore__Dpi \
+	VSimTop__Dpi \
 
 # Generated support classes, non-fast-path, compile with low/medium optimization
 VM_SUPPORT_SLOW += \
-	VCore__Syms \
+	VSimTop__Syms \
 
 # Global classes, need linked once per executable, fast-path, compile with highest optimization
 VM_GLOBAL_FAST += \

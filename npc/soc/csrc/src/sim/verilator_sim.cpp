@@ -6,7 +6,7 @@ VerilatedContext *contextp = NULL;
 #ifdef VCD_TRACE
 VerilatedVcdC *tfp = NULL;
 #endif
-VCore *sim_cpu = NULL;
+VSimTop *sim_cpu = NULL;
 
 extern CPU_state env_cpu;
 
