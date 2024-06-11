@@ -36,10 +36,6 @@ inline void get_debug(CPU_state *state) {
     env_cpu.commit = sim_cpu->io_commit;
     env_cpu.instr = sim_cpu->io_instr;
     env_cpu.pc_commit = sim_cpu->io_pc;
-    env_cpu.icacheHit = sim_cpu->io_icacheHitCnt;
-    env_cpu.icacheMiss = sim_cpu->io_icacheMissCnt;
-    env_cpu.dcacheHit = sim_cpu->io_dcacheHitCnt;
-    env_cpu.dcacheMiss = sim_cpu->io_dcacheMissCnt;
     env_cpu.gpr[0] = sim_cpu->io_gpr_regs_0;
     env_cpu.gpr[1] = sim_cpu->io_gpr_regs_1;
     env_cpu.gpr[2] = sim_cpu->io_gpr_regs_2;
