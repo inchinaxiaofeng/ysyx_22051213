@@ -10,6 +10,7 @@ import top.Settings
 import bus.cacheBus._
 import bus.debugBus._
 import module.cache._
+import blackbox._
 
 sealed class SRRIPMetaBundle(ageBits: Int)(implicit cacheConfig: CacheConfig) extends MetaBundle {
 	val rrpv = Output(UInt(ageBits.W)) // which is age
@@ -441,6 +442,8 @@ class SRRIPCache(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	val io = IO(new CacheIO)
 	val statistic_hm = IO(Output(UInt(2.W)))
 	val debugBus = IO(Flipped(new DebugBus))
+
+	val statistic_cache = Module(new STATISTIC_CACHE())
 
 	// CPU pipeline
 	val s1 = Module(new SRRIPCacheStage1)

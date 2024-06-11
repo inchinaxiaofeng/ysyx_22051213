@@ -6,8 +6,6 @@ import chisel3.util._
 import bus.axi4._
 import defs._
 import utils._
-import java.rmi.server.UID
-import javax.swing.InputMap
 
 // Can't Change In YSYX
 class MEM extends BlackBox {
