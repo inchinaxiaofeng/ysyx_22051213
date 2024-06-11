@@ -22,5 +22,7 @@ extern "C" void statistic_cache(int id, int stat) {
         if (stat & 1)
             env_cpu.dcacheMiss++;
         break;
+    default:
+        assert(0);
     }
 }
