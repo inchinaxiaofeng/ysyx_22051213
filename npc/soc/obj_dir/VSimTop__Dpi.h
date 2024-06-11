@@ -16,6 +16,8 @@ extern "C" {
 
 
     // DPI IMPORTS
+    // DPI import at /home/marinatoo/ysyx-workbench/npc/playground/resources/Statistic.sv:7:39
+    extern void statistic_cache(int id, int stat);
     // DPI import at /home/marinatoo/ysyx-workbench/npc/playground/resources/MEM.sv:17:51
     extern unsigned long long vaddr_read(unsigned long long addr, int len);
     // DPI import at /home/marinatoo/ysyx-workbench/npc/playground/resources/MEM.sv:22:39
