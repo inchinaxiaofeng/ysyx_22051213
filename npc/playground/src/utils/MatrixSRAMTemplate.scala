@@ -14,7 +14,7 @@ class MatrixReg(row: Int, col: Int, width: Int) extends Module {
 	})
 
 	// entries X entries matrix
-	val matrix = Reg(Vec(row, Vec(col, UInt(width.W))))
+	val matrix = RegInit(Vec(row, Vec(col, 0.U(width.W))))
 
 	// Update
 	when (io.access) {
