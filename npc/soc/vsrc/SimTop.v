@@ -4019,7 +4019,7 @@ module SRRIPCacheStage3(	// @[<stdin>:5323:10]
   STATISTIC_CACHE statistic_cache (	// @[SRRIP.scala:204:37]
     .clk  (clock),
     .rst  (reset),
-    .id   (4'h1),	// @[SRRIP.scala:274:34]
+    .id   (4'h2),	// @[SRRIP.scala:295:74]
     .stat ({hit, miss})	// @[Cat.scala:33:92, SRRIP.scala:196:39, :197:39]
   );
   assign io_in_ready = _io_dataReadRespToL1_T & ~hitReadBurst & ~miss;	// @[<stdin>:5323:10, SRRIP.scala:197:39, :198:46, :301:43, :431:{61,76,79}]
@@ -6002,7 +6002,7 @@ module SRRIPCacheStage3_1(	// @[<stdin>:7133:10]
   STATISTIC_CACHE statistic_cache (	// @[SRRIP.scala:204:37]
     .clk  (clock),
     .rst  (reset),
-    .id   (4'h0),	// @[SRRIP.scala:247:28]
+    .id   (4'h1),	// @[SRRIP.scala:274:34]
     .stat ({hit, miss})	// @[Cat.scala:33:92, SRRIP.scala:196:39, :197:39]
   );
   assign io_in_ready = io_out_ready & _io_dataReadRespToL1_T & ~hitReadBurst & ~miss;	// @[<stdin>:7133:10, SRRIP.scala:197:39, :198:46, :301:43, :431:{61,76,79}]
