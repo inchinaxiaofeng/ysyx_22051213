@@ -8,7 +8,7 @@ extern CPU_state env_cpu;
 enum { L1ICache = 0, L1DCache = 1, L2Cache = 2 };
 
 extern "C" void statistic_cache(int id, int stat) {
-    Log("Log Statistic from cache");
+    Log("Log Statistic from cache %d", id);
     Log("stat %d hit %d miss %d", stat, stat & 2, stat & 1);
     Log("env_cpu icacheHit %d icacheMiss %d dcacheHit %d dcacheMiss %d",
         env_cpu.icacheHit, env_cpu.icacheMiss, env_cpu.dcacheHit,
