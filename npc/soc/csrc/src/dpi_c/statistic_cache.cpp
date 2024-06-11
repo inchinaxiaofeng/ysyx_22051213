@@ -5,7 +5,22 @@
 
 extern CPU_state env_cpu;
 
+enum { L1ICache, L1DCache, L2Cache };
+
 extern "C" statistic_cache(int id, int stat) {
     Log("Log Statistic from cache");
-    env_cpu.
+    switch (id) {
+    case (L1ICache):
+        if (stat & 2)
+            env_cpu.icacheHit++;
+        if (stat & 1)
+            env_cpu.icacheMiss++;
+        break;
+    case (L1DCache):
+        if (stat & 2)
+            env_cpu.dcacheHit++;
+        if (stat & 1)
+            env_cpu.dcacheMiss++;
+        break;
+    }
 }
