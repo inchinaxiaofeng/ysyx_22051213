@@ -10,10 +10,10 @@ import bus.cacheBus._
 import module.cache._
 
 sealed class HasLRUConst extends HasCacheConst {
-	def CacheMetaArrayReadBus () = new SRAMReadBus (new MetaBundle())
-	def CacheDataArrayReadBus () = new SRAMWriteBus(new DataBundle())
-	def CacheMetaArrayWriteBus() = new SRAMReadBus (new MetaBundle())
-	def CacheDataArrayWriteBus() = new SRAMWriteBus(new DataBundle())
+	def CacheMetaArrayReadBus () = new SRAMReadBus (new MetaBundle(), set = Sets, way = Ways)
+	def CacheDataArrayReadBus () = new SRAMWriteBus(new DataBundle(), set = Sets * LineBeats, way = Ways)
+	def CacheMetaArrayWriteBus() = new SRAMReadBus (new MetaBundle(), set = Sets, way = Ways)
+	def CacheDataArrayWriteBus() = new SRAMWriteBus(new DataBundle(), set = Sets * LineBeats, way = Ways)
 }
 
 sealed class Stage1IO(implicit val cacheConfig: CacheConfig) extends CacheBundle {
@@ -131,8 +131,8 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		val mem = new CacheBus()
 		val mmio = new CacheBus()
 
-//		// use to distinguish prefetch re
-//		val dataReadRespToL1 = Output(Bool())
+		// TODO use to distinguish prefetch re
+		val dataReadRespToL1 = Output(Bool())
 	}
 
 	val io = IO(new CacheStage3IO)
