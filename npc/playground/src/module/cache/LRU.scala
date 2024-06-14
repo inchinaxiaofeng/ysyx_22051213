@@ -9,7 +9,7 @@ import top.Settings
 import bus.cacheBus._
 import module.cache._
 
-sealed class HasLRUConst extends HasCacheConst {
+sealed trait HasLRUConst extends HasCacheConst {
 	def CacheMetaArrayReadBus () = new SRAMReadBus (new MetaBundle(), set = Sets, way = Ways)
 	def CacheDataArrayReadBus () = new SRAMWriteBus(new DataBundle(), set = Sets * LineBeats, way = Ways)
 	def CacheMetaArrayWriteBus() = new SRAMReadBus (new MetaBundle(), set = Sets, way = Ways)
