@@ -11,8 +11,8 @@ import module.cache._
 
 sealed trait HasLRUConst extends HasCacheConst {
 	def CacheMetaArrayReadBus () = new SRAMReadBus (new MetaBundle(), set = Sets, way = Ways)
-	def CacheDataArrayReadBus () = new SRAMWriteBus(new DataBundle(), set = Sets * LineBeats, way = Ways)
-	def CacheMetaArrayWriteBus() = new SRAMReadBus (new MetaBundle(), set = Sets, way = Ways)
+	def CacheDataArrayReadBus () = new SRAMReadBus (new DataBundle(), set = Sets * LineBeats, way = Ways)
+	def CacheMetaArrayWriteBus() = new SRAMWriteBus(new MetaBundle(), set = Sets, way = Ways)
 	def CacheDataArrayWriteBus() = new SRAMWriteBus(new DataBundle(), set = Sets * LineBeats, way = Ways)
 }
 
