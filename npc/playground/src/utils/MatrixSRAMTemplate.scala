@@ -9,7 +9,6 @@ class MatrixReg(row: Int, col: Int, width: Int) extends Module {
 		val row_addr = Input(UInt(log2Ceil(row).W))
 		val col_addr = Input(UInt(log2Ceil(col).W))
 		val access = Input(Bool())
-		val rst = Input(Bool())
 		val lru_row = Output(UInt(row.W))
 	})
 
