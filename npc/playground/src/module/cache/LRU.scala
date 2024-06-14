@@ -94,7 +94,7 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 	val hasInvalidWay = invalidVec.orR
 	val refillInvalidWaymask = PriorityEncoder(invalidVec)
 
-	val waymask = Mux(hit, hitVec, Mux(hasInvalidWay, refillInvalidWaymask, victimWaymask))
+	val waymask = Mux(io.out.bits.hit, hitVec, Mux(hasInvalidWay, refillInvalidWaymask, victimWaymask))
 	assert(!(io.in.valid && PopCount(waymask) > 1.U))
 
 	io.out.bits.metas	:= metaWay
