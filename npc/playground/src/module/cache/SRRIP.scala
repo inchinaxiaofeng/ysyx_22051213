@@ -41,7 +41,7 @@ sealed class SRRIPCacheStage1(implicit val cacheConfig: CacheConfig) extends Cac
 	implicit val moduleName:String = cacheName
 	class CacheStage1IO extends Bundle {
 		val in = Flipped(Decoupled(new CacheBusReqBundle(userBits = userBits, idBits = idBits)))
-		val out = Decoupled(new Stage1IO)
+		val out = Decoupled(new SRRIPStage1IO)
 		val metaReadBus = CacheMetaArrayReadBus()
 		val dataReadBus = CacheDataArrayReadBus()
 	}
