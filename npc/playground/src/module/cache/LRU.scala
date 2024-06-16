@@ -409,7 +409,7 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 	metaArray.io.w		<> s3.io.metaWriteBus
 	dataArray.io.w		<> s3.io.dataWriteBus
 
-	when (s3.io.metaWriteBus.valid) { Debug(p"MetaWriteBus${s3.io.metaWriteBus}")}
+	Debug(p"MetaWriteBus${s3.io.metaWriteBus}")
 
 	s2.io.metaReadResp	:= s1.io.metaReadBus.resp.data
 	s2.io.dataReadResp	:= s1.io.dataReadBus.resp.data
