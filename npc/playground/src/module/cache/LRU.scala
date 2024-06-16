@@ -371,15 +371,6 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	assert(!(!ro.B && io.flush), "only allow to flush icache")
 }
 
-class STATISTIC_CACHE extends BlackBox {
-	val io = IO(new Bundle {
-		val clk = Input(Clock())
-		val rst = Input(Bool())
-		val id = Input(UInt(4.W))
-		val stat = Input(UInt(2.W))
-	})
-}
-
 class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO with HasLRUConst {
 	implicit val moduleName: String = cacheName
 	val io = IO(new CacheIO)
