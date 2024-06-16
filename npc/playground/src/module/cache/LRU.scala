@@ -87,12 +87,13 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 	}
 
 	val hitVec = VecInit(metaWay.map(m => m.valid && (m.tag === addr.tag) && io.in.valid)).asUInt // valid且tag相同为命中
-	Debug(p"${metaWay.map(m)}")
+	Debug("Vec1 v%d tag%x Vec1 v%d tag%x Vec2 v%d tag%x Vec3 v%d tag%x", metaWay(0).valid, metaWay(0).tag, metaWay(1).valid, metaWay(1).tag, metaWay(2).valid, metaWay(2).tag, metaWay(3).valid, metaWay(3).tag)
 	val hit = io.in.valid && hitVec.orR
 	Debug(!hit, "MISS hitVec %b\n", hitVec)
 	Debug(hit, "HIT hitVec %b\n", hitVec)
 
 	val victimWaymask = if (Ways > 1) (1.U << LFSR64()(log2Up(Ways)-1,0)) else "b1".U // FIXME
+	Debug("VictimVec %b\n", victimWaymask.asUInt)
 
 	val invalidVec = VecInit(metaWay.map(m => !m.valid)).asUInt
 	val hasInvalidWay = invalidVec.orR
