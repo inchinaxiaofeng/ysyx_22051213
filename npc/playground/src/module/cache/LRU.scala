@@ -84,25 +84,23 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 	val forwardWaymask = forwardMeta.waymask.getOrElse("1".U).asBools
 	forwardWaymask.zipWithIndex.map { case (w, i) =>
 		metaWay(i) := Mux(pickForwardMeta && w, forwardMeta.data, io.metaReadResp(i))
-		Debug("Forward %d, forwardMeta v%d tag%x, metaReadResp%d v%d tag%x\n",
-			pickForwardMeta, forwardMeta.data.valid, forwardMeta.data.tag,
+		Debug("Forward %d, forwardMeta v%d setIdx%d tag%x, metaReadResp%d v%d tag%x\n",
+			pickForwardMeta, forwardMeta.data.valid, forwardMeta.data.setIdx, forwardMeta.data.tag,
 			i.U, io.metaReadResp(i).valid, io.metaReadResp(i).tag)
 	}
 
 	val hitVec = VecInit(metaWay.map(m => m.valid && (m.tag === addr.tag) && io.in.valid)).asUInt // valid且tag相同为命中
 	Debug("Vec1 v%d tag%x Vec1 v%d tag%x Vec2 v%d tag%x Vec3 v%d tag%x\n", metaWay(0).valid, metaWay(0).tag, metaWay(1).valid, metaWay(1).tag, metaWay(2).valid, metaWay(2).tag, metaWay(3).valid, metaWay(3).tag)
 	val hit = io.in.valid && hitVec.orR
-	Debug(!hit, "MISS hitVec %b\n", hitVec)
-	Debug(hit, "HIT hitVec %b\n", hitVec)
 
 	val victimWaymask = if (Ways > 1) (1.U << LFSR64()(log2Up(Ways)-1,0)) else "b1".U // FIXME
-	Debug("VictimVec %b\n", victimWaymask.asUInt)
 
 	val invalidVec = VecInit(metaWay.map(m => !m.valid)).asUInt
 	val hasInvalidWay = invalidVec.orR
 	val refillInvalidWaymask = PriorityEncoder(invalidVec)
 
 	val waymask = Mux(io.out.bits.hit, hitVec, Mux(hasInvalidWay, refillInvalidWaymask, victimWaymask))
+	Debug("Waymask %b {hit(%d)Vec %b refillInvalidWaymask %b VictimVec %b}\n", waymask.asUInt, hit, hitVec, refillInvalidWaymask, victimWaymask.asUInt)
 	assert(!(io.in.valid && PopCount(waymask) > 1.U))
 
 	io.out.bits.metas	:= metaWay
@@ -306,7 +304,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	io.dataWriteBus.req <> dataWriteArb.io.out // Forwarding
 
 	val metaRefillWriteBus = Wire(CacheMetaArrayWriteBus()).apply(
-		valid = (state === s_memReadResp) && io.mem.resp.fire && io.mem.resp.bits.last && !io.mem.resp.bits.write,
+		valid = (state === s_memReadResp) && io.mem.resp.fire && io.mem.resp.bits.last && !io.mem.resp.bits.write, //FIXME valid 信号好像不对
 		setIdx = getMetaIdx(req.addr),
 		data = Wire(new MetaBundle).apply(valid = true.B, tag = addr.tag, dirty = !ro.B && req.write),
 		waymask = io.in.bits.waymask)
