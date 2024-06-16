@@ -200,7 +200,7 @@ object Cache {
 		cache.io.in <> in
 		mmio(0) <> cache.io.mmio
 		empty := cache.io.empty
-		cache.debugBus <> debugBus
+//		cache.debugBus <> debugBus
 		cache.io.mem
 	}
 }
