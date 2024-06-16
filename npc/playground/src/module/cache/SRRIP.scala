@@ -61,14 +61,6 @@ sealed class SRRIPCacheStage1(implicit val cacheConfig: CacheConfig) extends Cac
 }
 
 sealed class SRRIPStage2IO(implicit val cacheConfig: CacheConfig) extends Stage2IO with HasSRRIPConst {
-//	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
-//	val metas = Vec(Ways, new SRRIPMetaBundle(ageBits))
-//	val datas = Vec(Ways, new DataBundle)
-//	val hit = Output(Bool())
-//	val waymask = Output(UInt(Ways.W))
-//	val mmio = Output(Bool())
-//	val isForwardData = Output(Bool())
-//	val forwardData = Output(CacheDataArrayWriteBus().req.bits)
 	val crtMaxRRPV = Output(UInt(ageBits.W))
 	val flushWaymask = Output(UInt(Ways.W))
 }
@@ -77,7 +69,7 @@ sealed class SRRIPCacheStage2(implicit val cacheConfig: CacheConfig) extends Cac
 	implicit val moduleName:String = cacheName
 	class CacheStage2IO extends Bundle {
 		val in = Flipped(Decoupled(new Stage1IO))
-		val out = Decoupled(new Stage2IO)
+		val out = Decoupled(new SRRIPStage2IO)
 		val metaReadResp = Flipped(Vec(Ways, new SRRIPMetaBundle(ageBits = ageBits)))
 		val dataReadResp = Flipped(Vec(Ways, new DataBundle))
 		val metaWriteBus = Input(CacheMetaArrayWriteBus()) // Refill
@@ -166,7 +158,7 @@ sealed class SRRIPCacheStage2(implicit val cacheConfig: CacheConfig) extends Cac
 sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends CacheModule with HasSRRIPConst {
 	implicit val moduleName:String = cacheName
 	class CacheStage3IO extends Bundle {
-		val in = Flipped(Decoupled(new Stage2IO))
+		val in = Flipped(Decoupled(new SRRIPStage2IO))
 		val out = Decoupled(new CacheBusRespBundle(userBits = userBits, idBits = idBits))
 		val isFinish = Output(Bool())
 		val flush = Input(Bool())
