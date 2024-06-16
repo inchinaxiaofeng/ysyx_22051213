@@ -8,6 +8,7 @@ import utils._
 import top.Settings
 import bus.cacheBus._
 import module.cache._
+import blackbox._
 
 sealed trait HasLRUConst extends HasCacheConst {
 	def CacheMetaArrayReadBus () = new SRAMReadBus (new MetaBundle(), set = Sets, way = Ways)
