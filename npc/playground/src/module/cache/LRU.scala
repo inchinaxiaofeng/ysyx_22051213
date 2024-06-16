@@ -300,7 +300,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	val metaRefillWriteBus = Wire(CacheMetaArrayWriteBus().apply(
 		valid = (state === s_memReadResp) && io.mem.resp.fire,
 		setIdx = Cat(addr.index, readBeatCnt.value),
-		data = Wire(new DataBundle).apply(dataRefill),
+		data = Wire(new MetaBundle).apply(dataRefill),
 		waymask = io.in.bits.waymask))
 	dataWriteArb.io.in(0) <> dataHitWriteBus.req
 	dataWriteArb.io.in(1) <> dataRefillWriteBus.req
