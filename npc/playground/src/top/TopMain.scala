@@ -44,9 +44,11 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 
 		// Debug Bus
 		val xbarDebug = Module(new DebugBusCrossbar1toN(2))
+		xbarDebug.io.outs(0).req.ready := false.B
+		xbarDebug.io.outs(1).req.ready := false.B
 		xbarDebug.io.in <> io.debugBus
-		Debug("DebugBusCrossbar1toN: in.req(%d,%d) outi.req(%d,%d) outd.req(%d,%d)\n", xbarDebug.io.in.req.valid, xbarDebug.io.in.req.ready, xbarDebug.io.outs(0).req.valid, xbarDebug.io.outs(0).req.ready, xbarDebug.io.outs(1).req.valid, xbarDebug.io.outs(1).req.ready)
-		Debug("DebugBusCrossbar1toN: in.resp(%d,%d) outi.resp(%d,%d) outd.resp(%d,%d)\n", xbarDebug.io.in.resp.valid, xbarDebug.io.in.resp.ready, xbarDebug.io.outs(0).resp.valid, xbarDebug.io.outs(0).resp.ready, xbarDebug.io.outs(1).resp.valid, xbarDebug.io.outs(1).resp.ready)
+//		Debug("DebugBusCrossbar1toN: in.req(%d,%d) outi.req(%d,%d) outd.req(%d,%d)\n", xbarDebug.io.in.req.valid, xbarDebug.io.in.req.ready, xbarDebug.io.outs(0).req.valid, xbarDebug.io.outs(0).req.ready, xbarDebug.io.outs(1).req.valid, xbarDebug.io.outs(1).req.ready)
+//		Debug("DebugBusCrossbar1toN: in.resp(%d,%d) outi.resp(%d,%d) outd.resp(%d,%d)\n", xbarDebug.io.in.resp.valid, xbarDebug.io.in.resp.ready, xbarDebug.io.outs(0).resp.valid, xbarDebug.io.outs(0).resp.ready, xbarDebug.io.outs(1).resp.valid, xbarDebug.io.outs(1).resp.ready)
 
 		io.dmem <> Cache(in = backend.io.dmem, mmio = mmioXbar.io.in.drop(1), flush = "b00".U, empty = dtlb, swapPolicy = Settings.getString("DCacheSwapPolicy"), enable = HasDCache, debugBus = xbarDebug.io.outs(1))(CacheConfig(ro = false, name = "dcache", userBits = DCacheUserBundleWidth, cacheLevel = 2))
 		io.imem <> Cache(in = frontend.io.imem, mmio = mmioXbar.io.in.take(1), flush = Fill(2, frontend.io.flushVec(0)), empty = itlb, swapPolicy = Settings.getString("ICacheSwapPolicy"), enable = HasICache, debugBus = xbarDebug.io.outs(0))(CacheConfig(ro = true, name = "icache", userBits = ICacheUserBundleWidth, cacheLevel = 2))
