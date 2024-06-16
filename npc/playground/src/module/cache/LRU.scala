@@ -388,7 +388,7 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 	val s3 = Module(new LRUCacheStage3)
 	val metaArray = Module(new SRAMTemplateWithArbiter(nRead = 1, new MetaBundle, set = Sets, way = Ways, shouldReset = true, flushSet = false))
 	val dataArray = Module(new SRAMTemplateWithArbiter(nRead = 2, new DataBundle, set = Sets * LineBeats, way = Ways, shouldReset = false, flushSet = false))
-	val lruMatrix = Module(Vec(Sets, new MatrixReg(Ways, Ways, 1)))
+//	val lruMatrix = Module(Vec(Sets, new MatrixReg(Ways, Ways, 1)))
 
 	PipelineConnect(s1.io.out, s2.io.in, s2.io.out.fire, io.flush(0))
 	PipelineConnect(s2.io.out, s3.io.in, s3.io.isFinish, io.flush(1))
@@ -401,11 +401,11 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 	io.in.resp.valid := s3.io.out.valid || s3.io.dataReadRespToL1
 
 	metaArray.io.r(0)	<> s1.io.metaReadBus
-	val lruWay = lruMatrix(s1.io.metaReadBus.req.setIdx).lru_row
+//	val lruWay = lruMatrix(s1.io.metaReadBus.req.setIdx).lru_row
 	dataArray.io.r(0)	<> s1.io.dataReadBus
 	dataArray.io.r(1)	<> s3.io.dataReadBus
-	lruMatrix(s3.io.metaWriteBus.req.setIdx).row_addr := s3.io.metaWriteBus.bits.waymask
-	lruMatrix(s3.io.metaWriteBus.req.setIdx).col_addr := s3.io.metaWriteBus.bits.waymask
+//	lruMatrix(s3.io.metaWriteBus.req.setIdx).row_addr := s3.io.metaWriteBus.bits.waymask
+//	lruMatrix(s3.io.metaWriteBus.req.setIdx).col_addr := s3.io.metaWriteBus.bits.waymask
 	metaArray.io.w		<> s3.io.metaWriteBus
 	dataArray.io.w		<> s3.io.dataWriteBus
 
