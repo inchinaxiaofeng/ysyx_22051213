@@ -394,7 +394,7 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 	PipelineConnect(s2.io.out, s3.io.in, s3.io.isFinish, io.flush(1))
 	io.in.resp	<> s3.io.out
 	s3.io.flush	:= io.flush(1)
-	io.out.mem	<> s3.io.mem
+	io.mem		<> s3.io.mem
 	io.mmio		<> s3.io.mmio
 	io.empty	:= !s2.io.in.valid && !s3.io.in.valid
 	//TODO Prefetch
