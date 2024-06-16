@@ -383,6 +383,7 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 	val dataArray = Module(new SRAMTemplateWithArbiter(nRead = 2, new DataBundle, set = Sets * LineBeats, way = Ways, shouldReset = false, flushSet = false))
 //	val lruMatrix = Module(Vec(Sets, new MatrixReg(Ways, Ways, 1)))
 
+	s1.io.in <> io.in.req
 	PipelineConnect(s1.io.out, s2.io.in, s2.io.out.fire, io.flush(0))
 	PipelineConnect(s2.io.out, s3.io.in, s3.io.isFinish, io.flush(1))
 	io.in.resp	<> s3.io.out
