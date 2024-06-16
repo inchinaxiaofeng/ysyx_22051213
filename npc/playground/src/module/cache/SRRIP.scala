@@ -60,15 +60,15 @@ sealed class SRRIPCacheStage1(implicit val cacheConfig: CacheConfig) extends Cac
 	io.in.ready := (!io.in.valid || io.out.fire) && io.metaReadBus.req.ready && io.dataReadBus.req.ready
 }
 
-sealed class Stage2IO(implicit val cacheConfig: CacheConfig) extends CacheBundle with HasSRRIPConst {
-	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
-	val metas = Vec(Ways, new SRRIPMetaBundle(ageBits))
-	val datas = Vec(Ways, new DataBundle)
-	val hit = Output(Bool())
-	val waymask = Output(UInt(Ways.W))
-	val mmio = Output(Bool())
-	val isForwardData = Output(Bool())
-	val forwardData = Output(CacheDataArrayWriteBus().req.bits)
+override sealed class Stage2IO(implicit val cacheConfig: CacheConfig) extends CacheBundle with HasSRRIPConst {
+//	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
+//	val metas = Vec(Ways, new SRRIPMetaBundle(ageBits))
+//	val datas = Vec(Ways, new DataBundle)
+//	val hit = Output(Bool())
+//	val waymask = Output(UInt(Ways.W))
+//	val mmio = Output(Bool())
+//	val isForwardData = Output(Bool())
+//	val forwardData = Output(CacheDataArrayWriteBus().req.bits)
 	val crtMaxRRPV = Output(UInt(ageBits.W))
 	val flushWaymask = Output(UInt(Ways.W))
 }
