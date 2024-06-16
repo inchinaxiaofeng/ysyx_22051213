@@ -173,16 +173,16 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	}
 
 	val hitWrite = hit && req.write
-	val dataHitWriteBus = Wire(CacheDataArrayWriteBus().apply(
+	val dataHitWriteBus = Wire(CacheDataArrayWriteBus()).apply(
 		valid = hitWrite,
 		setIdx = Cat(addr.index, Mux(req.write && req.len =/= 1.U, writeL2BeatCnt.value, addr.wordIndex)),
 		waymask = io.in.bits.waymask,
-		data = Wire(new DataBundle).apply(MaskData(dataRead, req.data, wordMask))))
-	val metaHitWriteBus = Wire(CacheMetaArrayWriteBus().apply(
+		data = Wire(new DataBundle).apply(MaskData(dataRead, req.data, wordMask)))
+	val metaHitWriteBus = Wire(CacheMetaArrayWriteBus()).apply(
 		valid = hitWrite && !meta.dirty,
 		setIdx = getMetaIdx(req.addr),
 		waymask = io.in.bits.waymask,
-		data = Wire(new MetaBundle).apply(tag = meta.tag, valid = true.B, dirty = (!ro).B)))
+		data = Wire(new MetaBundle).apply(tag = meta.tag, valid = true.B, dirty = (!ro).B))
 
 	val s_idle :: s_memReadReq :: s_memReadResp :: s_memWriteReq :: s_memWriteResp :: s_mmioReq :: s_mmioResp :: s_wait_resp :: s_release :: Nil = Enum(9)
 	val state = RegInit(s_idle)
