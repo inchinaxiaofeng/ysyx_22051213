@@ -367,8 +367,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	// 使用io.isFinish来指导req要结束的时候
 	io.isFinish := Mux(hit || req.write,
 		io.out.fire,
-		(state === s_wait_resp) && (io.out.fire || alreadyOutFire)
-	)
+		(state === s_wait_resp) && (io.out.fire || alreadyOutFire))
 
 	io.in.ready := io.out.ready && (state === s_idle && !hitReadBurst) && !miss
 	io.dataReadRespToL1 := hitReadBurst && (state === s_idle && io.out.ready || state === s_release && state2 === s2_dataOK)
@@ -409,6 +408,8 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 //	lruMatrix(s3.io.metaWriteBus.req.setIdx).col_addr := s3.io.metaWriteBus.bits.waymask
 	metaArray.io.w		<> s3.io.metaWriteBus
 	dataArray.io.w		<> s3.io.dataWriteBus
+
+	when (s3.io.metaWriteBus.valid) { Debug(p"MetaWriteBus${s3.io.metaWriteBus}")}
 
 	s2.io.metaReadResp	:= s1.io.metaReadBus.resp.data
 	s2.io.dataReadResp	:= s1.io.dataReadBus.resp.data
