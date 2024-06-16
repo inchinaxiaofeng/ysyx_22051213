@@ -43,16 +43,16 @@ sealed class LRUCacheStage1(implicit val cacheConfig: CacheConfig) extends Cache
 	io.in.ready := (!io.in.valid || io.out.fire) && io.metaReadBus.req.ready && io.dataReadBus.req.ready
 }
 
-sealed class Stage2IO(implicit val cacheConfig: CacheConfig) extends CacheBundle with HasLRUConst {
-	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
-	val metas = Vec(Ways, new MetaBundle)
-	val datas = Vec(Ways, new DataBundle)
-	val hit = Output(Bool())
-	val waymask = Output(UInt(Ways.W))
-	val mmio = Output(Bool())
-	val isForwardData = Output(Bool())
-	val forwardData = Output(CacheDataArrayWriteBus().req.bits)
-}
+//sealed class Stage2IO(implicit val cacheConfig: CacheConfig) extends CacheBundle with HasLRUConst {
+//	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
+//	val metas = Vec(Ways, new MetaBundle)
+//	val datas = Vec(Ways, new DataBundle)
+//	val hit = Output(Bool())
+//	val waymask = Output(UInt(Ways.W))
+//	val mmio = Output(Bool())
+//	val isForwardData = Output(Bool())
+//	val forwardData = Output(CacheDataArrayWriteBus().req.bits)
+//}
 
 sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends CacheModule with HasLRUConst {
 	implicit val moduleName: String = cacheName
