@@ -60,7 +60,7 @@ sealed class SRRIPCacheStage1(implicit val cacheConfig: CacheConfig) extends Cac
 	io.in.ready := (!io.in.valid || io.out.fire) && io.metaReadBus.req.ready && io.dataReadBus.req.ready
 }
 
-override class Stage2IO(implicit val cacheConfig: CacheConfig) extends CacheBundle with HasSRRIPConst {
+sealed class SRRIPStage2IO(implicit val cacheConfig: CacheConfig) extends Stage2IO with HasSRRIPConst {
 //	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
 //	val metas = Vec(Ways, new SRRIPMetaBundle(ageBits))
 //	val datas = Vec(Ways, new DataBundle)
