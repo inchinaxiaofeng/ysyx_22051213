@@ -33,9 +33,9 @@ sealed trait HasSRRIPConst extends HasCacheConst {
 	def CacheDataArrayWriteBus() = new SRAMWriteBus(new DataBundle, set = Sets * LineBeats, way = Ways)
 }
 
-sealed class Stage1IO(implicit val cacheConfig: CacheConfig) extends CacheBundle {
-	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
-}
+//sealed class Stage1IO(implicit val cacheConfig: CacheConfig) extends CacheBundle {
+//	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
+//}
 
 sealed class SRRIPCacheStage1(implicit val cacheConfig: CacheConfig) extends CacheModule with HasSRRIPConst {
 	implicit val moduleName:String = cacheName
