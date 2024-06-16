@@ -24,7 +24,7 @@ sealed class LRUCacheStage1(implicit val cacheConfig: CacheConfig) extends Cache
 	implicit val moduleName: String = cacheName
 	class CacheStage1IO extends Bundle {
 		val in = Flipped(Decoupled(new CacheBusReqBundle(userBits = userBits, idBits = idBits)))
-		val out = Decoupled(new Stage1IO)
+		val out = Decoupled(new LRUStage1IO)
 		val metaReadBus = CacheMetaArrayReadBus()
 		val dataReadBus = CacheDataArrayReadBus()
 	}
@@ -57,8 +57,8 @@ sealed class LRUStage2IO(implicit val cacheConfig: CacheConfig) extends CacheBun
 sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends CacheModule with HasLRUConst {
 	implicit val moduleName: String = cacheName
 	class CacheStage2IO extends Bundle {
-		val in = Flipped(Decoupled(new Stage1IO))
-		val out = Decoupled(new Stage2IO)
+		val in = Flipped(Decoupled(new LRUStage1IO))
+		val out = Decoupled(new LRUStage2IO)
 		val metaReadResp = Flipped(Vec(Ways, new MetaBundle))
 		val dataReadResp = Flipped(Vec(Ways, new DataBundle))
 		val metaWriteBus = Input(CacheMetaArrayWriteBus()) // Refill
@@ -120,7 +120,7 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends CacheModule with HasLRUConst {
 	implicit val moduleName: String = cacheName
 	class CacheStage3IO extends Bundle {
-		val in = Flipped(Decoupled(new Stage2IO))
+		val in = Flipped(Decoupled(new LRUStage2IO))
 		val out = Decoupled(new CacheBusRespBundle(userBits = userBits, idBits = idBits))
 		val isFinish = Output(Bool())
 		val flush = Input(Bool())
