@@ -188,13 +188,14 @@ class Cache_fake(implicit val cacheConfig: CacheConfig) extends CacheModule with
 
 object Cache {
 	def apply(in: CacheBus, mmio: Seq[CacheBus], flush: UInt, empty: Bool, enable: Boolean = true, swapPolicy: String = "SRRIP", debugBus: DebugBus)(implicit cacheConfig: CacheConfig) = {
-		val cache = if (!enable) (Module(new Cache_fake))
-					else (swapPolicy match {
-						case "SRRIP"	=> (Module(new SRRIPCache))
-						case "LRU"		=> (Module(new LRUCache))
-					})
+//		val cache = if (!enable) (Module(new Cache_fake))
+//					else (swapPolicy match {
+//						case "SRRIP"	=> (Module(new SRRIPCache))
+//						case _			=> throw new IllegalArgumentException("Unsupported swap policy")
+//					})
 //		val cache = Module(new Cache_fake)
 //		val cache = Module(new SRRIPCache)
+		val cache = Module(new LRUCache)
 		cache.io.flush := flush
 		cache.io.in <> in
 		mmio(0) <> cache.io.mmio
