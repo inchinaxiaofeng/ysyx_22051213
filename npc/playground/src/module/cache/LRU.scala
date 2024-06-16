@@ -146,6 +146,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	val hit			= io.in.valid && io.in.bits.hit
 	val miss		= io.in.valid && !io.in.bits.hit
 	val hitReadBurst	= hit && !req.write && req.len =/= 1.U
+	val meta		= Mux1H(io.in.bits.waymask, io.in.bits.metas)
 	assert(!(mmio && hit), "MMIO request should not hit in cache")
 
 	val statistic_cache = Module(new STATISTIC_CACHE())
