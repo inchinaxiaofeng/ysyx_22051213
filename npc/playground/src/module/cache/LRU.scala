@@ -84,8 +84,8 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 	val forwardWaymask = forwardMeta.waymask.getOrElse("1".U).asBools
 	forwardWaymask.zipWithIndex.map { case (w, i) =>
 		metaWay(i) := Mux(pickForwardMeta && w, forwardMeta.data, io.metaReadResp(i))
-		Debug("Forward %d, forwardMeta v%d setIdx%d tag%x, metaReadResp%d v%d tag%x\n",
-			pickForwardMeta, forwardMeta.data.valid, forwardMeta.data.setIdx, forwardMeta.data.tag,
+		Debug("Forward %d, forwardMeta v%d tag%x, metaReadResp%d v%d tag%x\n",
+			pickForwardMeta, forwardMeta.data.valid, forwardMeta.data.tag,
 			i.U, io.metaReadResp(i).valid, io.metaReadResp(i).tag)
 	}
 
