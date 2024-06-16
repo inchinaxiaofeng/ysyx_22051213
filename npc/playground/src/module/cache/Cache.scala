@@ -110,21 +110,6 @@ trait HasCacheIO {
 	implicit val cacheConfig: CacheConfig
 }
 
-class Stage1IO(implicit val cacheConfig: CacheConfig) extends CacheBundle {
-	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
-}
-
-class Stage2IO(implicit val cacheConfig: CacheConfig) extends CacheBundle {
-	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
-	val metas = Vec(Ways, new MetaBundle)
-	val datas = Vec(Ways, new DataBundle)
-	val hit = Output(Bool())
-	val waymask = Output(UInt(Ways.W))
-	val mmio = Output(Bool())
-	val isForwardData = Output(Bool())
-	val forwardData = Output(CacheDataArrayWriteBus().req.bits)
-}
-
 class Cache_fake(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO {
 	implicit val moduleName: String = this.name
 	val io = IO(new CacheIO)

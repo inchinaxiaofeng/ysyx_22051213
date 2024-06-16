@@ -33,9 +33,9 @@ sealed trait HasSRRIPConst extends HasCacheConst {
 	def CacheDataArrayWriteBus() = new SRAMWriteBus(new DataBundle, set = Sets * LineBeats, way = Ways)
 }
 
-//sealed class Stage1IO(implicit val cacheConfig: CacheConfig) extends CacheBundle {
-//	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
-//}
+sealed class SRRIPStage1IO(implicit val cacheConfig: CacheConfig) extends CacheBundle {
+	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
+}
 
 sealed class SRRIPCacheStage1(implicit val cacheConfig: CacheConfig) extends CacheModule with HasSRRIPConst {
 	implicit val moduleName:String = cacheName
@@ -60,7 +60,15 @@ sealed class SRRIPCacheStage1(implicit val cacheConfig: CacheConfig) extends Cac
 	io.in.ready := (!io.in.valid || io.out.fire) && io.metaReadBus.req.ready && io.dataReadBus.req.ready
 }
 
-sealed class SRRIPStage2IO(implicit val cacheConfig: CacheConfig) extends Stage2IO with HasSRRIPConst {
+sealed class SRRIPStage2IO(implicit val cacheConfig: CacheConfig) extends CacheBundle with HasSRRIPConst {
+	val req = new CacheBusReqBundle(userBits = userBits, idBits = idBits)
+	val metas = Vec(Ways, new SRRIPMetaBundle(ageBits))
+	val datas = Vec(Ways, new DataBundle)
+	val hit = Output(Bool())
+	val waymask = Output(UInt(Ways.W))
+	val mmio = Output(Bool())
+	val isForwardData = Output(Bool())
+	val forwardData = Output(CacheDataArrayWriteBus().req.bits)
 	val crtMaxRRPV = Output(UInt(ageBits.W))
 	val flushWaymask = Output(UInt(Ways.W))
 }
@@ -68,7 +76,7 @@ sealed class SRRIPStage2IO(implicit val cacheConfig: CacheConfig) extends Stage2
 sealed class SRRIPCacheStage2(implicit val cacheConfig: CacheConfig) extends CacheModule with HasSRRIPConst {
 	implicit val moduleName:String = cacheName
 	class CacheStage2IO extends Bundle {
-		val in = Flipped(Decoupled(new Stage1IO))
+		val in = Flipped(Decoupled(new SRRIPStage1IO))
 		val out = Decoupled(new SRRIPStage2IO)
 		val metaReadResp = Flipped(Vec(Ways, new SRRIPMetaBundle(ageBits = ageBits)))
 		val dataReadResp = Flipped(Vec(Ways, new DataBundle))
