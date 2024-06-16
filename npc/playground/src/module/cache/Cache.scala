@@ -192,7 +192,6 @@ object Cache {
 					else (swapPolicy match {
 						case "SRRIP"	=> (Module(new SRRIPCache))
 						case "LRU"		=> (Module(new LRUCache))
-						case _			=> throw new IllegalArgumentException("Unsupported swap policy")
 					})
 //		val cache = Module(new Cache_fake)
 //		val cache = Module(new SRRIPCache)
