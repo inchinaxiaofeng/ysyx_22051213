@@ -88,6 +88,8 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 
 	val hitVec = VecInit(metaWay.map(m => m.valid && (m.tag === addr.tag) && io.in.valid)).asUInt // valid且tag相同为命中
 	val hit = io.in.valid && hitVec.orR
+	Debug(!hit, "MISS hitVec %b\n", hitVec)
+	Debug(hit, "HIT hitVec %b\n", hitVec)
 
 	val victimWaymask = if (Ways > 1) (1.U << LFSR64()(log2Up(Ways)-1,0)) else "b1".U // FIXME
 
