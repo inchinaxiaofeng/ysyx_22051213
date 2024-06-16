@@ -662,7 +662,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s2__DOT__c_4);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"Vec1 v%1# tag%x Vec1 v%1# tag%x Vec2 v%1# tag%x Vec3 v%1# tag%x",
+        VL_FWRITEF(0x80000002U,"Vec1 v%1# tag%x Vec1 v%1# tag%x Vec2 v%1# tag%x Vec3 v%1# tag%x\n",
                    1,vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s2__DOT___metaWay_0_T_1_valid,
                    24,vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s2_io_out_bits_metas_0_tag,
                    1,(IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s2__DOT___metaWay_1_T_1_valid),
@@ -797,7 +797,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s2__DOT__c_4);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"Vec1 v%1# tag%x Vec1 v%1# tag%x Vec2 v%1# tag%x Vec3 v%1# tag%x",
+        VL_FWRITEF(0x80000002U,"Vec1 v%1# tag%x Vec1 v%1# tag%x Vec2 v%1# tag%x Vec3 v%1# tag%x\n",
                    1,vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s2__DOT___metaWay_0_T_1_valid,
                    24,vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___s2_io_out_bits_metas_0_tag,
                    1,(IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s2__DOT___metaWay_1_T_1_valid),
@@ -1219,7 +1219,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__c);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"MetaWriteBusSRAMWriteBus(req -> DecoupledIO(ready -> 1, valid -> %1#, bits -> SRAMBundleAW(setIdx -> %1#, data -> MetaBundle(tag -> %8#, valid -> 1, dirty -> 0), waymask -> %2#)))",
+        VL_FWRITEF(0x80000002U,"MetaWriteBusSRAMWriteBus(req -> DecoupledIO(ready -> 1, valid -> %1#, bits -> SRAMBundleAW(setIdx -> %1#, data -> MetaBundle(tag -> %8#, valid -> 1, dirty -> 0), waymask -> %2#)))\n",
                    1,vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT____Vcellinp__metaWriteArb__io_in_1_valid,
                    3,(7U & (vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3_io_in_bits_r_req_addr 
                             >> 5U)),24,(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3_io_in_bits_r_req_addr 
@@ -1382,7 +1382,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__c);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"MetaWriteBusSRAMWriteBus(req -> DecoupledIO(ready -> 1, valid -> %1#, bits -> SRAMBundleAW(setIdx -> %1#, data -> MetaBundle(tag -> %8#, valid -> 1, dirty -> %1#), waymask -> %2#)))",
+        VL_FWRITEF(0x80000002U,"MetaWriteBusSRAMWriteBus(req -> DecoupledIO(ready -> 1, valid -> %1#, bits -> SRAMBundleAW(setIdx -> %1#, data -> MetaBundle(tag -> %8#, valid -> 1, dirty -> %1#), waymask -> %2#)))\n",
                    1,vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___s3_io_metaWriteBus_req_valid,
                    3,(7U & (vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_req_addr 
                             >> 5U)),24,vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___s3_io_metaWriteBus_req_bits_data_tag,
