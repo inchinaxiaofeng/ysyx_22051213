@@ -308,7 +308,6 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		setIdx = getMetaIdx(req.addr),
 		data = Wire(new MetaBundle).apply(valid = true.B, tag = addr.tag, dirty = !ro.B && req.write),
 		waymask = io.in.bits.waymask)
-
 	metaWriteArb.io.in(0) <> metaHitWriteBus.req
 	metaWriteArb.io.in(1) <> metaRefillWriteBus.req
 	io.metaWriteBus.req <> metaWriteArb.io.out // Forwarding and Write to SRAM
@@ -331,7 +330,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 			io.out.bits.data := dataHitWay
 			io.out.bits.write := false.B
 			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
-			io.out.bits.last := req.last
+			io.out.bits.last := respToL1Last
 		}.otherwise {
 			io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
 			io.out.bits.write := req.write
