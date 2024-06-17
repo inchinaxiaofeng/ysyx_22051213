@@ -97,10 +97,10 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 
 	val invalidVec = VecInit(metaWay.map(m => !m.valid)).asUInt
 	val hasInvalidWay = invalidVec.orR
-//	val refillInvalidWaymask = UIntToOH(PriorityEncoder(invalidVec), Ways)
-	val refillInvalidWaymask = Mux(invalidVec >= 8.U, "b1000".U,
-		Mux(invalidVec >= 4.U, "b0100".U,
-		Mux(invalidVec >= 2.U, "b0010".U, "b0001".U)))
+	val refillInvalidWaymask = UIntToOH(PriorityEncoder(invalidVec), Ways)
+//	val refillInvalidWaymask = Mux(invalidVec >= 8.U, "b1000".U,
+//		Mux(invalidVec >= 4.U, "b0100".U,
+//		Mux(invalidVec >= 2.U, "b0010".U, "b0001".U)))
 
 	val waymask = Mux(io.out.bits.hit, hitVec, Mux(hasInvalidWay, refillInvalidWaymask, victimWaymask))
 	assert(waymask.orR)
@@ -411,6 +411,7 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 	dataArray.io.w		<> s3.io.dataWriteBus
 
 	Debug(p"MetaWriteBus${s3.io.metaWriteBus}\n")
+	Debug(p"dataWriteBus${s3.io.dataWriteBus}\n")
 
 	s2.io.metaReadResp	:= s1.io.metaReadBus.resp.data
 	s2.io.dataReadResp	:= s1.io.dataReadBus.resp.data
