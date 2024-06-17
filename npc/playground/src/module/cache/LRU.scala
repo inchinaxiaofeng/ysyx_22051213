@@ -410,8 +410,8 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 	metaArray.io.w		<> s3.io.metaWriteBus
 	dataArray.io.w		<> s3.io.dataWriteBus
 
-	Debug(p"MetaWriteBus${s3.io.metaWriteBus}\n")
-	Debug(s3.io.metaWriteBus.req.valid, "[META Write] setIdx %d data %x waymask %b\n", s3.io.metaWriteBus.req.bits.setIdx, s3.io.metaWriteBus.req.bits.data.data, s3.io.metaWriteBus.req.bits.waymask.getOrElse(0.U))
+//	Debug(p"MetaWriteBus${s3.io.metaWriteBus}\n")
+	Debug(s3.io.metaWriteBus.req.valid, "[META Write] setIdx %d tag %x valid %d dirty %d waymask %b\n", s3.io.metaWriteBus.req.bits.setIdx, s3.io.metaWriteBus.req.bits.data.tag, s3.io.metaWriteBus.req.bits.data.valid, s3.io.metaWriteBu.req.bit.data.dirty, s3.io.metaWriteBus.req.bits.waymask.getOrElse(0.U))
 	Debug(s3.io.dataWriteBus.req.valid, "[DATA Write] setIdx %d data %x waymask %b\n", s3.io.dataWriteBus.req.bits.setIdx, s3.io.dataWriteBus.req.bits.data.data, s3.io.dataWriteBus.req.bits.waymask.getOrElse(0.U))
 
 	s2.io.metaReadResp	:= s1.io.metaReadBus.resp.data
