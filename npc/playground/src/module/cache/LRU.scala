@@ -411,8 +411,8 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 	dataArray.io.w		<> s3.io.dataWriteBus
 
 	Debug(p"MetaWriteBus${s3.io.metaWriteBus}\n")
-//	Debug(p"dataWriteBus${s3.io.dataWriteBus}\n")
-	Debug(s3.io.dataWriteBus.req.valid, "[DataWriteBus] setIdx %d data %x waymask %b\n", s3.io.dataWriteBus.req.bits.setIdx, s3.io.dataWriteBus.req.bits.data.data, s3.io.dataWriteBus.req.bits.waymask.getOrElse(0.U))
+	Debug(s3.io.metaWriteBus.req.valid, "[META Write] setIdx %d data %x waymask %b\n", s3.io.metaWriteBus.req.bits.setIdx, s3.io.metaWriteBus.req.bits.data.data, s3.io.metaWriteBus.req.bits.waymask.getOrElse(0.U))
+	Debug(s3.io.dataWriteBus.req.valid, "[DATA Write] setIdx %d data %x waymask %b\n", s3.io.dataWriteBus.req.bits.setIdx, s3.io.dataWriteBus.req.bits.data.data, s3.io.dataWriteBus.req.bits.waymask.getOrElse(0.U))
 
 	s2.io.metaReadResp	:= s1.io.metaReadBus.resp.data
 	s2.io.dataReadResp	:= s1.io.dataReadBus.resp.data
