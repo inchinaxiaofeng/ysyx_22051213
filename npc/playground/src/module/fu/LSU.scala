@@ -31,7 +31,7 @@ object LSUCtrl {
 	def needMemRead(ctrl: UInt): Bool = isLoad(ctrl) // || isAMO(ctrl) || isLR(ctrl)
 	def needMemWrite(ctrl: UInt): Bool = isStore(ctrl) // || isAMO(ctrl) || isSC(ctrl)
 }
-
+//
 //object MEMOpID {
 //	def idle	= "b0000_000".U
 //	def load	= "b0001_001".U
@@ -53,15 +53,14 @@ object LSUCtrl {
 //	def commitToVPU(memop: UInt) = memop(6)
 //}
 
-//trait HasLSUConst {
-//	val IndependentAddrCalcState = false
-//	val moqSize = 8
-//	val storeQueueSize = 8	
-//}
-//
+trait HasLSUConst {
+	val IndependentAddrCalcState = false
+	val moqSize = 8
+	val storeQueueSize = 8	
+}
+
 //class LSUIO extends FuCtrlIO {
 //	val wdata = Input(UInt(XLEN.W))
-//	val dmem = new CacheBus
 //	val mispredictRec = Flipped(new MispredictRecIO)
 //	val stMaskIn = Input(UInt(robSize.W))
 ////	val robAllocate = Input(Valid(UInt(log2Up(robSize).W)))
@@ -74,7 +73,7 @@ object LSUCtrl {
 //	val haveUnfinishedStore = Output(Bool())
 //	val flush = Input(Bool())
 //}
-
+//
 //class MemReq extends ModuleBundle {
 //	val addr = UInt(VAddrBits.W)
 //	val size = UInt(2.W)
