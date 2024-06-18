@@ -154,6 +154,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	val addr		= req.addr.asTypeOf(addrBundle)
 	val mmio		= io.in.valid && io.in.bits.mmio
 	val hit			= io.in.valid && io.in.bits.hit
+	Debug("[HIT] valid %d hit %d\n", io.in.valid, io.in.bits.hit)
 	val miss		= io.in.valid && !io.in.bits.hit
 	val hitReadBurst	= hit && !req.write && req.len =/= 1.U
 	val meta		= Mux1H(io.in.bits.waymask, io.in.bits.metas)
@@ -182,7 +183,6 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	}
 
 	val hitWrite = hit && req.write
-	Debug("Hit Write %d\n", hitWrite)
 	val dataHitWriteBus = Wire(CacheDataArrayWriteBus()).apply(
 		valid = hitWrite,
 		setIdx = Cat(addr.index, Mux(req.write && req.len =/= 1.U, writeL2BeatCnt.value, addr.wordIndex)),
