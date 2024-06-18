@@ -62,6 +62,7 @@ class UnpipelinedLSU extends MarCoreModule with HasLSUConst {
 
 	switch (state) {
 		is (s_idle) { // calculate address
+			Debug("[S_IDLE]\n")
 			lsExecUnit.io.in.valid		:= false.B
 			lsExecUnit.io.out.ready		:= DontCare
 			lsExecUnit.io.in.bits.srcA	:= DontCare
@@ -85,6 +86,7 @@ class UnpipelinedLSU extends MarCoreModule with HasLSUConst {
 		}
 
 		is (s_exec) {
+			Debug("[S_EXEC]\n")
 			lsExecUnit.io.in.valid		:= true.B
 			lsExecUnit.io.out.ready		:= io.out.ready
 			lsExecUnit.io.in.bits.srcA	:= addr
@@ -97,6 +99,7 @@ class UnpipelinedLSU extends MarCoreModule with HasLSUConst {
 		}
 
 		is (s_load) {
+			Debug("[S_LOAD]\n")
 			lsExecUnit.io.in.valid		:= true.B
 			lsExecUnit.io.out.ready		:= io.out.ready
 			lsExecUnit.io.in.bits.srcA	:= srcA
