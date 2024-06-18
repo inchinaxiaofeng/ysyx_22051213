@@ -29,6 +29,7 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	val (fuType, fuCtrl) = (io.in.bits.ctrl.fuType, io.in.bits.ctrl.fuCtrl)
 
 	val fuValids = Wire(Vec(FuType.num, Bool()))
+	Debug("alu %d lsu %d\n", fuValids(FuType.alu), fuValids(FuType.lsu))
 	(0 until FuType.num).map (i => fuValids(i) := (fuType === i.U) && io.in.valid && !io.flush)
 
 	/* ALU, Done */
