@@ -6,7 +6,6 @@ import chisel3.util.experimental.BoringUtils
 
 import defs._
 import module._
-import bus.cachebus._
 
 object LSUCtrl {
 	def lb		= "b0000000".U
