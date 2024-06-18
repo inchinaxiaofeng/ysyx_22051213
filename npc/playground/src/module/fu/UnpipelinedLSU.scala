@@ -205,6 +205,7 @@ class LSExecUnit extends MarCoreModule {
 		write = isStore
 	)
 	dmem.req.valid := valid && (state === s_idle) && !io.ioLoadAddrMisaligned && !io.ioStoreAddrMisaligned
+	Debug("{{{{{{{{Dmem valid %d(valid %d stateOK %d)\n", dmem.req.valid, valid, state === s_idle)
 	dmem.resp.ready := true.B
 
 	io.out.valid := Mux(/*state =/= s_idle || */io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned, true.B, Mux(partialLoad, state === s_partialLoad, dmem.resp.fire && (state === s_wait_resp)))
@@ -256,9 +257,4 @@ class LSExecUnit extends MarCoreModule {
 	io.ioStoreAddrMisaligned := valid && isStore && !addrAligned
 
 	if (Settings.get("TraceLSU")) Debug(io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned, "[EXCEPTION] misaligned addr detected\n")
-
-//	BoringUtils.addSource(WireInit(dmem.isRead && dmem.req.fire), "perfCntCondMloadInstr")
-//	BoringUtils.addSource(BoolStopWatch(dmem.isRead, dmem.resp.fire), "perfCntCondMloadStall")
-//	BoringUtils.addSource(BoolStopWatch(dmem.isWrite, dmem.resp.fire), "perfCntCondMstoreStall")
-//	BoringUtils.addSource(io.isMMIO, "perfCntCondMmmioInstr")
 }
