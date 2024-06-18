@@ -641,10 +641,11 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         VL_FWRITEF(0x80000002U,"[%20#] EXU: ",64,vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__c);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"fuType %1# => alu %1# lsu %1# mdu %1# csr %1# mou %1#\n",
-                   3,vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuType,
-                   1,(IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT___alu_io_out_valid),
-                   1,vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT___fuValids_1_T_3,
+        VL_FWRITEF(0x80000002U,"inv %1# fuType %1# => alu %1# lsu %1# mdu %1# csr %1# mou %1#\n",
+                   1,vlSelf->SimTop__DOT__core__DOT__backend__DOT__valid,
+                   3,(IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuType),
+                   1,vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT___alu_io_out_valid,
+                   1,(IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT___fuValids_1_T_3),
                    1,(((2U == (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuType)) 
                        & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__valid)) 
                       & (~ (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT____Vcellinp__s3__io_flush))),
