@@ -41,6 +41,7 @@ sealed class LRUCacheStage1(implicit val cacheConfig: CacheConfig) extends Cache
 
 	io.out.bits.req := io.in.bits
 	io.out.valid := io.in.valid && io.metaReadBus.req.ready && io.dataReadBus.req.ready
+	Debug("inv %d metar %d datar %d\n", io.in.valid, io.metaReadBus.req.ready, io.dataReadBus.req.ready)
 	io.in.ready := (!io.in.valid || io.out.fire) && io.metaReadBus.req.ready && io.dataReadBus.req.ready
 }
 
