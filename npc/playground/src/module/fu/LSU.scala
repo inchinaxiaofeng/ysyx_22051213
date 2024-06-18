@@ -32,26 +32,26 @@ object LSUCtrl {
 	def needMemWrite(ctrl: UInt): Bool = isStore(ctrl) // || isAMO(ctrl) || isSC(ctrl)
 }
 
-object MEMOpID {
-	def idle	= "b0000_000".U
-	def load	= "b0001_001".U
-	def store	= "b0001_010".U
-	def storec	= "b0010_010".U
-	def amo		= "b0001_111".U
-	def lr		= "b0001_101".U
-	def sc		= "b0001_110".U
-	def tlb		= "b0100_001".U
-	def vload	= "b1000_001".U
-	def vstore	= "b1000_010".U
-
-	def needLoad(memop: UInt) = memop(0)
-	def needStore(memop: UInt) = memop(1)
-	def needAlu(memop: UInt) = memop(2)
-	def commitToCDB(memop: UInt) = memop(3)
-	def commitToSTQ(memop: UInt) = memop(4)
-	def commitToTLB(memop: UInt) = memop(5)
-	def commitToVPU(memop: UInt) = memop(6)
-}
+//object MEMOpID {
+//	def idle	= "b0000_000".U
+//	def load	= "b0001_001".U
+//	def store	= "b0001_010".U
+//	def storec	= "b0010_010".U
+//	def amo		= "b0001_111".U
+//	def lr		= "b0001_101".U
+//	def sc		= "b0001_110".U
+//	def tlb		= "b0100_001".U
+//	def vload	= "b1000_001".U
+//	def vstore	= "b1000_010".U
+//
+//	def needLoad(memop: UInt) = memop(0)
+//	def needStore(memop: UInt) = memop(1)
+//	def needAlu(memop: UInt) = memop(2)
+//	def commitToCDB(memop: UInt) = memop(3)
+//	def commitToSTQ(memop: UInt) = memop(4)
+//	def commitToTLB(memop: UInt) = memop(5)
+//	def commitToVPU(memop: UInt) = memop(6)
+//}
 
 //trait HasLSUConst {
 //	val IndependentAddrCalcState = false
