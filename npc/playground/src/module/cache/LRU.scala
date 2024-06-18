@@ -84,7 +84,7 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 	val forwardWaymask = forwardMeta.waymask.getOrElse("1".U).asBools
 	forwardWaymask.zipWithIndex.map { case (w, i) =>
 		metaWay(i) := Mux(pickForwardMeta && w, forwardMeta.data, io.metaReadResp(i))
-		Debug("Forward %d, forwardMeta v%d tag%x, metaReadResp%d v%d tag%x\n",
+//		Debug("Forward %d, forwardMeta v%d tag%x, metaReadResp%d v%d tag%x\n",
 			pickForwardMeta, forwardMeta.data.valid, forwardMeta.data.tag,
 			i.U, io.metaReadResp(i).valid, io.metaReadResp(i).tag)
 	}
@@ -411,6 +411,7 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 	metaArray.io.w		<> s3.io.metaWriteBus
 	dataArray.io.w		<> s3.io.dataWriteBus
 
+	Debug(s1.io.metaReadBus.req.valid, "[META read s2 resp] setIdx %d tag %x valid %d dirty %d waymask %b\n", s1.io.metaReadBus.setIdx, s2.io.metaReadResp.data.tag, s2.io.metaReadResp.data.valid, s2.io.metaReadResp.data.dirty)
 	Debug(s3.io.metaWriteBus.req.valid, "[META Write] setIdx %d tag %x valid %d dirty %d waymask %b\n", s3.io.metaWriteBus.req.bits.setIdx, s3.io.metaWriteBus.req.bits.data.tag, s3.io.metaWriteBus.req.bits.data.valid, s3.io.metaWriteBus.req.bits.data.dirty, s3.io.metaWriteBus.req.bits.waymask.getOrElse(0.U))
 	Debug(s3.io.dataWriteBus.req.valid, "[DATA Write] setIdx %d data %x waymask %b\n", s3.io.dataWriteBus.req.bits.setIdx, s3.io.dataWriteBus.req.bits.data.data, s3.io.dataWriteBus.req.bits.waymask.getOrElse(0.U))
 
