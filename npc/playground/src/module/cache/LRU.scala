@@ -112,6 +112,7 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 	io.out.bits.hit		:= hit
 	io.out.bits.waymask	:= waymask
 	io.out.bits.datas	:= io.dataReadResp
+	Debug(p"${io.dataReadResp}\n")
 	io.out.bits.mmio	:= AddressSpace.isMMIO(req.addr)
 
 	val isForwardData = io.in.valid && (io.dataWriteBus.req match { case r =>
