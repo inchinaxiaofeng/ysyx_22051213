@@ -182,6 +182,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	}
 
 	val hitWrite = hit && req.write
+	Debug("Hit Write %d\n", hitWrite)
 	val dataHitWriteBus = Wire(CacheDataArrayWriteBus()).apply(
 		valid = hitWrite,
 		setIdx = Cat(addr.index, Mux(req.write && req.len =/= 1.U, writeL2BeatCnt.value, addr.wordIndex)),
