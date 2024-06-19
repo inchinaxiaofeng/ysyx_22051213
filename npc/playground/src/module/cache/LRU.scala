@@ -212,7 +212,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	io.dataReadBus.apply( // FIXME ??? Why is s_memWriteReq
 		valid = (state === s_memWriteReq || state === s_release) && (state2 === s2_idle),
 		setIdx = Cat(addr.index, Mux(state === s_release, readBeatCnt.value, writeBeatCnt.value)))
-	Debug("Set Idx %d, Beat Cnt %d, index %d\n", setIdx, readBeatCnt.value, addr.index)
+	Debug("Set Idx %d, Beat Cnt %d, index %d\n", Cat(addr.index, Mux(state === s_release, readBeatCnt.value, writeBeatCnt.value)), readBeatCnt.value, addr.index)
 	val dataWay = RegEnable(io.dataReadBus.resp.data, state2 === s2_dataReadWait)
 	val dataHitWay = Mux1H(io.in.bits.waymask, dataWay).data
 
