@@ -41,7 +41,7 @@ sealed class LRUCacheStage1(implicit val cacheConfig: CacheConfig) extends Cache
 
 	io.out.bits.req := io.in.bits
 	io.out.valid := io.in.valid && io.metaReadBus.req.ready && io.dataReadBus.req.ready
-	Debug("inv %d metar %d datar %d\n", io.in.valid, io.metaReadBus.req.ready, io.dataReadBus.req.ready)
+//	Debug("inv %d metar %d datar %d\n", io.in.valid, io.metaReadBus.req.ready, io.dataReadBus.req.ready)
 	io.in.ready := (!io.in.valid || io.out.fire) && io.metaReadBus.req.ready && io.dataReadBus.req.ready
 }
 
@@ -156,7 +156,6 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	val addr		= req.addr.asTypeOf(addrBundle)
 	val mmio		= io.in.valid && io.in.bits.mmio
 	val hit			= io.in.valid && io.in.bits.hit
-	Debug("[HIT] valid %d hit %d\n", io.in.valid, io.in.bits.hit)
 	val miss		= io.in.valid && !io.in.bits.hit
 	val hitReadBurst	= hit && !req.write && req.len =/= 1.U
 	val meta		= Mux1H(io.in.bits.waymask, io.in.bits.metas)
@@ -212,7 +211,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	io.dataReadBus.apply(
 		valid = (state === s_memWriteReq || state === s_release) && (state2 === s2_idle),
 		setIdx = Cat(addr.index, Mux(state === s_release, readBeatCnt.value, writeBeatCnt.value)))
-	Debug("---------------SetIdx %d index %d indexWith0 %d ReadBeatCnt %d writeBeatCnt %d\n",
+	Debug("[IDX & BeatCnt]SetIdx %d index %d indexWith0 %d ReadBeatCnt %d writeBeatCnt %d\n",
 		Cat(addr.index, Mux(state === s_release, readBeatCnt.value, writeBeatCnt.value)),
 		addr.index, Cat(addr.index, 0.U(log2Up(LineBeats).W)),
 		readBeatCnt.value, writeBeatCnt.value)
@@ -428,7 +427,7 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 
 	Debug(s1.io.metaReadBus.req.valid, "[READ req] meta setIdx %d data setIdx %d\n", s1.io.metaReadBus.req.bits.setIdx, s1.io.dataReadBus.req.bits.setIdx)
 	Debug(s3.io.metaWriteBus.req.valid, "[META Write] setIdx %d tag %x valid %d dirty %d waymask %b\n", s3.io.metaWriteBus.req.bits.setIdx, s3.io.metaWriteBus.req.bits.data.tag, s3.io.metaWriteBus.req.bits.data.valid, s3.io.metaWriteBus.req.bits.data.dirty, s3.io.metaWriteBus.req.bits.waymask.getOrElse(0.U))
-	Debug(s3.io.dataWriteBus.req.valid, "==================[DATA Write] setIdx %d data %x waymask %b\n", s3.io.dataWriteBus.req.bits.setIdx, s3.io.dataWriteBus.req.bits.data.data, s3.io.dataWriteBus.req.bits.waymask.getOrElse(0.U))
+	Debug(s3.io.dataWriteBus.req.valid, "[DATA Write] setIdx %d data %x waymask %b\n", s3.io.dataWriteBus.req.bits.setIdx, s3.io.dataWriteBus.req.bits.data.data, s3.io.dataWriteBus.req.bits.waymask.getOrElse(0.U))
 
 	s2.io.metaReadResp	:= s1.io.metaReadBus.resp.data
 	s2.io.dataReadResp	:= s1.io.dataReadBus.resp.data
