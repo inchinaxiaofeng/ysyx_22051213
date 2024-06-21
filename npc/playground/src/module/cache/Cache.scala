@@ -47,18 +47,18 @@ trait HasCacheConst {
 	val LineSize = cacheConfig.lineSize // byte
 	val LineBeats = LineSize / cacheConfig.beatSize // Data Width 64, the beats of trans whole line
 	val Sets = CacheSize * 1024 / LineSize / Ways
-	val OffsetBits = log2Up(LineSize)
-	val IndexBits = log2Up(Sets)
-	val WordIndexBits = log2Up(LineBeats)
-	val TagBits = PAddrBits - OffsetBits - IndexBits
+	val OffsetBits = log2Up(LineSize) // 5
+	val IndexBits = log2Up(Sets) // 3
+	val WordIndexBits = log2Up(LineBeats) // 2
+	val TagBits = PAddrBits - OffsetBits - IndexBits // 56
 
 	val debug = false
 
 	def addrBundle = new Bundle {
-		val tag = UInt(TagBits.W)
-		val index = UInt(IndexBits.W)
-		val wordIndex = UInt(WordIndexBits.W)
-		val byteOffset = UInt((if (XLEN == 64) 3 else 2).W)
+		val tag = UInt(TagBits.W) // 56
+		val index = UInt(IndexBits.W) // 3
+		val wordIndex = UInt(WordIndexBits.W) // 2 bits
+		val byteOffset = UInt((if (XLEN == 64) 3 else 2).W) // 3 bits
 	}
 
 //	def CacheMetaArrayReadBus()  = new SRAMReadBus(new MetaBundle, set = Sets, way = Ways)
