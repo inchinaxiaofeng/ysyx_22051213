@@ -225,6 +225,9 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	}
 
 	// critical word first read
+//	val raddr = (if (XLEN == 64) Cat(req.addr(PAddrBits-1,3), 0.U(3.W))
+//							else Cat(req.addr(PAddrBits-1,2), 0.U(2.W)))
+	// Without word first read
 	val raddr = (if (XLEN == 64) Cat(req.addr(PAddrBits-1, WordIndexBits+3), 0.U((WordIndexBits+3).W))
 							else Cat(req.addr(PAddrBits-1, WordIndexBits+2), 0.U((WordIndexBits+2).W)))
 	// dirty block address
@@ -248,10 +251,10 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	io.mmio.req.valid := (state === s_mmioReq)
 
 	// FlushSRAM bundle handshake signal
-	val afterFirstRead = RegInit(false.B)
+//	val afterFirstRead = RegInit(false.B) // FIXME: critical word first
 	val alreadyOutFire = RegEnable(true.B, false.B, io.out.fire) // Reset: false.B
-	val readingFirst = !afterFirstRead && io.mem.resp.fire && (state === s_memReadResp)
-	val inRdataRegDemand = RegEnable(Mux(mmio, io.mmio.resp.bits.data, io.mem.resp.bits.data), Mux(mmio, state === s_mmioResp, readingFirst))
+//	val readingFirst = !afterFirstRead && io.mem.resp.fire && (state === s_memReadResp) // FIXME: critical word first
+	val inRdataRegDemand = RegEnable(Mux(mmio, io.mmio.resp.bits.data, io.mem.resp.bits.data), Mux(mmio, state === s_mmioResp, /*readingFirst*/state === s_memReadResp)) // FIXME: critical word first
 	val releaseLast = Counter(state === s_release, LineBeats)._2
 
 	val respToL1Fire = hitReadBurst && io.out.ready && state2 === s2_dataOK
@@ -259,7 +262,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 
 	switch (state) {
 		is (s_idle) {
-			afterFirstRead := false.B
+//			afterFirstRead := false.B // FIXME: critical word first
 			alreadyOutFire := false.B
 			when (hitReadBurst && io.out.ready) {
 				state := s_release
@@ -291,7 +294,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 
 		is (s_memReadResp) {
 			when (io.mem.resp.fire) {
-				afterFirstRead := true.B
+//				afterFirstRead := true.B // FIXME: critical word first
 				readBeatCnt.inc()
 				when (req.write && req.len =/= 1.U) { writeL2BeatCnt.value := 0.U }
 				when (io.mem.resp.bits.last) { state := s_wait_resp }
@@ -312,7 +315,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	}
 
 	// dataRefill (cyan)
-	val dataRefill = MaskData(io.mem.resp.bits.data, req.data, Mux(readingFirst, wordMask, 0.U(DataBits.W)))
+	val dataRefill = MaskData(io.mem.resp.bits.data, req.data, Mux(/*readingFirst*/state === s_memReadResp, wordMask, 0.U(DataBits.W))) // FIXME: critical word first
 	val dataRefillWriteBus = Wire(CacheDataArrayWriteBus()).apply(
 		valid = (state === s_memReadResp) && io.mem.resp.fire,
 		setIdx = Cat(addr.index, readBeatCnt.value),
@@ -374,7 +377,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 			true.B,
 			Mux(req.write || mmio,
 				state === s_wait_resp,
-				afterFirstRead && !alreadyOutFire
+				afterFirstRead && !alreadyOutFire // FIXME: critical word first
 			)
 		)
 	)
