@@ -225,8 +225,8 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	}
 
 	// critical word first read
-	val raddr = (if (XLEN == 64) Cat(req.addr(PAddrBits-1, (WordIndexBits+3).U), 0.U((WordIndexBits+3).W))
-							else Cat(req.addr(PAddrBits-1, (WordIndexBits+2).U), 0.U((WordIndexBits+2).W)))
+	val raddr = (if (XLEN == 64) Cat(req.addr(PAddrBits-1, WordIndexBits+3), 0.U((WordIndexBits+3).W))
+							else Cat(req.addr(PAddrBits-1, WordIndexBits+2), 0.U((WordIndexBits+2).W)))
 	// dirty block address
 	val waddr = Cat(meta.tag, addr.index, 0.U(OffsetBits.W))
 	io.mem.req.bits.apply(
