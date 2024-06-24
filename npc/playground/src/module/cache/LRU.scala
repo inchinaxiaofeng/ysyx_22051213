@@ -377,7 +377,8 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 			true.B,
 			Mux(req.write || mmio,
 				state === s_wait_resp,
-				afterFirstRead && !alreadyOutFire // FIXME: critical word first
+//				afterFirstRead && !alreadyOutFire // FIXME: critical word first
+				state === s_memReadResp
 			)
 		)
 	)
