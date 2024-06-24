@@ -211,10 +211,10 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	io.dataReadBus.apply(
 		valid = (state === s_memWriteReq || state === s_release) && (state2 === s2_idle),
 		setIdx = Cat(addr.index, Mux(state === s_release, readBeatCnt.value, writeBeatCnt.value)))
-	Debug("[IDX & BeatCnt]SetIdx %d index %d indexWith0 %d ReadBeatCnt %d writeBeatCnt %d\n",
 		Cat(addr.index, Mux(state === s_release, readBeatCnt.value, writeBeatCnt.value)),
 		addr.index, Cat(addr.index, 0.U(log2Up(LineBeats).W)),
 		readBeatCnt.value, writeBeatCnt.value)
+	Debug("[IDX & BeatCnt]SetIdx %d index %d indexWith0 %d ReadBeatCnt %d writeBeatCnt %d\n",
 	val dataWay = RegEnable(io.dataReadBus.resp.data, state2 === s2_dataReadWait)
 	val dataHitWay = Mux1H(io.in.bits.waymask, dataWay).data
 
