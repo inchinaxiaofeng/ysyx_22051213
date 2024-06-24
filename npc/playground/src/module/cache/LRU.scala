@@ -225,9 +225,9 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	}
 
 	// critical word first read
-//	val raddr = (if (XLEN == 64) Cat(req.addr(PAddrBits-1, 3), 0.U(3.W))
-//							else Cat(req.addr(PAddrBits-1, 2), 0.U(2.W)))
-	val raddr = Cat(req.addr(PAddrBits-1, OffsetBits), 0.U(OffsetBits.W))
+	val raddr = (if (XLEN == 64) Cat(req.addr(PAddrBits-1, 3), 0.U(3.W))
+							else Cat(req.addr(PAddrBits-1, 2), 0.U(2.W)))
+//	val raddr = Cat(req.addr(PAddrBits-1, OffsetBits), 0.U(OffsetBits.W))
 	// dirty block address
 	val waddr = Cat(meta.tag, addr.index, 0.U(OffsetBits.W))
 	io.mem.req.bits.apply(
@@ -264,7 +264,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 			alreadyOutFire := false.B
 			when (hitReadBurst && io.out.ready) {
 				state := s_release
-				readBeatCnt.value := Mux(addr.wordIndex === (LineBeats-1).U, 0.U, (addr.wordIndex+1.U))
+				readBeatCnt.value := 0.U//Mux(addr.wordIndex === (LineBeats-1).U, 0.U, (addr.wordIndex+1.U))
 			}.elsewhen ((miss || mmio) && !io.flush) {
 				state := Mux(mmio, s_mmioReq, Mux(!ro.B && meta.dirty, s_memWriteReq, s_memReadReq))
 			}
