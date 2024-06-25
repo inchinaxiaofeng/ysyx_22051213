@@ -248,7 +248,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 //							else Cat(req.addr(PAddrBits-1, 2), 0.U(2.W)))
 	val raddr = (if (XLEN == 64) Cat(addr.tag, addr.index, readBeatCnt.value, 0.U(3.W))
 							else Cat(addr.tag, addr.index, readBeatCnt.value, 0.U(2.W)))
-	Debug("FirstRead %d ReadAddr %x ReadAddrAfterFirstRead %x\n", afterFirstRead, raddr, raddrAfterFirstRead)
+//	Debug("FirstRead %d ReadAddr %x ReadAddrAfterFirstRead %x\n", afterFirstRead, raddr, raddrAfterFirstRead)
 //	val raddr = Cat(req.addr(PAddrBits-1, OffsetBits), 0.U(OffsetBits.W))
 	// dirty block address
 	val waddr = Cat(meta.tag, addr.index, 0.U(OffsetBits.W))
