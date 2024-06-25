@@ -261,7 +261,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 //		last = writeBeatCnt.value === (LineBeats-1).U,
 //		len = LineBeats.U)
 	io.mem.req.bits.apply(
-		addr = Mux(state === s_memReadReq, Mux(afterFirstRead, raddrAfterFirstRead, raddr), waddr),
+		addr = Mux(state === s_memReadReq, raddr waddr),
 		size = (if(XLEN == 64) "b11".U else "b10".U),
 		data = dataHitWay,
 		strb = Fill(DataBytes, 1.U),
