@@ -224,6 +224,25 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		is (s2_dataOK) { when (io.mem.req.fire || hitReadBurst && io.out.ready) { state2 := s2_idle } }
 	}
 
+	// Mem Bundle HandShake signal
+	io.mem.resp.ready := true.B
+	io.mem.req.valid := (state === s_memReadReq) || ((state === s_memWriteReq) && (state2 === s2_dataOK))
+
+	// MMIO Bundle Handshake signal
+	io.mmio.req.bits := req
+	io.mmio.resp.ready := true.B
+	io.mmio.req.valid := (state === s_mmioReq)
+
+	// FlushSRAM bundle handshake signal
+	val afterFirstRead = RegInit(false.B)
+	val alreadyOutFire = RegEnable(true.B, false.B, io.out.fire) // Reset: false.B
+	val readingFirst = !afterFirstRead && io.mem.resp.fire && (state === s_memReadResp)
+	val inRdataRegDemand = RegEnable(Mux(mmio, io.mmio.resp.bits.data, io.mem.resp.bits.data), Mux(mmio, state === s_mmioResp, readingFirst))
+	val releaseLast = Counter(state === s_release, LineBeats)._2
+
+	val respToL1Fire = hitReadBurst && io.out.ready && state2 === s2_dataOK
+	val respToL1Last = Counter((state === s_idle || state === s_release && state2 === s2_dataOK) && hitReadBurst && io.out.ready, LineBeats)._2
+
 	// critical word first read
 	val raddr = (if (XLEN == 64) Cat(req.addr(PAddrBits-1, 3), 0.U(3.W))
 							else Cat(req.addr(PAddrBits-1, 2), 0.U(2.W)))
@@ -245,25 +264,6 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 //		size = 0.U
 //
 //	)
-
-	// Mem Bundle HandShake signal
-	io.mem.resp.ready := true.B
-	io.mem.req.valid := (state === s_memReadReq) || ((state === s_memWriteReq) && (state2 === s2_dataOK))
-
-	// MMIO Bundle Handshake signal
-	io.mmio.req.bits := req
-	io.mmio.resp.ready := true.B
-	io.mmio.req.valid := (state === s_mmioReq)
-
-	// FlushSRAM bundle handshake signal
-	val afterFirstRead = RegInit(false.B)
-	val alreadyOutFire = RegEnable(true.B, false.B, io.out.fire) // Reset: false.B
-	val readingFirst = !afterFirstRead && io.mem.resp.fire && (state === s_memReadResp)
-	val inRdataRegDemand = RegEnable(Mux(mmio, io.mmio.resp.bits.data, io.mem.resp.bits.data), Mux(mmio, state === s_mmioResp, readingFirst))
-	val releaseLast = Counter(state === s_release, LineBeats)._2
-
-	val respToL1Fire = hitReadBurst && io.out.ready && state2 === s2_dataOK
-	val respToL1Last = Counter((state === s_idle || state === s_release && state2 === s2_dataOK) && hitReadBurst && io.out.ready, LineBeats)._2
 
 	switch (state) {
 		is (s_idle) {
