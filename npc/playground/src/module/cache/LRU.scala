@@ -208,11 +208,39 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	val s2_idle :: s2_dataReadWait :: s2_dataOK :: Nil = Enum(3)
 	val state2 = RegInit(s2_idle)
 
+	io.dataReadBus.apply(
+		valid = (state === s_memWriteReq || state === s_release) && (state2 === s2_idle),
+		setIdx = Cat(addr.index, Mux(state === s_release, readBeatCnt.value, writeBeatCnt.value)))
+	Debug("[IDX & BeatCnt]SetIdx %d index %d indexWith0 %d ReadBeatCnt %d writeBeatCnt %d\n",
+		Cat(addr.index, Mux(state === s_release, readBeatCnt.value, writeBeatCnt.value)),
+		addr.index, Cat(addr.index, 0.U(log2Up(LineBeats).W)),
+		readBeatCnt.value, writeBeatCnt.value)
+	val dataWay = RegEnable(io.dataReadBus.resp.data, state2 === s2_dataReadWait)
+	val dataHitWay = Mux1H(io.in.bits.waymask, dataWay).data
+
 	switch (state2) {
 		is (s2_idle) { when (io.dataReadBus.req.fire) { state := s2_dataReadWait } }
 		is (s2_dataReadWait) { state2 := s2_dataOK }
 		is (s2_dataOK) { when (io.mem.req.fire || hitReadBurst && io.out.ready) { state2 := s2_idle } }
 	}
+
+	// critical word first read
+	val raddr = (if (XLEN == 64) Cat(req.addr(PAddrBits-1, 3), 0.U(3.W))
+							else Cat(req.addr(PAddrBits-1, 2), 0.U(2.W)))
+	// dirty block address
+	val waddr = Cat(meta.tag, addr.index, 0.U(OffsetBits.W))
+	io.mem.req.bits.apply(
+		addr = Mux(state === s_memReadReq, raddr, waddr),
+		size = (if(XLEN == 64) "b11".U else "b10".U),
+		data = dataHitWay,
+		strb = Fill(DataBytes, 1.U),
+		write = state =/= s_memReadReq,
+		last = writeBeatCnt.value === (LineBeats-1).U,
+		len = LineBeats.U)
+
+	// Mem Bundle HandShake signal
+	io.mem.resp.ready := true.B
+	io.mem.req.valid := (state === s_memReadReq) || ((state === s_memWriteReq) && (state2 === s2_dataOK))
 
 	// MMIO Bundle Handshake signal
 	io.mmio.req.bits := req
@@ -228,41 +256,6 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 
 	val respToL1Fire = hitReadBurst && io.out.ready && state2 === s2_dataOK
 	val respToL1Last = Counter((state === s_idle || state === s_release && state2 === s2_dataOK) && hitReadBurst && io.out.ready, LineBeats)._2
-
-	// critical word first read
-	val raddr = (if (XLEN == 64) Cat(req.addr(PAddrBits-1, 3), 0.U(3.W))
-							else Cat(req.addr(PAddrBits-1, 2), 0.U(2.W)))
-//	val raddr = (if (XLEN == 64) Cat(addr.tag, addr.index, readBeatCnt.value, 0.U(3.W))
-//							else Cat(addr.tag, addr.index, readBeatCnt.value, 0.U(2.W)))
-	// dirty block address
-	val waddr = Cat(meta.tag, addr.index, 0.U(OffsetBits.W))
-	io.mem.req.bits.apply(
-		addr = Mux(state === s_memReadReq, raddr, waddr),
-		size = (if(XLEN == 64) "b11".U else "b10".U),
-		data = dataHitWay,
-		strb = Fill(DataBytes, 1.U),
-		write = state =/= s_memReadReq,
-		last = writeBeatCnt.value === (LineBeats-1).U,
-		len = LineBeats.U)
-//	io.mem.req.bits.apply(
-//		addr = Mux(state === s_memReadReq, raddr, waddr),
-//		size = (if(XLEN == 64) "b11".U else "b10".U),
-//		data = dataHitWay,
-//		strb = Fill(DataBytes, 1.U),
-//		write = state =/= s_memReadReq,
-//		last = writeBeatCnt.value === (LineBeats-1).U,
-//		len = 1.U)
-
-	io.dataReadBus.apply(
-		valid = (state === s_memWriteReq || state === s_release) && (state2 === s2_idle),
-		setIdx = Cat(addr.index, Mux(state === s_release, readBeatCnt.value, writeBeatCnt.value)))
-
-	val dataWay = RegEnable(io.dataReadBus.resp.data, state2 === s2_dataReadWait)
-	val dataHitWay = Mux1H(io.in.bits.waymask, dataWay).data
-
-// Mem Bundle HandShake signal
-	io.mem.resp.ready := true.B
-	io.mem.req.valid := (state === s_memReadReq) || ((state === s_memWriteReq) && (state2 === s2_dataOK))
 
 	switch (state) {
 		is (s_idle) {
@@ -432,7 +425,7 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 	metaArray.io.w		<> s3.io.metaWriteBus
 	dataArray.io.w		<> s3.io.dataWriteBus
 
-	Debug(s1.io.metaReadBus.req.valid,  "[READ req] meta setIdx %d data setIdx %d\n", s1.io.metaReadBus.req.bits.setIdx, s1.io.dataReadBus.req.bits.setIdx)
+	Debug(s1.io.metaReadBus.req.valid, "[READ req] meta setIdx %d data setIdx %d\n", s1.io.metaReadBus.req.bits.setIdx, s1.io.dataReadBus.req.bits.setIdx)
 	Debug(s3.io.metaWriteBus.req.valid, "_______________________________[META Write] setIdx %d tag %x valid %d dirty %d waymask %b\n", s3.io.metaWriteBus.req.bits.setIdx, s3.io.metaWriteBus.req.bits.data.tag, s3.io.metaWriteBus.req.bits.data.valid, s3.io.metaWriteBus.req.bits.data.dirty, s3.io.metaWriteBus.req.bits.waymask.getOrElse(0.U))
 	Debug(s3.io.dataWriteBus.req.valid, "[DATA Write] setIdx %d data %x waymask %b\n", s3.io.dataWriteBus.req.bits.setIdx, s3.io.dataWriteBus.req.bits.data.data, s3.io.dataWriteBus.req.bits.waymask.getOrElse(0.U))
 
