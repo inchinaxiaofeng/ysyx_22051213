@@ -227,7 +227,8 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	// critical word first read
 	val raddr = (if (XLEN == 64) Cat(req.addr(PAddrBits-1, 3), 0.U(3.W))
 							else Cat(req.addr(PAddrBits-1, 2), 0.U(2.W)))
-	Debug("Read Addr %x\n", raddr)
+	val raddrAfterFirstRead = Cat(req.addr.index, readBeatCnt.value)
+	Debug("FirstRead %d ReadAddr %x ReadAddrAfterFirstRead %x\n", afterFirstRead, raddr, raddrAfterFirstRead)
 //	val raddr = Cat(req.addr(PAddrBits-1, OffsetBits), 0.U(OffsetBits.W))
 	// dirty block address
 	val waddr = Cat(meta.tag, addr.index, 0.U(OffsetBits.W))
@@ -239,6 +240,11 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		write = state =/= s_memReadReq,
 		last = writeBeatCnt.value === (LineBeats-1).U,
 		len = LineBeats.U)
+//	io.mem.req.bits.apply(
+//		addr = Mux(state === s_memReadReq, Mux(afterFirstRead, raddrAfterFirstRead, raddr), waddr),
+//		size = 0.U
+//
+//	)
 
 	// Mem Bundle HandShake signal
 	io.mem.resp.ready := true.B
@@ -427,7 +433,7 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 	metaArray.io.w		<> s3.io.metaWriteBus
 	dataArray.io.w		<> s3.io.dataWriteBus
 
-	Debug(s1.io.metaReadBus.req.valid, "[READ req] meta setIdx %d data setIdx %d\n", s1.io.metaReadBus.req.bits.setIdx, s1.io.dataReadBus.req.bits.setIdx)
+	Debug(s1.io.metaReadBus.req.valid,  "[READ req] meta setIdx %d data setIdx %d\n", s1.io.metaReadBus.req.bits.setIdx, s1.io.dataReadBus.req.bits.setIdx)
 	Debug(s3.io.metaWriteBus.req.valid, "_______________________________[META Write] setIdx %d tag %x valid %d dirty %d waymask %b\n", s3.io.metaWriteBus.req.bits.setIdx, s3.io.metaWriteBus.req.bits.data.tag, s3.io.metaWriteBus.req.bits.data.valid, s3.io.metaWriteBus.req.bits.data.dirty, s3.io.metaWriteBus.req.bits.waymask.getOrElse(0.U))
 	Debug(s3.io.dataWriteBus.req.valid, "[DATA Write] setIdx %d data %x waymask %b\n", s3.io.dataWriteBus.req.bits.setIdx, s3.io.dataWriteBus.req.bits.data.data, s3.io.dataWriteBus.req.bits.waymask.getOrElse(0.U))
 
