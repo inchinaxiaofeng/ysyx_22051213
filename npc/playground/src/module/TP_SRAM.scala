@@ -30,7 +30,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	mem.io.clk := clock
 	mem.io.rst := reset
 
-	Debug("linebeatBits %d\n", log2Up(io.ar.bits.len))
+	Debug("linebeatBits %d\n", log2Up(io.ar.bits.len).asUInt)
 
 //	val readStartAddr = io.ar.addr
 
