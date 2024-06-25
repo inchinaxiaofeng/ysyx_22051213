@@ -100,3 +100,8 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	// if not ready, anything can be resp
 	io.r.bits.apply(data = mem.io.oReadData, resp = Mux(io.r.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U, last = readBeatCnt.value === (io.ar.bits.len - 1.U))
 }
+
+//class TP_SRAM_Lite(cnt: Int) extends MarCoreModule {
+//	implicit val moduleName: String = this.name
+//	val io = IO(Flipped(new AXI4))
+//}

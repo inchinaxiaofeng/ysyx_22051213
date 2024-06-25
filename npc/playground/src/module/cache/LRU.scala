@@ -244,26 +244,30 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	val respToL1Last = Counter((state === s_idle || state === s_release && state2 === s2_dataOK) && hitReadBurst && io.out.ready, LineBeats)._2
 
 	// critical word first read
-	val raddr = (if (XLEN == 64) Cat(req.addr(PAddrBits-1, 3), 0.U(3.W))
-							else Cat(req.addr(PAddrBits-1, 2), 0.U(2.W)))
-	val raddrAfterFirstRead = Cat(addr.tag, addr.index, readBeatCnt.value, 0.U(3.W))
+//	val raddr = (if (XLEN == 64) Cat(req.addr(PAddrBits-1, 3), 0.U(3.W))
+//							else Cat(req.addr(PAddrBits-1, 2), 0.U(2.W)))
+	val raddr = (if (XLEN == 64) Cat(addr.tag, addr.index, readBeatCnt.value, 0.U(3.W))
+							else Cat(addr.tag, addr.index, readBeatCnt.value, 0.U(2.W)))
 	Debug("FirstRead %d ReadAddr %x ReadAddrAfterFirstRead %x\n", afterFirstRead, raddr, raddrAfterFirstRead)
 //	val raddr = Cat(req.addr(PAddrBits-1, OffsetBits), 0.U(OffsetBits.W))
 	// dirty block address
 	val waddr = Cat(meta.tag, addr.index, 0.U(OffsetBits.W))
+//	io.mem.req.bits.apply(
+//		addr = Mux(state === s_memReadReq, raddr, waddr),
+//		size = (if(XLEN == 64) "b11".U else "b10".U),
+//		data = dataHitWay,
+//		strb = Fill(DataBytes, 1.U),
+//		write = state =/= s_memReadReq,
+//		last = writeBeatCnt.value === (LineBeats-1).U,
+//		len = LineBeats.U)
 	io.mem.req.bits.apply(
-		addr = Mux(state === s_memReadReq, raddr, waddr),
+		addr = Mux(state === s_memReadReq, Mux(afterFirstRead, raddrAfterFirstRead, raddr), waddr),
 		size = (if(XLEN == 64) "b11".U else "b10".U),
 		data = dataHitWay,
 		strb = Fill(DataBytes, 1.U),
 		write = state =/= s_memReadReq,
 		last = writeBeatCnt.value === (LineBeats-1).U,
-		len = LineBeats.U)
-//	io.mem.req.bits.apply(
-//		addr = Mux(state === s_memReadReq, Mux(afterFirstRead, raddrAfterFirstRead, raddr), waddr),
-//		size = 0.U
-//
-//	)
+		len = 1.U)
 
 	switch (state) {
 		is (s_idle) {
