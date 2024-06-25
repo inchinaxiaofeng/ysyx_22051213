@@ -30,6 +30,10 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	mem.io.clk := clock
 	mem.io.rst := reset
 
+	Debug("linebeatBits %d\n", log2Up(io.ar.bits.len))
+
+//	val readStartAddr = io.ar.addr
+
 	val s_idle :: s_exec :: Nil = Enum(2)
 	val readBeatCnt		= Counter(cnt)
 	val writeBeatCnt	= Counter(cnt)
@@ -38,7 +42,6 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 
 	switch (state_load) {
 		is (s_idle) {
-//			Debug("[State Load] s_idle\n")
 			readBeatCnt.reset()
 			when (io.ar.fire) {
 				state_load := s_exec
@@ -46,7 +49,6 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 		}
 
 		is (s_exec) {
-//			Debug("[State Load] s_exec\n")
 			readBeatCnt.inc()
 			when (io.r.fire && (readBeatCnt.value === (io.ar.bits.len - 1.U))) { state_load := s_idle }
 		}
@@ -54,7 +56,6 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 
 	switch (state_store) {
 		is (s_idle) {
-//			Debug("[State Store] s_idle\n")
 			writeBeatCnt.reset()
 			when (io.aw.fire && io.w.fire) {
 				state_store := s_exec
@@ -62,7 +63,6 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 		}
 
 		is (s_exec) {
-//			Debug("[State Store] s_exec\n")
 			writeBeatCnt.inc()
 			when (io.b.fire && (writeBeatCnt.value === (io.aw.bits.len - 1.U))) { state_store := s_idle }
 		}
@@ -100,8 +100,3 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	// if not ready, anything can be resp
 	io.r.bits.apply(data = mem.io.oReadData, resp = Mux(io.r.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U, last = readBeatCnt.value === (io.ar.bits.len - 1.U))
 }
-
-//class TP_SRAM_Lite(cnt: Int) extends MarCoreModule {
-//	implicit val moduleName: String = this.name
-//	val io = IO(Flipped(new AXI4))
-//}
