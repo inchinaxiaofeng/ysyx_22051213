@@ -443,8 +443,8 @@ class VSimTop___024root final : public VerilatedModule {
         CData/*0:0*/ __VactContinue;
         SData/*8:0*/ SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__btb__DOT___resetSet;
         SData/*8:0*/ SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__btb__DOT__array_0_ext__DOT___GEN_0;
-        SData/*10:0*/ SimTop__DOT__TP_SRAM__DOT___rUpperBoundAddr_T;
-        SData/*10:0*/ SimTop__DOT__MMIO__DOT___rUpperBoundAddr_T;
+        SData/*15:0*/ SimTop__DOT__TP_SRAM__DOT___rUpperBoundAddr_T;
+        SData/*15:0*/ SimTop__DOT__MMIO__DOT___rUpperBoundAddr_T;
         IData/*31:0*/ SimTop__DOT___bridge_2_io_out_aw_bits_addr;
         IData/*31:0*/ SimTop__DOT___bridge_1_io_out_aw_bits_addr;
         IData/*31:0*/ SimTop__DOT___arbiter_Arbiter_ar_bits_addr;
@@ -734,9 +734,9 @@ class VSimTop___024root final : public VerilatedModule {
         QData/*63:0*/ SimTop__DOT__arbiter__DOT__c_3;
         QData/*63:0*/ SimTop__DOT__arbiter__DOT__c_4;
         QData/*63:0*/ SimTop__DOT__arbiter__DOT__c_5;
-        QData/*42:0*/ SimTop__DOT__TP_SRAM__DOT__rLowerBoundAddr;
+        QData/*47:0*/ SimTop__DOT__TP_SRAM__DOT__rLowerBoundAddr;
         QData/*63:0*/ SimTop__DOT__TP_SRAM__DOT__c;
-        QData/*42:0*/ SimTop__DOT__MMIO__DOT__rLowerBoundAddr;
+        QData/*47:0*/ SimTop__DOT__MMIO__DOT__rLowerBoundAddr;
         QData/*63:0*/ SimTop__DOT__MMIO__DOT__c;
         QData/*63:0*/ SimTop__DOT__MMIO__DOT__iWriteData;
     };
