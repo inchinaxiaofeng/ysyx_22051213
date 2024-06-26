@@ -79,7 +79,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 
 	val rStartAddr	= RegInit(0.U(AXI4Parameters.addrBits.W))
 	rStartAddr := Mux(io.ar.valid, io.ar.bits.addr,
-		Mux(rStartAddr === rUpperBoundAddr, rLowerBoundAddr, rStartAddr+(1.U << rBurstLen))
+		Mux(rStartAddr === rUpperBoundAddr, rLowerBoundAddr, rStartAddr+(1.U << rBeatSize))
 	)
 
 	Debug("rStartAddr %x\n", rStartAddr)
