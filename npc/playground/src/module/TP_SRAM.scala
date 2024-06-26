@@ -88,7 +88,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	val rUpperBoundAddr = rLowerBoundAddr + (rStepAddr * rBurstLen)
 	val wAlignedAddr	= (wAddr / wStepAddr) * wBurstLen
 	val wLowerBoundAddr	= (wAddr / (wStepAddr * wBurstLen)) * (wStepAddr * wBurstLen)
-	val wUpperBoundAddr	= wLowerBoundAddr + (wStepAddr * (wBurstLen-1.U))
+	val wUpperBoundAddr	= wLowerBoundAddr + (wStepAddr * (wBurstLen - 0.U))
 
 	val rWrapAddr = RegInit(0.U(AXI4Parameters.addrBits.W))
 	rWrapAddr := Mux(io.ar.valid, io.ar.bits.addr,
