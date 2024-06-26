@@ -29,8 +29,8 @@ class SimTop extends Module {
 	val arbiter = Module(new AXI4_Arbiter)
 	val mainMemory	= Module(new TP_SRAM(cnt = 8))
 	val mmio		= Module(new TP_SRAM(cnt = 8))
-	forceName(mmio, "MMIO")
-	forceName(mainMemory, "MainMemory")
+//	forceName(mmio, "MMIO")
+//	forceName(mainMemory, "MainMemory")
 
 	io.debugBus <> core.io.debugBus
 
