@@ -32,7 +32,7 @@ class VSimTop__Syms final : public VerilatedSyms {
     // SCOPE NAMES
     VerilatedScope __Vscope_SimTop__MMIO;
     VerilatedScope __Vscope_SimTop__MMIO__mem;
-    VerilatedScope __Vscope_SimTop__TP_SRAM__mem;
+    VerilatedScope __Vscope_SimTop__MainMemory__mem;
     VerilatedScope __Vscope_SimTop__core__backend__exu__alu;
     VerilatedScope __Vscope_SimTop__core__io_dmem_cache__s2;
     VerilatedScope __Vscope_SimTop__core__io_dmem_cache__s3;

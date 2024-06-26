@@ -26,7 +26,7 @@ VSimTop__Syms::VSimTop__Syms(VerilatedContext* contextp, const char* namep, VSim
     // Setup scopes
     __Vscope_SimTop__MMIO.configure(this, name(), "SimTop.MMIO", "MMIO", -12, VerilatedScope::SCOPE_OTHER);
     __Vscope_SimTop__MMIO__mem.configure(this, name(), "SimTop.MMIO.mem", "mem", -12, VerilatedScope::SCOPE_OTHER);
-    __Vscope_SimTop__TP_SRAM__mem.configure(this, name(), "SimTop.TP_SRAM.mem", "mem", -12, VerilatedScope::SCOPE_OTHER);
+    __Vscope_SimTop__MainMemory__mem.configure(this, name(), "SimTop.MainMemory.mem", "mem", -12, VerilatedScope::SCOPE_OTHER);
     __Vscope_SimTop__core__backend__exu__alu.configure(this, name(), "SimTop.core.backend.exu.alu", "alu", -12, VerilatedScope::SCOPE_OTHER);
     __Vscope_SimTop__core__io_dmem_cache__s2.configure(this, name(), "SimTop.core.io_dmem_cache.s2", "s2", -12, VerilatedScope::SCOPE_OTHER);
     __Vscope_SimTop__core__io_dmem_cache__s3.configure(this, name(), "SimTop.core.io_dmem_cache.s3", "s3", -12, VerilatedScope::SCOPE_OTHER);
