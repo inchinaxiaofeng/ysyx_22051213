@@ -68,10 +68,12 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 
 	val rAddr	= RegEnable(io.ar.bits.addr, 0.U, io.ar.valid)
 	val wAddr	= RegEnable(io.aw.bits.addr, 0.U, io.aw.valid)
-	val rBeatSize	= RegEnable(io.ar.bits.size, 0.U, io.ar.valid)
-	val wBeatSize	= RegEnable(io.aw.bits.size, 0.U, io.aw.valid)
-	val rBurstLen	= RegEnable(io.ar.bits.len , 0.U, io.ar.valid)
-	val wBurstLen	= RegEnable(io.aw.bits.len , 0.U, io.aw.valid)
+	val rBurstType	= RegEnable(io.ar.bits.burst, 0.U, io.ar.valid)
+	val wBurstType	= RegEnable(io.aw.bits.burst, 0.U, io.aw.valid)
+	val rBeatSize	= RegEnable(io.ar.bits.size,  0.U, io.ar.valid)
+	val wBeatSize	= RegEnable(io.aw.bits.size,  0.U, io.aw.valid)
+	val rBurstLen	= RegEnable(io.ar.bits.len ,  0.U, io.ar.valid)
+	val wBurstLen	= RegEnable(io.aw.bits.len ,  0.U, io.aw.valid)
 	// 步进地址
 	val rStepAddr	= 1.U << rBeatSize
 	val wStepAddr	= 1.U << wBeatSize
@@ -102,8 +104,16 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	val iByteMask	= RegEnable(io.w.bits.strb , 0.U, io.w.valid)
 
 	/* Just push the data to SRAM and use enable signal control */
-	mem.io.iReadAddr	:= rIncAddr
-	mem.io.iWriteAddr	:= wIncAddr
+	mem.io.iReadAddr	:= MuxLookup(rBurstType, rIncAddr, Seq(
+			AXI4Parameters.BURST_INCR	-> rIncAddr,
+			AXI4Parameters.BURST_WRAP	-> rWrapAddr,
+			AXI4Parameters.BURST_FIXED	-> rAddr
+		))
+	mem.io.iWriteAddr	:= MuxLookup(wBurstType, wIncAddr, Seq(
+			AXI4Parameters.BURST_INCR	-> wIncAddr,
+			AXI4Parameters.BURST_WRAP	-> wWrapAddr,
+			AXI4Parameters.BURST_FIXED	-> wAddr
+		))
 	mem.io.iWriteData	:= iWriteData
 	mem.io.iByteMask	:= iByteMask
 
