@@ -8,8 +8,12 @@ import utils._
 
 object AXI4Parameters extends HasMarCoreParameter {
 	// These are all fixed by the AXI4 standard:
-	val lenBits		= 8
-	val sizeBits	= 3
+	/* 1~256 for burst type: INCR; 
+	 * 1~16 for other burst type; 
+	 * Only 2, 4, 8 or 16 is valid for burst type: WARP;
+	 */
+	val lenBits		= 8 // burst len
+	val sizeBits	= 3 // 1b ~ 128b
 	val burstBits	= 2
 	val cacheBits	= 4
 	val protBits	= 3

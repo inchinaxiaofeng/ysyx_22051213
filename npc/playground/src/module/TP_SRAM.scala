@@ -25,12 +25,12 @@ class MEM extends BlackBox {
 class TP_SRAM(cnt: Int) extends MarCoreModule {
 	implicit val moduleName: String = this.name
 	val io	= IO(Flipped(new AXI4))
+	assert(!io.ar.bits.valid || (io.ar.bits.burst === AXI4Parameters.BURST_WRAP && (io.ar.bits.len === 2.U | io.ar.bits.len === 4.U | io.ar.bits.len === 8.U | io.ar.bits.len === 16.U)))
+	assert(!io.aw.bits.valid || (io.aw.bits.burst === AXI4Parameters.BURST_WRAP && (io.aw.bits.len === 2.U | io.aw.bits.len === 4.U | io.aw.bits.len === 8.U | io.aw.bits.len === 16.U)))
 
 	val mem	= Module(new MEM())
 	mem.io.clk := clock
 	mem.io.rst := reset
-
-	Debug("linebeatBits %d\n", io.ar.bits.len)
 
 	val s_idle :: s_exec :: Nil = Enum(2)
 	val readBeatCnt		= Counter(cnt)
@@ -65,6 +65,17 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 			when (io.b.fire && (writeBeatCnt.value === (io.aw.bits.len - 1.U))) { state_store := s_idle }
 		}
 	}
+
+	val rStartAddr		= RegEnable(io.ar.bits.addr, 0.U, io.ar.valid)
+	rStartAddr := rStartAddr + 4.U
+	val rSizeOfBeats	= io.ar.bits.size
+	val rLenOfBurst		= io.ar.bits.len
+	val rAlignedAddr	= (rStartAddr / rSizeOfBeats) * rSizeOfBeats
+	// Wrap bound addr
+	val rLowerBoundAddr	= (rStartAddr / (rSizeOfBeats * rLenOfBurst)) * (rSizeOfBeats * rLenOfBurst)
+	val rUpperBoundAddr = rLowerBoundAddr + (rSizeOfBeats * rLenOfBurst)
+
+	Debug("rStartAddr %x\n", rStartAddr)
 
 	val iReadAddr	= RegEnable(io.ar.bits.addr, 0.U, io.ar.valid)
 	val iWriteAddr	= RegEnable(io.aw.bits.addr, 0.U, io.aw.valid)
