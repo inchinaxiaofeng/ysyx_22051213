@@ -470,7 +470,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
         VL_FWRITEF(0x80000002U,"rStartAddr %x in [%x, %x]: BeatSize %3# BurstLen %3#\n",
-                   32,vlSelf->SimTop__DOT__TP_SRAM__DOT__rStartAddr,
+                   32,vlSelf->SimTop__DOT__TP_SRAM__DOT__rAccessAddr,
                    48,vlSelf->SimTop__DOT__TP_SRAM__DOT__rLowerBoundAddr,
                    48,(0xffffffffffffULL & (vlSelf->SimTop__DOT__TP_SRAM__DOT__rLowerBoundAddr 
                                             + (QData)((IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT___rUpperBoundAddr_T)))),
@@ -499,7 +499,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
         VL_FWRITEF(0x80000002U,"rStartAddr %x in [%x, %x]: BeatSize %3# BurstLen %3#\n",
-                   32,vlSelf->SimTop__DOT__MMIO__DOT__rStartAddr,
+                   32,vlSelf->SimTop__DOT__MMIO__DOT__rAccessAddr,
                    48,vlSelf->SimTop__DOT__MMIO__DOT__rLowerBoundAddr,
                    48,(0xffffffffffffULL & (vlSelf->SimTop__DOT__MMIO__DOT__rLowerBoundAddr 
                                             + (QData)((IData)(vlSelf->SimTop__DOT__MMIO__DOT___rUpperBoundAddr_T)))),
@@ -2684,8 +2684,8 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         __Vdly__SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT___resetSet = 0U;
         __Vdly__SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT___T = 1U;
         __Vdly__SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT___resetSet = 0U;
-        vlSelf->SimTop__DOT__TP_SRAM__DOT__rStartAddr = 0U;
-        vlSelf->SimTop__DOT__MMIO__DOT__rStartAddr = 0U;
+        vlSelf->SimTop__DOT__TP_SRAM__DOT__rAccessAddr = 0U;
+        vlSelf->SimTop__DOT__MMIO__DOT__rAccessAddr = 0U;
         __Vdly__SimTop__DOT__core__DOT__mmioXbar__DOT__state = 0U;
         __Vdly__SimTop__DOT__TP_SRAM__DOT__writeBeatCnt_value = 0U;
         __Vdly__SimTop__DOT__TP_SRAM__DOT__state_store = 0U;
@@ -2925,23 +2925,23 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         } else {
             __Vdly__SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT___T = 0U;
         }
-        vlSelf->SimTop__DOT__TP_SRAM__DOT__rStartAddr 
+        vlSelf->SimTop__DOT__TP_SRAM__DOT__rAccessAddr 
             = ((IData)(vlSelf->SimTop__DOT___arbiter_Arbiter_ar_valid)
                 ? vlSelf->SimTop__DOT___arbiter_Arbiter_ar_bits_addr
-                : (((QData)((IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__rStartAddr)) 
+                : (((QData)((IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__rAccessAddr)) 
                     == (0xffffffffffffULL & (vlSelf->SimTop__DOT__TP_SRAM__DOT__rLowerBoundAddr 
                                              + (QData)((IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT___rUpperBoundAddr_T)))))
                     ? (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__rLowerBoundAddr)
-                    : (vlSelf->SimTop__DOT__TP_SRAM__DOT__rStartAddr 
+                    : (vlSelf->SimTop__DOT__TP_SRAM__DOT__rAccessAddr 
                        + (0xffU & ((IData)(1U) << (IData)(vlSelf->SimTop__DOT__TP_SRAM__DOT__rBeatSize))))));
-        vlSelf->SimTop__DOT__MMIO__DOT__rStartAddr 
+        vlSelf->SimTop__DOT__MMIO__DOT__rAccessAddr 
             = ((IData)(vlSelf->SimTop__DOT___bridge_2_io_out_ar_valid)
                 ? vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_addr
-                : (((QData)((IData)(vlSelf->SimTop__DOT__MMIO__DOT__rStartAddr)) 
+                : (((QData)((IData)(vlSelf->SimTop__DOT__MMIO__DOT__rAccessAddr)) 
                     == (0xffffffffffffULL & (vlSelf->SimTop__DOT__MMIO__DOT__rLowerBoundAddr 
                                              + (QData)((IData)(vlSelf->SimTop__DOT__MMIO__DOT___rUpperBoundAddr_T)))))
                     ? (IData)(vlSelf->SimTop__DOT__MMIO__DOT__rLowerBoundAddr)
-                    : (vlSelf->SimTop__DOT__MMIO__DOT__rStartAddr 
+                    : (vlSelf->SimTop__DOT__MMIO__DOT__rAccessAddr 
                        + (0xffU & ((IData)(1U) << (IData)(vlSelf->SimTop__DOT__MMIO__DOT__rBeatSize))))));
         if (vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___T) {
             if (vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___T_1) {

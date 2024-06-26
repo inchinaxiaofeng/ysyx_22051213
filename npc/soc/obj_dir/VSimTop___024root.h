@@ -500,10 +500,10 @@ class VSimTop___024root final : public VerilatedModule {
         IData/*25:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__wdataword;
         IData/*31:0*/ SimTop__DOT__TP_SRAM__DOT__iReadAddr;
         IData/*31:0*/ SimTop__DOT__TP_SRAM__DOT__iWriteAddr;
-        IData/*31:0*/ SimTop__DOT__TP_SRAM__DOT__rStartAddr;
+        IData/*31:0*/ SimTop__DOT__TP_SRAM__DOT__rAccessAddr;
         IData/*31:0*/ SimTop__DOT__MMIO__DOT__iReadAddr;
         IData/*31:0*/ SimTop__DOT__MMIO__DOT__iWriteAddr;
-        IData/*31:0*/ SimTop__DOT__MMIO__DOT__rStartAddr;
+        IData/*31:0*/ SimTop__DOT__MMIO__DOT__rAccessAddr;
         IData/*25:0*/ __VdfgTmp_hf5698df4__0;
         IData/*25:0*/ __VdfgTmp_hfccc8ef9__0;
         IData/*25:0*/ __VdfgTmp_h88d08072__0;
