@@ -73,28 +73,28 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	val rBurstLen	= RegEnable(io.ar.bits.len , 0.U, io.ar.valid)
 	val wBurstLen	= RegEnable(io.aw.bits.len , 0.U, io.aw.valid)
 	// 步进地址
-	val rIncAddr	= 1.U << rBeatSize
-	val wIncAddr	= 1.U << wBeatSize
+	val rStepAddr	= 1.U << rBeatSize
+	val wStepAddr	= 1.U << wBeatSize
 	
 	// Incr addr
-	val rIncAddr = rAddr + (readBeatCnt.value * rIncAddr)
-	val wIncAddr = wAddr + (writeBeatCnt.value * wIncAddr)
+	val rIncAddr = rAddr + (readBeatCnt.value * rStepAddr)
+	val wIncAddr = wAddr + (writeBeatCnt.value * wStepAddr)
 
 	// Wrap addr
-	val rAlignedAddr	= (rAddr / rIncAddr) * rBurstLen
-	val rLowerBoundAddr	= (rAddr / (rIncAddr * rBurstLen)) * (rIncAddr * rBurstLen)
-	val rUpperBoundAddr = rLowerBoundAddr + (rIncAddr * rBurstLen)
-	val wAlignedAddr	= (wAddr / wIncAddr) * wBurstLen
-	val wLowerBoundAddr	= (wAddr / (wIncAddr * wBurstLen)) * (wIncAddr * wBurstLen)
-	val wUpperBoundAddr	= wLowerBoundAddr + (wIncAddr * wBurstLen)
+	val rAlignedAddr	= (rAddr / rStepAddr) * rBurstLen
+	val rLowerBoundAddr	= (rAddr / (rStepAddr * rBurstLen)) * (rStepAddr * rBurstLen)
+	val rUpperBoundAddr = rLowerBoundAddr + (rStepAddr * rBurstLen)
+	val wAlignedAddr	= (wAddr / wStepAddr) * wBurstLen
+	val wLowerBoundAddr	= (wAddr / (wStepAddr * wBurstLen)) * (wStepAddr * wBurstLen)
+	val wUpperBoundAddr	= wLowerBoundAddr + (wStepAddr * wBurstLen)
 
 	val rWrapAddr = RegInit(0.U(AXI4Parameters.addrBits.W))
 	rWrapAddr := Mux(io.ar.valid, io.ar.bits.addr,
-		Mux(rWrapAddr === rUpperBoundAddr, rLowerBoundAddr, rWrapAddr+rIncAddr)
+		Mux(rWrapAddr === rUpperBoundAddr, rLowerBoundAddr, rWrapAddr+rStepAddr)
 	)
 	val wWrapAddr = RegInit(0.U(AXI4Parameters.addrBits.W))
 	wWrapAddr := Mux(io.aw.valid, io.aw.bits.addr,
-		Mux(wWrapAddr === wUpperBoundAddr, wLowerBoundAddr, wWrapAddr+wIncAddr))
+		Mux(wWrapAddr === wUpperBoundAddr, wLowerBoundAddr, wWrapAddr+wStepAddr))
 
 	Debug("rWrapAddr %x in [%x, %x]; wWrapAddr %d in [%x, %x]\n", rWrapAddr, rLowerBoundAddr, rUpperBoundAddr, wWrapAddr, wLowerBoundAddr, wUpperBoundAddr)
 
