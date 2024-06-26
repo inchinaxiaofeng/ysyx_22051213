@@ -28,7 +28,9 @@ class SimTop extends Module {
 	val core = Module(new Core()(config))
 	val arbiter = Module(new AXI4_Arbiter)
 	val TP_SRAM = Module(new TP_SRAM(cnt = 8))
+	TP_SRAM.suggestName("Main Memory")
 	val MMIO	= Module(new TP_SRAM(cnt = 8))
+	MMIO.suggestName("MMIO")
 
 	io.debugBus <> core.io.debugBus
 
