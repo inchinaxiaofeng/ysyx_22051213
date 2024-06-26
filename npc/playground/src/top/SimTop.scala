@@ -27,17 +27,17 @@ class SimTop extends Module {
 	val io = IO(new SimTopIO())
 	val core = Module(new Core()(config))
 	val arbiter = Module(new AXI4_Arbiter)
-	val TP_SRAM = Module(new TP_SRAM(cnt = 8))
-	forceName(TP_SRAM, "MainMemory")
-	val MMIO	= Module(new TP_SRAM(cnt = 8))
-	forceName(MMIO, "MMIO")
+	val mainMemory	= Module(new TP_SRAM(cnt = 8))
+	val mmio		= Module(new TP_SRAM(cnt = 8))
+	forceName(mmio, "MMIO")
+	forceName(mainMemory, "MainMemory")
 
 	io.debugBus <> core.io.debugBus
 
 	core.io.imem.toAXI4(isFromCache = true)		<> arbiter.InstFetch
 	core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore
-	core.io.mmio.toAXI4(isFromCache = false)	<> MMIO.io
-	arbiter.Arbiter	<> TP_SRAM.io
+	core.io.mmio.toAXI4(isFromCache = false)	<> mmio.io
+	arbiter.Arbiter	<> mainMemory.io
 
 	if (Settings.get("DiffTestGPR")) {
 		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.regs(i)
