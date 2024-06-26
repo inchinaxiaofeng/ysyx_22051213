@@ -41,7 +41,6 @@ sealed class LRUCacheStage1(implicit val cacheConfig: CacheConfig) extends Cache
 
 	io.out.bits.req := io.in.bits
 	io.out.valid := io.in.valid && io.metaReadBus.req.ready && io.dataReadBus.req.ready
-//	Debug("inv %d metar %d datar %d\n", io.in.valid, io.metaReadBus.req.ready, io.dataReadBus.req.ready)
 	io.in.ready := (!io.in.valid || io.out.fire) && io.metaReadBus.req.ready && io.dataReadBus.req.ready
 }
 
@@ -85,13 +84,13 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 	val forwardWaymask = forwardMeta.waymask.getOrElse("1".U).asBools
 	forwardWaymask.zipWithIndex.map { case (w, i) =>
 		metaWay(i) := Mux(pickForwardMeta && w, forwardMeta.data, io.metaReadResp(i))
-		Debug("Forward %d, forwardMeta v%d tag%x, metaReadResp%d v%d tag%x d%d\n",
-			pickForwardMeta, forwardMeta.data.valid, forwardMeta.data.tag,
-			i.U, io.metaReadResp(i).valid, io.metaReadResp(i).tag, io.metaReadResp(i).dirty)
+//		Debug("Forward %d, forwardMeta v%d tag%x, metaReadResp%d v%d tag%x d%d\n",
+//			pickForwardMeta, forwardMeta.data.valid, forwardMeta.data.tag,
+//			i.U, io.metaReadResp(i).valid, io.metaReadResp(i).tag, io.metaReadResp(i).dirty)
 	}
 
 	val hitVec = VecInit(metaWay.map(m => m.valid && (m.tag === addr.tag) && io.in.valid)).asUInt // valid且tag相同为命中
-	Debug("Req Addr tag%x Vec1 v%d tag%x Vec1 v%d tag%x Vec2 v%d tag%x Vec3 v%d tag%x\n", addr.tag, metaWay(0).valid, metaWay(0).tag, metaWay(1).valid, metaWay(1).tag, metaWay(2).valid, metaWay(2).tag, metaWay(3).valid, metaWay(3).tag)
+//	Debug("Req Addr tag%x Vec1 v%d tag%x Vec1 v%d tag%x Vec2 v%d tag%x Vec3 v%d tag%x\n", addr.tag, metaWay(0).valid, metaWay(0).tag, metaWay(1).valid, metaWay(1).tag, metaWay(2).valid, metaWay(2).tag, metaWay(3).valid, metaWay(3).tag)
 	val hit = io.in.valid && hitVec.orR
 
 	val victimWaymask = if (Ways > 1) (1.U << LFSR64()(log2Up(Ways)-1,0)) else "b1".U // FIXME
@@ -99,20 +98,16 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 	val invalidVec = VecInit(metaWay.map(m => !m.valid)).asUInt
 	val hasInvalidWay = invalidVec.orR
 	val refillInvalidWaymask = UIntToOH(PriorityEncoder(invalidVec), Ways)
-//	val refillInvalidWaymask = Mux(invalidVec >= 8.U, "b1000".U,
-//		Mux(invalidVec >= 4.U, "b0100".U,
-//		Mux(invalidVec >= 2.U, "b0010".U, "b0001".U)))
 
 	val waymask = Mux(io.out.bits.hit, hitVec, Mux(hasInvalidWay, refillInvalidWaymask, victimWaymask))
 	assert(waymask.orR)
-	Debug("Waymask %b {hit(%d)Vec %b refillInvalidWaymask %b VictimVec %b}\n", waymask.asUInt, hit, hitVec, refillInvalidWaymask, victimWaymask.asUInt)
+//	Debug("Waymask %b {hit(%d)Vec %b refillInvalidWaymask %b VictimVec %b}\n", waymask.asUInt, hit, hitVec, refillInvalidWaymask, victimWaymask.asUInt)
 	assert(!(io.in.valid && PopCount(waymask) > 1.U))
 
 	io.out.bits.metas	:= metaWay
 	io.out.bits.hit		:= hit
 	io.out.bits.waymask	:= waymask
 	io.out.bits.datas	:= io.dataReadResp
-	Debug(p"${io.dataReadResp}\n")
 	io.out.bits.mmio	:= AddressSpace.isMMIO(req.addr)
 
 	val isForwardData = io.in.valid && (io.dataWriteBus.req match { case r =>
@@ -211,10 +206,10 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	io.dataReadBus.apply(
 		valid = (state === s_memWriteReq || state === s_release) && (state2 === s2_idle),
 		setIdx = Cat(addr.index, Mux(state === s_release, readBeatCnt.value, writeBeatCnt.value)))
-	Debug("[IDX & BeatCnt]SetIdx %d index %d indexWith0 %d ReadBeatCnt %d writeBeatCnt %d\n",
-		Cat(addr.index, Mux(state === s_release, readBeatCnt.value, writeBeatCnt.value)),
-		addr.index, Cat(addr.index, 0.U(log2Up(LineBeats).W)),
-		readBeatCnt.value, writeBeatCnt.value)
+//	Debug("[IDX & BeatCnt]SetIdx %d index %d indexWith0 %d ReadBeatCnt %d writeBeatCnt %d\n",
+//		Cat(addr.index, Mux(state === s_release, readBeatCnt.value, writeBeatCnt.value)),
+//		addr.index, Cat(addr.index, 0.U(log2Up(LineBeats).W)),
+//		readBeatCnt.value, writeBeatCnt.value)
 	val dataWay = RegEnable(io.dataReadBus.resp.data, state2 === s2_dataReadWait)
 	val dataHitWay = Mux1H(io.in.bits.waymask, dataWay).data
 
@@ -425,9 +420,9 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 	metaArray.io.w		<> s3.io.metaWriteBus
 	dataArray.io.w		<> s3.io.dataWriteBus
 
-	Debug(s1.io.metaReadBus.req.valid, "[READ req] meta setIdx %d data setIdx %d\n", s1.io.metaReadBus.req.bits.setIdx, s1.io.dataReadBus.req.bits.setIdx)
-	Debug(s3.io.metaWriteBus.req.valid, "_______________________________[META Write] setIdx %d tag %x valid %d dirty %d waymask %b\n", s3.io.metaWriteBus.req.bits.setIdx, s3.io.metaWriteBus.req.bits.data.tag, s3.io.metaWriteBus.req.bits.data.valid, s3.io.metaWriteBus.req.bits.data.dirty, s3.io.metaWriteBus.req.bits.waymask.getOrElse(0.U))
-	Debug(s3.io.dataWriteBus.req.valid, "[DATA Write] setIdx %d data %x waymask %b\n", s3.io.dataWriteBus.req.bits.setIdx, s3.io.dataWriteBus.req.bits.data.data, s3.io.dataWriteBus.req.bits.waymask.getOrElse(0.U))
+//	Debug(s1.io.metaReadBus.req.valid, "[READ req] meta setIdx %d data setIdx %d\n", s1.io.metaReadBus.req.bits.setIdx, s1.io.dataReadBus.req.bits.setIdx)
+//	Debug(s3.io.metaWriteBus.req.valid, "[META Write] setIdx %d tag %x valid %d dirty %d waymask %b\n", s3.io.metaWriteBus.req.bits.setIdx, s3.io.metaWriteBus.req.bits.data.tag, s3.io.metaWriteBus.req.bits.data.valid, s3.io.metaWriteBus.req.bits.data.dirty, s3.io.metaWriteBus.req.bits.waymask.getOrElse(0.U))
+//	Debug(s3.io.dataWriteBus.req.valid, "[DATA Write] setIdx %d data %x waymask %b\n", s3.io.dataWriteBus.req.bits.setIdx, s3.io.dataWriteBus.req.bits.data.data, s3.io.dataWriteBus.req.bits.waymask.getOrElse(0.U))
 
 	s2.io.metaReadResp	:= s1.io.metaReadBus.resp.data
 	s2.io.dataReadResp	:= s1.io.dataReadBus.resp.data

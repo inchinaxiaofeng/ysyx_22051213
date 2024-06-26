@@ -380,28 +380,23 @@ sealed class SRRIPCacheStage3(implicit val cacheConfig: CacheConfig) extends Cac
 	if (cacheLevel == 2) {
 		when ((state === s_memReadResp) && io.mem.resp.fire && req.len =/= 1.U) {
 			// readBusrt request miss
-//			Debug("Read burst request miss\n")
 			io.out.bits.data := dataRefill
 			io.out.bits.last := io.mem.resp.bits.last
 			io.out.bits.write := false.B
 			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
 		}.elsewhen (req.write) {
 			// write burst or last request, no matter hit or miss
-//			Debug("Write burst or last request, no matter hit or miss\n")
 			io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
 			io.out.bits.write := true.B
 			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
 			io.out.bits.last := DontCare
 		}.elsewhen (hitReadBurst && state === s_release) {
 			// readBurst request hit
-//			Debug("Read burst request hit\n")
 			io.out.bits.data := dataHitWay
 			io.out.bits.write := false.B
 			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
 			io.out.bits.last := respToL1Last
 		}.otherwise {
-//			Debug("Other wise\n")
-//			Debug("Hit %d data read %x inRdataRegDemand %x\n", hit, dataRead, inRdataRegDemand) // FIXME: dataRead wrong
 			io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
 			io.out.bits.write := req.write
 			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
