@@ -77,7 +77,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	val rLowerBoundAddr	= (iReadAddr / (rBeatSize * rBurstLen)) * (rBeatSize * rBurstLen)
 	val rUpperBoundAddr = rLowerBoundAddr + (rBeatSize * rBurstLen)
 
-	val rStartAddr	= RegInit(0.U(0.W))
+	val rStartAddr	= RegInit(0.U(addrBits.W))
 	rStartAddr := Mux(io.ar.valid, io.ar.bits.addr,
 		Mux(rStartAddr === rUpperBoundAddr, rLowerBoundAddr, rStartAddr+(1.U << rBurstLen))
 	)
