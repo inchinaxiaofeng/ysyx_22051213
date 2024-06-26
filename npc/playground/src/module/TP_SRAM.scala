@@ -66,23 +66,26 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 		}
 	}
 
-	val rStartAddr		= RegEnable(io.ar.bits.addr, 0.U, io.ar.valid)
-	rStartAddr := rStartAddr + 4.U
-	val rSizeOfBeats	= io.ar.bits.size
-	val rLenOfBurst		= io.ar.bits.len
-	val rAlignedAddr	= (rStartAddr / rSizeOfBeats) * rSizeOfBeats
+	val iReadAddr	= RegEnable(io.ar.bits.addr, 0.U, io.ar.valid)
+	val iWriteAddr	= RegEnable(io.aw.bits.addr, 0.U, io.aw.valid)
+	val rBeatSize	= RegEnable(io.ar.bits.size, 0.U, io.ar.valid)
+	val wBeatSize	= RegEnable(io.aw.bits.size, 0.U, io.aw.valid)
+	val rBurstLen	= RegEnable(io.ar.bits.len , 0.U, io.ar.valid)
+
+	val rAlignedAddr	= (iReadAddr / rBeatSize) * rBurstLen
 	// Wrap bound addr
-	val rLowerBoundAddr	= (rStartAddr / (rSizeOfBeats * rLenOfBurst)) * (rSizeOfBeats * rLenOfBurst)
-	val rUpperBoundAddr = rLowerBoundAddr + (rSizeOfBeats * rLenOfBurst)
+	val rLowerBoundAddr	= (rReadAddr / (rBeatSize * rBurstLen)) * (rBeatSize * rBurstLen)
+	val rUpperBoundAddr = rLowerBoundAd + (rBeatSize * rBurstLen)
+
+	val rStartAddr	= RegInit(0.U(0.W))
+	rStartAddr := Mux(io.ar.valid, io.ar.bits.addr,
+		Mux(rStartAddr === rUpperBoundAddr, rLowerBoundAddr, rStartAddr+(1.U << rLenOfBurst))
+	)
 
 	Debug("rStartAddr %x\n", rStartAddr)
 
-	val iReadAddr	= RegEnable(io.ar.bits.addr, 0.U, io.ar.valid)
-	val iWriteAddr	= RegEnable(io.aw.bits.addr, 0.U, io.aw.valid)
 	val iWriteData	= RegEnable(io.w.bits.data , 0.U, io.w.valid )
 	val iByteMask	= RegEnable(io.w.bits.strb , 0.U, io.w.valid )
-	val rBeatSize	= RegEnable(io.ar.bits.size, 0.U, io.ar.valid)
-	val wBeatSize	= RegEnable(io.aw.bits.size, 0.U, io.aw.valid)
 
 	/* Just push the data to SRAM and use enable signal control */
 	val readIncAddr		= 1.U << rBeatSize // io.ar.bits.size
