@@ -3479,6 +3479,8 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__mainMemory__DOT__state_store = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__rAddr = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__wAddr = 0;
+    vlSelf->SimTop__DOT__mainMemory__DOT__rBurstType = 0;
+    vlSelf->SimTop__DOT__mainMemory__DOT__wBurstType = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__rBeatSize = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__wBeatSize = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__rBurstLen = 0;
@@ -3498,6 +3500,8 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__mmio__DOT___GEN = 0;
     vlSelf->SimTop__DOT__mmio__DOT__rAddr = 0;
     vlSelf->SimTop__DOT__mmio__DOT__wAddr = 0;
+    vlSelf->SimTop__DOT__mmio__DOT__rBurstType = 0;
+    vlSelf->SimTop__DOT__mmio__DOT__wBurstType = 0;
     vlSelf->SimTop__DOT__mmio__DOT__rBeatSize = 0;
     vlSelf->SimTop__DOT__mmio__DOT__wBeatSize = 0;
     vlSelf->SimTop__DOT__mmio__DOT__rBurstLen = 0;
