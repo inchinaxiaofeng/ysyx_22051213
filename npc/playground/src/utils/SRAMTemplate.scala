@@ -99,7 +99,6 @@ class SRAMTemplate[T <: Data](gen: T, set: Int, way: Int = 1, shouldReset: Boole
 
 		resetState := _resetState
 		resetSet := _resetSet
-		Debug(_resetState, "Resetting...\n")
 	}
 
 	val flushValid	= if (flushSet) io.flush.get.req.valid else false.B // Maybe Could use DontCare
