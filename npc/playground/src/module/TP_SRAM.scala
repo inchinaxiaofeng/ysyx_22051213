@@ -87,7 +87,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 		Mux(rAccessAddr === rUpperBoundAddr, rLowerBoundAddr, rAccessAddr+rIncAddr)
 	)
 
-	Debug("rStartAddr %x in [%x, %x]: BeatSize %d BurstLen %d\n", rStartAddr, rLowerBoundAddr, rUpperBoundAddr, rIncAddr, rBurstLen)
+	Debug("rStartAddr %x in [%x, %x]: BeatSize %d BurstLen %d\n", rAccessAddr, rLowerBoundAddr, rUpperBoundAddr, rIncAddr, rBurstLen)
 
 	val iWriteData	= RegEnable(io.w.bits.data , 0.U, io.w.valid )
 	val iByteMask	= RegEnable(io.w.bits.strb , 0.U, io.w.valid )
