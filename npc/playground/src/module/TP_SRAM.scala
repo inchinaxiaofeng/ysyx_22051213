@@ -71,28 +71,30 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	val rBeatSize	= RegEnable(io.ar.bits.size, 0.U, io.ar.valid)
 	val wBeatSize	= RegEnable(io.aw.bits.size, 0.U, io.aw.valid)
 	val rBurstLen	= RegEnable(io.ar.bits.len , 0.U, io.ar.valid)
+	val wBurstLen	= RegEnable(io.aw.bits.len , 0.U, io.aw.valid)
 
-	val readIncAddr		= 1.U << rBeatSize // io.ar.bits.size
-	val writeIncAddr	= 1.U << wBeatSize // io.aw.bits.size
+	// 步进地址
+	val rIncAddr	= 1.U << rBeatSize
+	val wIncAddr	= 1.U << wBeatSize
 
-	val rAlignedAddr	= (iReadAddr / readIncAddr) * rBurstLen
+	val rAlignedAddr	= (iReadAddr / rIncAddr) * rBurstLen
 	// Wrap bound addr
-	val rLowerBoundAddr	= (iReadAddr / (readIncAddr * rBurstLen)) * (readIncAddr * rBurstLen)
-	val rUpperBoundAddr = rLowerBoundAddr + (readIncAddr * rBurstLen)
+	val rLowerBoundAddr	= (iReadAddr / (rIncAddr * rBurstLen)) * (rIncAddr * rBurstLen)
+	val rUpperBoundAddr = rLowerBoundAddr + (rIncAddr * rBurstLen)
 
-	val rStartAddr	= RegInit(0.U(AXI4Parameters.addrBits.W))
+	val rAccessAddr	= RegInit(0.U(AXI4Parameters.addrBits.W))
 	rStartAddr := Mux(io.ar.valid, io.ar.bits.addr,
-		Mux(rStartAddr === rUpperBoundAddr, rLowerBoundAddr, rStartAddr+readIncAddr)
+		Mux(rStartAddr === rUpperBoundAddr, rLowerBoundAddr, rStartAddr+rIncAddr)
 	)
 
-	Debug("rStartAddr %x in [%x, %x]: BeatSize %d BurstLen %d\n", rStartAddr, rLowerBoundAddr, rUpperBoundAddr, readIncAddr, rBurstLen)
+	Debug("rStartAddr %x in [%x, %x]: BeatSize %d BurstLen %d\n", rStartAddr, rLowerBoundAddr, rUpperBoundAddr, rIncAddr, rBurstLen)
 
 	val iWriteData	= RegEnable(io.w.bits.data , 0.U, io.w.valid )
 	val iByteMask	= RegEnable(io.w.bits.strb , 0.U, io.w.valid )
 
 	/* Just push the data to SRAM and use enable signal control */
-	mem.io.iReadAddr	:= iReadAddr + (readBeatCnt.value * readIncAddr)
-	mem.io.iWriteAddr	:= iWriteAddr + (writeBeatCnt.value * writeIncAddr)
+	mem.io.iReadAddr	:= iReadAddr + (readBeatCnt.value * rIncAddr)
+	mem.io.iWriteAddr	:= iWriteAddr + (writeBeatCnt.value * wIncAddr)
 	mem.io.iWriteData	:= iWriteData
 	mem.io.iByteMask	:= iByteMask
 
