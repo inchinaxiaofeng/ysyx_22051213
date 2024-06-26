@@ -66,8 +66,8 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 		}
 	}
 
-	val iReadAddr	= RegEnable(io.ar.bits.addr, 0.U, io.ar.valid)
-	val iWriteAddr	= RegEnable(io.aw.bits.addr, 0.U, io.aw.valid)
+	val rAddr	= RegEnable(io.ar.bits.addr, 0.U, io.ar.valid)
+	val wAddr	= RegEnable(io.aw.bits.addr, 0.U, io.aw.valid)
 	val rBeatSize	= RegEnable(io.ar.bits.size, 0.U, io.ar.valid)
 	val wBeatSize	= RegEnable(io.aw.bits.size, 0.U, io.aw.valid)
 	val rBurstLen	= RegEnable(io.ar.bits.len , 0.U, io.ar.valid)
@@ -78,11 +78,11 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	val wIncAddr	= 1.U << wBeatSize
 
 	// Wrap bound addr
-	val rAlignedAddr	= (iReadAddr / rIncAddr) * rBurstLen
-	val rLowerBoundAddr	= (iReadAddr / (rIncAddr * rBurstLen)) * (rIncAddr * rBurstLen)
+	val rAlignedAddr	= (rAddr / rIncAddr) * rBurstLen
+	val rLowerBoundAddr	= (rAddr / (rIncAddr * rBurstLen)) * (rIncAddr * rBurstLen)
 	val rUpperBoundAddr = rLowerBoundAddr + (rIncAddr * rBurstLen)
-	val wAlignedAddr	= (iWriteAddr / wIncAddr) * wBurstLen
-	val wLowerBoundAddr	= (wReadAddr / (wIncAddr * wBurstLen)) * (wIncAddr * wBurstLen)
+	val wAlignedAddr	= (wAddr / wIncAddr) * wBurstLen
+	val wLowerBoundAddr	= (wAddr / (wIncAddr * wBurstLen)) * (wIncAddr * wBurstLen)
 	val wUpperBoundAddr	= wLowerBoundAddr + (wIncAddr * wBurstLen)
 
 	val rAccessAddr	= RegInit(0.U(AXI4Parameters.addrBits.W))
@@ -96,8 +96,8 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	val iByteMask	= RegEnable(io.w.bits.strb , 0.U, io.w.valid )
 
 	/* Just push the data to SRAM and use enable signal control */
-	mem.io.iReadAddr	:= iReadAddr + (readBeatCnt.value * rIncAddr)
-	mem.io.iWriteAddr	:= iWriteAddr + (writeBeatCnt.value * wIncAddr)
+	mem.io.iReadAddr	:= rAddr + (readBeatCnt.value * rIncAddr)
+	mem.io.iWriteAddr	:= wAddr + (writeBeatCnt.value * wIncAddr)
 	mem.io.iWriteData	:= iWriteData
 	mem.io.iByteMask	:= iByteMask
 
