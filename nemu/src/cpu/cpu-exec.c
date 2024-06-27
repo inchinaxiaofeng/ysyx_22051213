@@ -165,10 +165,12 @@ static void statistic() {
     else
         Log("Finish running in less than 1 us and can not calculate the "
             "simulation frequency");
-    //  Log("Instr Cache");
-    //  cache_statistic(icache);
-    //  Log("Data Cache");
-    //  cache_statistic(dcache);
+#ifdef CONFIG_CACHE_ENABLE
+    Log("Instr Cache");
+    cache_statistic(icache);
+    Log("Data Cache");
+    cache_statistic(dcache);
+#endif
 }
 
 void assert_fail_msg() { // TODO: CONFIG_IRINGBUF
@@ -274,8 +276,9 @@ void ftrace(Decode *inst) {
     bool call = false; // 用于判断JAL或JALR指令是否是函数调用指令
 
     // 判断jal和jalr的跳转的位置是否是函数入口位置
-    if (jal || jalr) { // 调用函数一般采用jal指令，有时也会用jalr指令；ret指令：扩展为jalr
-                       // jalr x0, x1, 0
+    if (jal ||
+        jalr) { // 调用函数一般采用jal指令，有时也会用jalr指令；ret指令：扩展为jalr
+                // jalr x0, x1, 0
         char *name =
             (char *)malloc(FUNC_NAME_LENGTH * sizeof(char)); // func的名字
         memset(name, '\0', FUNC_NAME_LENGTH);
