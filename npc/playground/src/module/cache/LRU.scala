@@ -82,13 +82,12 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 	val pickForwardMeta = isForwardMetaReg || isForwardMeta // Use forward data
 	val forwardMeta = Mux(isForwardMeta, io.metaWriteBus.req.bits, forwardMetaReg) // 不是当前的Forwarding，认为是旧的forwarding
 	val forwardWaymask = forwardMeta.waymask.getOrElse("1".U).asBools
-	Debug("[Read Resp(S2)]pickForward %d Forward v%d tag%x d%d data %x",
-			pickForwardMeta, 
-			forwardMeta.data.valid, forwardMeta.data.tag, forwardMeta.data.dirty, forwardData.data.data)
+	Debug("[Read Resp(S2)] pickForward%d Forward v%d tag%x d%d data%x\n",
+			pickForwardMeta, forwardMeta.data.valid, forwardMeta.data.tag, forwardMeta.data.dirty, forwardData.data)
 	forwardWaymask.zipWithIndex.map { case (w, i) =>
 		metaWay(i) := Mux(pickForwardMeta && w, forwardMeta.data, io.metaReadResp(i))
-		Debug("[Read Resp(S2)] metaReadResp%d v%d tag%x d%d data %x\n",
-			i.U, io.metaReadResp(i).valid, io.metaReadResp(i).tag, io.metaReadResp(i).dirty, io.dataReadResp(i).data.data)
+		Debug("[Read Resp(S2)] ReadResp tag%d v%d tag%x d%d data%x\n",
+			i.U, io.metaReadResp(i).valid, io.metaReadResp(i).tag, io.metaReadResp(i).dirty, io.dataReadResp(i).data)
 	}
 
 	val hitVec = VecInit(metaWay.map(m => m.valid && (m.tag === addr.tag) && io.in.valid)).asUInt // valid且tag相同为命中
