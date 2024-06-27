@@ -213,6 +213,7 @@ class LSExecUnit extends MarCoreModule {
 	if (Settings.get("TraceLSU")) Debug(io.out.fire, "[LSU-EXECUNIT] state %x Resp %x lm %x sm %x\n", state, dmem.resp.fire, io.ioLoadAddrMisaligned, io.ioStoreAddrMisaligned)
 
 	val rdata = dmem.resp.bits.data
+	Debug("rdata %x\n", rdata)
 	val rdataLatch = RegNext(rdata)
 	// 在这里，因为地址为0x800002b4，后三位的读取为100
 	// 所以截取了(63, 32)，使得0x00000001成为了0x0000____
