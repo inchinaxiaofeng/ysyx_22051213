@@ -217,30 +217,30 @@ class LSExecUnit extends MarCoreModule {
 	val rdataLatch = RegNext(rdata)
 	// 在这里，因为地址为0x800002b4，后三位的读取为100
 	// 所以截取了(63, 32)，使得0x00000001成为了0x0000____
-//	val rdataSel64 = LookupTree(addrLatch(2, 0), List(
-//		"b000".U	-> rdataLatch(63, 0),
-//		"b001".U	-> rdataLatch(63, 8),
-//		"b010".U	-> rdataLatch(63, 16),
-//		"b011".U	-> rdataLatch(63, 24),
-//		"b100".U	-> rdataLatch(63, 32),
-//		"b101".U	-> rdataLatch(63, 40),
-//		"b110".U	-> rdataLatch(63, 48),
-//		"b111".U	-> rdataLatch(63, 56)
-//	))
-//	val rdataSel32 = LookupTree(addrLatch(1, 0), List(
-//		"b00".U	-> rdataLatch(31, 0),
-//		"b01".U	-> rdataLatch(31, 8),
-//		"b10".U	-> rdataLatch(31, 16),
-//		"b11".U	-> rdataLatch(31, 24)
-//	))
-//	val rdataSel = if (XLEN == 32) rdataSel32 else rdataSel64
+	val rdataSel64 = LookupTree(addrLatch(2, 0), List(
+		"b000".U	-> rdataLatch(63, 0),
+		"b001".U	-> rdataLatch(63, 8),
+		"b010".U	-> rdataLatch(63, 16),
+		"b011".U	-> rdataLatch(63, 24),
+		"b100".U	-> rdataLatch(63, 32),
+		"b101".U	-> rdataLatch(63, 40),
+		"b110".U	-> rdataLatch(63, 48),
+		"b111".U	-> rdataLatch(63, 56)
+	))
+	val rdataSel32 = LookupTree(addrLatch(1, 0), List(
+		"b00".U	-> rdataLatch(31, 0),
+		"b01".U	-> rdataLatch(31, 8),
+		"b10".U	-> rdataLatch(31, 16),
+		"b11".U	-> rdataLatch(31, 24)
+	))
+	val rdataSel = if (XLEN == 32) rdataSel32 else rdataSel64
 	val rdataPartialLoad = LookupTree(ctrl, List(
-		LSUCtrl.lb	-> SignExt(/*rdataSel*/rdataLatch(7, 0) , XLEN),
-		LSUCtrl.lh	-> SignExt(/*rdataSel*/rdataLatch(15, 0), XLEN),
-		LSUCtrl.lw	-> SignExt(/*rdataSel*/rdataLatch(31, 0), XLEN),
-		LSUCtrl.lbu	-> ZeroExt(/*rdataSel*/rdataLatch(7, 0) , XLEN),
-		LSUCtrl.lhu	-> ZeroExt(/*rdataSel*/rdataLatch(15, 0), XLEN),
-		LSUCtrl.lwu	-> ZeroExt(/*rdataSel*/rdataLatch(31, 0), XLEN)
+		LSUCtrl.lb	-> SignExt(rdataSel/*rdataLatch(7, 0) */, XLEN),
+		LSUCtrl.lh	-> SignExt(rdataSel/*rdataLatch(15, 0)*/, XLEN),
+		LSUCtrl.lw	-> SignExt(rdataSel/*rdataLatch(31, 0)*/, XLEN),
+		LSUCtrl.lbu	-> ZeroExt(rdataSel/*rdataLatch(7, 0) */, XLEN),
+		LSUCtrl.lhu	-> ZeroExt(rdataSel/*rdataLatch(15, 0)*/, XLEN),
+		LSUCtrl.lwu	-> ZeroExt(rdataSel/*rdataLatch(31, 0)*/, XLEN)
 	))
 	val addrAligned = LookupTree(ctrl(1, 0), List(
 		"b00".U	-> true.B,					// b
