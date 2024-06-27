@@ -170,6 +170,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 
 	val useForwardData = io.in.bits.isForwardData && io.in.bits.waymask === io.in.bits.forwardData.waymask.getOrElse("b1".U)
 	val dataReadArray = Mux1H(io.in.bits.waymask, io.in.bits.datas).data
+	Debug("DataReadArray %d\n", dataReadArray)
 	val dataRead = Mux(useForwardData, io.in.bits.forwardData.data.data, dataReadArray)
 	val wordMask = Mux(!ro.B && req.write, MaskExpend(req.strb), 0.U(DataBits.W))
 
