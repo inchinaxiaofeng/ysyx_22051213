@@ -235,12 +235,12 @@ class LSExecUnit extends MarCoreModule {
 	))
 	val rdataSel = if (XLEN == 32) rdataSel32 else rdataSel64
 	val rdataPartialLoad = LookupTree(ctrl, List(
-		LSUCtrl.lb	-> SignExt(rdataSel/*rdataLatch(7, 0) */, XLEN),
-		LSUCtrl.lh	-> SignExt(rdataSel/*rdataLatch(15, 0)*/, XLEN),
-		LSUCtrl.lw	-> SignExt(rdataSel/*rdataLatch(31, 0)*/, XLEN),
-		LSUCtrl.lbu	-> ZeroExt(rdataSel/*rdataLatch(7, 0) */, XLEN),
-		LSUCtrl.lhu	-> ZeroExt(rdataSel/*rdataLatch(15, 0)*/, XLEN),
-		LSUCtrl.lwu	-> ZeroExt(rdataSel/*rdataLatch(31, 0)*/, XLEN)
+		LSUCtrl.lb	-> SignExt(rdataSel/*rdataLatch*/(7, 0) , XLEN),
+		LSUCtrl.lh	-> SignExt(rdataSel/*rdataLatch*/(15, 0), XLEN),
+		LSUCtrl.lw	-> SignExt(rdataSel/*rdataLatch*/(31, 0), XLEN),
+		LSUCtrl.lbu	-> ZeroExt(rdataSel/*rdataLatch*/(7, 0) , XLEN),
+		LSUCtrl.lhu	-> ZeroExt(rdataSel/*rdataLatch*/(15, 0), XLEN),
+		LSUCtrl.lwu	-> ZeroExt(rdataSel/*rdataLatch*/(31, 0), XLEN)
 	))
 	val addrAligned = LookupTree(ctrl(1, 0), List(
 		"b00".U	-> true.B,					// b
