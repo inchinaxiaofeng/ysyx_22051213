@@ -262,7 +262,6 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 			}.elsewhen ((miss || mmio) && !io.flush) {
 				state := Mux(mmio, s_mmioReq, Mux(!ro.B && meta.dirty, s_memWriteReq, s_memReadReq))
 			}
-			Info("S_IDLE\n")
 		}
 
 		is (s_mmioReq) { when (io.mmio.req.fire) { state := s_mmioResp } 
@@ -273,7 +272,6 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		is (s_release) {
 			when (respToL1Fire) { readBeatCnt.inc() }
 			when (releaseLast || respToL1Fire && respToL1Last) { state := s_idle }
-			Info("S_RELEASE\n")
 		}
 
 		is (s_memReadReq) {
@@ -281,7 +279,6 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 				state := s_memReadResp
 				readBeatCnt.value := addr.wordIndex
 			}
-			Info("S_MEM_READ_REQ\n")
 		}
 
 		is (s_memReadResp) {
@@ -291,19 +288,15 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 				when (req.write && req.len =/= 1.U) { writeL2BeatCnt.value := 0.U }
 				when (io.mem.resp.bits.last) { state := s_wait_resp }
 			}
-			Info("S_MEM_READ_RESP\n")
 		}
 
 		is (s_memWriteReq) {
 			when (io.mem.req.fire) { writeBeatCnt.inc() }
 			when (io.mem.req.bits.last && io.mem.req.fire) { state := s_memWriteResp }
-			Info("S_MEM_WRITE_REQ\n")
 		}
 
-		is (s_memWriteResp) { when (io.mem.resp.fire) { state := s_memReadReq } 
-		Info("S_MEM_WRITE_RESP\n")}
-		is (s_wait_resp) { when (io.out.fire || needFlush || alreadyOutFire) { state := s_idle } 
-		Info("S_WAIT_RESP\n")}
+		is (s_memWriteResp) { when (io.mem.resp.fire) { state := s_memReadReq } }
+		is (s_wait_resp) { when (io.out.fire || needFlush || alreadyOutFire) { state := s_idle } }
 	}
 
 	// dataRefill (cyan)
