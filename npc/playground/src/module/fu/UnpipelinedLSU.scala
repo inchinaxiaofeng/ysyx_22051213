@@ -234,6 +234,7 @@ class LSExecUnit extends MarCoreModule {
 		"b11".U	-> rdataLatch(31, 24)
 	))
 	val rdataSel = if (XLEN == 32) rdataSel32 else rdataSel64
+	// NOTE: 在这里，使用rdataLatch的情况是：不存在Cache，其访存返回的已经是截好的数据；如果是XLEN直接返回，则使用rdataSel32/rdtataSel64
 	val rdataPartialLoad = LookupTree(ctrl, List(
 		LSUCtrl.lb	-> SignExt(rdataSel/*rdataLatch*/(7, 0) , XLEN),
 		LSUCtrl.lh	-> SignExt(rdataSel/*rdataLatch*/(15, 0), XLEN),
