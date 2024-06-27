@@ -17,7 +17,6 @@ extern "C" void statistic_cache(int id, int stat) {
     case (Error):
         assert(0);
     case (L1ICache):
-        Log("Has ICache");
         if (stat & 2) {
             env_cpu.icacheHit++;
         }
