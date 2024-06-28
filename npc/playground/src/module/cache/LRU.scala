@@ -82,12 +82,13 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 	val pickForwardMeta = isForwardMetaReg || isForwardMeta // Use forward data
 	val forwardMeta = Mux(isForwardMeta, io.metaWriteBus.req.bits, forwardMetaReg) // 不是当前的Forwarding，认为是旧的forwarding
 	val forwardWaymask = forwardMeta.waymask.getOrElse("1".U).asBools
-	Debug(io.in.valid, "[Read Resp(S2)] pickForward%d Forward v%d tag%x d%d data\n",
-			pickForwardMeta, forwardMeta.data.valid, forwardMeta.data.tag, forwardMeta.data.dirty)
+	// NOTE: 这里是用来检测从CacheArray中返回的值的
+//	Debug(io.in.valid, "[Read Resp(S2)] pickForward%d Forward v%d tag%x d%d data\n",
+//			pickForwardMeta, forwardMeta.data.valid, forwardMeta.data.tag, forwardMeta.data.dirty)
 	forwardWaymask.zipWithIndex.map { case (w, i) =>
 		metaWay(i) := Mux(pickForwardMeta && w, forwardMeta.data, io.metaReadResp(i))
-		Debug(io.in.valid, "[Read Resp(S2)] ReadResp%d v%d tag%x d%d data%x\n",
-			i.U, io.metaReadResp(i).valid, io.metaReadResp(i).tag, io.metaReadResp(i).dirty, io.dataReadResp(i).data)
+//		Debug(io.in.valid, "[Read Resp(S2)] ReadResp%d v%d tag%x d%d data%x\n",
+//			i.U, io.metaReadResp(i).valid, io.metaReadResp(i).tag, io.metaReadResp(i).dirty, io.dataReadResp(i).data)
 	}
 
 	val hitVec = VecInit(metaWay.map(m => m.valid && (m.tag === addr.tag) && io.in.valid)).asUInt // valid且tag相同为命中
@@ -414,9 +415,9 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 	metaArray.io.w		<> s3.io.metaWriteBus
 	dataArray.io.w		<> s3.io.dataWriteBus
 
-	Debug(s1.io.metaReadBus.req.valid, "[READ req] meta setIdx %d data setIdx %d\n", s1.io.metaReadBus.req.bits.setIdx, s1.io.dataReadBus.req.bits.setIdx)
-	Debug(s3.io.metaWriteBus.req.valid, "[META Write] setIdx %d tag %x valid %d dirty %d waymask %b\n", s3.io.metaWriteBus.req.bits.setIdx, s3.io.metaWriteBus.req.bits.data.tag, s3.io.metaWriteBus.req.bits.data.valid, s3.io.metaWriteBus.req.bits.data.dirty, s3.io.metaWriteBus.req.bits.waymask.getOrElse(0.U))
-	Debug(s3.io.dataWriteBus.req.valid, "[DATA Write] setIdx %d data %x waymask %b\n", s3.io.dataWriteBus.req.bits.setIdx, s3.io.dataWriteBus.req.bits.data.data, s3.io.dataWriteBus.req.bits.waymask.getOrElse(0.U))
+//	Debug(s1.io.metaReadBus.req.valid, "[READ req] meta setIdx %d data setIdx %d\n", s1.io.metaReadBus.req.bits.setIdx, s1.io.dataReadBus.req.bits.setIdx)
+//	Debug(s3.io.metaWriteBus.req.valid, "[META Write] setIdx %d tag %x valid %d dirty %d waymask %b\n", s3.io.metaWriteBus.req.bits.setIdx, s3.io.metaWriteBus.req.bits.data.tag, s3.io.metaWriteBus.req.bits.data.valid, s3.io.metaWriteBus.req.bits.data.dirty, s3.io.metaWriteBus.req.bits.waymask.getOrElse(0.U))
+//	Debug(s3.io.dataWriteBus.req.valid, "[DATA Write] setIdx %d data %x waymask %b\n", s3.io.dataWriteBus.req.bits.setIdx, s3.io.dataWriteBus.req.bits.data.data, s3.io.dataWriteBus.req.bits.waymask.getOrElse(0.U))
 
 	s2.io.metaReadResp	:= s1.io.metaReadBus.resp.data
 	s2.io.dataReadResp	:= s1.io.dataReadBus.resp.data
