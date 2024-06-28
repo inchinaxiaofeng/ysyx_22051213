@@ -82,11 +82,11 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 	val pickForwardMeta = isForwardMetaReg || isForwardMeta // Use forward data
 	val forwardMeta = Mux(isForwardMeta, io.metaWriteBus.req.bits, forwardMetaReg) // 不是当前的Forwarding，认为是旧的forwarding
 	val forwardWaymask = forwardMeta.waymask.getOrElse("1".U).asBools
-	Debug("[Read Resp(S2)] pickForward%d Forward v%d tag%x d%d data\n",
+	Debug(io.in.valid, "[Read Resp(S2)] pickForward%d Forward v%d tag%x d%d data\n",
 			pickForwardMeta, forwardMeta.data.valid, forwardMeta.data.tag, forwardMeta.data.dirty)
 	forwardWaymask.zipWithIndex.map { case (w, i) =>
 		metaWay(i) := Mux(pickForwardMeta && w, forwardMeta.data, io.metaReadResp(i))
-		Debug("[Read Resp(S2)] ReadResp%d v%d tag%x d%d data%x\n",
+		Debug(io.in.valid, "[Read Resp(S2)] ReadResp%d v%d tag%x d%d data%x\n",
 			i.U, io.metaReadResp(i).valid, io.metaReadResp(i).tag, io.metaReadResp(i).dirty, io.dataReadResp(i).data)
 	}
 
