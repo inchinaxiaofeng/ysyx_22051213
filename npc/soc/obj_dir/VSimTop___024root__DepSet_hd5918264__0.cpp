@@ -21,17 +21,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_comb__TOP__0(VSimTop___024root* vlSel
     QData/*63:0*/ SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__dataRefill;
     SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__dataRefill = 0;
     // Body
-    if ((0U != (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))) {
-        if ((1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))) {
-            vlSelf->SimTop__DOT___bridge_1_io_in_resp_bits_data = 0ULL;
-            vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_dataWriteBus_req_bits_data_data 
-                = vlSelf->SimTop__DOT___mainMemory_io_r_bits_data;
-        } else {
-            vlSelf->SimTop__DOT___bridge_1_io_in_resp_bits_data 
-                = vlSelf->SimTop__DOT___mainMemory_io_r_bits_data;
-            vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_dataWriteBus_req_bits_data_data = 0ULL;
-        }
-    } else {
+    if ((0U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))) {
         vlSelf->SimTop__DOT___bridge_1_io_in_resp_bits_data 
             = ((1U & ((~ ((~ (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_15)) 
                           | (IData)(vlSelf->SimTop__DOT__arbiter__DOT___T_8))) 
@@ -41,6 +31,14 @@ VL_INLINE_OPT void VSimTop___024root___nba_comb__TOP__0(VSimTop___024root* vlSel
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_dataWriteBus_req_bits_data_data 
             = ((IData)(vlSelf->SimTop__DOT__arbiter__DOT___GEN)
                 ? 0ULL : vlSelf->SimTop__DOT___mainMemory_io_r_bits_data);
+    } else if ((1U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state))) {
+        vlSelf->SimTop__DOT___bridge_1_io_in_resp_bits_data = 0ULL;
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_dataWriteBus_req_bits_data_data 
+            = vlSelf->SimTop__DOT___mainMemory_io_r_bits_data;
+    } else {
+        vlSelf->SimTop__DOT___bridge_1_io_in_resp_bits_data 
+            = vlSelf->SimTop__DOT___mainMemory_io_r_bits_data;
+        vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_dataWriteBus_req_bits_data_data = 0ULL;
     }
     SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__dataRefill 
         = ((vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_req_data 
