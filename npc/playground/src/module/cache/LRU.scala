@@ -172,7 +172,6 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	val dataReadArray = Mux1H(io.in.bits.waymask, io.in.bits.datas).data
 	val dataRead = Mux(useForwardData, io.in.bits.forwardData.data.data, dataReadArray)
 	val wordMask = Mux(!ro.B && req.write, MaskExpend(req.strb), 0.U(DataBits.W))
-	Debug("DataRead %x\n", dataRead)
 
 	val writeL2BeatCnt = Counter(LineBeats)
 	// Only for burst trans, BeatCnt should increase
@@ -427,7 +426,6 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 	if (EnableOutOfOrderExec) {
 
 	}
-	Debug("InReq(%d,%d) InResp(%d,%d)\n", io.in.req.valid, io.in.req.ready, io.in.resp.valid, io.in.resp.ready)
 	Debug("{IN: s1:(%d,%d) s2:(%d,%d) s3:(%d,%d)} {OUT: s1:(%d,%d) s2:(%d,%d) s3:(%d,%d)}\n", s1.io.in.valid, s1.io.in.ready, s2.io.in.valid, s2.io.in.ready, s3.io.in.valid, s3.io.in.ready, s1.io.out.valid, s1.io.out.ready, s2.io.out.valid, s2.io.out.ready, s3.io.out.valid, s3.io.out.ready)
 	when (s1.io.in.valid) { Debug(p"[${cacheName}.S1]: ${s1.io.in.bits}\n") }
 	when (s2.io.in.valid) { Debug(p"[${cacheName}.S2]: ${s2.io.in.bits.req}\n") }
