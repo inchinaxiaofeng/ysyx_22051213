@@ -102,6 +102,7 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 	val refillInvalidWaymask = UIntToOH(PriorityEncoder(invalidVec), Ways)
 
 	val waymask = Mux(io.out.bits.hit, hitVec, Mux(hasInvalidWay, refillInvalidWaymask, victimWaymask))
+	Debug(!io.out.bits.hit && !hasInvalidWay, "[Vectim] waymask %b\n", waymask.asUInt)
 	assert(waymask.orR)
 //	Debug("Waymask %b {hit(%d)Vec %b refillInvalidWaymask %b VictimVec %b}\n", waymask.asUInt, hit, hitVec, refillInvalidWaymask, victimWaymask.asUInt)
 	assert(!(io.in.valid && PopCount(waymask) > 1.U))
@@ -325,9 +326,9 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		when ((state === s_memReadResp) && io.mem.resp.fire && req.len =/= 1.U) {
 			// readBurst request miss
 			io.out.bits.data := dataRefill
-			io.out.bits.last := io.mem.resp.bits.last
 			io.out.bits.write := false.B
 			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
+			io.out.bits.last := io.mem.resp.bits.last
 		}.elsewhen (req.write) {
 			// write burst or last request, no matter hit or miss
 			io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
@@ -349,8 +350,8 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	} else {
 		io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
 		io.out.bits.write := io.in.bits.req.write
-		io.out.bits.last := true.B
 		io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
+		io.out.bits.last := true.B
 	}
 	io.out.bits.user.zip(req.user).map { case(o,i) => o := i }
 	io.out.bits.id.zip(req.id).map { case(o,i) => o := i }
