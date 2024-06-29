@@ -83,12 +83,12 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 	val forwardMeta = Mux(isForwardMeta, io.metaWriteBus.req.bits, forwardMetaReg) // 不是当前的Forwarding，认为是旧的forwarding
 	val forwardWaymask = forwardMeta.waymask.getOrElse("1".U).asBools
 	// NOTE: 这里是用来检测从CacheArray中返回的值的
-//	Debug(io.in.valid, "[Read Resp(S2)] pickForward%d Forward v%d tag%x d%d data\n",
-//			pickForwardMeta, forwardMeta.data.valid, forwardMeta.data.tag, forwardMeta.data.dirty)
+	Debug(io.in.valid, "[Read Resp(S2)] pickForward%d Forward v%d tag%x d%d data\n",
+			pickForwardMeta, forwardMeta.data.valid, forwardMeta.data.tag, forwardMeta.data.dirty)
 	forwardWaymask.zipWithIndex.map { case (w, i) =>
 		metaWay(i) := Mux(pickForwardMeta && w, forwardMeta.data, io.metaReadResp(i))
-//		Debug(io.in.valid, "[Read Resp(S2)] ReadResp%d v%d tag%x d%d data%x\n",
-//			i.U, io.metaReadResp(i).valid, io.metaReadResp(i).tag, io.metaReadResp(i).dirty, io.dataReadResp(i).data)
+		Debug(io.in.valid, "[Read Resp(S2)] ReadResp%d v%d tag%x d%d data%x\n",
+			i.U, io.metaReadResp(i).valid, io.metaReadResp(i).tag, io.metaReadResp(i).dirty, io.dataReadResp(i).data)
 	}
 
 	val hitVec = VecInit(metaWay.map(m => m.valid && (m.tag === addr.tag) && io.in.valid)).asUInt // valid且tag相同为命中
@@ -103,7 +103,7 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 
 	val waymask = Mux(io.out.bits.hit, hitVec, Mux(hasInvalidWay, refillInvalidWaymask, victimWaymask))
 	assert(waymask.orR)
-//	Debug("Waymask %b {hit(%d)Vec %b refillInvalidWaymask %b VictimVec %b}\n", waymask.asUInt, hit, hitVec, refillInvalidWaymask, victimWaymask.asUInt)
+	Debug("Waymask %b {hit(%d)Vec %b refillInvalidWaymask %b VictimVec %b}\n", waymask.asUInt, hit, hitVec, refillInvalidWaymask, victimWaymask.asUInt)
 	assert(!(io.in.valid && PopCount(waymask) > 1.U))
 
 	io.out.bits.metas	:= metaWay
