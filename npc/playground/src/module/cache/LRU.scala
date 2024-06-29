@@ -238,7 +238,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	// Mem Bundle HandShake signal
 	io.mem.resp.ready := true.B
 	io.mem.req.valid := (state === s_memReadReq) || ((state === s_memWriteReq) && (state2 === s2_dataOK))
-	Debug(io.mem.req.valid && (state === s_memWriteReq), "[MEM Write req] addr %d data %d", waddr, dataHitWay)
+//	Debug(io.mem.req.valid && (state === s_memWriteReq), "[MEM Write req] addr %d data %d", waddr, dataHitWay)
 
 	// MMIO Bundle Handshake signal
 	io.mmio.req.bits := req
@@ -292,6 +292,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		}
 
 		is (s_memWriteReq) {
+			Debug("!!!---\n")
 			when (io.mem.req.fire) { writeBeatCnt.inc() }
 			when (io.mem.req.bits.last && io.mem.req.fire) { state := s_memWriteResp }
 		}
