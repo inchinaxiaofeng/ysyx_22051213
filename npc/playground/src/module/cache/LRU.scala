@@ -238,6 +238,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	// Mem Bundle HandShake signal
 	io.mem.resp.ready := true.B
 	io.mem.req.valid := (state === s_memReadReq) || ((state === s_memWriteReq) && (state2 === s2_dataOK))
+	Debug(io.mem.req.valid && (state === s_memWriteReq), "[MEM Write req] addr %d data %d", waddr, dataHitWay)
 
 	// MMIO Bundle Handshake signal
 	io.mmio.req.bits := req
@@ -392,8 +393,6 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 	val metaArray = Module(new SRAMTemplateWithArbiter(nRead = 1, new MetaBundle, set = Sets, way = Ways, shouldReset = true, flushSet = false))
 	val dataArray = Module(new SRAMTemplateWithArbiter(nRead = 2, new DataBundle, set = Sets * LineBeats, way = Ways, shouldReset = false, flushSet = false))
 //	val lruMatrix = Module(Vec(Sets, new MatrixReg(Ways, Ways, 1)))
-
-	Debug(io.in.req.valid, "REQ ADDR %x\n", io.in.req.bits.addr)
 
 	s1.io.in <> io.in.req
 	PipelineConnect(s1.io.out, s2.io.in, s2.io.out.fire, io.flush(0))
