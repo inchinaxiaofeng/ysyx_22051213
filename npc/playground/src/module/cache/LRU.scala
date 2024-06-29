@@ -83,12 +83,12 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 	val forwardMeta = Mux(isForwardMeta, io.metaWriteBus.req.bits, forwardMetaReg) // 不是当前的Forwarding，认为是旧的forwarding
 	val forwardWaymask = forwardMeta.waymask.getOrElse("1".U).asBools
 	// NOTE: 这里是用来检测从CacheArray中返回的值的
-	Debug(io.in.valid, "[Read Resp(S2)] pickForward%d Forward v%d tag%x d%d data\n",
-			pickForwardMeta, forwardMeta.data.valid, forwardMeta.data.tag, forwardMeta.data.dirty)
+//	Debug(io.in.valid, "[Read Resp(S2)] pickForward%d Forward v%d tag%x d%d data\n",
+//			pickForwardMeta, forwardMeta.data.valid, forwardMeta.data.tag, forwardMeta.data.dirty)
 	forwardWaymask.zipWithIndex.map { case (w, i) =>
 		metaWay(i) := Mux(pickForwardMeta && w, forwardMeta.data, io.metaReadResp(i))
-		Debug(io.in.valid, "[Read Resp(S2)] ReadResp%d v%d tag%x d%d data%x\n",
-			i.U, io.metaReadResp(i).valid, io.metaReadResp(i).tag, io.metaReadResp(i).dirty, io.dataReadResp(i).data)
+//		Debug(io.in.valid, "[Read Resp(S2)] ReadResp%d v%d tag%x d%d data%x\n",
+//			i.U, io.metaReadResp(i).valid, io.metaReadResp(i).tag, io.metaReadResp(i).dirty, io.dataReadResp(i).data)
 	}
 
 	val hitVec = VecInit(metaWay.map(m => m.valid && (m.tag === addr.tag) && io.in.valid)).asUInt // valid且tag相同为命中
@@ -103,7 +103,7 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 
 	val waymask = Mux(io.out.bits.hit, hitVec, Mux(hasInvalidWay, refillInvalidWaymask, victimWaymask))
 	assert(waymask.orR)
-	Debug("Waymask %b {hit(%d)Vec %b refillInvalidWaymask %b VictimVec %b}\n", waymask.asUInt, hit, hitVec, refillInvalidWaymask, victimWaymask.asUInt)
+//	Debug("Waymask %b {hit(%d)Vec %b refillInvalidWaymask %b VictimVec %b}\n", waymask.asUInt, hit, hitVec, refillInvalidWaymask, victimWaymask.asUInt)
 	assert(!(io.in.valid && PopCount(waymask) > 1.U))
 
 	io.out.bits.metas	:= metaWay
@@ -416,8 +416,8 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 	Debug(s1.io.metaReadBus.req.valid, "[READ req] meta setIdx %d data setIdx %d\n", s1.io.metaReadBus.req.bits.setIdx, s1.io.dataReadBus.req.bits.setIdx)
 	Debug(s3.io.metaWriteBus.req.valid, "[META Write] setIdx %d tag %x valid %d dirty %d waymask %b\n", s3.io.metaWriteBus.req.bits.setIdx, s3.io.metaWriteBus.req.bits.data.tag, s3.io.metaWriteBus.req.bits.data.valid, s3.io.metaWriteBus.req.bits.data.dirty, s3.io.metaWriteBus.req.bits.waymask.getOrElse(0.U))
 	Debug(s3.io.dataWriteBus.req.valid, "[DATA Write] setIdx %d data %x waymask %b\n", s3.io.dataWriteBus.req.bits.setIdx, s3.io.dataWriteBus.req.bits.data.data, s3.io.dataWriteBus.req.bits.waymask.getOrElse(0.U))
-	Debug(s3.io.mem.req.fire, "[MEM REQ] addr%x len%d size%d data%x strb%b last%d write%d\n", s3.io.mem.req.bits.addr, s3.io.mem.req.bits.len, s3.io.mem.req.bits.size, s3.io.mem.req.bits.data, s3.io.mem.req.bits.strb, s3.io.mem.req.bits.last, s3.io.mem.req.bits.write)
-	Debug(s3.io.mem.resp.fire, "[MEM RESP] resp%d data%x last%d write%d\n", s3.io.mem.resp.bits.resp, s3.io.mem.resp.bits.data, s3.io.mem.resp.bits.last, s3.io.mem.resp.bits.write)
+//	Debug(s3.io.mem.req.fire, "[MEM REQ] addr%x len%d size%d data%x strb%b last%d write%d\n", s3.io.mem.req.bits.addr, s3.io.mem.req.bits.len, s3.io.mem.req.bits.size, s3.io.mem.req.bits.data, s3.io.mem.req.bits.strb, s3.io.mem.req.bits.last, s3.io.mem.req.bits.write)
+//	Debug(s3.io.mem.resp.fire, "[MEM RESP] resp%d data%x last%d write%d\n", s3.io.mem.resp.bits.resp, s3.io.mem.resp.bits.data, s3.io.mem.resp.bits.last, s3.io.mem.resp.bits.write)
 
 	s2.io.metaReadResp	:= s1.io.metaReadBus.resp.data
 	s2.io.dataReadResp	:= s1.io.dataReadBus.resp.data
@@ -427,8 +427,8 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 	if (EnableOutOfOrderExec) {
 
 	}
-	Debug("{IN: s1:(%d,%d) s2:(%d,%d) s3:(%d,%d)} {OUT: s1:(%d,%d) s2:(%d,%d) s3:(%d,%d)}\n", s1.io.in.valid, s1.io.in.ready, s2.io.in.valid, s2.io.in.ready, s3.io.in.valid, s3.io.in.ready, s1.io.out.valid, s1.io.out.ready, s2.io.out.valid, s2.io.out.ready, s3.io.out.valid, s3.io.out.ready)
-	when (s1.io.in.valid) { Debug(p"[${cacheName}.S1]: ${s1.io.in.bits}\n") }
-	when (s2.io.in.valid) { Debug(p"[${cacheName}.S2]: ${s2.io.in.bits.req}\n") }
-	when (s3.io.in.valid) { Debug(p"[${cacheName}.S3]: ${s3.io.in.bits.req}\n") }
+//	Debug("{IN: s1:(%d,%d) s2:(%d,%d) s3:(%d,%d)} {OUT: s1:(%d,%d) s2:(%d,%d) s3:(%d,%d)}\n", s1.io.in.valid, s1.io.in.ready, s2.io.in.valid, s2.io.in.ready, s3.io.in.valid, s3.io.in.ready, s1.io.out.valid, s1.io.out.ready, s2.io.out.valid, s2.io.out.ready, s3.io.out.valid, s3.io.out.ready)
+//	when (s1.io.in.valid) { Debug(p"[${cacheName}.S1]: ${s1.io.in.bits}\n") }
+//	when (s2.io.in.valid) { Debug(p"[${cacheName}.S2]: ${s2.io.in.bits.req}\n") }
+//	when (s3.io.in.valid) { Debug(p"[${cacheName}.S3]: ${s3.io.in.bits.req}\n") }
 }
