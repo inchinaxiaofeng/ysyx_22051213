@@ -524,7 +524,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     if (VL_UNLIKELY((1U & ((~ ((IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s2_io_out_bits_hit) 
                                | (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s2__DOT____VdfgTmp_ha1a04cf1__0))) 
                            & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"[Vectim] waymask %b\n",
+        VL_FWRITEF(0x80000002U,"[Victim] waymask %b\n",
                    4,vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s2_io_out_bits_waymask);
     }
     if (VL_UNLIKELY(((~ (IData)(vlSelf->reset)) & (0U 
@@ -566,7 +566,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     if (VL_UNLIKELY((1U & ((~ ((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___s2_io_out_bits_hit) 
                                | (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s2__DOT____VdfgTmp_ha1a04cf1__0))) 
                            & (~ (IData)(vlSelf->reset)))))) {
-        VL_FWRITEF(0x80000002U,"[Vectim] waymask %b\n",
+        VL_FWRITEF(0x80000002U,"[Victim] waymask %b\n",
                    4,vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___s2_io_out_bits_waymask);
     }
     if (VL_UNLIKELY(((~ (IData)(vlSelf->reset)) & (0U 
