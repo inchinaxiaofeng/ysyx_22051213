@@ -266,10 +266,8 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 			}
 		}
 
-		is (s_mmioReq) { when (io.mmio.req.fire) { state := s_mmioResp } 
-		Info("S_MMIO_REQ\n")}
-		is (s_mmioResp) { when (io.mmio.resp.fire) { state := s_wait_resp } 
-		Info("S_MMIO_RESP\n")}
+		is (s_mmioReq) { when (io.mmio.req.fire) { state := s_mmioResp } }
+		is (s_mmioResp) { when (io.mmio.resp.fire) { state := s_wait_resp } }
 
 		is (s_release) {
 			when (respToL1Fire) { readBeatCnt.inc() }
@@ -418,6 +416,7 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 //	Debug(s1.io.metaReadBus.req.valid, "[READ req] meta setIdx %d data setIdx %d\n", s1.io.metaReadBus.req.bits.setIdx, s1.io.dataReadBus.req.bits.setIdx)
 //	Debug(s3.io.metaWriteBus.req.valid, "[META Write] setIdx %d tag %x valid %d dirty %d waymask %b\n", s3.io.metaWriteBus.req.bits.setIdx, s3.io.metaWriteBus.req.bits.data.tag, s3.io.metaWriteBus.req.bits.data.valid, s3.io.metaWriteBus.req.bits.data.dirty, s3.io.metaWriteBus.req.bits.waymask.getOrElse(0.U))
 //	Debug(s3.io.dataWriteBus.req.valid, "[DATA Write] setIdx %d data %x waymask %b\n", s3.io.dataWriteBus.req.bits.setIdx, s3.io.dataWriteBus.req.bits.data.data, s3.io.dataWriteBus.req.bits.waymask.getOrElse(0.U))
+	Debug(s3.io.mem.req.fire, "[MEM REQ] addr %x len %d size %d data %x strb %b last %d write %d\n", s3.io.mem.req.bits.addr, s3.io.mem.req.bits.len, s3.io.mem.req.bits.size, s3.io.mem.req.bits.data, s3.io.mem.req.bits.strb, s3.io.mem.req.bits.last, s3.io.mem.req.bits.write)
 
 	s2.io.metaReadResp	:= s1.io.metaReadBus.resp.data
 	s2.io.dataReadResp	:= s1.io.dataReadBus.resp.data
