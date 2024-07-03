@@ -217,7 +217,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	val dataHitWay = Mux1H(io.in.bits.waymask, dataWay).data
 
 	switch (state2) {
-		is (s2_idle) { when (io.dataReadBus.req.fire) { state := s2_dataReadWait } }
+		is (s2_idle) { when (io.dataReadBus.req.fire) { state2 := s2_dataReadWait } }
 		is (s2_dataReadWait) { state2 := s2_dataOK }
 		is (s2_dataOK) { when (io.mem.req.fire || hitReadBurst && io.out.ready) { state2 := s2_idle } }
 	}
