@@ -235,6 +235,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		write = state =/= s_memReadReq,
 		last = writeBeatCnt.value === (LineBeats-1).U,
 		len = LineBeats.U)
+	Debug("STATE %d\n", state)
 
 	// Mem Bundle HandShake signal
 	io.mem.resp.ready := true.B
@@ -295,7 +296,6 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		}
 
 		is (s_memWriteReq) {
-			Debug("!!!---\n")
 			when (io.mem.req.fire) { writeBeatCnt.inc() }
 			when (io.mem.req.bits.last && io.mem.req.fire) { state := s_memWriteResp }
 		}
