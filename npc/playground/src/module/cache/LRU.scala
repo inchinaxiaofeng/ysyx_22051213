@@ -297,9 +297,10 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 
 		is (s_memWriteReq) {
 			Debug("Write Req\n")
-			when (io.mem.req.fire) { writeBeatCnt.inc(); Debug("WriteBeatCnt %d\n", writeBeatCnt) }
+			when (io.mem.req.fire) { writeBeatCnt.inc()
+				Debug("WriteBeatCnt %d\n", writeBeatCnt.asUInt) }
 			when (io.mem.req.bits.last && io.mem.req.fire) { state := s_memWriteResp 
-			Debug("To S_memWriteResp\n")}
+				Debug("To S_memWriteResp\n") }
 		}
 
 		is (s_memWriteResp) { when (io.mem.resp.fire) { state := s_memReadReq } }
