@@ -37,7 +37,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	val writeBeatCnt	= Counter(cnt)
 	val state_load	= RegInit(s_idle)
 	val state_store	= RegInit(s_idle)
-	Debug(io.bits.write, "[SRAM Write]\n")
+	Debug(io.aw.fire || io.w.fire, "[SRAM Write]\n")
 
 	switch (state_load) {
 		is (s_idle) {
