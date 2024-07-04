@@ -203,7 +203,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	val readBeatCnt = Counter(LineBeats)
 	val writeBeatCnt = Counter(LineBeats)
 
-	Debug("ReadBeatCnt %d WriteBeatCnt %d\n", readBeatCnt, writeBeatCnt)
+	Debug("ReadBeatCnt %d WriteBeatCnt %d\n", readBeatCnt.value, writeBeatCnt.value)
 
 	val s2_idle :: s2_dataReadWait :: s2_dataOK :: Nil = Enum(3)
 	val state2 = RegInit(s2_idle)
