@@ -32,6 +32,7 @@ class VSimTop___024root final : public VerilatedModule {
         CData/*0:0*/ SimTop__DOT___bridge_2_io_in_req_ready;
         CData/*0:0*/ SimTop__DOT___bridge_2_io_in_resp_valid;
         CData/*0:0*/ SimTop__DOT___bridge_2_io_out_aw_valid;
+        CData/*7:0*/ SimTop__DOT___bridge_2_io_out_aw_bits_len;
         CData/*2:0*/ SimTop__DOT___bridge_2_io_out_aw_bits_size;
         CData/*0:0*/ SimTop__DOT___bridge_2_io_out_w_valid;
         CData/*0:0*/ SimTop__DOT___bridge_2_io_out_ar_valid;
@@ -47,7 +48,6 @@ class VSimTop___024root final : public VerilatedModule {
         CData/*0:0*/ SimTop__DOT___arbiter_LoadStore_r_valid;
         CData/*0:0*/ SimTop__DOT___arbiter_Arbiter_ar_valid;
         CData/*0:0*/ SimTop__DOT___core_io_mmio_req_valid;
-        CData/*7:0*/ SimTop__DOT___core_io_mmio_req_bits_len;
         CData/*0:0*/ SimTop__DOT___core_io_mmio_req_bits_last;
         CData/*0:0*/ SimTop__DOT___core_io_mmio_req_bits_write;
         CData/*0:0*/ SimTop__DOT__io_commit_REG;
