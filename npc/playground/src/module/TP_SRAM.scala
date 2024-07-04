@@ -74,6 +74,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	val wBeatSize	= RegEnable(io.aw.bits.size,  0.U, io.aw.valid)
 	val rBurstLen	= RegEnable(io.ar.bits.len ,  0.U, io.ar.valid)
 	val wBurstLen	= RegEnable(io.aw.bits.len ,  0.U, io.aw.valid)
+	Debug("rBurstLen %x wBurstLen %x\n", rBurstLen, wBurstLen)
 	// 步进地址
 	val rStepAddr	= 1.U << rBeatSize
 	val wStepAddr	= 1.U << wBeatSize
