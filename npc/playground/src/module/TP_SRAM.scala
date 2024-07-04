@@ -131,5 +131,5 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	mem.io.iRen	:= state_load === s_exec
 	io.r.valid	:= state_load === s_exec
 	// if not ready, anything can be resp
-	io.r.bits.apply(data = mem.io.oReadData, resp = Mux(io.r.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U, last = readBeatCnt.value === (io.ar.bits.len - 1.U))
+	io.r.bits.apply(data = mem.io.oReadData, resp = Mux(io.r.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U, last = readBeatCnt.value === io.ar.bits.len)
 }
