@@ -3492,13 +3492,13 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
             vlSelf->SimTop__DOT__mmio__DOT__rBeatSize 
                 = vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_size;
             vlSelf->SimTop__DOT__mmio__DOT__rBurstLen 
-                = vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_len;
+                = (0xffU & ((IData)(1U) + (IData)(vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_len)));
         }
         if (vlSelf->SimTop__DOT___arbiter_Arbiter_ar_valid) {
             vlSelf->SimTop__DOT__mainMemory__DOT__rBurstType = 2U;
             vlSelf->SimTop__DOT__mainMemory__DOT__rAddr 
                 = vlSelf->SimTop__DOT___arbiter_Arbiter_ar_bits_addr;
-            vlSelf->SimTop__DOT__mainMemory__DOT__rBurstLen = 3U;
+            vlSelf->SimTop__DOT__mainMemory__DOT__rBurstLen = 4U;
             vlSelf->SimTop__DOT__mainMemory__DOT__rBeatSize = 3U;
         }
         if (vlSelf->SimTop__DOT___bridge_1_io_out_w_valid) {
@@ -3510,7 +3510,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
             vlSelf->SimTop__DOT__mainMemory__DOT__wBurstType = 2U;
             vlSelf->SimTop__DOT__mainMemory__DOT__wAddr 
                 = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___s3_io_mem_req_bits_addr;
-            vlSelf->SimTop__DOT__mainMemory__DOT__wBurstLen = 3U;
+            vlSelf->SimTop__DOT__mainMemory__DOT__wBurstLen = 4U;
             vlSelf->SimTop__DOT__mainMemory__DOT__wBeatSize = 3U;
         }
         if (vlSelf->SimTop__DOT___bridge_2_io_out_aw_valid) {
@@ -3519,7 +3519,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
             vlSelf->SimTop__DOT__mmio__DOT__wBeatSize 
                 = vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_size;
             vlSelf->SimTop__DOT__mmio__DOT__wBurstLen 
-                = vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_len;
+                = (0xffU & ((IData)(1U) + (IData)(vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_len)));
         }
         if (vlSelf->SimTop__DOT___bridge_2_io_out_w_valid) {
             if (vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT___inputArb_io_chosen) {
