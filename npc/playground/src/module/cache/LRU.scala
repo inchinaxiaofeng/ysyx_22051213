@@ -235,7 +235,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		write = state =/= s_memReadReq,
 		last = writeBeatCnt.value === (LineBeats-1).U,
 		len = LineBeats.U)
-	Debug("STATE %d STATE2 %d\n", state, state2)
+	Debug("STATE %d STATE2 %d last %d\n", state, state2, writeBeatCnt.value === (LineBeats-1).U)
 
 	// Mem Bundle HandShake signal
 	io.mem.resp.ready := true.B
@@ -306,7 +306,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		is (s_memWriteResp) { when (io.mem.resp.fire) { state := s_memReadReq } }
 		is (s_wait_resp) { when (io.out.fire || needFlush || alreadyOutFire) { state := s_idle } }
 	}
-	Debug("RESP fire %d, last %d\n", io.mem.req.fire, io.mem.req.bits.last)
+	Debug("REQ fire %d, last %d\n", io.mem.req.fire, io.mem.req.bits.last)
 
 	// dataRefill (cyan)
 	val dataRefill = MaskData(io.mem.resp.bits.data, req.data, Mux(readingFirst, wordMask, 0.U(DataBits.W)))
