@@ -306,7 +306,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		is (s_memWriteResp) { when (io.mem.resp.fire) { state := s_memReadReq } }
 		is (s_wait_resp) { when (io.out.fire || needFlush || alreadyOutFire) { state := s_idle } }
 	}
-	Debug("RESP fire %d, last %d\n", io.mem.resp.fire, io.mem.req.bits.last)
+	Debug("RESP fire %d, last %d\n", io.mem.req.fire, io.mem.req.bits.last)
 
 	// dataRefill (cyan)
 	val dataRefill = MaskData(io.mem.resp.bits.data, req.data, Mux(readingFirst, wordMask, 0.U(DataBits.W)))
