@@ -2265,7 +2265,7 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
     vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT____Vcellinp__metaWriteArb__io_in_1_valid 
         = ((IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_dataWriteBus_req_valid) 
            & ((~ (IData)(vlSelf->SimTop__DOT__bridge__DOT__wen)) 
-              & (2U == (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__readBeatCnt_value))));
+              & (3U == (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__readBeatCnt_value))));
     vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT____VdfgTmp_h6d818485__0 
         = ((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__readingFirst) 
            & (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_req_write));
@@ -2293,7 +2293,7 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
         = ((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__metaHitWriteBus_x5) 
            | ((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__dataRefillWriteBus_x18) 
               & ((~ (IData)(vlSelf->SimTop__DOT__bridge_1__DOT__wen)) 
-                 & (2U == (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__readBeatCnt_value)))));
+                 & (3U == (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__readBeatCnt_value)))));
     vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT___csr_io_redirect_valid 
         = (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT___fuValids_3_T_3) 
             & (0U == (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl))) 
