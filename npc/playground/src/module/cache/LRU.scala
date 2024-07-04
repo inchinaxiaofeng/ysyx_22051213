@@ -232,7 +232,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		strb = Fill(DataBytes, 1.U),
 		write = state =/= s_memReadReq,
 		last = writeBeatCnt.value === (LineBeats-1).U,
-		len = (LineBeats - 1).U)
+		len = (LineBeats-1).U)
 	Debug("STATE %d STATE2 %d last %d\n", state, state2, writeBeatCnt.value === (LineBeats-1).U)
 
 	// Mem Bundle HandShake signal
@@ -329,30 +329,25 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 			// readBurst request miss
 			io.out.bits.data := dataRefill
 			io.out.bits.write := false.B
-			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
 			io.out.bits.last := io.mem.resp.bits.last
 		}.elsewhen (req.write) {
 			// write burst or last request, no matter hit or miss
 			io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
 			io.out.bits.write := true.B
-			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
 			io.out.bits.last := DontCare
 		}.elsewhen (hitReadBurst && state === s_release) {
 			// readBurst request hit
 			io.out.bits.data := dataHitWay
 			io.out.bits.write := false.B
-			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
 			io.out.bits.last := respToL1Last
 		}.otherwise {
 			io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
 			io.out.bits.write := req.write
-			io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
 			io.out.bits.last := req.last
 		}
 	} else {
 		io.out.bits.data := Mux(hit, dataRead, inRdataRegDemand)
 		io.out.bits.write := io.in.bits.req.write
-		io.out.bits.resp := CacheBusParameters.RESP_DONTCARE
 		io.out.bits.last := true.B
 	}
 	io.out.bits.user.zip(req.user).map { case(o,i) => o := i }
@@ -422,7 +417,7 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 	Debug(s3.io.metaWriteBus.req.valid, "[META Write] setIdx %d tag %x valid %d dirty %d waymask %b\n", s3.io.metaWriteBus.req.bits.setIdx, s3.io.metaWriteBus.req.bits.data.tag, s3.io.metaWriteBus.req.bits.data.valid, s3.io.metaWriteBus.req.bits.data.dirty, s3.io.metaWriteBus.req.bits.waymask.getOrElse(0.U))
 	Debug(s3.io.dataWriteBus.req.valid, "[DATA Write] setIdx %d data %x waymask %b\n", s3.io.dataWriteBus.req.bits.setIdx, s3.io.dataWriteBus.req.bits.data.data, s3.io.dataWriteBus.req.bits.waymask.getOrElse(0.U))
 	Debug(s3.io.mem.req.fire, "[MEM REQ] addr%x len%d size%d data%x strb%b last%d write%d\n", s3.io.mem.req.bits.addr, s3.io.mem.req.bits.len, s3.io.mem.req.bits.size, s3.io.mem.req.bits.data, s3.io.mem.req.bits.strb, s3.io.mem.req.bits.last, s3.io.mem.req.bits.write)
-	Debug(s3.io.mem.resp.fire, "[MEM RESP] resp%d data%x last%d write%d\n", s3.io.mem.resp.bits.resp, s3.io.mem.resp.bits.data, s3.io.mem.resp.bits.last, s3.io.mem.resp.bits.write)
+	Debug(s3.io.mem.resp.fire, "[MEM RESP] data%x last%d write%d\n", s3.io.mem.resp.bits.data, s3.io.mem.resp.bits.last, s3.io.mem.resp.bits.write)
 
 	s2.io.metaReadResp	:= s1.io.metaReadBus.resp.data
 	s2.io.dataReadResp	:= s1.io.dataReadBus.resp.data

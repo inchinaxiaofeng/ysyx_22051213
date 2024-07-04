@@ -60,7 +60,6 @@ class CacheBusReqBundle(val userBits: Int = 0, val idBits: Int = 0, val addrBits
 class CacheBusRespBundle(val userBits: Int = 0, val idBits: Int = 0, val addrBits: Int = CacheBusParameters.addrBits, val dataBits: Int = CacheBusParameters.dataBits, val respBits: Int = CacheBusParameters.respBits) extends CacheBusBundle {
 	val user = if (userBits > 0) Some(Output(UInt(userBits.W))) else None
 	val id = if (idBits > 0) Some(Output(UInt(idBits.W))) else None
-	val resp = Output(UInt(respBits.W))	// Read Write
 	val data = Output(UInt(dataBits.W))	// Read Only
 	val last = Output(Bool())			// Read Only
 	val write = Output(Bool())
