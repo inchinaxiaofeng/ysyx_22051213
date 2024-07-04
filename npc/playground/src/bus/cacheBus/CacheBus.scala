@@ -65,7 +65,7 @@ class CacheBusRespBundle(val userBits: Int = 0, val idBits: Int = 0, val addrBit
 	val write = Output(Bool())
 
 	override def toPrintable: Printable = {
-		p"resp = ${resp}, data = 0x${data}, write = ${write}"
+		p"data = 0x${data}, write = ${write}"
 	}
 }
 
