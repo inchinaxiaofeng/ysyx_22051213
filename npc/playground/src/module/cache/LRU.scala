@@ -242,6 +242,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	// Mem Bundle HandShake signal
 	io.mem.resp.ready := true.B
 	io.mem.req.valid := (state === s_memReadReq) || ((state === s_memWriteReq) && (state2 === s2_dataOK))
+	Debug(io.mem.req.valid, "TRANS\n")
 
 	// MMIO Bundle Handshake signal
 	io.mmio.req.bits := req
