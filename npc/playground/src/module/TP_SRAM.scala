@@ -25,8 +25,8 @@ class MEM extends BlackBox {
 class TP_SRAM(cnt: Int) extends MarCoreModule {
 	implicit val moduleName: String = this.name
 	val io	= IO(Flipped(new AXI4))
-	assert(!io.ar.valid || (io.ar.bits.burst === AXI4Parameters.BURST_WRAP && (io.ar.bits.len === 1.U | io.ar.bits.len === 3.U | io.ar.bits.len === 7.U | io.ar.bits.len === 15.U)))
-	assert(!io.aw.valid || (io.aw.bits.burst === AXI4Parameters.BURST_WRAP && (io.aw.bits.len === 1.U | io.aw.bits.len === 3.U | io.aw.bits.len === 7.U | io.aw.bits.len === 15.U)))
+	assert(!io.ar.valid || (io.ar.bits.burst === AXI4Parameters.BURST_WRAP && (io.ar.bits.len === 2.U | io.ar.bits.len === 4.U | io.ar.bits.len === 8.U | io.ar.bits.len === 16.U)))
+	assert(!io.aw.valid || (io.aw.bits.burst === AXI4Parameters.BURST_WRAP && (io.aw.bits.len === 2.U | io.aw.bits.len === 4.U | io.aw.bits.len === 8.U | io.aw.bits.len === 16.U)))
 
 	val mem	= Module(new MEM())
 	mem.io.clk := clock
@@ -74,7 +74,6 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	val wBeatSize	= RegEnable(io.aw.bits.size,  0.U, io.aw.valid)
 	val rBurstLen	= RegEnable(io.ar.bits.len ,  0.U, io.ar.valid)
 	val wBurstLen	= RegEnable(io.aw.bits.len ,  0.U, io.aw.valid)
-	Debug("rBurstLen %x wBurstLen %x\n", rBurstLen, wBurstLen)
 	// 步进地址
 	val rStepAddr	= 1.U << rBeatSize
 	val wStepAddr	= 1.U << wBeatSize
@@ -85,11 +84,12 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 
 	// Wrap addr
 	val rAlignedAddr	= (rAddr / rStepAddr) * rBurstLen
+	Debug("FFFFFFFFFFFFFFFFFFFFFFFFFFF %x\n", rAlignedAddr)
 	val rLowerBoundAddr	= (rAddr / (rStepAddr * rBurstLen)) * (rStepAddr * rBurstLen)
-	val rUpperBoundAddr = rLowerBoundAddr + (rStepAddr * (rBurstLen))
+	val rUpperBoundAddr = rLowerBoundAddr + (rStepAddr * (rBurstLen - 1.U))
 	val wAlignedAddr	= (wAddr / wStepAddr) * wBurstLen
 	val wLowerBoundAddr	= (wAddr / (wStepAddr * wBurstLen)) * (wStepAddr * wBurstLen)
-	val wUpperBoundAddr	= wLowerBoundAddr + (wStepAddr * (wBurstLen))
+	val wUpperBoundAddr	= wLowerBoundAddr + (wStepAddr * (wBurstLen - 1.U))
 
 	val rWrapAddr = RegInit(0.U(AXI4Parameters.addrBits.W))
 	rWrapAddr := Mux(io.ar.valid, io.ar.bits.addr,
