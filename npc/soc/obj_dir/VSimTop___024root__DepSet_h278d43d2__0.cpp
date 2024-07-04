@@ -2458,8 +2458,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                 = (((~ (IData)(vlSelf->SimTop__DOT__mmio__DOT__state_load)) 
                     | (~ ((IData)(vlSelf->SimTop__DOT__mmio__DOT__state_load) 
                           & ((IData)(vlSelf->SimTop__DOT__mmio__DOT___GEN) 
-                             == (0xffU & ((IData)(vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_len) 
-                                          - (IData)(1U))))))) 
+                             == (IData)(vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_len))))) 
                    & (IData)(vlSelf->SimTop__DOT__mmio__DOT__state_load));
         } else {
             __Vdly__SimTop__DOT__mmio__DOT__state_load 
@@ -2476,8 +2475,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                 = (((~ (IData)(vlSelf->SimTop__DOT__mmio__DOT__state_store)) 
                     | (~ ((IData)(vlSelf->SimTop__DOT__mmio__DOT__state_store) 
                           & ((IData)(vlSelf->SimTop__DOT__mmio__DOT__writeBeatCnt_value) 
-                             == (0xffU & ((IData)(vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_len) 
-                                          - (IData)(1U))))))) 
+                             == (IData)(vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_len))))) 
                    & (IData)(vlSelf->SimTop__DOT__mmio__DOT__state_store));
         } else {
             __Vdly__SimTop__DOT__mmio__DOT__state_store 
@@ -2662,7 +2660,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
             __Vdly__SimTop__DOT__mainMemory__DOT__state_store 
                 = (((~ (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__state_store)) 
                     | (~ ((IData)(vlSelf->SimTop__DOT__mainMemory__DOT__state_store) 
-                          & (2U == (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__writeBeatCnt_value))))) 
+                          & (3U == (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__writeBeatCnt_value))))) 
                    & (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__state_store));
         } else {
             __Vdly__SimTop__DOT__mainMemory__DOT__state_store 
@@ -2842,7 +2840,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
             __Vdly__SimTop__DOT__mainMemory__DOT__state_load 
                 = (((~ (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__state_load)) 
                     | (~ ((IData)(vlSelf->SimTop__DOT__mainMemory__DOT__state_load) 
-                          & (2U == (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__readBeatCnt_value))))) 
+                          & (3U == (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__readBeatCnt_value))))) 
                    & (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__state_load));
         } else {
             __Vdly__SimTop__DOT__mainMemory__DOT__state_load 
