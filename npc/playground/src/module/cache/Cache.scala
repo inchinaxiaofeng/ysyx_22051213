@@ -154,16 +154,13 @@ class Cache_fake(implicit val cacheConfig: CacheConfig) extends CacheModule with
 	val mmioData	= RegEnable(io.mmio.resp.bits.data , io.mmio.resp.fire)
 	val mmioLast	= RegEnable(io.mmio.resp.bits.last , io.mmio.resp.fire)
 	val mmioWrite	= RegEnable(io.mmio.resp.bits.write, io.mmio.resp.fire)
-	val mmioResp	= RegEnable(io.mmio.resp.bits.resp , io.mmio.resp.fire)
 	val memData		= RegEnable(io.mem.resp.bits.data , io.mem.resp.fire)
 	val memLast		= RegEnable(io.mem.resp.bits.last , io.mem.resp.fire)
-	val memResp		= RegEnable(io.mem.resp.bits.resp , io.mem.resp.fire)
 	val memWrite	= RegEnable(io.mem.resp.bits.write, io.mem.resp.fire)
 	
 	io.in.resp.bits.data  := Mux(ismmioRec, mmioData, memData)
 	io.in.resp.bits.last  := Mux(ismmioRec, mmioLast, memLast)
 	io.in.resp.bits.write := Mux(ismmioRec, mmioWrite, memWrite)
-	io.in.resp.bits.resp  := Mux(ismmioRec, mmioResp, memResp)
 
 	val memUser = RegEnable(io.in.req.bits.user.getOrElse(0.U), io.in.req.fire)
 	io.in.resp.bits.user.zip(if (userBits > 0) Some(memUser) else None).map { case (o, i) => o := i }
