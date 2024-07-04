@@ -35,7 +35,7 @@ class CacheBus2AXI4Converter[OT <: AXI4Lite](outType: OT, isFromCache: Boolean) 
 	if (outType.getClass == classOf[AXI4]) {
 		val axi4 = io.out.asInstanceOf[AXI4]
 		axi4.ar.bits.id		:= 0.U
-		axi4.ar.bits.len	:= mem.req.bits.len - 1.U
+		axi4.ar.bits.len	:= mem.req.bits.len
 		axi4.ar.bits.size	:= mem.req.bits.size
 		axi4.ar.bits.burst	:= (if (isFromCache) AXI4Parameters.BURST_WRAP
 								else AXI4Parameters.BURST_INCR)
