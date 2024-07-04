@@ -393,7 +393,6 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
                                                 == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state));
     vlSelf->SimTop__DOT__arbiter__DOT___T_34 = (2U 
                                                 == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__state));
-    vlSelf->SimTop__DOT__mainMemory__DOT___GEN = vlSelf->SimTop__DOT__mainMemory__DOT__readBeatCnt_value;
     vlSelf->SimTop__DOT__mmio__DOT___GEN = vlSelf->SimTop__DOT__mmio__DOT__readBeatCnt_value;
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT___T_8 
         = (0xfU & ((IData)(1U) + (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__sp_value)));
@@ -3558,7 +3557,6 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__mainMemory__DOT__writeBeatCnt_value = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__state_load = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__state_store = 0;
-    vlSelf->SimTop__DOT__mainMemory__DOT___GEN = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__rAddr = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__wAddr = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__rBurstType = 0;
@@ -3567,6 +3565,7 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__mainMemory__DOT__wBeatSize = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__rBurstLen = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__wBurstLen = 0;
+    vlSelf->SimTop__DOT__mainMemory__DOT__c = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__rWrapAddr = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__wWrapAddr = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__iWriteData = 0;
@@ -3588,6 +3587,7 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__mmio__DOT__wBeatSize = 0;
     vlSelf->SimTop__DOT__mmio__DOT__rBurstLen = 0;
     vlSelf->SimTop__DOT__mmio__DOT__wBurstLen = 0;
+    vlSelf->SimTop__DOT__mmio__DOT__c = 0;
     vlSelf->SimTop__DOT__mmio__DOT__rWrapAddr = 0;
     vlSelf->SimTop__DOT__mmio__DOT__wWrapAddr = 0;
     vlSelf->SimTop__DOT__mmio__DOT__iWriteData = 0;
