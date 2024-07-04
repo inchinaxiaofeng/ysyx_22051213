@@ -235,7 +235,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		write = state =/= s_memReadReq,
 		last = writeBeatCnt.value === (LineBeats-1).U,
 		len = LineBeats.U)
-	Debug("STATE %d\n", state)
+	Debug("STATE %d STATE2 %d\n", state, state2)
 
 	// Mem Bundle HandShake signal
 	io.mem.resp.ready := true.B
