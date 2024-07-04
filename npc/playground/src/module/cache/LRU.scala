@@ -203,6 +203,8 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	val readBeatCnt = Counter(LineBeats)
 	val writeBeatCnt = Counter(LineBeats)
 
+	Debug("ReadBeatCnt %d WriteBeatCnt %d\n", readBeatCnt, writeBeatCnt)
+
 	val s2_idle :: s2_dataReadWait :: s2_dataOK :: Nil = Enum(3)
 	val state2 = RegInit(s2_idle)
 
@@ -294,7 +296,6 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		}
 
 		is (s_memWriteReq) {
-			Debug("Write Req\n")
 			when (io.mem.req.fire) { writeBeatCnt.inc()
 				Debug("WriteBeatCnt %d\n", writeBeatCnt.value) }
 			when (io.mem.req.bits.last && io.mem.req.fire) { state := s_memWriteResp 
