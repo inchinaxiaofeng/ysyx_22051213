@@ -232,7 +232,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		strb = Fill(DataBytes, 1.U),
 		write = state =/= s_memReadReq,
 		last = writeBeatCnt.value === (LineBeats-1).U,
-		len = Mux(state === s_memWriteReq, 0.U, (LineBeats-1).U))
+		len = (LineBeats-1).U)
 	Debug("STATE %d STATE2 %d last %d\n", state, state2, writeBeatCnt.value === (LineBeats-1).U)
 
 	// Mem Bundle HandShake signal

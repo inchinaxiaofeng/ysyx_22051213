@@ -84,7 +84,6 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 
 	// Wrap addr
 	val rAlignedAddr	= (rAddr / rStepAddr) * rBurstLen
-	Debug("FFFFFFFFFFFFFFFFFFFFFFFFFFF %x\n", rAlignedAddr)
 	val rLowerBoundAddr	= (rAddr / (rStepAddr * rBurstLen)) * (rStepAddr * rBurstLen)
 	val rUpperBoundAddr = rLowerBoundAddr + (rStepAddr * io.ar.bits.len)
 	val wAlignedAddr	= (wAddr / wStepAddr) * wBurstLen
@@ -120,7 +119,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	// Immediately ready
 	io.w.ready	:= state_store === s_idle
 	io.aw.ready	:= state_store === s_idle
-	mem.io.iWen	:= state_store === s_exec
+	mem.io.iWen	:= (state_store === s_exec) && io.w.valid
 	io.b.valid	:= state_store === s_exec
 	// if not ready, anything can be resp
 	io.b.bits.apply(resp = Mux(io.b.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U)
