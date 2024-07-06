@@ -66,6 +66,8 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 		}
 	}
 
+	val awFire = RegEnable()
+
 	val rAddr	= RegEnable(io.ar.bits.addr, 0.U, io.ar.valid)
 	val wAddr	= RegEnable(io.aw.bits.addr, 0.U, io.aw.valid)
 	val rBurstType	= RegEnable(io.ar.bits.burst,	0.U, io.ar.valid)
@@ -119,7 +121,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	// Immediately ready
 	io.w.ready	:= state_store === s_idle
 	io.aw.ready	:= state_store === s_idle
-	mem.io.iWen	:= (state_store === s_exec) && io.w.valid
+	mem.io.iWen	:= state_store === s_exec
 	io.b.valid	:= state_store === s_exec
 	// if not ready, anything can be resp
 	io.b.bits.apply(resp = Mux(io.b.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U)
