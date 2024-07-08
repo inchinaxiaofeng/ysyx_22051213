@@ -57,24 +57,26 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 			writeBeatCnt.reset()
 			when (io.aw.fire && io.w.fire) {
 				state_store := s_exec
+				writeBeatCnt.inc()
+			}.elsewhen (io.aw.fire) {
+				state_store := s_exec
 			}
 		}
 
 		is (s_exec) {
-			writeBeatCnt.inc()
 			when (io.b.fire && (writeBeatCnt.value === io.aw.bits.len)) { state_store := s_idle }
+			when (io.w.fire) { writeBeatCnt.inc() }
 		}
 	}
 
-	val awFire = RegEnable()
-
-	val rAddr	= RegEnable(io.ar.bits.addr, 0.U, io.ar.valid)
-	val wAddr	= RegEnable(io.aw.bits.addr, 0.U, io.aw.valid)
+	val rAddr		= RegEnable(io.ar.bits.addr,	0.U, io.ar.valid)
 	val rBurstType	= RegEnable(io.ar.bits.burst,	0.U, io.ar.valid)
-	val wBurstType	= RegEnable(io.aw.bits.burst,	0.U, io.aw.valid)
 	val rBeatSize	= RegEnable(io.ar.bits.size,	0.U, io.ar.valid)
-	val wBeatSize	= RegEnable(io.aw.bits.size,	0.U, io.aw.valid)
 	val rBurstLen	= RegEnable(io.ar.bits.len+1.U,	0.U, io.ar.valid)
+
+	val wAddr		= RegEnable(io.aw.bits.addr,	0.U, io.aw.valid)
+	val wBurstType	= RegEnable(io.aw.bits.burst,	0.U, io.aw.valid)
+	val wBeatSize	= RegEnable(io.aw.bits.size,	0.U, io.aw.valid)
 	val wBurstLen	= RegEnable(io.aw.bits.len+1.U,	0.U, io.aw.valid)
 	// 步进地址
 	val rStepAddr	= 1.U << rBeatSize
@@ -121,7 +123,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	// Immediately ready
 	io.w.ready	:= state_store === s_idle
 	io.aw.ready	:= state_store === s_idle
-	mem.io.iWen	:= state_store === s_exec
+	mem.io.iWen	:= (state_store === s_exec) && (io.w.valid)
 	io.b.valid	:= state_store === s_exec
 	// if not ready, anything can be resp
 	io.b.bits.apply(resp = Mux(io.b.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U)

@@ -230,7 +230,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		size = (if(XLEN == 64) "b11".U else "b10".U),
 		data = dataHitWay,
 		strb = Fill(DataBytes, 1.U),
-		write = state =/= s_memReadReq,
+		write = state =/= s_memReadReq, // Write is default, cuz Write transfer request w chanel.
 		last = writeBeatCnt.value === (LineBeats-1).U,
 		len = (LineBeats-1).U)
 	Debug("STATE %d STATE2 %d last %d\n", state, state2, writeBeatCnt.value === (LineBeats-1).U)
