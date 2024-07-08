@@ -25,7 +25,6 @@ class MEM extends BlackBox {
 class TP_SRAM(cnt: Int) extends MarCoreModule {
 	implicit val moduleName: String = this.name
 	val io	= IO(Flipped(new AXI4))
-	Debug()
 	assert(!io.ar.valid || (io.ar.bits.burst === AXI4Parameters.BURST_WRAP && (io.ar.bits.len === 1.U | io.ar.bits.len === 3.U | io.ar.bits.len === 7.U | io.ar.bits.len === 15.U)))
 	assert(!io.aw.valid || (io.aw.bits.burst === AXI4Parameters.BURST_WRAP && (io.aw.bits.len === 1.U | io.aw.bits.len === 3.U | io.aw.bits.len === 7.U | io.aw.bits.len === 15.U)))
 
