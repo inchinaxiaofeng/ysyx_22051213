@@ -59,9 +59,9 @@ class CacheBus2AXI4Converter[OT <: AXI4Lite](outType: OT, isFromCache: Boolean) 
 	mem.resp.bits.last	:= rlast
 	mem.resp.bits.write	:= wen
 
-	axi.ar.valid := !mem.req.bits.write
-	axi.aw.valid := mem.req.bits.write && !awAck
-	axi.w.valid  := mem.req.bits.write && !wAck
+	axi.ar.valid := !mem.req.bits.write && mem.req.valid
+	axi.aw.valid := mem.req.bits.write && !awAck// && mem.req.valid
+	axi.w.valid  := mem.req.bits.write && !wAck// && mem.req.valid
 	mem.req.ready := Mux(mem.req.bits.write, !wAck && axi.w.ready, axi.ar.ready)
 
 	axi.r.ready := mem.resp.ready
