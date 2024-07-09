@@ -71,12 +71,12 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 
 	Debug("w.fire %d WriteBeatCnt %d\n", io.w.fire, writeBeatCnt.value)
 
-	val rAddr		= Mux(io.ar.fire, io.ar.bits.addr, RegEnable(io.ar.bits.addr,	0.U, io.ar.valid))
+	val rAddr		= Mux(io.ar.fire, io.ar.bits.addr, RegEnable(io.ar.bits.addr, 0.U, io.ar.fire))
 	val rBurstType	= RegEnable(io.ar.bits.burst,	0.U, io.ar.valid)
 	val rBeatSize	= RegEnable(io.ar.bits.size,	0.U, io.ar.valid)
 	val rBurstLen	= RegEnable(io.ar.bits.len+1.U,	0.U, io.ar.valid)
 
-	val wAddr		= RegEnable(io.aw.bits.addr,	0.U, io.aw.valid)
+	val wAddr		= Mux(io.aw.fire, io.aw.bits.addr, RegEnable(io.aw.bits.addr,0.U, io.aw.fire))
 	val wBurstType	= RegEnable(io.aw.bits.burst,	0.U, io.aw.valid)
 	val wBeatSize	= RegEnable(io.aw.bits.size,	0.U, io.aw.valid)
 	val wBurstLen	= RegEnable(io.aw.bits.len+1.U,	0.U, io.aw.valid)
