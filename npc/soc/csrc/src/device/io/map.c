@@ -1,7 +1,7 @@
+#include <device/map.h>
 #include <isa.h>
 #include <memory/host.h>
 #include <memory/vaddr.h>
-#include <device/map.h>
 
 #define IO_SPACE_MAX (2 * 1024 * 1024)
 
@@ -19,22 +19,22 @@ uint8_t *new_space(int size) {
 
 static void check_bound(IOMap *map, paddr_t addr) {
     if (NULL == map) {
-        Assert(NULL != map, 
-            "address (" FMT_PADDR ") is out of bound at pc = " FMT_WORD,
-            addr, env_cpu.pc);
+        Assert(NULL != map,
+               "address (" FMT_PADDR ") is out of bound at pc = " FMT_WORD,
+               addr, env_cpu.pc);
     } else {
         Assert(addr <= map->high && addr >= map->low,
-            "address (" FMT_PADDR ") is out of bound {%s} [" FMT_PADDR 
-            ", " FMT_PADDR "] at pc = " FMT_WORD,
-            addr, map->name, map->low, map->high, env_cpu.pc);
+               "address (" FMT_PADDR ") is out of bound {%s} [" FMT_PADDR
+               ", " FMT_PADDR "] at pc = " FMT_WORD,
+               addr, map->name, map->low, map->high, env_cpu.pc);
     }
 }
 
 static void invoke_callback( // 對設備和目標空間的狀態進行更新
-    io_callback_t c, paddr_t offset,
-    int len, bool is_write
-) {
-    if (NULL != c) { c(offset, len, is_write); }
+    io_callback_t c, paddr_t offset, int len, bool is_write) {
+    if (NULL != c) {
+        c(offset, len, is_write);
+    }
 }
 
 // 初始化map
@@ -47,9 +47,7 @@ void init_map() {
 
 // 映射的訪問接口，用於將地址addr映射到map所指示的目標空間， 並進行訪問
 // 访问时, 可能会触发相应的回调函数, 对设备和目标空间的状态进行更新.
-word_t map_read(
-    paddr_t addr, int len, IOMap *map
-) {
+word_t map_read(paddr_t addr, int len, IOMap *map) {
     assert(len >= 1 && len <= 8);
     check_bound(map, addr);
     paddr_t offset = addr - map->low;
@@ -59,10 +57,7 @@ word_t map_read(
     return ret;
 }
 
-void map_write(
-    paddr_t addr, int len,
-    word_t data, IOMap *map
-) {
+void map_write(paddr_t addr, int len, word_t data, IOMap *map) {
     assert(len >= 1 && len <= 8);
     paddr_t offset = addr - map->low;
     host_write(map->space + offset, len, data);

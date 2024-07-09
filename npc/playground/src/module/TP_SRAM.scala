@@ -104,8 +104,8 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	wWrapAddr := Mux(io.aw.valid, io.aw.bits.addr,
 		Mux(wWrapAddr === wUpperBoundAddr, wLowerBoundAddr, wWrapAddr+wStepAddr))
 
-	val iWriteData	= RegEnable(io.w.bits.data , 0.U, io.w.valid)
-	val iByteMask	= RegEnable(io.w.bits.strb , 0.U, io.w.valid)
+	val iWriteData	= RegEnable(io.w.bits.data, 0.U, io.w.valid)
+	val iByteMask	= RegEnable(io.w.bits.strb, 0.U, io.w.valid)
 
 	/* Just push the data to SRAM and use enable signal control */
 	mem.io.iReadAddr	:= MuxLookup(rBurstType, rIncAddr, Seq(
@@ -125,7 +125,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	// Immediately ready
 	io.w.ready	:= state_store === s_idle
 	io.aw.ready	:= state_store === s_idle
-	mem.io.iWen	:= (state_store === s_exec || io.aw.fire) && (io.w.fire)
+	mem.io.iWen	:= (state_store === s_exec) && (io.w.fire)
 	io.b.valid	:= state_store === s_exec
 	// if not ready, anything can be resp
 	io.b.bits.apply(resp = Mux(io.b.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U)
