@@ -125,7 +125,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	// Immediately ready
 	io.w.ready	:= state_store === s_idle
 	io.aw.ready	:= state_store === s_idle
-	mem.io.iWen	:= io.w.fire
+	mem.io.iWen	:= (state_store === s_exec || io.aw.fire) && (io.w.fire)
 	io.b.valid	:= state_store === s_exec
 	// if not ready, anything can be resp
 	io.b.bits.apply(resp = Mux(io.b.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U)
@@ -138,3 +138,33 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	// if not ready, anything can be resp
 	io.r.bits.apply(data = mem.io.oReadData, resp = Mux(io.r.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U, last = readBeatCnt.value === io.ar.bits.len)
 }
+
+//class TP_SRAM(cnt: Int) extends MarCoreModule {
+//	implicit val moduleName: String = this.name
+//	val io = IO(Flipped(new AXI4))
+//	assert(!io.ar.valid || (io.ar.bits.burst === AXI4Parameters.BURST_WRAP && (io.ar.bits.len === 1.U | io.ar.bits.len === 3.U | io.ar.bits.len === 7.U | io.ar.bits.len === 15.U)))
+//	assert(!io.aw.valid || (io.aw.bits.burst === AXI4Parameters.BURST_WRAP && (io.aw.bits.len === 1.U | io.aw.bits.len === 3.U | io.aw.bits.len === 7.U | io.aw.bits.len === 15.U)))
+//
+//	val mem	= Module(new MEM())
+//	mem.io.clk := clock
+//	mem.io.rst := reset
+//
+//	val readBeatCnt		= Counter(cnt)
+//	val writeBeatCnt	= Counter(cnt)
+//
+//	val s_read_idle :: s_read_burst s_read_overlap :: Nil = Enum(3)
+//	val s_write_idle :: s_write_burst :: Nil = Enum(2)
+//	val state_read		= RegInit(s_read_idle)
+//	val state_write		= RegInit(s_write_idle)
+//
+//	switch (state_read) {
+//
+//	}
+//
+//	switch (state_write) {
+//
+//	}
+//
+//	val rAddr = 
+//
+//}
