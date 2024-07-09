@@ -884,7 +884,7 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
              : 0U) | ((2U == (3U & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl)))
                        ? SimTop__DOT__core__DOT__backend__DOT__exu__DOT__mdu__DOT____VdfgTmp_ha05fe7d2__0[2U]
                        : 0U));
-    vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T 
+    vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_3 
         = ((~ (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__state_store)) 
            & (IData)(vlSelf->SimTop__DOT___bridge_1_io_out_w_valid));
     if ((8U & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl))) {
@@ -1883,10 +1883,10 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
                       << 2U) | (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___s3_io_metaWriteBus_req_bits_data_dirty)));
     }
     vlSelf->SimTop__DOT__mainMemory__DOT___T_37 = ((IData)(vlSelf->SimTop__DOT__mainMemory__DOT___T_38) 
-                                                   & (IData)(vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T));
+                                                   & (IData)(vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_3));
     vlSelf->SimTop__DOT__bridge_1__DOT___wSend_T_5 
         = (((IData)(vlSelf->SimTop__DOT__mainMemory__DOT___T_38) 
-            & ((IData)(vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T) 
+            & ((IData)(vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_3) 
                & (IData)(vlSelf->SimTop__DOT__bridge_1__DOT___io_out_w_bits_last_T))) 
            | ((IData)(vlSelf->SimTop__DOT__bridge_1__DOT__awAck) 
               & (IData)(vlSelf->SimTop__DOT__bridge_1__DOT__wAck)));
@@ -3576,7 +3576,7 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__mainMemory__DOT__writeBeatCnt_value = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__state_load = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__state_store = 0;
-    vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T = 0;
+    vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_3 = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__c = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__rAddr_r = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__rAddr = 0;

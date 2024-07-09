@@ -415,7 +415,7 @@ class VSimTop___024root final : public VerilatedModule {
         CData/*2:0*/ SimTop__DOT__mainMemory__DOT__writeBeatCnt_value;
         CData/*0:0*/ SimTop__DOT__mainMemory__DOT__state_load;
         CData/*0:0*/ SimTop__DOT__mainMemory__DOT__state_store;
-        CData/*0:0*/ SimTop__DOT__mainMemory__DOT___mem_io_iWen_T;
+        CData/*0:0*/ SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_3;
         CData/*1:0*/ SimTop__DOT__mainMemory__DOT__rBurstType;
         CData/*2:0*/ SimTop__DOT__mainMemory__DOT__rBeatSize;
         CData/*7:0*/ SimTop__DOT__mainMemory__DOT__rBurstLen;
