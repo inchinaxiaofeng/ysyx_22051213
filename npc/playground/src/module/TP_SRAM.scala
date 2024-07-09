@@ -78,7 +78,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 
 	val wAddr		= Mux(io.aw.fire, io.aw.bits.addr,		RegEnable(io.aw.bits.addr,0.U, io.aw.fire))
 	val wBurstType	= Mux(io.aw.fire, io.aw.bits.burst,		RegEnable(io.aw.bits.burst, 0.U, io.aw.fire))
-	val wBeatSize	= Mux(io.aw.fire, io.aw.bits.size,		RegEnable(io.aw.bits.size,	0.U, io.aw.fire)))
+	val wBeatSize	= Mux(io.aw.fire, io.aw.bits.size,		RegEnable(io.aw.bits.size,	0.U, io.aw.fire))
 	val wBurstLen	= Mux(io.aw.fire, io.aw.bits.len+1.U,	RegEnable(io.aw.bits.len+1.U, 0.U, io.aw.fire))
 	// 步进地址
 	val rStepAddr	= 1.U << rBeatSize
