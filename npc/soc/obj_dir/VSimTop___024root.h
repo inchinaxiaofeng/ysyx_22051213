@@ -416,7 +416,7 @@ class VSimTop___024root final : public VerilatedModule {
         CData/*0:0*/ SimTop__DOT__mainMemory__DOT__state_load;
         CData/*0:0*/ SimTop__DOT__mainMemory__DOT__state_store;
         CData/*0:0*/ SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_3;
-        CData/*0:0*/ SimTop__DOT__mainMemory__DOT___rBurstLen_T_5;
+        CData/*0:0*/ SimTop__DOT__mainMemory__DOT___rBurstLen_T_7;
         CData/*1:0*/ SimTop__DOT__mainMemory__DOT__rBurstType_r;
         CData/*1:0*/ SimTop__DOT__mainMemory__DOT__rBurstType;
         CData/*2:0*/ SimTop__DOT__mainMemory__DOT__rBeatSize_r;
@@ -435,7 +435,7 @@ class VSimTop___024root final : public VerilatedModule {
         CData/*0:0*/ SimTop__DOT__mmio__DOT__state_load;
         CData/*0:0*/ SimTop__DOT__mmio__DOT__state_store;
         CData/*7:0*/ SimTop__DOT__mmio__DOT___GEN;
-        CData/*0:0*/ SimTop__DOT__mmio__DOT___rBurstLen_T_5;
+        CData/*0:0*/ SimTop__DOT__mmio__DOT___rBurstLen_T_7;
         CData/*1:0*/ SimTop__DOT__mmio__DOT__rBurstType_r;
         CData/*1:0*/ SimTop__DOT__mmio__DOT__rBurstType;
         CData/*2:0*/ SimTop__DOT__mmio__DOT__rBeatSize_r;
