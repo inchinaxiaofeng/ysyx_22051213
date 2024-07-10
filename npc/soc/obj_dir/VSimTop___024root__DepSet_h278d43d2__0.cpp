@@ -3357,14 +3357,14 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         vlSelf->SimTop__DOT__mmio__DOT__rBurstType_r = 0U;
         vlSelf->SimTop__DOT__mainMemory__DOT__rBurstLen_r = 0U;
         vlSelf->SimTop__DOT__mainMemory__DOT__wBurstType_r = 0U;
-        vlSelf->SimTop__DOT__mmio__DOT__wBurstType_r = 0U;
         vlSelf->SimTop__DOT__mainMemory__DOT__rBeatSize_r = 0U;
+        vlSelf->SimTop__DOT__mmio__DOT__wBurstType_r = 0U;
         vlSelf->SimTop__DOT__mainMemory__DOT__wBurstLen_r = 0U;
         vlSelf->SimTop__DOT__mainMemory__DOT__rAddr_r = 0U;
         vlSelf->SimTop__DOT__mainMemory__DOT__wBeatSize_r = 0U;
         vlSelf->SimTop__DOT__mmio__DOT__rAddr_r = 0U;
-        vlSelf->SimTop__DOT__mmio__DOT__wAddr_r = 0U;
         vlSelf->SimTop__DOT__mmio__DOT__rBurstLen_r = 0U;
+        vlSelf->SimTop__DOT__mmio__DOT__wAddr_r = 0U;
         vlSelf->SimTop__DOT__mainMemory__DOT__wAddr_r = 0U;
         vlSelf->SimTop__DOT__mmio__DOT__rBeatSize_r = 0U;
         vlSelf->SimTop__DOT__mmio__DOT__wBurstLen_r = 0U;
@@ -6729,7 +6729,8 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
     } else {
         vlSelf->SimTop__DOT___mainMemory_io_r_bits_data = 0ULL;
     }
-    if (((IData)(vlSelf->SimTop__DOT__mainMemory__DOT__state_store) 
+    if ((((IData)(vlSelf->SimTop__DOT__mainMemory__DOT__state_store) 
+          | (IData)(vlSelf->SimTop__DOT__mainMemory__DOT___T_45)) 
          & (IData)(vlSelf->SimTop__DOT__mainMemory__DOT___T_46))) {
         VSimTop___024root____Vdpiimwrap_SimTop__DOT__mainMemory__DOT__mem__DOT__vaddr_write_TOP(
                                                                                 (&(vlSymsp->__Vscope_SimTop__mainMemory__mem)), 
@@ -6799,7 +6800,8 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
     } else {
         vlSelf->SimTop__DOT___mmio_io_r_bits_data = 0ULL;
     }
-    if (((IData)(vlSelf->SimTop__DOT__mmio__DOT__state_store) 
+    if ((((IData)(vlSelf->SimTop__DOT__mmio__DOT__state_store) 
+          | (IData)(vlSelf->SimTop__DOT__bridge_2__DOT___wSend_T)) 
          & (IData)(vlSelf->SimTop__DOT__bridge_2__DOT___wSend_T_1))) {
         VSimTop___024root____Vdpiimwrap_SimTop__DOT__mainMemory__DOT__mem__DOT__vaddr_write_TOP(
                                                                                 (&(vlSymsp->__Vscope_SimTop__mmio__mem)), 
