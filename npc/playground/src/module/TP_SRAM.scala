@@ -70,15 +70,23 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	}
 
 	Debug("R: Addr%x Reg%x W: Addr%x Reg%x\n", io.ar.bits.addr, RegEnable(io.ar.bits.addr, 0.U, io.ar.fire), io.aw.bits.addr, RegEnable(io.aw.bits.addr, 0.U, io.aw.fire))
-	val rAddr		= Mux(io.ar.fire && state_load === s_idle, io.ar.bits.addr,		RegEnable(io.ar.bits.addr, 0.U, io.ar.fire))
-	val rBurstType	= Mux(io.ar.fire && state_load === s_idle, io.ar.bits.burst,	RegEnable(io.ar.bits.burst, 0.U, io.ar.fire))
-	val rBeatSize	= Mux(io.ar.fire && state_load === s_idle, io.ar.bits.size,		RegEnable(io.ar.bits.size, 0.U, io.ar.fire))
-	val rBurstLen	= Mux(io.ar.fire && state_load === s_idle, io.ar.bits.len+1.U,	RegEnable(io.ar.bits.len+1.U, 0.U, io.ar.fire))
+	val rAddrReg		= RegEnable(io.ar.bits.addr, 0.U, io.ar.fire)
+	val rBurstTypeReg	= RegEnable(io.ar.bits.burst, 0.U, io.ar.fire)
+	val rBeatSizeReg	= RegEnable(io.ar.bits.size, 0.U, io.ar.fire)
+	val rBurstLenReg	= RegEnable(io.ar.bits.len+1.U, 0.U, io.ar.fire)
+	val rAddr		= Mux(io.ar.fire && state_load === s_idle, io.ar.bits.addr, rAddrReg)
+	val rBurstType	= Mux(io.ar.fire && state_load === s_idle, io.ar.bits.burst, rBurstTypeReg)
+	val rBeatSize	= Mux(io.ar.fire && state_load === s_idle, io.ar.bits.size, rBeatSizeReg)
+	val rBurstLen	= Mux(io.ar.fire && state_load === s_idle, io.ar.bits.len+1.U, rBurstLenReg)
 
-	val wAddr		= Mux(io.aw.fire && state_store === s_idle, io.aw.bits.addr,	RegEnable(io.aw.bits.addr, 0.U, io.aw.fire))
-	val wBurstType	= Mux(io.aw.fire && state_store === s_idle, io.aw.bits.burst,	RegEnable(io.aw.bits.burst, 0.U, io.aw.fire))
-	val wBeatSize	= Mux(io.aw.fire && state_store === s_idle, io.aw.bits.size,	RegEnable(io.aw.bits.size, 0.U, io.aw.fire))
-	val wBurstLen	= Mux(io.aw.fire && state_store === s_idle, io.aw.bits.len+1.U,	RegEnable(io.aw.bits.len+1.U, 0.U, io.aw.fire))
+	val wAddrReg		= RegEnable(io.aw.bits.addr, 0.U, io.aw.fire)
+	val wBurstTypeReg	= RegEnable(io.aw.bits.burst, 0.U, io.aw.fire)
+	val wBeatSizeReg	= RegEnable(io.aw.bits.size, 0.U, io.aw.fire)
+	val wBurstLenReg	= RegEnable(io.aw.bits.len+1.U, 0.U, io.aw.fire)
+	val wAddr		= Mux(io.aw.fire && state_store === s_idle, io.aw.bits.addr, wAddrReg)
+	val wBurstType	= Mux(io.aw.fire && state_store === s_idle, io.aw.bits.burst, wBurstTypeReg)
+	val wBeatSize	= Mux(io.aw.fire && state_store === s_idle, io.aw.bits.size, wBeatSizeReg)
+	val wBurstLen	= Mux(io.aw.fire && state_store === s_idle, io.aw.bits.len+1.U, wBurstLenReg)
 	// 步进地址
 	val rStepAddr	= 1.U << rBeatSize
 	val wStepAddr	= 1.U << wBeatSize
