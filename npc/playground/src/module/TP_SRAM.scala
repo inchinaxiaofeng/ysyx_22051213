@@ -69,8 +69,6 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 		}
 	}
 
-	Debug("w.fire %d WriteBeatCnt %d\n", io.w.fire, writeBeatCnt.value)
-
 	val rAddr		= Mux(io.ar.fire && state_load === s_idle, io.ar.bits.addr,		RegEnable(io.ar.bits.addr, 0.U, io.ar.fire))
 	val rBurstType	= Mux(io.ar.fire && state_load === s_idle, io.ar.bits.burst,	RegEnable(io.ar.bits.burst, 0.U, io.ar.fire))
 	val rBeatSize	= Mux(io.ar.fire && state_load === s_idle, io.ar.bits.size,		RegEnable(io.ar.bits.size, 0.U, io.ar.fire))
@@ -125,7 +123,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	// Immediately ready
 	io.w.ready	:= state_store === s_idle
 	io.aw.ready	:= state_store === s_idle
-	mem.io.iWen	:= state_store === s_exec
+	mem.io.iWen	:= (state_store === s_exec || io.aw.fire) && (io.w.fire)
 	io.b.valid	:= state_store === s_exec
 	// if not ready, anything can be resp
 	io.b.bits.apply(resp = Mux(io.b.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U)
@@ -137,6 +135,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	io.r.valid	:= state_load === s_exec
 	// if not ready, anything can be resp
 	io.r.bits.apply(data = mem.io.oReadData, resp = Mux(io.r.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U, last = readBeatCnt.value === io.ar.bits.len)
+	Debug("State_Load(Read)%d State_Store(Write)%d Fire: AR%d AW%d W%d\n", state_load, state_store, io.ar.fire, io.aw.fire, io.w.fire)
 }
 
 //class TP_SRAM(cnt: Int) extends MarCoreModule {
