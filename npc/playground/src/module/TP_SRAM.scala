@@ -74,7 +74,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	val rBeatSize	= Mux(io.ar.fire && state_load === s_idle, io.ar.bits.size,		RegEnable(io.ar.bits.size, 0.U, io.ar.fire))
 	val rBurstLen	= Mux(io.ar.fire && state_load === s_idle, io.ar.bits.len+1.U,	RegEnable(io.ar.bits.len+1.U, 0.U, io.ar.fire))
 
-	val wAddr		= Mux(io.aw.fire && state_store === s_idle, io.aw.bits.addr,	RegEnable(io.aw.bits.addr,0.U, io.aw.fire))
+	val wAddr		= Mux(io.aw.fire && state_store === s_idle, io.aw.bits.addr,	RegEnable(io.aw.bits.addr, 0.U, io.aw.fire))
 	val wBurstType	= Mux(io.aw.fire && state_store === s_idle, io.aw.bits.burst,	RegEnable(io.aw.bits.burst, 0.U, io.aw.fire))
 	val wBeatSize	= Mux(io.aw.fire && state_store === s_idle, io.aw.bits.size,	RegEnable(io.aw.bits.size, 0.U, io.aw.fire))
 	val wBurstLen	= Mux(io.aw.fire && state_store === s_idle, io.aw.bits.len+1.U,	RegEnable(io.aw.bits.len+1.U, 0.U, io.aw.fire))
@@ -118,6 +118,8 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 		))
 	mem.io.iWriteData	:= iWriteData
 	mem.io.iByteMask	:= iByteMask
+
+	Debug("IReadAddr %x IWriteAddr %x\n", mem.io.iReadAddr, mem.io.iWriteAddr)
 
 	/* Write */
 	// Immediately ready
