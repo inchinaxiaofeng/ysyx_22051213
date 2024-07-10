@@ -415,13 +415,12 @@ class VSimTop___024root final : public VerilatedModule {
         CData/*2:0*/ SimTop__DOT__mainMemory__DOT__writeBeatCnt_value;
         CData/*0:0*/ SimTop__DOT__mainMemory__DOT__state_load;
         CData/*0:0*/ SimTop__DOT__mainMemory__DOT__state_store;
-        CData/*0:0*/ SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_3;
         CData/*0:0*/ SimTop__DOT__mainMemory__DOT___rBurstLen_T_7;
         CData/*1:0*/ SimTop__DOT__mainMemory__DOT__rBurstType_r;
         CData/*1:0*/ SimTop__DOT__mainMemory__DOT__rBurstType;
         CData/*2:0*/ SimTop__DOT__mainMemory__DOT__rBeatSize_r;
         CData/*7:0*/ SimTop__DOT__mainMemory__DOT__rBurstLen_r;
-        CData/*0:0*/ SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_1;
+        CData/*0:0*/ SimTop__DOT__mainMemory__DOT___wBurstLen_T_7;
         CData/*1:0*/ SimTop__DOT__mainMemory__DOT__wBurstType_r;
         CData/*1:0*/ SimTop__DOT__mainMemory__DOT__wBurstType;
         CData/*2:0*/ SimTop__DOT__mainMemory__DOT__wBeatSize_r;
@@ -451,6 +450,7 @@ class VSimTop___024root final : public VerilatedModule {
         CData/*0:0*/ SimTop__DOT__bridge__DOT__wen;
         CData/*0:0*/ SimTop__DOT__bridge_1__DOT___io_out_w_bits_last_T;
         CData/*0:0*/ SimTop__DOT__bridge_1__DOT__awAck;
+        CData/*0:0*/ SimTop__DOT__bridge_1__DOT___wSend_T_1;
         CData/*0:0*/ SimTop__DOT__bridge_1__DOT__wAck;
         CData/*0:0*/ SimTop__DOT__bridge_1__DOT__wen;
         CData/*0:0*/ SimTop__DOT__bridge_1__DOT___wSend_T_5;

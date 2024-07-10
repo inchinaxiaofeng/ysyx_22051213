@@ -457,36 +457,33 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s2_io_in_bits_r_req_last;
     __Vdly__SimTop__DOT__core__DOT__io_dmem_cache__DOT__s2_io_in_bits_r_req_last 
         = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s2_io_in_bits_r_req_last;
-    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"[%20#] TP_SRAM: ",64,
-                   vlSelf->SimTop__DOT__mainMemory__DOT__c);
-    }
-    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"w.fire %1# WriteBeatCnt %1#\n",
-                   1,vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_3,
-                   3,(IData)(vlSelf->SimTop__DOT__mainMemory__DOT__writeBeatCnt_value));
-    }
     __Vdly__SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__btb__DOT___resetSet 
         = vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__btb__DOT___resetSet;
     __Vdly__SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__btb__DOT___resetState 
         = vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__btb__DOT___resetState;
     __Vdly__SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__respToL1Last_c_value 
         = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__respToL1Last_c_value;
+    __Vdly__SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT___resetSet 
+        = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT___resetSet;
+    __Vdly__SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__respToL1Last_c_value 
+        = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__respToL1Last_c_value;
+    __Vdly__SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT___resetSet 
+        = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT___resetSet;
     if (VL_UNLIKELY(((~ (IData)(vlSelf->reset)) & (IData)(vlSelf->SimTop__DOT___bridge_2_io_out_ar_valid)))) {
-        VL_WRITEF("[%0t] %%Error: TP_SRAM_1.sv:184: Assertion failed in %NSimTop.mmio: Assertion failed\n    at TP_SRAM.scala:28 assert(!io.ar.valid || (io.ar.bits.burst === AXI4Parameters.BURST_WRAP && (io.ar.bits.len === 1.U | io.ar.bits.len === 3.U | io.ar.bits.len === 7.U | io.ar.bits.len === 15.U)))\n\n",
+        VL_WRITEF("[%0t] %%Error: TP_SRAM_1.sv:183: Assertion failed in %NSimTop.mmio: Assertion failed\n    at TP_SRAM.scala:28 assert(!io.ar.valid || (io.ar.bits.burst === AXI4Parameters.BURST_WRAP && (io.ar.bits.len === 1.U | io.ar.bits.len === 3.U | io.ar.bits.len === 7.U | io.ar.bits.len === 15.U)))\n\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/TP_SRAM_1.sv", 184, "");
-        VL_WRITEF("[%0t] %%Error: TP_SRAM_1.sv:186: Assertion failed in %NSimTop.mmio\n",
+        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/TP_SRAM_1.sv", 183, "");
+        VL_WRITEF("[%0t] %%Error: TP_SRAM_1.sv:185: Assertion failed in %NSimTop.mmio\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/TP_SRAM_1.sv", 186, "");
+        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/TP_SRAM_1.sv", 185, "");
     }
     if (VL_UNLIKELY(((~ (IData)(vlSelf->reset)) & (IData)(vlSelf->SimTop__DOT___bridge_2_io_out_aw_valid)))) {
-        VL_WRITEF("[%0t] %%Error: TP_SRAM_1.sv:190: Assertion failed in %NSimTop.mmio: Assertion failed\n    at TP_SRAM.scala:29 assert(!io.aw.valid || (io.aw.bits.burst === AXI4Parameters.BURST_WRAP && (io.aw.bits.len === 1.U | io.aw.bits.len === 3.U | io.aw.bits.len === 7.U | io.aw.bits.len === 15.U)))\n\n",
+        VL_WRITEF("[%0t] %%Error: TP_SRAM_1.sv:189: Assertion failed in %NSimTop.mmio: Assertion failed\n    at TP_SRAM.scala:29 assert(!io.aw.valid || (io.aw.bits.burst === AXI4Parameters.BURST_WRAP && (io.aw.bits.len === 1.U | io.aw.bits.len === 3.U | io.aw.bits.len === 7.U | io.aw.bits.len === 15.U)))\n\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/TP_SRAM_1.sv", 190, "");
-        VL_WRITEF("[%0t] %%Error: TP_SRAM_1.sv:192: Assertion failed in %NSimTop.mmio\n",
+        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/TP_SRAM_1.sv", 189, "");
+        VL_WRITEF("[%0t] %%Error: TP_SRAM_1.sv:191: Assertion failed in %NSimTop.mmio\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
-        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/TP_SRAM_1.sv", 192, "");
+        VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/TP_SRAM_1.sv", 191, "");
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
         VL_FWRITEF(0x80000002U,"[%20#] TP_SRAM_1: ",
@@ -494,15 +491,10 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
         VL_FWRITEF(0x80000002U,"w.fire %1# WriteBeatCnt %1#\n",
-                   1,vlSelf->SimTop__DOT__bridge_2__DOT___wSend_T_1,
+                   1,((~ (IData)(vlSelf->SimTop__DOT__mmio__DOT__state_store)) 
+                      & (IData)(vlSelf->SimTop__DOT___bridge_2_io_out_w_valid)),
                    3,(IData)(vlSelf->SimTop__DOT__mmio__DOT__writeBeatCnt_value));
     }
-    __Vdly__SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT___resetSet 
-        = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT___resetSet;
-    __Vdly__SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__respToL1Last_c_value 
-        = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__respToL1Last_c_value;
-    __Vdly__SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT___resetSet 
-        = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__ram__DOT___resetSet;
     __Vdly__SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT___resetState 
         = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT___resetState;
     __Vdly__SimTop__DOT__mmio__DOT__readBeatCnt_value 
@@ -531,6 +523,16 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s2__DOT__isForwardDataReg;
     __Vdly__SimTop__DOT__core__DOT__io_dmem_cache__DOT__s2__DOT__isForwardDataReg 
         = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s2__DOT__isForwardDataReg;
+    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
+        VL_FWRITEF(0x80000002U,"[%20#] TP_SRAM: ",64,
+                   vlSelf->SimTop__DOT__mainMemory__DOT__c);
+    }
+    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
+        VL_FWRITEF(0x80000002U,"w.fire %1# WriteBeatCnt %1#\n",
+                   1,((~ (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__state_store)) 
+                      & (IData)(vlSelf->SimTop__DOT___bridge_1_io_out_w_valid)),
+                   3,(IData)(vlSelf->SimTop__DOT__mainMemory__DOT__writeBeatCnt_value));
+    }
     __Vdlyvset__SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_3_ext__DOT__Memory__v0 = 0U;
     __Vdlyvset__SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_2_ext__DOT__Memory__v0 = 0U;
     __Vdlyvset__SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__array_1_ext__DOT__Memory__v0 = 0U;
@@ -1811,7 +1813,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
            | (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s2_io_in_bits_r_req_last));
     vlSelf->SimTop__DOT__bridge_1__DOT__wAck = ((~ (IData)(vlSelf->reset)) 
                                                 & ((~ (IData)(vlSelf->SimTop__DOT__bridge_1__DOT___wSend_T_5)) 
-                                                   & (((IData)(vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_3) 
+                                                   & (((IData)(vlSelf->SimTop__DOT__bridge_1__DOT___wSend_T_1) 
                                                        & (IData)(vlSelf->SimTop__DOT__bridge_1__DOT___io_out_w_bits_last_T)) 
                                                       | (IData)(vlSelf->SimTop__DOT__bridge_1__DOT__wAck))));
     vlSelf->SimTop__DOT__bridge_2__DOT__wAck = ((~ (IData)(vlSelf->reset)) 
@@ -1821,7 +1823,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                       | (IData)(vlSelf->SimTop__DOT__bridge_2__DOT__wAck))));
     vlSelf->SimTop__DOT__bridge_1__DOT__awAck = ((~ (IData)(vlSelf->reset)) 
                                                  & ((~ (IData)(vlSelf->SimTop__DOT__bridge_1__DOT___wSend_T_5)) 
-                                                    & ((IData)(vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_1) 
+                                                    & ((IData)(vlSelf->SimTop__DOT__mainMemory__DOT___wBurstLen_T_7) 
                                                        | (IData)(vlSelf->SimTop__DOT__bridge_1__DOT__awAck))));
     vlSelf->SimTop__DOT__bridge_2__DOT__awAck = ((~ (IData)(vlSelf->reset)) 
                                                  & ((~ (IData)(vlSelf->SimTop__DOT__bridge_2__DOT___wSend_T_5)) 
@@ -2646,7 +2648,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                 : 0U);
         __Vdly__SimTop__DOT__mainMemory__DOT__state_store 
             = (((IData)(vlSelf->SimTop__DOT__mainMemory__DOT___T_37) 
-                | (IData)(vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_1)) 
+                | (IData)(vlSelf->SimTop__DOT__mainMemory__DOT___wBurstLen_T_7)) 
                | (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__state_store));
     }
     vlSelf->SimTop__DOT__mainMemory__DOT__writeBeatCnt_value 
@@ -3351,14 +3353,14 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         vlSelf->SimTop__DOT__mmio__DOT__rBurstType_r = 0U;
         vlSelf->SimTop__DOT__mainMemory__DOT__rBurstLen_r = 0U;
         vlSelf->SimTop__DOT__mainMemory__DOT__wBurstType_r = 0U;
-        vlSelf->SimTop__DOT__mainMemory__DOT__rBeatSize_r = 0U;
         vlSelf->SimTop__DOT__mmio__DOT__wBurstType_r = 0U;
+        vlSelf->SimTop__DOT__mainMemory__DOT__rBeatSize_r = 0U;
         vlSelf->SimTop__DOT__mainMemory__DOT__wBurstLen_r = 0U;
         vlSelf->SimTop__DOT__mainMemory__DOT__rAddr_r = 0U;
         vlSelf->SimTop__DOT__mainMemory__DOT__wBeatSize_r = 0U;
         vlSelf->SimTop__DOT__mmio__DOT__rAddr_r = 0U;
-        vlSelf->SimTop__DOT__mmio__DOT__rBurstLen_r = 0U;
         vlSelf->SimTop__DOT__mmio__DOT__wAddr_r = 0U;
+        vlSelf->SimTop__DOT__mmio__DOT__rBurstLen_r = 0U;
         vlSelf->SimTop__DOT__mainMemory__DOT__wAddr_r = 0U;
         vlSelf->SimTop__DOT__mmio__DOT__rBeatSize_r = 0U;
         vlSelf->SimTop__DOT__mmio__DOT__wBurstLen_r = 0U;
@@ -3448,7 +3450,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
             vlSelf->SimTop__DOT__mmio__DOT__rBeatSize_r 
                 = vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_size;
         }
-        if (vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_1) {
+        if (vlSelf->SimTop__DOT__mainMemory__DOT___wBurstLen_T_7) {
             vlSelf->SimTop__DOT__mainMemory__DOT__wBurstType_r = 2U;
             vlSelf->SimTop__DOT__mainMemory__DOT__wBurstLen_r = 4U;
             vlSelf->SimTop__DOT__mainMemory__DOT__wBeatSize_r = 3U;
@@ -4486,10 +4488,10 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                               >> 3U))))
             : ((0x1cU & (vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_req_addr 
                          >> 3U)) | (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__readBeatCnt_value)));
-    vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_3 
+    vlSelf->SimTop__DOT__bridge_1__DOT___wSend_T_1 
         = ((~ (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__state_store)) 
            & (IData)(vlSelf->SimTop__DOT___bridge_1_io_out_w_valid));
-    vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_1 
+    vlSelf->SimTop__DOT__mainMemory__DOT___wBurstLen_T_7 
         = ((~ (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__state_store)) 
            & (IData)(vlSelf->SimTop__DOT___bridge_1_io_out_aw_valid));
     vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__dataArray__DOT___ram_io_r_resp_data_0_data 
@@ -4550,14 +4552,14 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         = ((~ (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__miss)) 
            & (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT____VdfgTmp_h61c0ba0f__0));
     vlSelf->SimTop__DOT__bridge_1__DOT___wSend_T_5 
-        = (((IData)(vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_1) 
-            & ((IData)(vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_3) 
+        = (((IData)(vlSelf->SimTop__DOT__mainMemory__DOT___wBurstLen_T_7) 
+            & ((IData)(vlSelf->SimTop__DOT__bridge_1__DOT___wSend_T_1) 
                & (IData)(vlSelf->SimTop__DOT__bridge_1__DOT___io_out_w_bits_last_T))) 
            | ((IData)(vlSelf->SimTop__DOT__bridge_1__DOT__awAck) 
               & (IData)(vlSelf->SimTop__DOT__bridge_1__DOT__wAck)));
     SimTop__DOT__mainMemory__DOT____VdfgTmp_h0f223047__0 
         = ((~ (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__state_store)) 
-           & (IData)(vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_1));
+           & (IData)(vlSelf->SimTop__DOT__mainMemory__DOT___wBurstLen_T_7));
     vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__dataArray__DOT__REG 
         = ((~ (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_dataWriteBus_req_valid)) 
            & (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s1_io_metaReadBus_req_valid));
@@ -6724,9 +6726,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
     } else {
         vlSelf->SimTop__DOT___mainMemory_io_r_bits_data = 0ULL;
     }
-    if ((((IData)(vlSelf->SimTop__DOT__mainMemory__DOT__state_store) 
-          | (IData)(vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_1)) 
-         & (IData)(vlSelf->SimTop__DOT__mainMemory__DOT___mem_io_iWen_T_3))) {
+    if (vlSelf->SimTop__DOT__mainMemory__DOT__state_store) {
         VSimTop___024root____Vdpiimwrap_SimTop__DOT__mainMemory__DOT__mem__DOT__vaddr_write_TOP(
                                                                                 (&(vlSymsp->__Vscope_SimTop__mainMemory__mem)), 
                                                                                 "/home/marinatoo/ysyx-workbench/npc/playground/resources/MEM.sv", 0x34U, (QData)((IData)(
@@ -6795,9 +6795,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
     } else {
         vlSelf->SimTop__DOT___mmio_io_r_bits_data = 0ULL;
     }
-    if ((((IData)(vlSelf->SimTop__DOT__mmio__DOT__state_store) 
-          | (IData)(vlSelf->SimTop__DOT__bridge_2__DOT___wSend_T)) 
-         & (IData)(vlSelf->SimTop__DOT__bridge_2__DOT___wSend_T_1))) {
+    if (vlSelf->SimTop__DOT__mmio__DOT__state_store) {
         VSimTop___024root____Vdpiimwrap_SimTop__DOT__mainMemory__DOT__mem__DOT__vaddr_write_TOP(
                                                                                 (&(vlSymsp->__Vscope_SimTop__mmio__mem)), 
                                                                                 "/home/marinatoo/ysyx-workbench/npc/playground/resources/MEM.sv", 0x34U, (QData)((IData)(
