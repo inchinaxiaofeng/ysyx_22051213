@@ -3439,22 +3439,22 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
             = vlSelf->SimTop__DOT__core__DOT__dataBuffer_0_cf_pnpc;
     }
     if (vlSelf->reset) {
-        vlSelf->SimTop__DOT__mainMemory__DOT__rBurstType_r = 0U;
-        vlSelf->SimTop__DOT__mmio__DOT__rBurstType_r = 0U;
-        vlSelf->SimTop__DOT__mainMemory__DOT__rBurstLen_r = 0U;
-        vlSelf->SimTop__DOT__mainMemory__DOT__wBurstType_r = 0U;
-        vlSelf->SimTop__DOT__mmio__DOT__wBurstType_r = 0U;
-        vlSelf->SimTop__DOT__mainMemory__DOT__rBeatSize_r = 0U;
-        vlSelf->SimTop__DOT__mainMemory__DOT__wBurstLen_r = 0U;
-        vlSelf->SimTop__DOT__mainMemory__DOT__wBeatSize_r = 0U;
-        vlSelf->SimTop__DOT__mainMemory__DOT__rAddr_r = 0U;
-        vlSelf->SimTop__DOT__mmio__DOT__rAddr_r = 0U;
-        vlSelf->SimTop__DOT__mmio__DOT__rBurstLen_r = 0U;
-        vlSelf->SimTop__DOT__mmio__DOT__rBeatSize_r = 0U;
-        vlSelf->SimTop__DOT__mainMemory__DOT__wAddr_r = 0U;
-        vlSelf->SimTop__DOT__mmio__DOT__wAddr_r = 0U;
-        vlSelf->SimTop__DOT__mmio__DOT__wBurstLen_r = 0U;
-        vlSelf->SimTop__DOT__mmio__DOT__wBeatSize_r = 0U;
+        vlSelf->SimTop__DOT__mainMemory__DOT__rBurstTypeReg = 0U;
+        vlSelf->SimTop__DOT__mmio__DOT__rBurstTypeReg = 0U;
+        vlSelf->SimTop__DOT__mainMemory__DOT__rBurstLenReg = 0U;
+        vlSelf->SimTop__DOT__mainMemory__DOT__wBurstTypeReg = 0U;
+        vlSelf->SimTop__DOT__mmio__DOT__wBurstTypeReg = 0U;
+        vlSelf->SimTop__DOT__mainMemory__DOT__rBeatSizeReg = 0U;
+        vlSelf->SimTop__DOT__mainMemory__DOT__wBurstLenReg = 0U;
+        vlSelf->SimTop__DOT__mainMemory__DOT__wBeatSizeReg = 0U;
+        vlSelf->SimTop__DOT__mainMemory__DOT__rAddrReg = 0U;
+        vlSelf->SimTop__DOT__mmio__DOT__rAddrReg = 0U;
+        vlSelf->SimTop__DOT__mmio__DOT__rBurstLenReg = 0U;
+        vlSelf->SimTop__DOT__mmio__DOT__rBeatSizeReg = 0U;
+        vlSelf->SimTop__DOT__mainMemory__DOT__wAddrReg = 0U;
+        vlSelf->SimTop__DOT__mmio__DOT__wAddrReg = 0U;
+        vlSelf->SimTop__DOT__mmio__DOT__wBurstLenReg = 0U;
+        vlSelf->SimTop__DOT__mmio__DOT__wBeatSizeReg = 0U;
         vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__lsu__DOT__lsExecUnit__DOT__state = 0U;
         vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__satp = 0ULL;
         vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__mcause = 0ULL;
@@ -3529,40 +3529,40 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         vlSelf->SimTop__DOT__core__DOT__dataBuffer_0_cf_pnpc = 0ULL;
     } else {
         if (vlSelf->SimTop__DOT__mainMemory__DOT___T_59) {
-            vlSelf->SimTop__DOT__mainMemory__DOT__rBurstType_r = 2U;
-            vlSelf->SimTop__DOT__mainMemory__DOT__rBurstLen_r = 4U;
-            vlSelf->SimTop__DOT__mainMemory__DOT__rBeatSize_r = 3U;
-            vlSelf->SimTop__DOT__mainMemory__DOT__rAddr_r 
+            vlSelf->SimTop__DOT__mainMemory__DOT__rBurstTypeReg = 2U;
+            vlSelf->SimTop__DOT__mainMemory__DOT__rBurstLenReg = 4U;
+            vlSelf->SimTop__DOT__mainMemory__DOT__rBeatSizeReg = 3U;
+            vlSelf->SimTop__DOT__mainMemory__DOT__rAddrReg 
                 = vlSelf->SimTop__DOT___arbiter_Arbiter_ar_bits_addr;
             vlSelf->SimTop__DOT__mainMemory__DOT__r 
                 = vlSelf->SimTop__DOT___arbiter_Arbiter_ar_bits_addr;
         }
         if (vlSelf->SimTop__DOT__mmio__DOT___T_59) {
-            vlSelf->SimTop__DOT__mmio__DOT__rBurstType_r = 1U;
-            vlSelf->SimTop__DOT__mmio__DOT__rAddr_r 
+            vlSelf->SimTop__DOT__mmio__DOT__rBurstTypeReg = 1U;
+            vlSelf->SimTop__DOT__mmio__DOT__rAddrReg 
                 = vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_addr;
-            vlSelf->SimTop__DOT__mmio__DOT__rBurstLen_r 
+            vlSelf->SimTop__DOT__mmio__DOT__rBurstLenReg 
                 = (0xffU & ((IData)(1U) + (IData)(vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_len)));
-            vlSelf->SimTop__DOT__mmio__DOT__rBeatSize_r 
+            vlSelf->SimTop__DOT__mmio__DOT__rBeatSizeReg 
                 = vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_size;
             vlSelf->SimTop__DOT__mmio__DOT__r = vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_addr;
         }
         if (vlSelf->SimTop__DOT__mainMemory__DOT___T_62) {
-            vlSelf->SimTop__DOT__mainMemory__DOT__wBurstType_r = 2U;
-            vlSelf->SimTop__DOT__mainMemory__DOT__wBurstLen_r = 4U;
-            vlSelf->SimTop__DOT__mainMemory__DOT__wBeatSize_r = 3U;
-            vlSelf->SimTop__DOT__mainMemory__DOT__wAddr_r 
+            vlSelf->SimTop__DOT__mainMemory__DOT__wBurstTypeReg = 2U;
+            vlSelf->SimTop__DOT__mainMemory__DOT__wBurstLenReg = 4U;
+            vlSelf->SimTop__DOT__mainMemory__DOT__wBeatSizeReg = 3U;
+            vlSelf->SimTop__DOT__mainMemory__DOT__wAddrReg 
                 = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___s3_io_mem_req_bits_addr;
             vlSelf->SimTop__DOT__mainMemory__DOT__r_1 
                 = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___s3_io_mem_req_bits_addr;
         }
         if (vlSelf->SimTop__DOT__bridge_2__DOT___wSend_T) {
-            vlSelf->SimTop__DOT__mmio__DOT__wBurstType_r = 1U;
-            vlSelf->SimTop__DOT__mmio__DOT__wAddr_r 
+            vlSelf->SimTop__DOT__mmio__DOT__wBurstTypeReg = 1U;
+            vlSelf->SimTop__DOT__mmio__DOT__wAddrReg 
                 = vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_addr;
-            vlSelf->SimTop__DOT__mmio__DOT__wBurstLen_r 
+            vlSelf->SimTop__DOT__mmio__DOT__wBurstLenReg 
                 = (0xffU & ((IData)(1U) + (IData)(vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_len)));
-            vlSelf->SimTop__DOT__mmio__DOT__wBeatSize_r 
+            vlSelf->SimTop__DOT__mmio__DOT__wBeatSizeReg 
                 = vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_size;
             vlSelf->SimTop__DOT__mmio__DOT__r_1 = vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_addr;
         }
@@ -4776,7 +4776,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                    & (IData)(vlSelf->SimTop__DOT___bridge_1_io_out_w_valid));
     vlSelf->SimTop__DOT__mainMemory__DOT__wStepAddr 
         = (0xffU & ((IData)(1U) << ((IData)(SimTop__DOT__mainMemory__DOT____VdfgTmp_h0f223047__0)
-                                     ? 3U : (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__wBeatSize_r))));
+                                     ? 3U : (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__wBeatSizeReg))));
     vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_dataReadBus_req_valid 
         = (((3U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state)) 
             | (8U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state))) 
@@ -4825,9 +4825,9 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
             = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___s3_io_mem_req_bits_addr;
     } else {
         vlSelf->SimTop__DOT__mainMemory__DOT__wBurstType 
-            = vlSelf->SimTop__DOT__mainMemory__DOT__wBurstType_r;
+            = vlSelf->SimTop__DOT__mainMemory__DOT__wBurstTypeReg;
         vlSelf->SimTop__DOT__mainMemory__DOT__wAddr 
-            = vlSelf->SimTop__DOT__mainMemory__DOT__wAddr_r;
+            = vlSelf->SimTop__DOT__mainMemory__DOT__wAddrReg;
     }
     vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__metaHitWriteBus_x5 
         = ((~ (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT___meta_T_10)) 
@@ -4838,7 +4838,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     SimTop__DOT__mainMemory__DOT___wLowerBoundAddr_T_2 
         = (0xffffU & ((IData)(vlSelf->SimTop__DOT__mainMemory__DOT__wStepAddr) 
                       * ((IData)(SimTop__DOT__mainMemory__DOT____VdfgTmp_h0f223047__0)
-                          ? 4U : (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__wBurstLen_r))));
+                          ? 4U : (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__wBurstLenReg))));
     vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_mem_req_bits_addr 
         = ((1U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state))
             ? (0xfffffff8U & vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3_io_in_bits_r_req_addr)
@@ -5088,15 +5088,15 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         vlSelf->SimTop__DOT__mmio__DOT__rAddr = vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_addr;
     } else {
         vlSelf->SimTop__DOT__mmio__DOT__rBurstType 
-            = vlSelf->SimTop__DOT__mmio__DOT__rBurstType_r;
-        vlSelf->SimTop__DOT__mmio__DOT__rAddr = vlSelf->SimTop__DOT__mmio__DOT__rAddr_r;
+            = vlSelf->SimTop__DOT__mmio__DOT__rBurstTypeReg;
+        vlSelf->SimTop__DOT__mmio__DOT__rAddr = vlSelf->SimTop__DOT__mmio__DOT__rAddrReg;
     }
     vlSelf->SimTop__DOT__mmio__DOT__rStepAddr = (0xffU 
                                                  & ((IData)(1U) 
                                                     << 
                                                     ((IData)(SimTop__DOT__mmio__DOT____VdfgTmp_heb419027__0)
                                                       ? (IData)(vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_size)
-                                                      : (IData)(vlSelf->SimTop__DOT__mmio__DOT__rBeatSize_r))));
+                                                      : (IData)(vlSelf->SimTop__DOT__mmio__DOT__rBeatSizeReg))));
     if (SimTop__DOT__mmio__DOT____VdfgTmp_h0f223047__0) {
         vlSelf->SimTop__DOT__mmio__DOT___T_37 = vlSelf->SimTop__DOT___bridge_2_io_out_w_valid;
         vlSelf->SimTop__DOT__mmio__DOT__wBurstType = 1U;
@@ -5104,15 +5104,15 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     } else {
         vlSelf->SimTop__DOT__mmio__DOT___T_37 = 0U;
         vlSelf->SimTop__DOT__mmio__DOT__wBurstType 
-            = vlSelf->SimTop__DOT__mmio__DOT__wBurstType_r;
-        vlSelf->SimTop__DOT__mmio__DOT__wAddr = vlSelf->SimTop__DOT__mmio__DOT__wAddr_r;
+            = vlSelf->SimTop__DOT__mmio__DOT__wBurstTypeReg;
+        vlSelf->SimTop__DOT__mmio__DOT__wAddr = vlSelf->SimTop__DOT__mmio__DOT__wAddrReg;
     }
     vlSelf->SimTop__DOT__mmio__DOT__wStepAddr = (0xffU 
                                                  & ((IData)(1U) 
                                                     << 
                                                     ((IData)(SimTop__DOT__mmio__DOT____VdfgTmp_h0f223047__0)
                                                       ? (IData)(vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_size)
-                                                      : (IData)(vlSelf->SimTop__DOT__mmio__DOT__wBeatSize_r))));
+                                                      : (IData)(vlSelf->SimTop__DOT__mmio__DOT__wBeatSizeReg))));
     SimTop__DOT__mainMemory__DOT____VdfgTmp_heb419027__0 
         = ((~ (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__state_load)) 
            & (IData)(vlSelf->SimTop__DOT__mainMemory__DOT___T_59));
@@ -5136,25 +5136,25 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         (0xffffU & ((IData)(vlSelf->SimTop__DOT__mmio__DOT__rStepAddr) 
                     * (0xffU & ((IData)(SimTop__DOT__mmio__DOT____VdfgTmp_heb419027__0)
                                  ? ((IData)(1U) + (IData)(vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_len))
-                                 : (IData)(vlSelf->SimTop__DOT__mmio__DOT__rBurstLen_r)))));
+                                 : (IData)(vlSelf->SimTop__DOT__mmio__DOT__rBurstLenReg)))));
     SimTop__DOT__mmio__DOT___wLowerBoundAddr_T_2 = 
         (0xffffU & ((IData)(vlSelf->SimTop__DOT__mmio__DOT__wStepAddr) 
                     * (0xffU & ((IData)(SimTop__DOT__mmio__DOT____VdfgTmp_h0f223047__0)
                                  ? ((IData)(1U) + (IData)(vlSelf->SimTop__DOT___bridge_2_io_out_aw_bits_len))
-                                 : (IData)(vlSelf->SimTop__DOT__mmio__DOT__wBurstLen_r)))));
+                                 : (IData)(vlSelf->SimTop__DOT__mmio__DOT__wBurstLenReg)))));
     if (SimTop__DOT__mainMemory__DOT____VdfgTmp_heb419027__0) {
         vlSelf->SimTop__DOT__mainMemory__DOT__rBurstType = 2U;
         vlSelf->SimTop__DOT__mainMemory__DOT__rAddr 
             = vlSelf->SimTop__DOT___arbiter_Arbiter_ar_bits_addr;
     } else {
         vlSelf->SimTop__DOT__mainMemory__DOT__rBurstType 
-            = vlSelf->SimTop__DOT__mainMemory__DOT__rBurstType_r;
+            = vlSelf->SimTop__DOT__mainMemory__DOT__rBurstTypeReg;
         vlSelf->SimTop__DOT__mainMemory__DOT__rAddr 
-            = vlSelf->SimTop__DOT__mainMemory__DOT__rAddr_r;
+            = vlSelf->SimTop__DOT__mainMemory__DOT__rAddrReg;
     }
     vlSelf->SimTop__DOT__mainMemory__DOT__rStepAddr 
         = (0xffU & ((IData)(1U) << ((IData)(SimTop__DOT__mainMemory__DOT____VdfgTmp_heb419027__0)
-                                     ? 3U : (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__rBeatSize_r))));
+                                     ? 3U : (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__rBeatSizeReg))));
     vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s2__DOT__isForwardData 
         = ((IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__valid) 
            & ((IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_dataWriteBus_req_valid) 
@@ -5202,7 +5202,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     SimTop__DOT__mainMemory__DOT___rLowerBoundAddr_T_2 
         = (0xffffU & ((IData)(vlSelf->SimTop__DOT__mainMemory__DOT__rStepAddr) 
                       * ((IData)(SimTop__DOT__mainMemory__DOT____VdfgTmp_heb419027__0)
-                          ? 4U : (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__rBurstLen_r))));
+                          ? 4U : (IData)(vlSelf->SimTop__DOT__mainMemory__DOT__rBurstLenReg))));
     vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__wen 
         = ((IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT___resetState) 
            | (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT____Vcellinp__metaWriteArb__io_in_1_valid));
