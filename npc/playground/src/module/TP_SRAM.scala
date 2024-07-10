@@ -135,7 +135,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	io.r.valid	:= state_load === s_exec
 	// if not ready, anything can be resp
 	io.r.bits.apply(data = mem.io.oReadData, resp = Mux(io.r.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U, last = readBeatCnt.value === io.ar.bits.len)
-	Debug("State_Load(Read)%d State_Store(Write)%d Fire: AR%d AW%d W%d\n", state_load, state_store, io.ar.fire, io.aw.fire, io.w.fire)
+	Debug("State_Load(Read)%d State_Store(Write)%d Fire: AR%d AW%d W%d; R MUX %d W MUX %d\n", state_load, state_store, io.ar.fire, io.aw.fire, io.w.fire, io.ar.fire && state_load === s_idle, io.aw.fire && state_store === s_idle)
 }
 
 //class TP_SRAM(cnt: Int) extends MarCoreModule {
