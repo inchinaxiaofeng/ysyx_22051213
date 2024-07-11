@@ -95,7 +95,6 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	val wLowerBoundAddr	= (wAddr / (wStepAddr * wBurstLen)) * (wStepAddr * wBurstLen)
 	val wUpperBoundAddr	= wLowerBoundAddr + (wStepAddr * io.aw.bits.len)
 
-	Debug("WARP rWarpAddr%x wWarpAddr%x\n", rWarpAddr, wWarpAddr)
 	val rWrapAddr = RegInit(0.U(AXI4Parameters.addrBits.W))
 	rWrapAddr := Mux(io.ar.valid, io.ar.bits.addr,
 		Mux(rWrapAddr === rUpperBoundAddr, rLowerBoundAddr, rWrapAddr+rStepAddr)
@@ -103,6 +102,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	val wWrapAddr = RegInit(0.U(AXI4Parameters.addrBits.W))
 	wWrapAddr := Mux(io.aw.valid, io.aw.bits.addr,
 		Mux(wWrapAddr === wUpperBoundAddr, wLowerBoundAddr, wWrapAddr+wStepAddr))
+	Debug("WARP rWarpAddr%x wWarpAddr%x\n", rWarpAddr, wWarpAddr)
 
 	val iWriteData	= RegEnable(io.w.bits.data, 0.U, io.w.valid)
 	val iByteMask	= RegEnable(io.w.bits.strb, 0.U, io.w.valid)
