@@ -3676,9 +3676,9 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__mainMemory__DOT__wStepAddr = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__rWrapAddr = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__wWrapAddr = 0;
+    vlSelf->SimTop__DOT__mainMemory__DOT__c_1 = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__iWriteData = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__iByteMask = 0;
-    vlSelf->SimTop__DOT__mainMemory__DOT__c_1 = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__c_2 = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT__c_3 = 0;
     vlSelf->SimTop__DOT__mainMemory__DOT___T_37 = 0;
@@ -3709,9 +3709,9 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__mmio__DOT__wStepAddr = 0;
     vlSelf->SimTop__DOT__mmio__DOT__rWrapAddr = 0;
     vlSelf->SimTop__DOT__mmio__DOT__wWrapAddr = 0;
+    vlSelf->SimTop__DOT__mmio__DOT__c_1 = 0;
     vlSelf->SimTop__DOT__mmio__DOT__iWriteData = 0;
     vlSelf->SimTop__DOT__mmio__DOT__iByteMask = 0;
-    vlSelf->SimTop__DOT__mmio__DOT__c_1 = 0;
     vlSelf->SimTop__DOT__mmio__DOT__c_2 = 0;
     vlSelf->SimTop__DOT__mmio__DOT__c_3 = 0;
     vlSelf->SimTop__DOT__mmio__DOT___T_37 = 0;

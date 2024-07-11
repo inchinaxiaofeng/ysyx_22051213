@@ -763,15 +763,15 @@ class VSimTop___024root final : public VerilatedModule {
         QData/*63:0*/ SimTop__DOT__arbiter__DOT__c_4;
         QData/*63:0*/ SimTop__DOT__arbiter__DOT__c_5;
         QData/*63:0*/ SimTop__DOT__mainMemory__DOT__c;
-        QData/*63:0*/ SimTop__DOT__mainMemory__DOT__iWriteData;
         QData/*63:0*/ SimTop__DOT__mainMemory__DOT__c_1;
+        QData/*63:0*/ SimTop__DOT__mainMemory__DOT__iWriteData;
         QData/*63:0*/ SimTop__DOT__mainMemory__DOT__c_2;
         QData/*63:0*/ SimTop__DOT__mainMemory__DOT__c_3;
         QData/*47:0*/ SimTop__DOT__mainMemory__DOT__rLowerBoundAddr;
         QData/*47:0*/ SimTop__DOT__mainMemory__DOT__wLowerBoundAddr;
         QData/*63:0*/ SimTop__DOT__mmio__DOT__c;
-        QData/*63:0*/ SimTop__DOT__mmio__DOT__iWriteData;
         QData/*63:0*/ SimTop__DOT__mmio__DOT__c_1;
+        QData/*63:0*/ SimTop__DOT__mmio__DOT__iWriteData;
         QData/*63:0*/ SimTop__DOT__mmio__DOT__c_2;
         QData/*63:0*/ SimTop__DOT__mmio__DOT__c_3;
         QData/*47:0*/ SimTop__DOT__mmio__DOT__rLowerBoundAddr;
