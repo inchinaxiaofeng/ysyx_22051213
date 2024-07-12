@@ -103,7 +103,7 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 		Mux(wWrapAddr === wUpperBoundAddr, wLowerBoundAddr, wWrapAddr+wStepAddr))
 	Debug("WARP rWrapAddr%x wWrapAddr%x\n", rWrapAddr, wWrapAddr)
 	Debug("io.aw.valid%d-(io.aw.bits.addr%x,wWrapAddr===wUpperBoundAddr%d-(wLowerBoundAddr%d, wWrapAddr+wStepAddr%d))\n", 
-		io.aw.valid, io.aw.bits.addr, wWrapAddr===wUpperBoundAddr, wLowerBoundAddr%d, wWrapAddr+wStepAddr)
+		io.aw.valid, io.aw.bits.addr, wWrapAddr===wUpperBoundAddr, wLowerBoundAddr, wWrapAddr+wStepAddr)
 
 	val iWriteData	= RegEnable(io.w.bits.data, 0.U, io.w.valid)
 	val iByteMask	= RegEnable(io.w.bits.strb, 0.U, io.w.valid)
