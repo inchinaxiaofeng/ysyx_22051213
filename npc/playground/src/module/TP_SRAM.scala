@@ -102,6 +102,8 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	wWrapAddr := Mux(io.aw.valid, io.aw.bits.addr,
 		Mux(wWrapAddr === wUpperBoundAddr, wLowerBoundAddr, wWrapAddr+wStepAddr))
 	Debug("WARP rWrapAddr%x wWrapAddr%x\n", rWrapAddr, wWrapAddr)
+	Debug("io.aw.valid%d-(io.aw.bits.addr%x,wWrapAddr===wUpperBoundAddr%d-(wLowerBoundAddr%d, wWrapAddr+wStepAddr%d))\n", 
+		io.aw.valid, io.aw.bits.addr, wWrapAddr===wUpperBoundAddr, wLowerBoundAddr%d, wWrapAddr+wStepAddr)
 
 	val iWriteData	= RegEnable(io.w.bits.data, 0.U, io.w.valid)
 	val iByteMask	= RegEnable(io.w.bits.strb, 0.U, io.w.valid)
@@ -140,33 +142,3 @@ class TP_SRAM(cnt: Int) extends MarCoreModule {
 	io.r.bits.apply(data = mem.io.oReadData, resp = Mux(io.r.ready, AXI4Parameters.RESP_OKAY, AXI4Parameters.RESP_SLVERR), user = 0.U, id = 0.U, last = readBeatCnt.value === io.ar.bits.len)
 	Debug("State_Load(Read)%d State_Store(Write)%d Fire: AR%d AW%d W%d; R MUX %d W MUX %d\n", state_load, state_store, io.ar.fire, io.aw.fire, io.w.fire, io.ar.fire && state_load === s_idle, io.aw.fire && state_store === s_idle)
 }
-
-//class TP_SRAM(cnt: Int) extends MarCoreModule {
-//	implicit val moduleName: String = this.name
-//	val io = IO(Flipped(new AXI4))
-//	assert(!io.ar.valid || (io.ar.bits.burst === AXI4Parameters.BURST_WRAP && (io.ar.bits.len === 1.U | io.ar.bits.len === 3.U | io.ar.bits.len === 7.U | io.ar.bits.len === 15.U)))
-//	assert(!io.aw.valid || (io.aw.bits.burst === AXI4Parameters.BURST_WRAP && (io.aw.bits.len === 1.U | io.aw.bits.len === 3.U | io.aw.bits.len === 7.U | io.aw.bits.len === 15.U)))
-//
-//	val mem	= Module(new MEM())
-//	mem.io.clk := clock
-//	mem.io.rst := reset
-//
-//	val readBeatCnt		= Counter(cnt)
-//	val writeBeatCnt	= Counter(cnt)
-//
-//	val s_read_idle :: s_read_burst s_read_overlap :: Nil = Enum(3)
-//	val s_write_idle :: s_write_burst :: Nil = Enum(2)
-//	val state_read		= RegInit(s_read_idle)
-//	val state_write		= RegInit(s_write_idle)
-//
-//	switch (state_read) {
-//
-//	}
-//
-//	switch (state_write) {
-//
-//	}
-//
-//	val rAddr = 
-//
-//}
