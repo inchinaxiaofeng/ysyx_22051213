@@ -8,6 +8,7 @@ import defs._
 import module._
 
 object LSUCtrl {
+	//            "b6543210"
 	def lb		= "b0000000".U
 	def lh		= "b0000001".U
 	def lw		= "b0000010".U
@@ -22,6 +23,8 @@ object LSUCtrl {
 
 	def lr		= "b0100000".U
 	def sc		= "b0100001".U
+
+	def preld	= "b0010111".U // Just for LA32R
 
 	def isAdd(ctrl: UInt) = ctrl(6)
 	def isAtom(ctrl: UInt): Bool = ctrl(5)
