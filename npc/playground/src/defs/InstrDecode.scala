@@ -35,7 +35,7 @@ trait HasLA32R_InstrType extends HasMarCoreParameter {
 	def Instr1RI21	= "b0000".U
 	def InstrI26	= "b0001".U
 	def Instr2RI12S	= "b0100".U // For store type instr, just don't write to regfile
-	def PRELD		= "b0010".U // For PRELD
+	def InstrPreld	= "b0010".U // For PRELD
 	def BAR			= "b0011".U
 	def InstrN		= "b0111".U
 

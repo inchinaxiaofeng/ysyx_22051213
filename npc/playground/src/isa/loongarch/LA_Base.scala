@@ -114,15 +114,15 @@ object LA32R_AccessInstr extends HasLA32R_InstrType {
 	def PRELD		= BitPat("00_10101_011??_?????_?????_?????_?????")
 
 	val table	= Array (
-		LDB			-> List(Instr2RI12 , FuType.lsu, LSUCtrl.lb ),
-		LDH			-> List(Instr2RI12 , FuType.lsu, LSUCtrl.lh ),
-		LDW			-> List(Instr2RI12 , FuType.lsu, LSUCtrl.lw ),
+		LDB		-> List(Instr2RI12 , FuType.lsu, LSUCtrl.lb ),
+		LDH		-> List(Instr2RI12 , FuType.lsu, LSUCtrl.lh ),
+		LDW		-> List(Instr2RI12 , FuType.lsu, LSUCtrl.lw ),
 		LDBU		-> List(Instr2RI12 , FuType.lsu, LSUCtrl.lbu),
 		LDHU		-> List(Instr2RI12 , FuType.lsu, LSUCtrl.lhu),
-		STB			-> List(Instr2RI12S, FuType.lsu, LSUCtrl.sb ),
-		STH			-> List(Instr2RI12S, FuType.lsu, LSUCtrl.sh ),
-		STW			-> List(Instr2RI12S, FuType.lsu, LSUCtrl.sw ),
-		PRELD		-> List(PRELD      , FuType.lsu, LSUCtrl.preld) // FIXME: maybe
+		STB		-> List(Instr2RI12S, FuType.lsu, LSUCtrl.sb ),
+		STH		-> List(Instr2RI12S, FuType.lsu, LSUCtrl.sh ),
+		STW		-> List(Instr2RI12S, FuType.lsu, LSUCtrl.sw ),
+		PRELD		-> List(InstrPreld , FuType.lsu, LSUCtrl.preld) // FIXME: maybe
 	)
 }
 
