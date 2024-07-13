@@ -5,7 +5,7 @@ import chisel3.util._
 
 import defs._
 import isa.riscv._
-//import isa.loongarch._
+import isa.loongarch._
 import utils._
 import module.fu._
 

@@ -122,7 +122,7 @@ object LA32R_AccessInstr extends HasLA32R_InstrType {
 		STB			-> List(Instr2RI12S, FuType.lsu, LSUCtrl.sb ),
 		STH			-> List(Instr2RI12S, FuType.lsu, LSUCtrl.sh ),
 		STW			-> List(Instr2RI12S, FuType.lsu, LSUCtrl.sw ),
-		PRELD		-> List(PRELD      , FuType.lsu, LSUCtrl.preld) // Fixme maybe
+		PRELD		-> List(PRELD      , FuType.lsu, LSUCtrl.preld) // FIXME: maybe
 	)
 }
 
