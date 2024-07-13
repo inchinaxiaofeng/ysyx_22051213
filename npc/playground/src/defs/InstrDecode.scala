@@ -74,7 +74,7 @@ object Instructions extends HasInstrType with HasMarCoreParameter {
 		RVZicsrInstr.table
 }
 
-Object InstructionsLA32R extends HasLA32R_InstrType with HasMarCoreParameter {
+object InstructionsLA32R extends HasLA32R_InstrType with HasMarCoreParameter {
 	def NOP = 0x3400000.U
 	val DecoudeDefault = List(InstrN, FuType.csr, CSRCtrl.jmp) // Wrong
 	def DecodeTable = LA_Base.table
