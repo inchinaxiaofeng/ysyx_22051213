@@ -37,25 +37,25 @@ object LA32R_ArithInstr extends HasLA32R_InstrType {
 		SUBW		-> List(Instr3R		, FuType.alu, ALUCtrl.sub  ),
 		ADDIW		-> List(Instr2RI12	, FuType.alu, ALUCtrl.addw ),
 		LU12IW		-> List(Instr1RI20	, FuType.alu, ALUCtrl.add  ), // GR[rd] = SignExtend({si20, 12'b0}, GRLEN)
-		SLT			-> List(Instr3R		, FuType.alu, ALUCtrl.slt  ),
+		SLT		-> List(Instr3R		, FuType.alu, ALUCtrl.slt  ),
 		SLTU		-> List(Instr3R		, FuType.alu, ALUCtrl.sltu ),
 		SLTI		-> List(Instr2RI12	, FuType.alu, ALUCtrl.slt  ),
 		SLTUI		-> List(Instr2RI12	, FuType.alu, ALUCtrl.sltu ),
 		PCADDU12I	-> List(Instr1RI20	, FuType.alu, ALUCtrl.add  ), // GR[rd] = PC + SignExtend({si20, 12'b0}, GRLEN)
-		AND			-> List(Instr3R		, FuType.alu, ALUCtrl.and  ),
-		OR			-> List(Instr3R		, FuType.alu, ALUCtrl.or   ),
-		NOR			-> List(Instr3R		, FuType.alu, ALUCtrl.nor  ), // FIXME
-		XOR			-> List(Instr3R		, FuType.alu, ALUCtrl.xor  ),
+		AND		-> List(Instr3R		, FuType.alu, ALUCtrl.and  ),
+		OR		-> List(Instr3R		, FuType.alu, ALUCtrl.or   ),
+		NOR		-> List(Instr3R		, FuType.alu, ALUCtrl.nor  ), // FIXME
+		XOR		-> List(Instr3R		, FuType.alu, ALUCtrl.xor  ),
 		ANDI		-> List(Instr2RI12	, FuType.alu, ALUCtrl.and  ),
-		ORI			-> List(Instr2RI12	, FuType.alu, ALUCtrl.or   ),
+		ORI		-> List(Instr2RI12	, FuType.alu, ALUCtrl.or   ),
 		XORI		-> List(Instr2RI12	, FuType.alu, ALUCtrl.xor  ),
-		MULW		-> List(Instr3R		, FuType.mdu, ALUCtrl.mul  ),
-		MULHW		-> List(Instr3R		, FuType.mdu, ALUCtrl.mulh ),
-		MULHWU		-> List(Instr3R		, FuType.mdu, ALUCtrl.mulhu),
-		DIVW		-> List(Instr3R		, FuType.mdu, ALUCtrl.divw ),
-		DIVWU		-> List(Instr3R		, FuType.mdu, ALUCtrl.divuw),
-		MODW		-> List(Instr3R		, FuType.mdu, ALUCtrl.remw ),
-        MODWU		-> List(Instr3R		, FuType.mdu, ALUCtrl.remuw)
+		MULW		-> List(Instr3R		, FuType.mdu, MDUCtrl.mul  ),
+		MULHW		-> List(Instr3R		, FuType.mdu, MDUCtrl.mulh ),
+		MULHWU		-> List(Instr3R		, FuType.mdu, MDUCtrl.mulhu),
+		DIVW		-> List(Instr3R		, FuType.mdu, MDUCtrl.divw ),
+		DIVWU		-> List(Instr3R		, FuType.mdu, MDUCtrl.divuw),
+		MODW		-> List(Instr3R		, FuType.mdu, MDUCtrl.remw ),
+		MODWU		-> List(Instr3R		, FuType.mdu, MDUCtrl.remuw)
 	)
 }
 
