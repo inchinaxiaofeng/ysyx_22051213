@@ -6,6 +6,7 @@ import chisel3.util._
 import defs._
 import module.fu.ALUCtrl
 import module.fu.LSUCtrl
+import module.fu.MDUCtrl
 
 object LA32R_ArithInstr extends HasLA32R_InstrType {
 	def ADDW		= BitPat("00_00000_00001_00000_?????_?????_?????")
