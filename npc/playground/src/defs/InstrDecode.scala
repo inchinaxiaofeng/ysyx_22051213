@@ -37,6 +37,7 @@ trait HasLA32R_InstrType extends HasMarCoreParameter {
 	def Instr2RI12S	= "b0100".U // For store type instr, just don't write to regfile
 	def PRELD		= "b0010".U // For PRELD
 	def BAR			= "b0011".U
+	def InstrN		= "b0111".U
 
 	def isrfWen(instrType: UInt): Bool = instrType(4)
 }
@@ -71,4 +72,10 @@ object Instructions extends HasInstrType with HasMarCoreParameter {
 		(if (HasMExtension) RVMInstr.table else Array.empty) ++
 		Priviledged.table ++
 		RVZicsrInstr.table
+}
+
+Object InstructionsLA32R extends HasLA32R_InstrType with HasMarCoreParameter {
+	def NOP = 0x3400000.U
+	val DecoudeDefault = List(InstrN, FuType.csr, CSRCtrl.jmp) // Wrong
+	def DecodeTable = LA_Base.table
 }
