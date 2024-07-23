@@ -120,8 +120,9 @@ class MDU extends MarCoreModule {
 	val divLO = div.io.out.bits(XLEN-1, 0)
 	val divHI = div.io.out.bits(2*XLEN-1, XLEN)
 
-	val res = Mux(isDiv, divRes, mulRes)
-	io.out.bits := Mux(isW, SignExt(res(31, 0), XLEN), res)
+	val res = Mux(isDiv, div.io.out.bits, mul.io.out.bits)
+	io.out.bits := Mux(isW, SignExt(res(31, 0), XLEN), res(XLEN-1, 0))
+	// TODO: HI
 
 	val isDivReg = Mux(io.in.fire, isDiv, RegNext(isDiv))
 	io.in.ready := Mux(isDiv, div.io.in.ready, mul.io.in.ready)
