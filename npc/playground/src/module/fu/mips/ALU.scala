@@ -118,7 +118,7 @@ class ALU extends MarCoreModule {
 	val branchOpTable = List(
 		ALUCtrl.getBranchType(ALUCtrl.beq)	-> !xorRes.orR,
 		ALUCtrl.getBranchType(ALUCtrl.bltz)	-> slt,
-		ALUCtrl.getBranchType(ALUCtrl.blez)	-> slt && !xorRes.orR,
+		ALUCtrl.getBranchType(ALUCtrl.blez)	-> (slt & !xorRes.orR),
 	)
 
 	val isBranch = ALUCtrl.isBranch(ctrl)
