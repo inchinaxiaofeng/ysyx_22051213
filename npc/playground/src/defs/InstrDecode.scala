@@ -35,11 +35,21 @@ trait HasLA32R_InstrType extends HasMarCoreParameter {
 	def Instr1RI21	= "b0000".U
 	def InstrI26	= "b0001".U
 	def Instr2RI12S	= "b0100".U // For store type instr, just don't write to regfile
-	def InstrPreld	= "b0010".U // For PRELD
-	def BAR			= "b0011".U
+	def InstrDontC	= "b0010".U // DontCare Instr, Same as nop(just for current)
 	def InstrN		= "b0111".U
+	//-------------
+//	def InstrPreld	= "b0010".U // For PRELD
+//	def BAR			= "b0011".U
 
 	def isrfWen(instrType: UInt): Bool = instrType(4)
+}
+
+trait HasMips32_InstrType extends HasMarCoreParameter {
+	def InstrI		= "b0100".U
+	def InstrR		= "b0101".U
+	def InstrJ		= "b0110".U
+
+	def isrfWen(instrType: UInt): Bool = instrType(2)
 }
 
 object SrcType {

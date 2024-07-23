@@ -29,7 +29,6 @@ object ALUCtrl {
 	def and		= "b0000111".U
 	def sub		= "b0001000".U
 	def sra		= "b0001101".U
-	def nor		= "b0001110".U // FIXME 有可能出错
 
 	def addw	= "b1100000".U
 	def subw	= "b0101000".U
@@ -52,8 +51,8 @@ object ALUCtrl {
 	def isAdd(ctrl: UInt) = ctrl(6)
 	def pcPlus2(ctrl: UInt) = ctrl(5)
 	def isWordOp(ctrl: UInt) = ctrl(5)
-	def isBru(ctrl: UInt) = ctrl(4) // Just For Branch
-	def isBranch(ctrl: UInt) = !ctrl(3) // Just For Branch
+	def isBru(ctrl: UInt) = ctrl(4)
+	def isBranch(ctrl: UInt) = !ctrl(3)
 	def getBranchType(ctrl: UInt) = ctrl(2, 1)
 	def isBranchInvert(ctrl: UInt) = ctrl(0)
 	def isJump(ctrl: UInt) = isBru(ctrl) && !isBranch(ctrl)
@@ -104,7 +103,6 @@ class ALU extends MarCoreModule {
 			ALUCtrl.xor		-> xorRes,
 			ALUCtrl.srl		-> (shsrcA >> shamt),
 			ALUCtrl.or		-> (srcA | srcB),
-			ALUCtrl.nor		-> ~(srcA | srcB),
 			ALUCtrl.and		-> (srcA & srcB),
 			ALUCtrl.sra		-> ((shsrcA.asSInt >> shamt).asUInt)
 		)
