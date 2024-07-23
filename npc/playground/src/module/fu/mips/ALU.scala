@@ -72,7 +72,7 @@ class ALUIO extends FuCtrlIO {
 
 class ALU extends MarCoreModule {
 	println("This Fu Moulde is for [MIPS-C3 32 Bit]")
-	request(XLEN == 32)
+	require(XLEN == 32)
 	implicit val moduleName: String = this.name
 	val io = IO(new ALUIO)
 
