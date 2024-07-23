@@ -1,4 +1,4 @@
-package module.mips.fu
+package module.fu.mips
 
 import chisel3._
 import chisel3.util._
