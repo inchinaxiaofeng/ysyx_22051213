@@ -30,7 +30,7 @@ object MIPS_ArithInstr extends HasMips32_InstrType {
         SUB     -> List(InstrR, FuType.alu, ALUCtrl.sub),
         SUBU    -> List(InstrR, FuType.alu, ALUCtrl.subu),
         MULT    -> List(InstrR, FuType.mdu, MDUCtrl.mul),
-        MULTU   -> List(InstrR, FuType.mdu, MDUCtrl.),
+//        MULTU   -> List(InstrR, FuType.mdu, MDUCtrl.),
         DIV     -> List(InstrR, FuType.mdu, MDUCtrl.div),
         DIVU    -> List(InstrR, FuType.mdu, MDUCtrl.divu),
         ADDI    -> List(InstrI, FuType.alu, ALUCtrl.add),
@@ -61,10 +61,10 @@ object MIPS_BJInstr extends HasMips32_InstrType { // Need Different BRU
         BLTZ    -> List(InstrI, FuType.bru, ALUCtrl.bltz),
         BGEZ    -> List(InstrI, FuType.bru, ALUCtrl.bgez),
         BGTZ    -> List(InstrI, FuType.bru, ALUCtrl.bgtz),
-        J       -> List(InstrJ, FuType.bru, ALUCtrl.),
-        JAL     -> List(InstrJ, FuType.bru, ALUCtrl.),
-        JALR    -> List(InstrR, FuType.bru, ALUCtrl.),
-        JR      -> List(InstrR, FuType.bru, ALUCtrl.)
+ //       J       -> List(InstrJ, FuType.bru, ALUCtrl.),
+ //       JAL     -> List(InstrJ, FuType.bru, ALUCtrl.),
+ //       JALR    -> List(InstrR, FuType.bru, ALUCtrl.),
+ //       JR      -> List(InstrR, FuType.bru, ALUCtrl.)
     )
 
     val bruCtrl2BtbTypeTable = List (
