@@ -7,6 +7,7 @@ import defs._
 import module.fu.mips.ALUCtrl
 import module.fu.LSUCtrl
 import module.fu.MDUCtrl
+import module.fu.BTBtype
 
 object MIPS_ArithInstr extends HasMips32_InstrType {
     def ADD     = BitPat("b000000_?????_?????_?????_00000_100000")
