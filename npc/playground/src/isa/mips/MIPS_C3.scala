@@ -6,7 +6,7 @@ import chisel3.util._
 import defs._
 import module.fu.mips.ALUCtrl
 import module.fu.LSUCtrl
-import module.fu.MDUCtrl
+import module.fu.mips.MDUCtrl
 import module.fu.BTBtype
 
 object MIPS_ArithInstr extends HasMips32_InstrType {
@@ -30,8 +30,8 @@ object MIPS_ArithInstr extends HasMips32_InstrType {
         ADDU    -> List(InstrR, FuType.alu, ALUCtrl.addu),
         SUB     -> List(InstrR, FuType.alu, ALUCtrl.sub),
         SUBU    -> List(InstrR, FuType.alu, ALUCtrl.subu),
-        MULT    -> List(InstrR, FuType.mdu, MDUCtrl.mul),
-//        MULTU   -> List(InstrR, FuType.mdu, MDUCtrl.),
+        MULT    -> List(InstrR, FuType.mdu, MDUCtrl.mult),
+        MULTU   -> List(InstrR, FuType.mdu, MDUCtrl.multu),
         DIV     -> List(InstrR, FuType.mdu, MDUCtrl.div),
         DIVU    -> List(InstrR, FuType.mdu, MDUCtrl.divu),
         ADDI    -> List(InstrI, FuType.alu, ALUCtrl.add),

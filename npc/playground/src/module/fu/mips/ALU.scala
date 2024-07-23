@@ -20,7 +20,7 @@ object ALUCtrl {
 */
 	//			= "b6543210".U
 	def add		= "b1000000".U
-	def addu	= "b1000001".U // For MIPS_C3
+	def addu	= "b1000001".U
 	def sll		= "b0000001".U
 	def slt		= "b0000010".U
 	def sltu	= "b0000011".U
@@ -29,9 +29,9 @@ object ALUCtrl {
 	def or		= "b0000110".U
 	def and		= "b0000111".U
 	def sub		= "b0001000".U
-	def subu	= "b0001001".U // For MIPS_C3
+	def subu	= "b0001001".U
 	def sra		= "b0001101".U
-	def nor		= "b0001110".U // FIXME: 有可能出错
+	def nor		= "b0001110".U
 
 	def addw	= "b1100000".U
 	def subw	= "b0101000".U
