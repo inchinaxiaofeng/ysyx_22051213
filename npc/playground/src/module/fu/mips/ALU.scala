@@ -136,7 +136,7 @@ class ALU extends MarCoreModule {
 	// mark redirect type as speculative exec fix
 	// may be can be moved to ISU to calculate pc + 4
 	// this is actually for jal and jalr to write pc + 4/2 to rd
-	io.out.bits := Mux(isBru, Mux(!isRVC, SignExt(io.cfIn.pc, AddrBits) + 4.U, SignExt(io.cfIn.pc, AddrBits) + 2.U), aluRes)
+	io.out.bits := Mux(isBru, SignExt(io.cfIn.pc, AddrBits) + 4.U, aluRes)
 
 	if (Settings.get("TraceALU")) {
 		Debug(valid && isBru, "tgt %x valid %d npc %x pdwrong %x\n", io.redirect.target, io.redirect.valid, io.cfIn.pnpc, predictWrong)
