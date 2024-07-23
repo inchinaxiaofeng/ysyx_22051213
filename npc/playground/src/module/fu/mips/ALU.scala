@@ -133,10 +133,8 @@ class ALU extends MarCoreModule {
 
 	val redirectRtype = if (EnableOutOfOrderExec) 1.U else 0.U
 	io.redirect.rtype := redirectRtype
-	// mark redirect type as speculative exec fix
-	// may be can be moved to ISU to calculate pc + 4
-	// this is actually for jal and jalr to write pc + 4/2 to rd
-	io.out.bits := Mux(isBru, SignExt(io.cfIn.pc, AddrBits) + 4.U, aluRes)
+
+	io.out.bits := Mux(isBru, SignExt(io.cfIn.pc, AddrBits) + 4.U, aluRes) // + 8 for branch delay salt
 
 	if (Settings.get("TraceALU")) {
 		Debug(valid && isBru, "tgt %x valid %d npc %x pdwrong %x\n", io.redirect.target, io.redirect.valid, io.cfIn.pnpc, predictWrong)

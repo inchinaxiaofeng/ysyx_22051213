@@ -43,6 +43,7 @@ object MIPS_ArithInstr extends HasMips32_InstrType {
     )
 }
 
+// FIXME
 object MIPS_BJInstr extends HasMips32_InstrType { // Need Different BRU
     def BEQ     = BitPat("b000100_?????_?????_????????????????")
     def BNE     = BitPat("b000101_?????_?????_????????????????")
@@ -62,9 +63,17 @@ object MIPS_BJInstr extends HasMips32_InstrType { // Need Different BRU
         BLTZ    -> List(InstrI, FuType.bru, ALUCtrl.bltz),
         BGEZ    -> List(InstrI, FuType.bru, ALUCtrl.bgez),
         BGTZ    -> List(InstrI, FuType.bru, ALUCtrl.bgtz),
-        J       -> List(InstrJ, FuType.bru, ALUCtrl.j), // PC = addr
-        JAL     -> List(InstrJ, FuType.bru, ALUCtrl.jal), // PC = addr, $31 = PC+4
+        // I
+        // I+1: PC = Cat(PC(GPRLEN-1, 28),index, 0.U(2.W))
+        J       -> List(InstrJ, FuType.bru, ALUCtrl.j),
+        // I: $31 = PC + 8
+        // I+1: PC = Cat(PC(GPRLEN-1, 28),index, 0.U(2.W))
+        JAL     -> List(InstrJ, FuType.bru, ALUCtrl.jal),
+        // I: tmp = $rs, $rd = PC + 8
+        // I+1: PC = tmp
         JALR    -> List(InstrR, FuType.bru, ALUCtrl.jalr),
+        // I: tmp = $rs
+        // I+1: PC = tmp
         JR      -> List(InstrR, FuType.bru, ALUCtrl.jr)
     )
 
