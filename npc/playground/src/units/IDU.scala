@@ -10,42 +10,42 @@ import isa.riscv._
 import module.fu._
 import utils._
 
-class LA32RDecoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstrType {
-	implicit val moduleName: String = this.name
-	val io = IO(new Bundle {
-		val in = Flipped(Decoupled(new CtrlFlowIO))
-		val out = Decoupled(new DecodeIO)
-//		val isWFI = Output(Bool())
-		val isBranch = Output(Bool())
-	})
-
-	val hasIntr = Wire(Bool()) // 中断信号
-	val decodeList = ListLookup(instr, Instructions.DecodeDefault, Instructions.DecodeTable)
-	val instrType :: fuType :: fuCtrl :: Nil = 
-		Instructions.DecodeDefault.zip(decodeList).map{ case (instr, dec) => Mux(
-			hasIntr || io.in.bits.exceptionVec(instrPageFault) || io.out.bits.cf.exceptionVec(instrAccessFault),
-			instr, dec
-	)}
-
-	val instr = io.in.bits.instr
-	val (rk, rj, rd) = (instr(14, 10), instr(9, 5), instr(4, 0))
-	val offset25 = Cat(instr(9, 0), instr(25, 10))
-	val isZeroExt = instr(25)
-
-	val SrcTypeTable = List(
-		Instr2R		-> ()
-		Instr3R		-> (SrcType.reg, SrcType.reg),
-		Instr4R		-> ()
-		Instr2RI5	-> (SrcType.reg, SrcType.imm),
-		Instr2RI12	-> (SrcType.reg, SrcType.imm),
-		Instr2RI14	-> (SrcType.reg, SrcType.imm),
-		Instr2RI16	-> (SrcType.reg, SrcType.reg),
-		Instr1RI20	-> (SrcType.pc,  SrcType.),
-		Instr1RI21	-> (),
-		InstrI26	-> (SrcType.pc,  SrcType.imm)
-	)
-
-	val intrVec = WireInit(0.U(12.W)) // 中断的向量
+//class LA32RDecoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstrType {
+//	implicit val moduleName: String = this.name
+//	val io = IO(new Bundle {
+//		val in = Flipped(Decoupled(new CtrlFlowIO))
+//		val out = Decoupled(new DecodeIO)
+////		val isWFI = Output(Bool())
+//		val isBranch = Output(Bool())
+//	})
+//
+//	val hasIntr = Wire(Bool()) // 中断信号
+//	val decodeList = ListLookup(instr, Instructions.DecodeDefault, Instructions.DecodeTable)
+//	val instrType :: fuType :: fuCtrl :: Nil = 
+//		Instructions.DecodeDefault.zip(decodeList).map{ case (instr, dec) => Mux(
+//			hasIntr || io.in.bits.exceptionVec(instrPageFault) || io.out.bits.cf.exceptionVec(instrAccessFault),
+//			instr, dec
+//	)}
+//
+//	val instr = io.in.bits.instr
+//	val (rk, rj, rd) = (instr(14, 10), instr(9, 5), instr(4, 0))
+//	val offset25 = Cat(instr(9, 0), instr(25, 10))
+//	val isZeroExt = instr(25)
+//
+//	val SrcTypeTable = List(
+//		Instr2R		-> ()
+//		Instr3R		-> (SrcType.reg, SrcType.reg),
+//		Instr4R		-> ()
+//		Instr2RI5	-> (SrcType.reg, SrcType.imm),
+//		Instr2RI12	-> (SrcType.reg, SrcType.imm),
+//		Instr2RI14	-> (SrcType.reg, SrcType.imm),
+//		Instr2RI16	-> (SrcType.reg, SrcType.reg),
+//		Instr1RI20	-> (SrcType.pc,  SrcType.),
+//		Instr1RI21	-> ()
+//		InstrI26	-> (SrcType.pc,  SrcType.imm)
+//	)
+//
+//	val intrVec = WireInit(0.U(12.W)) // 中断的向量
 //	BoringUtils.addSink(intrVec, "intrVecIDU") // 向外打包一个信号
 //	io.out.bits.cf.intrVec.zip(intrVec.asBools).map{ case(x, y) => x := y } // asBools转化成bool序列
 //	hasIntr := intrVec.orR // 每一位或，即有一个为true，则为true
