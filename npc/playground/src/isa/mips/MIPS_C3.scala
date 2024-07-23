@@ -62,10 +62,10 @@ object MIPS_BJInstr extends HasMips32_InstrType { // Need Different BRU
         BLTZ    -> List(InstrI, FuType.bru, ALUCtrl.bltz),
         BGEZ    -> List(InstrI, FuType.bru, ALUCtrl.bgez),
         BGTZ    -> List(InstrI, FuType.bru, ALUCtrl.bgtz),
- //       J       -> List(InstrJ, FuType.bru, ALUCtrl.),
- //       JAL     -> List(InstrJ, FuType.bru, ALUCtrl.),
- //       JALR    -> List(InstrR, FuType.bru, ALUCtrl.),
- //       JR      -> List(InstrR, FuType.bru, ALUCtrl.)
+        J       -> List(InstrJ, FuType.bru, ALUCtrl.j), // PC = addr
+        JAL     -> List(InstrJ, FuType.bru, ALUCtrl.jal), // PC = addr, $31 = PC+4
+        JALR    -> List(InstrR, FuType.bru, ALUCtrl.jalr),
+        JR      -> List(InstrR, FuType.bru, ALUCtrl.jr)
     )
 
     val bruCtrl2BtbTypeTable = List (

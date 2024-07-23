@@ -41,6 +41,8 @@ class MulDivIO(val len: Int) extends Bundle {
 }
 
 class Multiplier(len: Int) extends MarCoreModule {
+	println("This Fu Unit is for [MIPS-C3 32 Bit]")
+	request(XLEN == 32)
 	implicit val moduleName: String = this.name
 	val io = IO(new MulDivIO(len))
 //	val latency = 1

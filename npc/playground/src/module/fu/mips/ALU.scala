@@ -71,6 +71,8 @@ class ALUIO extends FuCtrlIO {
 }
 
 class ALU extends MarCoreModule {
+	println("This Fu Moulde is for [MIPS-C3 32 Bit]")
+	request(XLEN == 32)
 	implicit val moduleName: String = this.name
 	val io = IO(new ALUIO)
 
@@ -115,8 +117,7 @@ class ALU extends MarCoreModule {
 	)
 	val aluRes = Mux(ALUCtrl.isWordOp(ctrl), SignExt(res(31, 0), 64), res)
 
-	val branchOpTable = List(
-		ALUCtrl.getBranchType(ALUCtrl.beq)	-> !xorRes.orR,
+	val branchOpTable = List( ALUCtrl.getBranchType(ALUCtrl.beq)	-> !xorRes.orR,
 		ALUCtrl.getBranchType(ALUCtrl.bltz)	-> slt,
 		ALUCtrl.getBranchType(ALUCtrl.blez)	-> (slt & !xorRes.orR),
 	)
@@ -126,10 +127,7 @@ class ALU extends MarCoreModule {
 	val taken = LookupTree(ALUCtrl.getBranchType(ctrl), branchOpTable) ^ ALUCtrl.isBranchInvert(ctrl)
 	val target = Mux(isBranch, /*jumpTarget*/io.cfIn.pc + io.offset, adderRes)(VAddrBits-1, 0)
 	val predictWrong = Mux(!taken && isBranch, io.cfIn.brIdx(0), !io.cfIn.brIdx(0) || (io.redirect.target =/= io.cfIn.pnpc))
-	val isRVC = (io.cfIn.instr(1, 0) =/= "b11".U)
-	assert(io.cfIn.instr(1, 0) === "b11".U || isRVC || !valid)
-	if (Settings.get("TraceALU")) Debug(valid && (io.cfIn.instr(1, 0) === "b11".U) =/= !isRVC, "[ERROR] pc %x inst %x rvc %x\n", io.cfIn.pc, io.cfIn.instr, isRVC)
-	io.redirect.target := Mux(!taken && isBranch, Mux(isRVC, io.cfIn.pc + 2.U, io.cfIn.pc + 4.U), target)
+	io.redirect.target := Mux(!taken && isBranch,  io.cfIn.pc + 4.U, target)
 	// with branch predictor, this is actually to fix the wrong prediction
 	io.redirect.valid := valid && isBru && predictWrong
 
