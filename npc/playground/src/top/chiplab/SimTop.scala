@@ -14,8 +14,8 @@ import bus.cacheBus._
 import bus.debugBus.{DebugBus}
 
 // Real top for ChipLab
-//class core_top extends Bundle {
-//}
+class core_top extends Bundle {
+}
 
 class SimTopIO extends Bundle {
 	val commit = Output(Bool())
@@ -26,13 +26,12 @@ class SimTopIO extends Bundle {
 	val debugBus		= Flipped(new DebugBus)
 }
 
-class core_top extends RawModule {
+class SimTop extends Module {
 	lazy val config = MarCoreConfig(FPGAPlatform = false)
 	implicit val moduleName: String = this.name
-	// IO
 	val aclk	= IO(Input(Clock()))
 	val aresetn	= IO(Input(Bool()))
-	val intrpt	= IO(Input(UInt(8.W)))
+	val intrpt	= IO(Input(UInt(8.W))
 	// NOTE: AXI Interface
 	// Read request
 	val arid	= IO(Output(UInt(4.W)))
@@ -87,15 +86,16 @@ class core_top extends RawModule {
 		val debug1_wb_rf_wdata	= IO(Output(UInt(32.W)))
 	}
 
-	val core = Module(new Core()(config))
-	val arbiter = Module(new AXI4_Arbiter_MMIO)
+
+	val core = withClockAndReset (aclk, !aresetn) { Module(new Core()(config)) }
+	val arbiter = withClockAndReset (aclk, !aresetn) { Module(new AXI4_Arbiter_MMIO) }
 
 	io.debugBus <> core.io.debugBus
 
 	core.io.imem.toAXI4(isFromCache = true)		<> arbiter.InstFetch
 	core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore
 	core.io.mmio.toAXI4(isFromCache = false)	<> arburst.MMIO
-//	arbiter.Arbiter	<> mainMemory.io
+	arbiter.Arbiter	<> mainMemory.io
 
 	if (Settings.get("DiffTestGPR")) {
 		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.regs(i)
