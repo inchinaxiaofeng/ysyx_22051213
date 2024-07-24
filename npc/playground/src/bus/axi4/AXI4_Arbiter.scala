@@ -176,11 +176,6 @@ class AXI4_Arbiter_MMIO extends MarCoreModule {
 	val MMIO		= IO(Flipped(new AXI4))
 	val Arbiter		= IO(new AXI4)
 
-	// Rule: LoadStore > InstFetch
-	// This is the interface between the
-	// "module part external" and
-	// "SoC/Simulation external"
-
 	InstFetch := DontCare
 	LoadStore := DontCare
 	MMIO := DontCare
@@ -191,64 +186,88 @@ class AXI4_Arbiter_MMIO extends MarCoreModule {
 	LoadStore.b		<> Arbiter.b
 
 	val s_idle :: s_if_exec :: s_ls_exec :: s_mmio_exec :: Nil = Enum(4)
-	val state = RegInit(s_idle)
+	val read_state = RegInit(s_idle)
+	val write_state = RegInit(s_idle) // Ban s_if_exec
 
-	switch (state) {
+	switch (read_state) {
 		is (s_idle) {
-			when (InstFetch.ar.valid && LoadStore.ar.valid && MMIO.ar.valid) {
-//				Info("[LoadStore <=-=> SRAM] idle ifvr%x,%x lsvr%x,%x\n", InstFetch.ar.valid, InstFetch.ar.ready, LoadStore.ar.valid, LoadStore.ar.ready)
-				MMIO <> Arbiter
-				LoadStore.ar <> Arbiter.ar
-				LoadStore.r  <> Arbiter.r
+			when (MMIO.ar.valid) {
+				MMIO.ar <> Arbiter.ar
+				MMIO.r <> Arbiter.r
+				LoadStore.ar.ready := false.B
+				LoadStore.r.valid := false.B
+				LoadStore.r.bits.apply()
 				InstFetch.ar.ready := false.B
 				InstFetch.r.valid := false.B
 				InstFetch.r.bits.apply()
-				state := s_ls_exec
-			}.elsewhen (InstFetch.ar.valid && !LoadStore.ar.valid) {
-				Info("[InstFetch <=-=> SRAM] idle ifvr%x,%x lsvr%x,%x\n", InstFetch.ar.valid, InstFetch.ar.ready, LoadStore.ar.valid, LoadStore.ar.ready)
+				read_state := s_mmio_exec
+			}.elsewhen (LoadStore.ar.valid) {
+				LoadStore.ar <> Arbiter.ar
+				LoadStore.r <> Arbiter.r
+				InstFetch.ar.ready := false.B
+				InstFetch.r.valid := false.B
+				InstFetch.r.bits.apply()
+				MMIO.ar.ready := false.B
+				MMIO.r.valid := false.B
+				MMIO.r.bits.apply()
+				read_state := s_ls_exec
+			}.elsewhen (InstFetch.ar.valid) {
 				InstFetch.ar <> Arbiter.ar
-				InstFetch.r  <> Arbiter.r
+				InstFetch.r <> Arbiter.r
+				MMIO.ar.ready := false.B
+				MMIO.r.ready := false.B
+				MMIO.r.bits.apply()
 				LoadStore.ar.ready := false.B
 				LoadStore.r.valid := false.B
 				LoadStore.r.bits.apply()
-				state := s_if_exec
-			}.elsewhen (!InstFetch.ar.valid && LoadStore.ar.valid) {
-				Info("[LoadStore <=-=> SRAM] idle ifvr%x,%x lsvr%x,%x\n", InstFetch.ar.valid, InstFetch.ar.ready, LoadStore.ar.valid, LoadStore.ar.ready)
-				LoadStore.ar <> Arbiter.ar
-				LoadStore.r  <> Arbiter.r
-				InstFetch.ar.ready := false.B
-				InstFetch.r.valid := false.B
-				InstFetch.r.bits.apply()
-				state := s_ls_exec
+				read_state := s_if_exec()
 			}.otherwise {
-				Info("[DONT CARE <=X=> SRAM] idle ifvr%x,%x lsvr%x,%x\n", InstFetch.ar.valid, InstFetch.ar.ready, LoadStore.ar.valid, LoadStore.ar.ready)
 				InstFetch.ar.ready := false.B
 				InstFetch.r.valid := false.B
 				InstFetch.r.bits.apply()
 				LoadStore.ar.ready := false.B
 				LoadStore.r.valid := false.B
 				LoadStore.r.bits.apply()
+				MMIO.ar.ready := false.B
+				MMIO.r.valid := false.B
+				MMIO.r.bits.apply()
 			}
 		}
 
-		is (s_if_exec) {
-			Info("[InstFetch <===> SRAM] exec ifvr%x,%x lsvr%x,%x\n", InstFetch.ar.valid, InstFetch.ar.ready, LoadStore.ar.valid, LoadStore.ar.ready)
-			InstFetch.ar <> Arbiter.ar
-			InstFetch.r  <> Arbiter.r
+		is (s_mmio_exec) {
+			MMIO.ar <> Arbiter.ar
+			MMIO.r <> Arbiter.r
 			LoadStore.ar.ready := false.B
 			LoadStore.r.valid := false.B
 			LoadStore.r.bits.apply()
-			when (InstFetch.r.fire && InstFetch.r.bits.last) { state := s_idle }
-		}
-
-		is (s_ls_exec) {
-			Info("[LoadStore <===> SRAM] exec ifvr%x,%x lsvr%x,%x\n", InstFetch.ar.valid, InstFetch.ar.ready, LoadStore.ar.valid, LoadStore.ar.ready)
-			LoadStore.ar <> Arbiter.ar
-			LoadStore.r  <> Arbiter.r
 			InstFetch.ar.ready := false.B
 			InstFetch.r.valid := false.B
 			InstFetch.r.bits.apply()
-			when (LoadStore.r.fire && LoadStore.r.bits.last) { state := s_idle }
+			when (MMIO.r.fire && MMIO.r.bits.last) { read_state := s_idle }
+		}
+
+		is (s_ls_exec) {
+			LoadStore.ar <> Arbiter.ar
+			LoadStore.r <> Arbiter.r
+			MMIO.ar.ready := false.B
+			MMIO.r.valid := false.B
+			MMIO.r.bits.apply()
+			InstFetch.ar.ready := false.B
+			InstFetch.r.valid := false.B
+			InstFetch.r.bits.apply()
+			when (LoadStore.r.fire && LoadStore.r.bits.last) { read_state := s_idle }
+		}
+
+		is (s_if_exec) {
+			InstFetch.ar <> Arbiter.ar
+			InstFetch.r <> Arbiter.r
+			MMIO.ar.ready := false.B
+			MMIO.r.valid := false.B
+			MMIO.r.bits.apply()
+			LoadStore.ar.ready := false.B
+			LoadStore.r.valid := false.B
+			LoadStore.r.bits.apply()
+			when (InstFetch.r.fire && InstFetch.r.bits.last) { read_state := s_idle }
 		}
 	}
 }
