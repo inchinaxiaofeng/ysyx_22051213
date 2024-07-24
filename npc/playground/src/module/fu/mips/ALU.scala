@@ -21,28 +21,26 @@ object ALUCtrl {
 	//			= "b6543210".U
 	def add		= "b1000000".U
 	def addu	= "b1000001".U
-	def sll		= "b0000001".U
-	def slt		= "b0000010".U
-	def sltu	= "b0000011".U
-	def xor		= "b0000100".U
-	def srl		= "b0000101".U
-	def or		= "b0000110".U
-	def and		= "b0000111".U
 	def sub		= "b0001000".U
 	def subu	= "b0001001".U
+
+	def sll		= "b0000001".U
+	def srl		= "b0000101".U
 	def sra		= "b0001101".U
+	def sllv	= "b0000011".U
+	def srlv	= "b0000111".U
+	def srav	= "b0001111".U
+
+	def xor		= "b0000100".U
+	def or		= "b0000110".U
+	def and		= "b0000111".U
 	def nor		= "b0001110".U
 
-	def addw	= "b1100000".U
-	def subw	= "b0101000".U
-	def sllw	= "b0100001".U
-	def srlw	= "b0100101".U
-	def sraw	= "b0101101".U
-
-	def j		= "b0011000".U // FIXME: Maybe
-	def jal		= "b1011000".U // FIXME: Maybe
-	def jalr	= "b1011010".U // FIXME: Maybe
-	def jr		= "b0011010".U // FIXME: Maybe
+	// FIXME: Branch Delay Salt
+	def j		= "b0011000".U
+	def jal		= "b1011000".U
+	def jalr	= "b1011010".U
+	def jr		= "b0011010".U
 	def beq		= "b0010_00_0".U
 	def bne		= "b0010_00_1".U // NOTE: Invert of beq
 	def bltz	= "b0010_10_0".U
@@ -127,14 +125,14 @@ class ALU extends MarCoreModule {
 	val taken = LookupTree(ALUCtrl.getBranchType(ctrl), branchOpTable) ^ ALUCtrl.isBranchInvert(ctrl)
 	val target = Mux(isBranch, /*jumpTarget*/io.cfIn.pc + io.offset, adderRes)(VAddrBits-1, 0)
 	val predictWrong = Mux(!taken && isBranch, io.cfIn.brIdx(0), !io.cfIn.brIdx(0) || (io.redirect.target =/= io.cfIn.pnpc))
-	io.redirect.target := Mux(!taken && isBranch,  io.cfIn.pc + 4.U, target)
+	io.redirect.target := Mux(!taken && isBranch,  io.cfIn.pc + 4.U, target) // FIXME: Branch delay salt
 	// with branch predictor, this is actually to fix the wrong prediction
 	io.redirect.valid := valid && isBru && predictWrong
 
 	val redirectRtype = if (EnableOutOfOrderExec) 1.U else 0.U
 	io.redirect.rtype := redirectRtype
-
-	io.out.bits := Mux(isBru, SignExt(io.cfIn.pc, AddrBits) + 4.U, aluRes) // + 8 for branch delay salt
+	// FIXME: branch delay salt
+	io.out.bits := Mux(isBru, SignExt(io.cfIn.pc, AddrBits) + 4.U, aluRes)
 
 	if (Settings.get("TraceALU")) {
 		Debug(valid && isBru, "tgt %x valid %d npc %x pdwrong %x\n", io.redirect.target, io.redirect.valid, io.cfIn.pnpc, predictWrong)

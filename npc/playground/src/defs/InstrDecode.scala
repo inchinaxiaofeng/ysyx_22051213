@@ -5,7 +5,7 @@ import chisel3.util._
 
 import defs._
 import isa.riscv._
-import isa.loongarch._
+import isa.mips._
 import utils._
 import module.fu._
 
@@ -82,6 +82,12 @@ object Instructions extends HasInstrType with HasMarCoreParameter {
 		(if (HasMExtension) RVMInstr.table else Array.empty) ++
 		Priviledged.table ++
 		RVZicsrInstr.table
+}
+
+object InstructionsMIPS extends HasInstrType with HasMarCoreParameter {
+	def NOP = 0x00000000.U
+	val DecodeDefault = List(InstrR, FuType.alu, ALUCtrl.sll)
+	def DecodeTable = MIPSInstr.table
 }
 
 //object InstructionsLA32R extends HasLA32R_InstrType with HasMarCoreParameter {
