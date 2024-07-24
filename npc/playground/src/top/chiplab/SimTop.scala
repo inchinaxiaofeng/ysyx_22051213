@@ -15,7 +15,7 @@ import bus.debugBus.{DebugBus}
 
 // Real top for ChipLab
 class core_top extends Bundle {
-	val io = noPrefix { IO(new Bundle {
+//	val io = IO(new Bundle {
 		val aclk	= Input(Clock())
 		val aresetn	= Input(Bool())
 		val intrpt	= Input(UInt(8.W))
@@ -72,7 +72,7 @@ class core_top extends Bundle {
 			val debug1_wb_rf_wnum	= Output(UInt(5.W))
 			val debug1_wb_rf_wdata	= Output(UInt(32.W))
 		}
-	}) }
+//	})
 }
 
 class SimTopIO extends Bundle {
