@@ -11,19 +11,7 @@ import top.Settings
 import bus.cacheBus._
 
 // Real top for ChipLab
-class core_top extends Bundle {
-}
-
-class SimTopIO extends Bundle {
-	val commit = Output(Bool())
-	val pc = Output(UInt(64.W))
-	val instr = Output(UInt(64.W))
-	val gpr = new RegsDiffIO(num = 32)
-	val csr = new RegsDiffIO(num = 4)
-	val debugBus		= Flipped(new DebugBus)
-}
-
-class SimTop extends Module {
+class core_top extends Module {
 	lazy val config = MarCoreConfig(FPGAPlatform = false)
 	implicit val moduleName: String = this.name
 	val aclk	= IO(Input(Clock()))
