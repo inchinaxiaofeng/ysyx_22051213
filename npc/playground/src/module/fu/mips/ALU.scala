@@ -31,6 +31,9 @@ object ALUCtrl {
 	def srlv	= "b0000111".U
 	def srav	= "b0001111".U
 
+	def slt		= "b0000010".U
+	def sltu	= "b0000011".U
+
 	def xor		= "b0000100".U
 	def or		= "b0000110".U
 	def and		= "b0000111".U
