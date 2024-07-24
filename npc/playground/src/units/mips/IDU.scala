@@ -7,7 +7,7 @@ import chisel3.util.experimental.BoringUtils
 import defs._
 import isa.mips._
 import module.fu.mips._
-import module.fu.LSU
+import module.fu.LSUCtrl
 import utils._
 
 class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstrType {
