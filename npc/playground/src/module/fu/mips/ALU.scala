@@ -92,22 +92,14 @@ class ALU extends MarCoreModule {
 	val sltu		= !adderRes(XLEN)
 	val slt			= xorRes(XLEN-1) ^ sltu
 
-	val shsrcA = MuxLookup (
-		ctrl,
-		srcA(XLEN-1, 0),
-		Seq (
-			ALUCtrl.srlw	-> ZeroExt(srcA(31, 0), XLEN),
-			ALUCtrl.sraw	-> SignExt(srcA(31, 0), XLEN)
-		)
-	)
 	val shamt = srcB(4, 0) //	val shamt = Mux(ALUCtrl.isWordOp(ctrl), srcB(4, 0), if (XLEN == 64) srcB(5, 0) else srcB(4, 0))
 	val res = MuxLookup (
 		ctrl(3, 0),
 		adderRes,
 		Seq (
-			ALUCtrl.sll		-> ((shsrcA << shamt)(XLEN-1, 0)),
-			ALUCtrl.srl		-> (shsrcA >> shamt),
-			ALUCtrl.sra		-> ((shsrcA.asSInt >> shamt).asUInt),
+			ALUCtrl.sll		-> ((srcA << shamt)(XLEN-1, 0)),
+			ALUCtrl.srl		-> (srcA >> shamt),
+			ALUCtrl.sra		-> ((srcA.asSInt >> shamt).asUInt),
 
 			ALUCtrl.and		-> (srcA & srcB),
 			ALUCtrl.or		-> (srcA | srcB),
