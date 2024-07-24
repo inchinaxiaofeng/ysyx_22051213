@@ -153,5 +153,5 @@ class ALU extends MarCoreModule {
 	io.bpuUpdate.actualTarget := target
 	io.bpuUpdate.actualTaken := taken
 	io.bpuUpdate.fuCtrl := ctrl
-	io.bpuUpdate.btbType := LookupTree(ctrl, MIPS_BJInstr.bruCtrl2BtbTypeTable)
+	io.bpuUpdate.btbType := LookupTree(ctrl, MIPS32_BJInstr.bruCtrl2BtbTypeTable)
 }
