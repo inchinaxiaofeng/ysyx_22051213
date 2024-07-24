@@ -92,7 +92,7 @@ class SimTop extends Module {
 	core.io.imem.toAXI4(isFromCache = true)		<> arbiter.InstFetch
 	core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore
 	core.io.mmio.toAXI4(isFromCache = false)	<> arburst.MMIO
-	arbiter.Arbiter	<> mainMemory.io
+//	arbiter.Arbiter	<> mainMemory.io
 
 	if (Settings.get("DiffTestGPR")) {
 		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.regs(i)
