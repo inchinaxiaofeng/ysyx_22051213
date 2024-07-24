@@ -55,30 +55,21 @@ class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstr
 
 	io.out.bits.data := DontCare
 	val imm = LookupTree(instrType, List(
-		InstrI	-> SignExt(instr(31, 20), XLEN),
-		InstrS	-> SignExt(Cat(instr(31, 25), instr(11, 7)), XLEN),
-		InstrSA	-> SignExt(Cat(instr(31, 25), instr(11, 7)), XLEN),
-		InstrB	-> SignExt(Cat(instr(31), instr(7), instr(30, 25), instr(11, 8), 0.U(1.W)), XLEN),
-		InstrU	-> SignExt(Cat(instr(31, 12), 0.U(12.W)), XLEN),
-		InstrJ	-> SignExt(Cat(instr(31), instr(19, 12), instr(20), instr(30, 21), 0.U(1.W)), XLEN)
+		InstrI	-> SignExt(instr(15, 0), XLEN),
+		InstrR	-> ZeroExt(instr(10, 6), XLEN),
+		InstrJ	-> ZeroExt(instr(25, 0), XLEN)
 	))
+	io.out.bits.data.imm := imm
 
-	io.out.bits.data.imm := imm // Mux(isRVC, immrvc, imm)
-
-	/* 
-	当call时，RV依赖特定的寄存器依赖
-	 */
+	/* 当call时，RV依赖特定的寄存器依赖 */
 	when (fuType === FuType.bru) {
-		def isLink(reg: UInt) = (reg === 1.U || reg === 5.U)
-		when (isLink(rfDest) && fuCtrl === ALUCtrl.jal) { io.out.bits.ctrl.fuCtrl := ALUCtrl.call }
-		when (fuCtrl === ALUCtrl.jal) {
-			when (isLink(rfSrcA)) { io.out.bits.ctrl.fuCtrl := ALUCtrl.ret } 
-			when (isLink(rfDest)) { io.out.bits.ctrl.fuCtrl := ALUCtrl.call }
+		def isLink(reg: UInt) = (reg === 31.U)
+		when (isLink(rfDest) && fuCtrl === ALUCtrl.jalr) { io.out.bits.ctrl.fuCtrl := ALUCtrl.call }
+		when (fuCtrl === ALUCtrl.jal) { io.out.bits.ctrl.fuCtrl := ALUCtrl.call }
+		when (fuCtrl === ALUCtrl.jr) {
+			when (isLink(rfSrcA)) { io.out.bits.ctrl.fuCtrl := ALUCtrl.ret }
 		}
 	}
-	// special for LUI
-	io.out.bits.ctrl.srcAType := Mux(instr(6, 0) === "b0110111".U, SrcType.reg, srcAType)
-	io.out.bits.ctrl.srcBType := srcBType
 
 	val NoSpecList = Seq(
 		FuType.csr
@@ -88,7 +79,6 @@ class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstr
 		FuType.mou
 	)
 
-//	io.out.bits.ctrl.isMarCoreTrap := (instr(31, 0) === MarCoreTrap.TRAP) && io.in.valid // 自陷判定，后面有了
 	io.out.bits.ctrl.noSpecExec := NoSpecList.map(j => io.out.bits.ctrl.fuType === j).reduce(_ || _) // 将列表中的每一个元素做比较，如果其中有任一个在列表中被找到，那么设置为true（reduce(_ || _)）
 	io.out.bits.ctrl.isBlocked := (
 		io.out.bits.ctrl.fuType === FuType.lsu && LSUCtrl.isAtom(io.out.bits.ctrl.fuCtrl) ||
