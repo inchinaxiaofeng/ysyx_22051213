@@ -96,7 +96,6 @@ class core_top extends RawModule {
 	core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore
 	core.io.mmio.toAXI4(isFromCache = false)	<> arburst.MMIO
 //	arbiter.Arbiter	<> mainMemory.io
-	io.
 
 	if (Settings.get("DiffTestGPR")) {
 		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.regs(i)
