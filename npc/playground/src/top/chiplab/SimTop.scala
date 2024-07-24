@@ -87,8 +87,6 @@ class SimTop extends Module {
 	val core = withClockAndReset (aclk, !aresetn) { Module(new Core()(config)) }
 	val arbiter = withClockAndReset (aclk, !aresetn) { Module(new AXI4_Arbiter_MMIO) }
 
-	io.debugBus <> core.io.debugBus
-
 	core.io.imem.toAXI4(isFromCache = true)		<> arbiter.InstFetch
 	core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore
 	core.io.mmio.toAXI4(isFromCache = false)	<> arburst.MMIO
