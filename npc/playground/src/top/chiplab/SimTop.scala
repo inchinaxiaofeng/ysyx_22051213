@@ -31,7 +31,7 @@ class SimTop extends Module {
 	implicit val moduleName: String = this.name
 	val aclk	= IO(Input(Clock()))
 	val aresetn	= IO(Input(Bool()))
-	val intrpt	= IO(Input(UInt(8.W))
+	val intrpt	= IO(Input(UInt(8.W)))
 	// NOTE: AXI Interface
 	// Read request
 	val arid	= IO(Output(UInt(4.W)))
