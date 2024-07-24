@@ -123,6 +123,14 @@ class core_top extends Module {
 	bvalid	:= arbiter.Arbiter.b.valid
 	arbiter.Arbiter.b.ready := bready
 
+	debug0_wb_pc := RegNext(Mux(core.io.difftest_redirect.valid,
+		core.io.difftest_redirect.target,
+		core.io.difftest_commit.bits.decode.cf.pnpc))
+	debug0_wb_rf_wdata := 0.U
+	debug0_wb_rf_wnum := 0.U
+	debug0_wb_rf_wen := 0.U
+
+
 	if (Settings.get("DiffTestGPR")) {
 		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.regs(i)
 	} else {
@@ -137,9 +145,9 @@ class core_top extends Module {
 
 	core.io.difftest_commit.ready := true.B
 
-	io.commit := RegNext(core.io.difftest_commit.valid)
-	io.instr := RegNext(core.io.difftest_instr)
-	io.pc := RegNext(Mux(core.io.difftest_redirect.valid,
-		core.io.difftest_redirect.target,
-		core.io.difftest_commit.bits.decode.cf.pnpc))
+//	io.commit := RegNext(core.io.difftest_commit.valid)
+//	io.instr := RegNext(core.io.difftest_instr)
+//	io.pc := RegNext(Mux(core.io.difftest_redirect.valid,
+//		core.io.difftest_redirect.target,
+//		core.io.difftest_commit.bits.decode.cf.pnpc))
 }
