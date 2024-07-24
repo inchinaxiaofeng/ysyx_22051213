@@ -307,7 +307,7 @@ class AXI4_Arbiter_MMIO extends MarCoreModule {
 			LoadStore.w.ready := false.B
 			LoadStore.b.valid := false.B
 			LoadStore.b.bits.apply()
-			when (MMIO.b.fire && MMIO.b.bits.last) { write_state := s_idle }
+			when (MMIO.b.fire) { write_state := s_idle }
 		}
 
 		is (s_ls_exec) {
@@ -318,7 +318,7 @@ class AXI4_Arbiter_MMIO extends MarCoreModule {
 			MMIO.w.ready := false.B
 			MMIO.b.valid := false.B
 			MMIO.b.bits.apply()
-			when (LoadStore.b.fire && LoadStore.b.bits.last) { write_state := s_idle }
+			when (LoadStore.b.fire) { write_state := s_idle }
 		}
 	}
 }
