@@ -15,7 +15,7 @@ class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstr
 	val io = IO(new Bundle {
 		val in = Flipped(Decoupled(new CtrlFlowIO))
 		val out = Decoupled(new DecodeIO)
-		val isWFI = Output(Bool())
+//		val isWFI = Output(Bool())
 		val isBranch = Output(Bool())
 	})
 
@@ -104,7 +104,7 @@ class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstr
 	io.out.bits.cf.exceptionVec(illegalInstr) := (instrType === InstrN && !hasIntr) && io.in.valid
 
 	io.out.bits.ctrl.isMarCoreTrap := (instr === MarCoreTrap.TRAP) && io.in.valid
-	io.isWFI := (instr === Priviledged.WFI) && io.in.valid // 冻结芯片
+//	io.isWFI := (instr === Priviledged.WFI) && io.in.valid // 冻结芯片
 	io.isBranch := VecInit(MIPS32_BJInstr.table.map(i => i._2.tail(1) === fuCtrl).toIndexedSeq).asUInt.orR &&
 		fuType === FuType.bru
 }
@@ -132,7 +132,7 @@ class IDU(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstrType
 	io.out(0).bits.cf.isBranch := decoder1.io.isBranch
 	io.out(0).bits.cf.runahead_checkpoint_id := checkpoint_id
 	
-	if (!p.FPGAPlatform) {
-		BoringUtils.addSource(WireInit(decoder1.io.isWFI | decoder2.io.isWFI), "isWFI")
-	}
+//	if (!p.FPGAPlatform) {
+//		BoringUtils.addSource(WireInit(decoder1.io.isWFI | decoder2.io.isWFI), "isWFI")
+//	}
 }
