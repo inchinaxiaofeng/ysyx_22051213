@@ -130,19 +130,6 @@ class core_top extends Module {
 	debug0_wb_rf_wnum := 0.U
 	debug0_wb_rf_wen := 0.U
 
-
-	if (Settings.get("DiffTestGPR")) {
-		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.regs(i)
-	} else {
-		for (i <- 0 until 32) io.gpr.regs(i) := 0.U(64.W)
-	}
-
-	if (Settings.get("DiffTestCSR")) {
-		for (i <- 0 until 4) io.csr.regs(i) := core.io.csr.regs(i)
-	} else {
-		for (i <- 0 until 4) io.csr.regs(i) := 0.U(64.W)
-	}
-
 	core.io.difftest_commit.ready := true.B
 
 //	io.commit := RegNext(core.io.difftest_commit.valid)
