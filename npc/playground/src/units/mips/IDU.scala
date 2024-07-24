@@ -105,7 +105,7 @@ class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstr
 
 	io.out.bits.ctrl.isMarCoreTrap := (instr === MarCoreTrap.TRAP) && io.in.valid
 	io.isWFI := (instr === Priviledged.WFI) && io.in.valid // 冻结芯片
-	io.isBranch := VecInit(RV32I_BRUInstr.table.map(i => i._2.tail(1) === fuCtrl).toIndexedSeq).asUInt.orR &&
+	io.isBranch := VecInit(MIPS32_BJInstr.table.map(i => i._2.tail(1) === fuCtrl).toIndexedSeq).asUInt.orR &&
 		fuType === FuType.bru
 }
 
