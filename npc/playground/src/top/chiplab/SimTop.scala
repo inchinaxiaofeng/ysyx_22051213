@@ -94,12 +94,48 @@ class SimTop extends Module {
 	core.io.mmio.toAXI4(isFromCache = false)	<> arburst.MMIO
 //	arbiter.Arbiter	<> mainMemory.io
 
+	// IO
+	// Read request
 	arid	:= arbiter.Arbiter.ar.bits.id
 	araddr	:= arbiter.Arbiter.ar.bits.addr
 	arlen	:= arbiter.Arbiter.ar.bits.len
 	arsize	:= arbiter.Arbiter.ar.bits.size
 	arburst	:= arbiter.Arbiter.ar.bits.burst
 	arlock	:= arbiter.Arbiter.ar.bits.lock
+	arcache	:= arbiter.Arbiter.ar.bits.cache
+	arprot	:= arbiter.Arbiter.ar.bits.prot
+	arvalid	:= arbiter.Arbiter.ar.valid
+	arbiter.Arbiter.ar.ready := arready
+	// Read back
+	rid		:= arbiter.Arbiter.r.bits.id
+	rdata	:= arbiter.Arbiter.r.bits.data
+	rresp	:= arbiter.Arbiter.r.bits.resp
+	rlast	:= arbiter.Arbiter.r.bits.last
+	rvalid	:= arbiter.Arbiter.r.valid
+	arbiter.Arbiter.r.ready := rready
+	// Write request
+	awid	:= arbiter.Arbiter.aw.bits.id
+	awaddr	:= arbiter.Arbiter.aw.bits.addr
+	awlen	:= arbiter.Arbiter.aw.bits.len
+	awsize	:= arbiter.Arbiter.aw.bits.size
+	awburst	:= arbiter.Arbiter.aw.bits.burst
+	awlock	:= arbiter.Arbiter.aw.bits.lock
+	awcache	:= arbiter.Arbiter.aw.bits.cache
+	awprot	:= arbiter.Arbiter.aw.bits.prot
+	awvalid	:= arbiter.Arbiter.aw.valid
+	arbiter.Arbiter.aw.ready := awready
+	// Write data
+	wid		:= arbiter.Arbiter.w.bits.id
+	wdata	:= arbiter.Arbiter.w.bits.data
+	wstrb	:= arbiter.Arbiter.w.bits.strb
+	wlast	:= arbiter.Arbiter.w.bits.last
+	wvalid	:= arbiter.Arbiter.w.valid
+	arbiter.Arbiter.w.ready := wready
+	// Write back
+	bid		:= arbiter.Arbiter.b.bits.id
+	bresp	:= arbiter.Arbiter.b.bits.resp
+	bvalid	:= arbiter.Arbiter.b.valid
+	arbiter.Arbiter.b.ready := bready
 
 	if (Settings.get("DiffTestGPR")) {
 		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.regs(i)
