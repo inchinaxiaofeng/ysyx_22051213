@@ -5,8 +5,6 @@ import chisel3.util._
 import chisel3.util.experimental.BoringUtils
 
 import bus.axi4.{AXI4, AXI4Lite, AXI4_Arbiter_MMIO}
-import blackbox._
-import module._
 import defs._
 import utils._
 import top.Settings
