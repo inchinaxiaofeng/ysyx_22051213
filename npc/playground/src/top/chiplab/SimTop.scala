@@ -15,62 +15,6 @@ import bus.debugBus.{DebugBus}
 
 // Real top for ChipLab
 class core_top extends Bundle {
-	val aclk	= Input(Clock())
-	val aresetn	= Input(Bool())
-	val intrpt	= Input(UInt(8.W))
-	// NOTE: AXI Interface
-	// Read request
-	val arid	= Output(UInt(4.W))
-	val araddr	= Output(UInt(32.W))
-	val arlen	= Output(UInt(8.W))
-	val arsize	= Output(UInt(3.W))
-	val arburst	= Output(UInt(2.W))
-	val arlock	= Output(UInt(2.W))
-	val arcache	= Output(UInt(4.W))
-	val arprot	= Output(UInt(3.W))
-	val arvalid	= Output(UInt())
-	val arready	= Input(UInt())
-	// Read back
-	val rid		= Input(UInt(4.W))
-	val rdata	= Input(UInt(32.W))
-	val rresp	= Input(UInt(2.W))
-	val rlast	= Input(UInt())
-	val rvalid	= Input(UInt())
-	val rready	= Output(UInt())
-	// Write request
-	val awid	= Output(UInt(4.W))
-	val awaddr	= Output(UInt(32.W))
-	val awlen	= Output(UInt(8.W))
-	val awsize	= Output(UInt(3.W))
-	val awburst	= Output(UInt(2.W))
-	val awlock	= Output(UInt(2.W))
-	val awcache	= Output(UInt(4.W))
-	val awprot	= Output(UInt(3.W))
-	val awvalid	= Output(UInt())
-	val awready	= Input(UInt())
-	// Write data
-	val wid		= Output(UInt(4.W))
-	val wdata	= Output(UInt(32.W))
-	val wstrb	= Output(UInt(4.W))
-	val wlast	= Output(UInt())
-	val wvalid	= Output(UInt())
-	val wready	= Input(UInt())
-	// Write back
-	val bid		= Input(UInt(4.W))
-	val bresp	= Input(UInt(2.W))
-	val bvalid	= Input(UInt())
-	val bready	= Output(UInt())
-	// NOTE: Debug Info
-	val debug0_wb_pc		= Output(UInt(32.W))
-	val debug0_wb_rf_wen	= Output(UInt(4.W))
-	val debug0_wb_rf_wnum	= Output(UInt(5.W))
-	val debug0_wb_rf_wdata	= Output(UInt(32.W))
-	if (Settings.get("CPU_2CMT")) {
-		val debug1_wb_pc		= Output(UInt(32.W))
-		val debug1_wb_rf_wen	= Output(UInt(4.W))
-		val debug1_wb_rf_wnum	= Output(UInt(5.W))
-		val debug1_wb_rf_wdata	= Output(UInt(32.W))
-	}
 }
 
 class SimTopIO extends Bundle {
@@ -82,21 +26,77 @@ class SimTopIO extends Bundle {
 	val debugBus		= Flipped(new DebugBus)
 }
 
-class SimTop extends Module {
+class core_top extends RawModule {
 	lazy val config = MarCoreConfig(FPGAPlatform = false)
 	implicit val moduleName: String = this.name
-//	val io = IO(new SimTopIO())
-	val io = IO(new core_top())
+	// IO
+	val aclk	= IO(Input(Clock()))
+	val aresetn	= IO(Input(Bool()))
+	val intrpt	= IO(Input(UInt(8.W)))
+	// NOTE: AXI Interface
+	// Read request
+	val arid	= IO(Output(UInt(4.W)))
+	val araddr	= IO(Output(UInt(32.W)))
+	val arlen	= IO(Output(UInt(8.W)))
+	val arsize	= IO(Output(UInt(3.W)))
+	val arburst	= IO(Output(UInt(2.W)))
+	val arlock	= IO(Output(UInt(2.W)))
+	val arcache	= IO(Output(UInt(4.W)))
+	val arprot	= IO(Output(UInt(3.W)))
+	val arvalid	= IO(Output(UInt()))
+	val arready	= IO(Input(UInt()))
+	// Read back
+	val rid		= IO(Input(UInt(4.W)))
+	val rdata	= IO(Input(UInt(32.W)))
+	val rresp	= IO(Input(UInt(2.W)))
+	val rlast	= IO(Input(UInt()))
+	val rvalid	= IO(Input(UInt()))
+	val rready	= IO(Output(UInt()))
+	// Write request
+	val awid	= IO(Output(UInt(4.W)))
+	val awaddr	= IO(Output(UInt(32.W)))
+	val awlen	= IO(Output(UInt(8.W)))
+	val awsize	= IO(Output(UInt(3.W)))
+	val awburst	= IO(Output(UInt(2.W)))
+	val awlock	= IO(Output(UInt(2.W)))
+	val awcache	= IO(Output(UInt(4.W)))
+	val awprot	= IO(Output(UInt(3.W)))
+	val awvalid	= IO(Output(UInt()))
+	val awready	= IO(Input(UInt()))
+	// Write data
+	val wid		= IO(Output(UInt(4.W)))
+	val wdata	= IO(Output(UInt(32.W)))
+	val wstrb	= IO(Output(UInt(4.W)))
+	val wlast	= IO(Output(UInt()))
+	val wvalid	= IO(Output(UInt()))
+	val wready	= IO(Input(UInt()))
+	// Write back
+	val bid		= IO(Input(UInt(4.W)))
+	val bresp	= IO(Input(UInt(2.W)))
+	val bvalid	= IO(Input(UInt()))
+	val bready	= IO(Output(UInt()))
+	// NOTE: Debug Info
+	val debug0_wb_pc		= IO(Output(UInt(32.W)))
+	val debug0_wb_rf_wen	= IO(Output(UInt(4.W)))
+	val debug0_wb_rf_wnum	= IO(Output(UInt(5.W)))
+	val debug0_wb_rf_wdata	= IO(Output(UInt(32.W)))
+	if (Settings.get("CPU_2CMT")) {
+		val debug1_wb_pc		= IO(Output(UInt(32.W)))
+		val debug1_wb_rf_wen	= IO(Output(UInt(4.W)))
+		val debug1_wb_rf_wnum	= IO(Output(UInt(5.W)))
+		val debug1_wb_rf_wdata	= IO(Output(UInt(32.W)))
+	}
+
 	val core = Module(new Core()(config))
-//	val arbiter = Module(new AXI4_Arbiter)
-	val arbiter = Module(new Arbiter(, 3))
+	val arbiter = Module(new AXI4_Arbiter_MMIO)
 
 	io.debugBus <> core.io.debugBus
 
 	core.io.imem.toAXI4(isFromCache = true)		<> arbiter.InstFetch
 	core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore
-	core.io.mmio.toAXI4(isFromCache = false)	<> mmio.io
-	arbiter.Arbiter	<> mainMemory.io
+	core.io.mmio.toAXI4(isFromCache = false)	<> arburst.MMIO
+//	arbiter.Arbiter	<> mainMemory.io
+	io.
 
 	if (Settings.get("DiffTestGPR")) {
 		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.regs(i)

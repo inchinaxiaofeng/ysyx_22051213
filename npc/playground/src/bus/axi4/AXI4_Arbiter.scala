@@ -176,19 +176,14 @@ class AXI4_Arbiter_MMIO extends MarCoreModule {
 	val MMIO		= IO(Flipped(new AXI4))
 	val Arbiter		= IO(new AXI4)
 
-	InstFetch := DontCare
-	LoadStore := DontCare
-	MMIO := DontCare
-	Arbiter := DontCare
-
-	LoadStore.aw	<> Arbiter.aw
-	LoadStore.w		<> Arbiter.w
-	LoadStore.b		<> Arbiter.b
+	InstFetch	:= DontCare
+	LoadStore	:= DontCare
+	MMIO		:= DontCare
+	Arbiter		:= DontCare
 
 	val s_idle :: s_if_exec :: s_ls_exec :: s_mmio_exec :: Nil = Enum(4)
-	val read_state = RegInit(s_idle)
-	val write_state = RegInit(s_idle) // Ban s_if_exec
 
+	val read_state = RegInit(s_idle)
 	switch (read_state) {
 		is (s_idle) {
 			when (MMIO.ar.valid) {
@@ -268,6 +263,62 @@ class AXI4_Arbiter_MMIO extends MarCoreModule {
 			LoadStore.r.valid := false.B
 			LoadStore.r.bits.apply()
 			when (InstFetch.r.fire && InstFetch.r.bits.last) { read_state := s_idle }
+		}
+	}
+
+	val write_state = RegInit(s_idle) // Ban s_if_exec
+	switch (write_state) {
+		is (s_idle) {
+			when (MMIO.aw.valid) {
+				MMIO.aw <> Arbiter.aw
+				MMIO.w <> Arbiter.w
+				MMIO.b <> Arbiter.b
+				LoadStore.aw.ready := false.B
+				LoadStore.w.ready := false.B
+				LoadStore.b.valid := false.B
+				LoadStore.b.bits.apply()
+				write_state := s_mmio_exec
+			}.elsewhen (LoadStore.aw.valid) {
+				LoadStore.aw <> Arbiter.aw
+				LoadStore.w <> Arbiter.w
+				LoadStore.b <> Arbiter.b
+				MMIO.aw.ready := false.B
+				MMIO.w.ready := false.B
+				MMIO.b.valid := false.B
+				MMIO.b.bits.apply()
+				write_state := s_ls_exec
+			}.otherwise {
+				MMIO.aw.ready := false.B
+				MMIO.w.ready := false.B
+				MMIO.b.valid := false.B
+				MMIO.b.bits.apply()
+				LoadStore.aw.ready := false.B
+				LoadStore.w.ready := false.B
+				LoadStore.b.valid := false.B
+				LoadStore.b.bits.apply()
+			}
+		}
+
+		is (s_mmio_exec) {
+			MMIO.aw <> Arbiter.aw
+			MMIO.w <> Arbiter.w
+			MMIO.b <> Arbiter.b
+			LoadStore.aw.ready := false.B
+			LoadStore.w.ready := false.B
+			LoadStore.b.valid := false.B
+			LoadStore.b.bits.apply()
+			when (MMIO.b.fire && MMIO.b.bits.last) { write_state := s_idle }
+		}
+
+		is (s_ls_exec) {
+			LoadStore.aw <> Arbiter.aw
+			LoadStore.w <> Arbiter.w
+			LoadStore.b <> Arbiter.b
+			MMIO.aw.ready := false.B
+			MMIO.w.ready := false.B
+			MMIO.b.valid := false.B
+			MMIO.b.bits.apply()
+			when (LoadStore.b.fire && LoadStore.b.bits.last) { write_state := s_idle }
 		}
 	}
 }
