@@ -87,7 +87,7 @@ class SimTopIO extends Bundle {
 class SimTop extends Module {
 	lazy val config = MarCoreConfig(FPGAPlatform = false)
 	implicit val moduleName: String = this.name
-	val io = IO(new SimTopIO())
+	val io = noPrefix {IO(new SimTopIO())}
 	val core = Module(new Core()(config))
 	val arbiter = Module(new AXI4_Arbiter)
 //	val mainMemory	= Module(new TP_SRAM(cnt = 8))
