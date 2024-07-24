@@ -87,7 +87,7 @@ object Instructions extends HasInstrType with HasMarCoreParameter {
 object InstructionsMIPS extends HasInstrType with HasMarCoreParameter {
 	def NOP = 0x00000000.U
 	val DecodeDefault = List(InstrR, FuType.alu, ALUCtrl.sll)
-	def DecodeTable = MIPSInstr.table
+	def DecodeTable = MIPSInstrC3.table
 }
 
 //object InstructionsLA32R extends HasLA32R_InstrType with HasMarCoreParameter {

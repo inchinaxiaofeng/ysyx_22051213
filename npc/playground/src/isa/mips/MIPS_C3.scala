@@ -160,7 +160,7 @@ object MIPS32_MoveInstr extends HasMips32_InstrType {
     def MTLO    = BitPat("b000000_?????_00000_00000_00000_010011")
 }
 
-object MIPSInstr extends HasMarCoreParameter {
+object MIPSInstrC3 extends HasMarCoreParameter {
     val table = MIPS32_ArithInstr.table ++ MIPS32_LogicInstr.table ++ MIPS32_ShiftInstr.table ++
                 MIPS32_LSInstr.table ++ MIPS32_BJInstr.table
 }
