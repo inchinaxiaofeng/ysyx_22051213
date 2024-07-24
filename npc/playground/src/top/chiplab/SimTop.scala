@@ -15,29 +15,29 @@ import bus.debugBus.{DebugBus}
 
 // Real top for ChipLab
 class core_top extends Bundle {
-	val io = IO(new Bundle {
-		val aclk	= noPrefix { Input(Clock()	) }
-		val aresetn	= noPrefix { Input(Bool()	) }
-		val intrpt	= noPrefix { Input(UInt(8.W)) }
+	val io = noPrefix { IO(new Bundle {
+		val aclk	= Input(Clock())
+		val aresetn	= Input(Bool())
+		val intrpt	= Input(UInt(8.W))
 		// AXI Interface
 		// Read request
-		val arid	= noPrefix { Output(UInt(4.W)	) }
-		val araddr	= noPrefix { Output(UInt(32.W)	) }
-		val arlen	= noPrefix { Output(UInt(8.W)	) }
-		val arsize	= noPrefix { Output(UInt(3.W)	) }
-		val arburst	= noPrefix { Output(UInt(2.W)	) }
-		val arlock	= noPrefix { Output(UInt(2.W)	) }
-		val arcache	= noPrefix { Output(UInt(4.W)	) }
-		val arprot	= noPrefix { Output(UInt(3.W)	) }
-		val arvalid	= noPrefix { Output(UInt()		) }
-		val arready	= noPrefix { Input(UInt()		) }
+		val arid	= Output(UInt(4.W))
+		val araddr	= Output(UInt(32.W))
+		val arlen	= Output(UInt(8.W))
+		val arsize	= Output(UInt(3.W))
+		val arburst	= Output(UInt(2.W))
+		val arlock	= Output(UInt(2.W))
+		val arcache	= Output(UInt(4.W))
+		val arprot	= Output(UInt(3.W))
+		val arvalid	= Output(UInt())
+		val arready	= Input(UInt())
 		// Read back
-		val rid		= Input(UInt(4.W)	)
-		val rdata	= Input(UInt(32.W)	)
-		val rresp	= Input(UInt(2.W)	)
-		val rlast	= Input(UInt()		)
-		val rvalid	= Input(UInt()		)
-		val rready	= Output(UInt()		)
+		val rid		= Input(UInt(4.W))
+		val rdata	= Input(UInt(32.W))
+		val rresp	= Input(UInt(2.W))
+		val rlast	= Input(UInt())
+		val rvalid	= Input(UInt())
+		val rready	= Output(UInt())
 		// Write request
 		val awid	= Output(UInt(4.W))
 		val awaddr	= Output(UInt(32.W))
@@ -72,7 +72,7 @@ class core_top extends Bundle {
 			val debug1_wb_rf_wnum	= Output(UInt(5.W))
 			val debug1_wb_rf_wdata	= Output(UInt(32.W))
 		}
-	})
+	}) }
 }
 
 class SimTopIO extends Bundle {
