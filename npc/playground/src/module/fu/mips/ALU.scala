@@ -27,9 +27,9 @@ object ALUCtrl {
 	def sll		= "b0000001".U
 	def srl		= "b0000101".U
 	def sra		= "b0001101".U
-	def sllv	= "b0000011".U
-	def srlv	= "b0000111".U
-	def srav	= "b0001111".U
+//	def sllv	= "b0000011".U
+//	def srlv	= "b0000111".U
+//	def srav	= "b0001111".U
 
 	def slt		= "b0000010".U
 	def sltu	= "b0000011".U
@@ -100,25 +100,28 @@ class ALU extends MarCoreModule {
 			ALUCtrl.sraw	-> SignExt(srcA(31, 0), XLEN)
 		)
 	)
-	val shamt = Mux(ALUCtrl.isWordOp(ctrl), srcB(4, 0), if (XLEN == 64) srcB(5, 0) else srcB(4, 0))
+	val shamt = srcB(4, 0) //	val shamt = Mux(ALUCtrl.isWordOp(ctrl), srcB(4, 0), if (XLEN == 64) srcB(5, 0) else srcB(4, 0))
 	val res = MuxLookup (
 		ctrl(3, 0),
 		adderRes,
 		Seq (
 			ALUCtrl.sll		-> ((shsrcA << shamt)(XLEN-1, 0)),
-			ALUCtrl.slt		-> ZeroExt(slt, XLEN),
-			ALUCtrl.sltu	-> ZeroExt(sltu, XLEN),
-			ALUCtrl.xor		-> xorRes,
 			ALUCtrl.srl		-> (shsrcA >> shamt),
-			ALUCtrl.or		-> (srcA | srcB),
-			ALUCtrl.nor		-> ~(srcA | srcB),
+			ALUCtrl.sra		-> ((shsrcA.asSInt >> shamt).asUInt),
+
 			ALUCtrl.and		-> (srcA & srcB),
-			ALUCtrl.sra		-> ((shsrcA.asSInt >> shamt).asUInt)
+			ALUCtrl.or		-> (srcA | srcB),
+			ALUCtrl.xor		-> xorRes,
+			ALUCtrl.nor		-> ~(srcA | srcB),
+
+			ALUCtrl.slt		-> ZeroExt(slt, XLEN),
+			ALUCtrl.sltu	-> ZeroExt(sltu, XLEN)
 		)
 	)
-	val aluRes = Mux(ALUCtrl.isWordOp(ctrl), SignExt(res(31, 0), 64), res)
+	val aluRes = res //	val aluRes = Mux(ALUCtrl.isWordOp(ctrl), SignExt(res(31, 0), 64), res)
 
-	val branchOpTable = List( ALUCtrl.getBranchType(ALUCtrl.beq)	-> !xorRes.orR,
+	val branchOpTable = List(
+		ALUCtrl.getBranchType(ALUCtrl.beq)	-> !xorRes.orR,
 		ALUCtrl.getBranchType(ALUCtrl.bltz)	-> slt,
 		ALUCtrl.getBranchType(ALUCtrl.blez)	-> (slt & !xorRes.orR),
 	)

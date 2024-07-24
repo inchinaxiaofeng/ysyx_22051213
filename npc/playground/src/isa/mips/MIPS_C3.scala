@@ -125,9 +125,9 @@ object MIPS32_ShiftInstr extends HasMips32_InstrType {
         SLL     -> List(InstrR, FuType.alu, ALUCtrl.sll),
         SRL     -> List(InstrR, FuType.alu, ALUCtrl.srl),
         SRA     -> List(InstrR, FuType.alu, ALUCtrl.sra),
-        SLLV    -> List(InstrR, FuType.alu, ALUCtrl.sllv),
-        SRLV    -> List(InstrR, FuType.alu, ALUCtrl.srlv),
-        SRAV    -> List(InstrR, FuType.alu, ALUCtrl.srav)
+        SLLV    -> List(InstrR, FuType.alu, ALUCtrl.sll),
+        SRLV    -> List(InstrR, FuType.alu, ALUCtrl.srl),
+        SRAV    -> List(InstrR, FuType.alu, ALUCtrl.sra)
     )
 }
 
