@@ -14,8 +14,8 @@ import bus.cacheBus._
 import bus.debugBus.{DebugBus}
 
 // Real top for ChipLab
-class core_top extends Bundle {
-}
+//class core_top extends Bundle {
+//}
 
 class SimTopIO extends Bundle {
 	val commit = Output(Bool())
