@@ -9,7 +9,6 @@ import defs._
 import utils._
 import top.Settings
 import bus.cacheBus._
-import bus.debugBus.{DebugBus}
 
 // Real top for ChipLab
 class core_top extends Bundle {
