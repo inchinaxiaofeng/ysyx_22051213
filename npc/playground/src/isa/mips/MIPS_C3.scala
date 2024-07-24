@@ -161,6 +161,6 @@ object MIPS32_MoveInstr extends HasMips32_InstrType {
 }
 
 object MIPSInstr extends HasMarCoreParameter {
-    val table = MIPS32_ArithInstr.table ++ MIPS32_LogicInstr ++ MIPS32_ShiftInstr ++
-                MIPS32_LSInstr ++ MIPS32_BJInstr
+    val table = MIPS32_ArithInstr.table ++ MIPS32_LogicInstr.table ++ MIPS32_ShiftInstr.table ++
+                MIPS32_LSInstr.table ++ MIPS32_BJInstr.table
 }
