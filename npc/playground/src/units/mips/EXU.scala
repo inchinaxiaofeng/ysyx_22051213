@@ -5,8 +5,8 @@ import chisel3.util._
 
 import utils._
 import defs._
-import module.fu.{BPU,LSU}
-import module.fu.mips.{ALU,MDU}
+//import module.fu.{BPU,LSU}
+import module.fu.mips._
 import module.cache._
 import bus.cacheBus._
 import top.Settings
