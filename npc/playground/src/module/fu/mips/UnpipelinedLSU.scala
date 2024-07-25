@@ -178,7 +178,7 @@ class LSExecUnit extends MarCoreModule {
 	val dmem = io.dmem
 	val addrLatch = RegNext(addr)
 	val isStore = valid && LSUCtrl.isStore(ctrl)
-	val partialLoad = !isStore && (ctrl =/= LSUCtrl.ld)
+	val partialLoad = !isStore && (ctrl =/= LSUCtrl.lw)
 
 	val s_idle :: s_wait_resp :: s_partialLoad :: Nil = Enum(3)
 	val state = RegInit(s_idle)
