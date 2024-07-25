@@ -27,9 +27,9 @@ object ALUCtrl {
 	def sll		= "b0000001".U
 	def srl		= "b0000101".U
 	def sra		= "b0001101".U
-//	def sllv	= "b0000011".U
-//	def srlv	= "b0000111".U
-//	def srav	= "b0001111".U
+	def sllv	= "b0000011".U
+	def srlv	= "b0000111".U
+	def srav	= "b0001111".U
 
 	def slt		= "b0000010".U
 	def sltu	= "b0000011".U
@@ -100,6 +100,9 @@ class ALU extends MarCoreModule {
 			ALUCtrl.sll		-> ((srcA << shamt)(XLEN-1, 0)),
 			ALUCtrl.srl		-> (srcA >> shamt),
 			ALUCtrl.sra		-> ((srcA.asSInt >> shamt).asUInt),
+			ALUCtrl.sllv	-> ((srcA << offset)(XLEN-1, 0)),
+			ALUCtrl.srlv	-> (srcA >> offset),
+			ALUCtrl.srav	-> ((srcA.asSInt >> offset).asUInt),
 
 			ALUCtrl.and		-> (srcA & srcB),
 			ALUCtrl.or		-> (srcA | srcB),

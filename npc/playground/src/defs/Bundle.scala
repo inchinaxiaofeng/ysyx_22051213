@@ -110,6 +110,14 @@ class CommitIO extends MarCoreBundle {
 	val commits = Output(Vec(FuType.num, UInt(XLEN.W)))
 }
 
+class CommitIO_MIPS extends MarCoreBundle {
+	val decode = new DecodeIO
+	val isMMIO = Output(Bool())
+	val intrNO = Output(UInt(XLEN.W))
+	val commits = Output(Vec(FuType.num, UInt(XLEN.W)))
+	val HI = Output(UInt(XLEN.W))
+}
+
 class RegsDiffIO(val num: Int = 0) extends MarCoreBundle {
 	val regs = Output(Vec(num, UInt(XLEN.W)))
 }

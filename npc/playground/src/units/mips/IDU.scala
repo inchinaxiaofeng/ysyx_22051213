@@ -42,8 +42,6 @@ class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstr
 	val srcBType = LookupTree(instrType, SrcTypeTable.map(p => (p._1, p._2._2)))
 
 	val (rs, rt, rd) = (instr(25, 21), instr(20, 16), instr(15, 11))
-//	val rs1		= instr(11, 7)
-//	val rs2		= instr(6, 2)
 
 	val rfSrcA = rs
 	val rfSrcB = rt
@@ -96,10 +94,6 @@ class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstr
 	io.out.bits.cf.intrVec.zip(intrVec.asBools).map{ case(x, y) => x := y } // asBools转化成bool序列
 	hasIntr := intrVec.orR // 每一位或，即有一个为true，则为true
 
-	// 我们不需要
-	val vmEnable = WireInit(false.B)
-	BoringUtils.addSink(vmEnable, "DTLBENABLE")
-
 	io.out.bits.cf.exceptionVec.map(_ := false.B)
 	io.out.bits.cf.exceptionVec(illegalInstr) := (instrType === InstrN && !hasIntr) && io.in.valid
 
@@ -132,7 +126,4 @@ class IDU(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstrType
 	io.out(0).bits.cf.isBranch := decoder1.io.isBranch
 	io.out(0).bits.cf.runahead_checkpoint_id := checkpoint_id
 	
-//	if (!p.FPGAPlatform) {
-//		BoringUtils.addSource(WireInit(decoder1.io.isWFI | decoder2.io.isWFI), "isWFI")
-//	}
 }

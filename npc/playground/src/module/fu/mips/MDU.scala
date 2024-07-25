@@ -69,7 +69,9 @@ class Divider(len: Int) extends MarCoreModule {
 	io.in.ready := io.in.valid
 }
 
-class MDUIO extends FuCtrlIO {}
+class MDUIO extends FuCtrlIO {
+	val HI = Output(UInt(XLEN.W))
+}
 
 class MDU extends MarCoreModule {
 	implicit val moduleName: String = this.name
@@ -124,7 +126,7 @@ class MDU extends MarCoreModule {
 
 	val res = Mux(isDiv, div.io.out.bits, mul.io.out.bits)
 	io.out.bits := Mux(isW, SignExt(res(31, 0), XLEN), res(XLEN-1, 0))
-	// TODO: HI
+	io.HI := Mux(isW, SignExt(res(63, 31), XLEN), res(2*XLEN-1, XLEN))
 
 	val isDivReg = Mux(io.in.fire, isDiv, RegNext(isDiv))
 	io.in.ready := Mux(isDiv, div.io.in.ready, mul.io.in.ready)
