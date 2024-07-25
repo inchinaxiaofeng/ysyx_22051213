@@ -100,9 +100,9 @@ class ALU extends MarCoreModule {
 			ALUCtrl.sll		-> ((srcA << shamt)(XLEN-1, 0)),
 			ALUCtrl.srl		-> (srcA >> shamt),
 			ALUCtrl.sra		-> ((srcA.asSInt >> shamt).asUInt),
-			ALUCtrl.sllv	-> ((srcA << offset)(XLEN-1, 0)),
-			ALUCtrl.srlv	-> (srcA >> offset),
-			ALUCtrl.srav	-> ((srcA.asSInt >> offset).asUInt),
+			ALUCtrl.sllv	-> ((srcA << io.offset)(XLEN-1, 0)),
+			ALUCtrl.srlv	-> (srcA >> io.offset),
+			ALUCtrl.srav	-> ((srcA.asSInt >> io.offset).asUInt),
 
 			ALUCtrl.and		-> (srcA & srcB),
 			ALUCtrl.or		-> (srcA | srcB),
