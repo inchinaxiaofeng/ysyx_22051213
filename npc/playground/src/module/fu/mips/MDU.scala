@@ -62,7 +62,7 @@ class MDU extends MarCoreModule {
 	val isW = MDUCtrl.isW(ctrl)
 
 	val mul = Module(new Multiplier(XLEN + 1))
-	mul.sign := isDivSign
+	mul.io.sign := isDivSign
 	mul.out.ready := io.out.ready
 
 	val signext = SignExt(_: UInt, XLEN + 1)
