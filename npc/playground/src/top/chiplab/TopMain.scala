@@ -7,6 +7,7 @@ import chisel3.util._
 import defs._
 import utils._
 import units.mips._
+import top.Settings
 import bus.cacheBus._
 import bus.debugBus.{DebugBus, DebugBusCrossbar1toN}
 import module.cache._
