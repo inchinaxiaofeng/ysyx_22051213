@@ -75,7 +75,7 @@ class MDU extends MarCoreModule {
 
 	mul.io.in.valid := io.in.valid && !isDiv
 
-	val res = mul.io.out.bits.(XLEN-1, 0)
+	val res = mul.io.out.bits(XLEN-1, 0)
 	io.out.bits := Mux(isW, SignExt(res(31, 0), XLEN), res(XLEN-1, 0))
 
 	val isDivReg = Mux(io.in.fire, isDiv, RegNext(isDiv))
