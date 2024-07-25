@@ -41,7 +41,9 @@ class UnpipelinedLSU extends MarCoreModule with HasLSUConst {
 
 	// LSU control FSM state
 	val s_idle :: s_exec :: s_load :: Nil = Enum(3)
-// LSU control FSM val state = RegInit(s_idle)
+
+	// LSU control FSM
+	val state = RegInit(s_idle)
 
 	val addr = if (IndependentAddrCalcState) {
 		RegNext(srcA + srcB, state === s_idle)
