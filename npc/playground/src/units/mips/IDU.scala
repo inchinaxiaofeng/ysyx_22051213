@@ -7,7 +7,6 @@ import chisel3.util.experimental.BoringUtils
 import defs._
 import isa.mips._
 import module.fu.mips._
-import module.fu.LSUCtrl
 import utils._
 
 class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstrType {
@@ -31,7 +30,7 @@ class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstr
 	io.out.bits.ctrl.fuType := fuType
 	io.out.bits.ctrl.fuCtrl := fuCtrl
 
-	val isDelaySlot = RegEnable(Mux(isBru, true.B, false.B), false.B, io.in.valid)
+	val isDelaySlot = RegEnable(Mux(ALUCtrl.isBru(instr), true.B, false.B), false.B, io.in.valid)
 	io.out.bits.isDelaySlot := isDelaySlot
 
 	val SrcTypeTable = List(
