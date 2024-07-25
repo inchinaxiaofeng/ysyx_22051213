@@ -54,7 +54,7 @@ class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 	Debug(wbu.io.in.valid, "WBU: pc = 0x%x instr = 0x%x pnpc = 0x%x\n", wbu.io.in.bits.decode.cf.pc, wbu.io.in.bits.decode.cf.instr, wbu.io.in.bits.decode.cf.pnpc)
 
 	io.gpr <> isu.io.gpr
-	io.csr <> exu.io.csr
+//	io.csr <> exu.io.csr
 	io.difftest_commit <> wbu.io.difftest_commit
 	io.difftest_instr <> wbu.io.difftest_instr
 	io.difftest_redirect <> wbu.io.difftest_redirect
