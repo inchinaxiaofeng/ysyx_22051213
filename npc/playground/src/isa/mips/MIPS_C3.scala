@@ -22,13 +22,10 @@ object MIPS32_ArithInstr extends HasMips32_InstrType {
         ADD     -> List(InstrR, FuType.alu, ALUCtrl.add),
         ADDU    -> List(InstrR, FuType.alu, ALUCtrl.addu),
         SUB     -> List(InstrR, FuType.alu, ALUCtrl.sub),
-        SUBU    -> List(InstrR, FuType.alu, ALUCtrl.subu),
         MUL     -> List(InstrR, FuType.mul, MDUCtrl.mul),
         ADDI    -> List(InstrI, FuType.alu, ALUCtrl.add),
         ADDIU   -> List(InstrI, FuType.alu, ALUCtrl.addu),
-        SLT     -> List(InstrR, FuType.alu, ALUCtrl.slt),
-        SLTU    -> List(InstrR, FuType.alu, ALUCtrl.sltu),
-        SLTI    -> List(InstrI, FuType.alu, ALUCtrl.slt),
+        SLT     -> List(InstrR, FuType.alu, ALUCtrl.slt)
     )
 }
 
