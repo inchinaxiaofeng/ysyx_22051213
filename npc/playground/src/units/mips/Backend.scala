@@ -32,7 +32,7 @@ class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 	val wbu = Module(new WBU)
 
 	PipelineConnect(isu.io.out, exu.io.in, exu.io.out.fire, io.flush(0) && !exu.io.in.bits.isDelaySlot)
-	PipelineConnect(exu.io.out, wbu.io.in, true.B, io.flush(1) && !wbu.io.in.bits.isDelaySlot)
+	PipelineConnect(exu.io.out, wbu.io.in, true.B, io.flush(1) && !wbu.io.in.bits.decode.isDelaySlot)
 
 	isu.io.in <> io.in
 
