@@ -22,7 +22,7 @@ object ALUCtrl {
 	def add		= "b1000000".U
 	def addu	= "b1000001".U
 	def sub		= "b0001000".U
-	def subu	= "b0001001".U
+//	def subu	= "b0001001".U
 
 	def sll		= "b0000001".U
 	def srl		= "b0000101".U
@@ -32,12 +32,12 @@ object ALUCtrl {
 	def srav	= "b0001111".U
 
 	def slt		= "b0000010".U
-	def sltu	= "b0000011".U
+//	def sltu	= "b0000011".U
 
 	def xor		= "b0000100".U
 	def or		= "b0000110".U
 	def and		= "b0000111".U
-	def nor		= "b0001110".U
+//	def nor		= "b0001110".U
 
 	// FIXME: Branch Delay Salt
 	def j		= "b0011000".U
@@ -107,10 +107,7 @@ class ALU extends MarCoreModule {
 			ALUCtrl.and		-> (srcA & srcB),
 			ALUCtrl.or		-> (srcA | srcB),
 			ALUCtrl.xor		-> xorRes,
-			ALUCtrl.nor		-> ~(srcA | srcB),
-
-			ALUCtrl.slt		-> ZeroExt(slt, XLEN),
-			ALUCtrl.sltu	-> ZeroExt(sltu, XLEN)
+			ALUCtrl.slt		-> ZeroExt(slt, XLEN)
 		)
 	)
 	val aluRes = res //	val aluRes = Mux(ALUCtrl.isWordOp(ctrl), SignExt(res(31, 0), 64), res)
@@ -126,14 +123,14 @@ class ALU extends MarCoreModule {
 	val taken = LookupTree(ALUCtrl.getBranchType(ctrl), branchOpTable) ^ ALUCtrl.isBranchInvert(ctrl)
 	val target = Mux(isBranch, /*jumpTarget*/io.cfIn.pc + io.offset, adderRes)(VAddrBits-1, 0)
 	val predictWrong = Mux(!taken && isBranch, io.cfIn.brIdx(0), !io.cfIn.brIdx(0) || (io.redirect.target =/= io.cfIn.pnpc))
-	io.redirect.target := Mux(!taken && isBranch,  io.cfIn.pc + 4.U, target) // FIXME: Branch delay salt
+	io.redirect.target := Mux(!taken && isBranch,  io.cfIn.pc + 8.U, target) // FIXME: Branch delay salt
 	// with branch predictor, this is actually to fix the wrong prediction
 	io.redirect.valid := valid && isBru && predictWrong
 
 	val redirectRtype = if (EnableOutOfOrderExec) 1.U else 0.U
 	io.redirect.rtype := redirectRtype
 	// FIXME: branch delay salt
-	io.out.bits := Mux(isBru, SignExt(io.cfIn.pc, AddrBits) + 4.U, aluRes)
+	io.out.bits := Mux(isBru, SignExt(io.cfIn.pc, AddrBits) + 8.U, aluRes)
 
 	if (Settings.get("TraceALU")) {
 		Debug(valid && isBru, "tgt %x valid %d npc %x pdwrong %x\n", io.redirect.target, io.redirect.valid, io.cfIn.pnpc, predictWrong)

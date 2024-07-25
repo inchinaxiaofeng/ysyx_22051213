@@ -1,4 +1,4 @@
-package units
+package units.mips
 
 import chisel3._
 import chisel3.util._

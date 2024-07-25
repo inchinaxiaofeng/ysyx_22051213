@@ -5,7 +5,7 @@ import chisel3.util._
 
 import utils._
 import defs._
-import module.fu.{LSU}
+import module.fu.{BPU,LSU}
 import module.fu.mips.{ALU,MDU}
 import module.cache._
 import bus.cacheBus._
@@ -14,7 +14,7 @@ import top.Settings
 class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	implicit val moduleName: String = this.name
 	val io = IO(new Bundle {
-		val in = Flipped(Decoupled(new DecodeIO))
+		val in = Flipped(Decoupled(new DecodeIO_MIPS))
 		val out = Decoupled(new CommitIO_MIPS)
 		val flush = Input(Bool())
 		val dmem = new CacheBus

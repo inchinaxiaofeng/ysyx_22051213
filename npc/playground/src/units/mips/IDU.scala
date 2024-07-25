@@ -14,8 +14,7 @@ class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstr
 	implicit val moduleName: String = this.name
 	val io = IO(new Bundle {
 		val in = Flipped(Decoupled(new CtrlFlowIO))
-		val out = Decoupled(new DecodeIO)
-//		val isWFI = Output(Bool())
+		val out = Decoupled(new DecodeIO_MIPS)
 		val isBranch = Output(Bool())
 	})
 
@@ -27,11 +26,13 @@ class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstr
 			hasIntr || io.in.bits.exceptionVec(instrPageFault) || io.out.bits.cf.exceptionVec(instrAccessFault),
 			instr, dec
 		)}
-
 	io.out.bits := DontCare
 
 	io.out.bits.ctrl.fuType := fuType
 	io.out.bits.ctrl.fuCtrl := fuCtrl
+
+	val isDelaySlot = RegEnable(Mux(isBru, true.B, false.B), false.B, io.in.valid)
+	io.out.bits.isDelaySlot := isDelaySlot
 
 	val SrcTypeTable = List(
 		InstrI	-> (SrcType.reg, SrcType.imm),
@@ -125,5 +126,4 @@ class IDU(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstrType
 	// debug runahead
 	io.out(0).bits.cf.isBranch := decoder1.io.isBranch
 	io.out(0).bits.cf.runahead_checkpoint_id := checkpoint_id
-	
 }
