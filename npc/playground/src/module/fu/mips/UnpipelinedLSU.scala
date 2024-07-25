@@ -204,13 +204,13 @@ class LSExecUnit extends MarCoreModule {
 		last = true.B,
 		write = isStore
 	)
-	dmem.req.valid := valid && (state === s_idle) && !io.ioLoadAddrMisaligned && !io.ioStoreAddrMisaligned
+	dmem.req.valid := valid && (state === s_idle)// && !io.ioLoadAddrMisaligned && !io.ioStoreAddrMisaligned
 	dmem.resp.ready := true.B
 
-	io.out.valid := Mux(/*state =/= s_idle || */io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned, true.B, Mux(partialLoad, state === s_partialLoad, dmem.resp.fire && (state === s_wait_resp)))
+	io.out.valid := Mux(partialLoad, state === s_partialLoad, dmem.resp.fire && (state === s_wait_resp))
 	io.in.ready := state === s_idle
 
-	if (Settings.get("TraceLSU")) Debug(io.out.fire, "[LSU-EXECUNIT] state %x Resp %x lm %x sm %x\n", state, dmem.resp.fire, io.ioLoadAddrMisaligned, io.ioStoreAddrMisaligned)
+//	if (Settings.get("TraceLSU")) Debug(io.out.fire, "[LSU-EXECUNIT] state %x Resp %x lm %x sm %x\n", state, dmem.resp.fire, io.ioLoadAddrMisaligned, io.ioStoreAddrMisaligned)
 
 	val rdata = dmem.resp.bits.data
 	val rdataLatch = RegNext(rdata)
