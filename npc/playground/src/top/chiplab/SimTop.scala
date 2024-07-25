@@ -78,7 +78,7 @@ class core_top extends Module {
 
 	core.io.imem.toAXI4(isFromCache = true)		<> arbiter.InstFetch
 	core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore
-	core.io.mmio.toAXI4(isFromCache = false)	<> arburst.MMIO
+	core.io.mmio.toAXI4(isFromCache = false)	<> arbiter.MMIO
 
 	// Read request
 	arid	:= arbiter.Arbiter.ar.bits.id
