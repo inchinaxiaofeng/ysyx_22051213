@@ -108,11 +108,11 @@ class UnpipelinedLSU extends MarCoreModule with HasLSUConst {
 			when (lsExecUnit.io.out.fire) { state := s_idle } // load finished
 		}
 	}
-	when (io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned) {
-		state := s_idle
-		io.out.valid := true.B
-		io.in.ready := true.B
-	}
+//	when (io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned) {
+//		state := s_idle
+//		io.out.valid := true.B
+//		io.in.ready := true.B
+//	}
 
 	if (Settings.get("TraceLSU")) Debug(io.out.fire, "[LSU-AGU] state %x inv %x inr %x\n", state, io.in.valid, io.in.ready)
 
@@ -124,8 +124,8 @@ class UnpipelinedLSU extends MarCoreModule with HasLSUConst {
 	io.dmem <> lsExecUnit.io.dmem
 	io.out.bits := lsExecUnit.io.out.bits
 
-	io.ioLoadAddrMisaligned := lsExecUnit.io.ioLoadAddrMisaligned
-	io.ioStoreAddrMisaligned := lsExecUnit.io.ioStoreAddrMisaligned
+//	io.ioLoadAddrMisaligned := lsExecUnit.io.ioLoadAddrMisaligned
+//	io.ioStoreAddrMisaligned := lsExecUnit.io.ioStoreAddrMisaligned
 }
 
 // 具体操作LS行为的模型
