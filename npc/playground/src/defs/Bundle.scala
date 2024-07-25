@@ -123,6 +123,13 @@ class DecodeIO_MIPS extends MarCoreBundle {
 	val isDelaySlot = Output(Bool())
 }
 
+class CommitIO_MIPS extends MarCoreBundle {
+	val decode = new DecodeIO_MIPS
+	val isMMIO = Output(Bool())
+	val intrNO = Output(UInt(XLEN.W))
+	val commits = Output(Vec(FuType.num, UInt(XLEN.W)))
+}
+
 //------------------------ end -----------------------
 
 

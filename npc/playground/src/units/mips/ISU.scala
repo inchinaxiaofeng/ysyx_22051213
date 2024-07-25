@@ -13,8 +13,8 @@ import top.Settings
 class ISU(implicit val p: MarCoreConfig) extends MarCoreModule with HasRegFileParameter {
 	implicit val moduleName: String = this.name
 		val io = IO(new Bundle {
-			val in = Vec(2, Flipped(Decoupled(new DecodeIO))) // make in-order backend compatible with high performance frontend
-			val out = Decoupled(new DecodeIO)
+			val in = Vec(2, Flipped(Decoupled(new DecodeIO_MIPS))) // make in-order backend compatible with high performance frontend
+			val out = Decoupled(new DecodeIO_MIPS)
 			val wb = Flipped(new WriteBackIO)
 			val forward = Flipped(new ForwardIO)
 			val flush = Input(Bool())

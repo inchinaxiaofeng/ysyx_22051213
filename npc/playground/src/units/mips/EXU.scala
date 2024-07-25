@@ -14,8 +14,8 @@ import top.Settings
 class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	implicit val moduleName: String = this.name
 	val io = IO(new Bundle {
-		val in = Flipped(Decoupled(new DecodeIO))
-		val out = Decoupled(new CommitIO)
+		val in = Flipped(Decoupled(new DecodeIO_MIPS))
+		val out = Decoupled(new CommitIO_MIPS)
 		val flush = Input(Bool())
 		val dmem = new CacheBus
 		val forward = new ForwardIO

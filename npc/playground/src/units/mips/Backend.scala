@@ -13,7 +13,7 @@ import module.fu.mips._
 class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 	implicit val moduleName: String = this.name
 	val io = IO(new Bundle {
-		val in = Vec(2, Flipped(Decoupled(new DecodeIO)))
+		val in = Vec(2, Flipped(Decoupled(new DecodeIO_MIPS)))
 		val flush = Input(UInt(2.W))
 		val dmem = new CacheBus
 
@@ -22,7 +22,7 @@ class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 		// DiffTest
 		val gpr = new RegsDiffIO(num = 32)
 		val csr = new RegsDiffIO(num = 4)
-		val difftest_commit = Decoupled(new CommitIO)
+		val difftest_commit = Decoupled(new CommitIO_MIPS)
 		val difftest_redirect = new RedirectIO
 		val difftest_instr = Output(UInt(XLEN.W))
 	})
