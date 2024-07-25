@@ -14,8 +14,8 @@ import top.Settings
 class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	implicit val moduleName: String = this.name
 	val io = IO(new Bundle {
-		val in = Flipped(Decoupled(new DecodeIO_MIPS))
-		val out = Decoupled(new CommitIO_MIPS)
+		val in = Flipped(Decoupled(new DecodeIO))
+		val out = Decoupled(new CommitIO)
 		val flush = Input(Bool())
 		val dmem = new CacheBus
 		val forward = new ForwardIO
@@ -57,7 +57,6 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	val mdu = Module(new MDU)
 	val mduOut = mdu.access(valid = fuValids(FuType.mdu), srcA = srcA, srcB = srcB, ctrl = fuCtrl)
 	mdu.io.out.ready := true.B
-	io.out.bits.HI := mdu.io.out.HI
 
 	/* CSR, Done*/
 //	val csr = Module(new CSR)

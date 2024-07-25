@@ -1,12 +1,12 @@
-package top
+package top.chiplab
 
 import chisel3._
 import circt.stage._
 import chisel3.util._
 
 import defs._
-import units._
 import utils._
+import units.mips._
 import bus.cacheBus._
 import bus.debugBus.{DebugBus, DebugBusCrossbar1toN}
 import module.cache._

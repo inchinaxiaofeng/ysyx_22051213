@@ -9,10 +9,10 @@ import utils._
 class WBU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	implicit val moduleName: String = this.name
     val io = IO(new Bundle {
-		val in = Flipped(Decoupled(new CommitIO_MIPS))
+		val in = Flipped(Decoupled(new CommitIO))
 		val wb = new WriteBackIO
 		val redirect = new RedirectIO
-		val difftest_commit = Decoupled(new CommitIO_MIPS)
+		val difftest_commit = Decoupled(new CommitIO)
 		val difftest_instr = Output(UInt(XLEN.W))
 		val difftest_redirect = new RedirectIO
 	})

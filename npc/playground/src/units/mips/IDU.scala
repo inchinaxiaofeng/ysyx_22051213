@@ -14,7 +14,7 @@ class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstr
 	implicit val moduleName: String = this.name
 	val io = IO(new Bundle {
 		val in = Flipped(Decoupled(new CtrlFlowIO))
-		val out = Decoupled(new DecodeIO_MIPS)
+		val out = Decoupled(new DecodeIO)
 		val isBranch = Output(Bool())
 	})
 

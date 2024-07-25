@@ -8,6 +8,7 @@ import bus.axi4.{AXI4, AXI4Lite, AXI4_Arbiter_MMIO}
 import defs._
 import utils._
 import top.Settings
+import top.chiplab._
 import bus.cacheBus._
 
 // Real top for ChipLab
