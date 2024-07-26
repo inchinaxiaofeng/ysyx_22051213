@@ -4,7 +4,7 @@ import chisel3._
 import chisel3.util._
 import chisel3.util.experimental.BoringUtils
 
-import bus.axi4.{AXI4, AXI4Lite, AXI4_Arbiter_MMIO}
+import bus.axi4.{AXI4, AXI4_Arbiter_MMIO}
 import defs._
 import utils._
 import top.Settings
@@ -71,7 +71,6 @@ class core_top extends Module {
 		val debug1_wb_rf_wnum	= IO(Output(UInt(5.W)))
 		val debug1_wb_rf_wdata	= IO(Output(UInt(32.W)))
 	}
-
 
 	val core = withClockAndReset (aclk, !aresetn) { Module(new Core()(config)) }
 	val arbiter = withClockAndReset (aclk, !aresetn) { Module(new AXI4_Arbiter_MMIO) }
