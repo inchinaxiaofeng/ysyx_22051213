@@ -13,7 +13,6 @@ import bus.cacheBus._
 
 // Real top for ChipLab
 class core_top extends Module {
-	require(XLEN == 32)
 	lazy val config = MarCoreConfig(FPGAPlatform = false)
 	implicit val moduleName: String = this.name
 	val aclk	= IO(Input(Clock()))
