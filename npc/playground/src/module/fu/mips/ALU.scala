@@ -65,7 +65,7 @@ object ALUCtrl {
 }
 
 class ALUIO extends FuCtrlIO {
-	val cfIn = Flipped(new CtrlFlowIO)
+	val cfIn = Flipped(new CtrlFlowIO_MIPS)
 	val redirect = new RedirectIO
 	val offset = Input(UInt(XLEN.W))
 	val bpuUpdate = new BPUUpdate
