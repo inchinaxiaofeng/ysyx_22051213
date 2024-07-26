@@ -210,7 +210,7 @@ class AXI4_Arbiter_MMIO extends MarCoreModule {
 				InstFetch.ar <> Arbiter.ar
 				InstFetch.r <> Arbiter.r
 				MMIO.ar.ready := false.B
-				MMIO.r.ready := false.B
+				MMIO.r.valid := false.B
 				MMIO.r.bits.apply()
 				LoadStore.ar.ready := false.B
 				LoadStore.r.valid := false.B
