@@ -18,7 +18,7 @@ class IFU_embedded extends MarCoreModule with HasResetVector {
 	implicit val moduleName: String = this.name
 	val io = IO(new Bundle {
 		val imem = new CacheBus(addrBits = VAddrBits, userBits = ICacheUserBundleWidth)
-		val out = Decoupled(new CtrlFlowIO)
+		val out = Decoupled(new CtrlFlowIO_MIPS)
 		val redirect = Flipped(new RedirectIO)
 		val flushVec = Output(UInt(4.W))
 		val bpFlush = Output(Bool())

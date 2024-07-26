@@ -116,6 +116,20 @@ class RegsDiffIO(val num: Int = 0) extends MarCoreBundle {
 
 // MIPS
 
+class CtrlFlowIO_MIPS extends MarCoreBundle {
+	val instr = Output(UInt(64.W))
+	val pc = Output(UInt(VAddrBits.W))
+	val pnpc = Output(UInt(VAddrBits.W)) // Predicted Next Program Counter
+	val redirect = new RedirectIO
+//	val exceptionVec = Output(Vec(16, Bool()))
+//	val intrVec = Output(Vec(12, Bool()))
+	val brIdx = Output(UInt(4.W))
+//	val isRVC = Output(Bool())
+//	val crossPageIPFFix = Output(Bool())
+//	val runahead_checkpoint_id = Output(UInt(64.W))
+	val isBranch = Output(Bool())
+}
+
 class DecodeIO_MIPS extends MarCoreBundle {
 	val cf = new CtrlFlowIO
 	val ctrl = new CtrlSignalIO

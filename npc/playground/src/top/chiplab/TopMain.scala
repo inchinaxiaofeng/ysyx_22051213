@@ -19,12 +19,9 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val imem = new CacheBus()
 		val dmem = new CacheBus()
 		val mmio = new CacheBus
-//		val gpr = new RegsDiffIO(num = 32)
-//		val csr = new RegsDiffIO(num = 4)
 		val difftest_commit = Decoupled(new CommitIO)
 		val difftest_instr = Output(UInt(XLEN.W))
 		val difftest_redirect = new RedirectIO
-		val debugBus = Flipped(new DebugBus)
 	}
 	val io = IO(new MarCoreIO)
 
@@ -58,10 +55,8 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 
 		io.mmio <> mmioXbar.io.out
 
-//		io.gpr <> backend.io.gpr
-//		io.csr <> backend.io.csr
-//		io.difftest_commit <> backend.io.difftest_commit
-//		io.difftest_instr <> backend.io.difftest_instr
-//		io.difftest_redirect <> backend.io.difftest_redirect
+		io.difftest_commit <> backend.io.difftest_commit
+		io.difftest_instr <> backend.io.difftest_instr
+		io.difftest_redirect <> backend.io.difftest_redirect
 	}
 }
