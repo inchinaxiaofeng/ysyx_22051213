@@ -20,8 +20,8 @@ class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val redirect = new RedirectIO
 		val bpuUpdate = new BPUUpdate
 		// DiffTest
-		val gpr = new RegsDiffIO(num = 32)
-		val csr = new RegsDiffIO(num = 4)
+//		val gpr = new RegsDiffIO(num = 32)
+//		val csr = new RegsDiffIO(num = 4)
 		val difftest_commit = Decoupled(new CommitIO_MIPS)
 		val difftest_redirect = new RedirectIO
 		val difftest_instr = Output(UInt(XLEN.W))
@@ -53,7 +53,7 @@ class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 	Debug(exu.io.in.valid, "EXU: pc = 0x%x instr = 0x%x pnpc = 0x%x\n", exu.io.in.bits.cf.pc, exu.io.in.bits.cf.instr, exu.io.in.bits.cf.pnpc)
 	Debug(wbu.io.in.valid, "WBU: pc = 0x%x instr = 0x%x pnpc = 0x%x\n", wbu.io.in.bits.decode.cf.pc, wbu.io.in.bits.decode.cf.instr, wbu.io.in.bits.decode.cf.pnpc)
 
-	io.gpr <> isu.io.gpr
+//	io.gpr <> isu.io.gpr
 //	io.csr <> exu.io.csr
 	io.difftest_commit <> wbu.io.difftest_commit
 	io.difftest_instr <> wbu.io.difftest_instr
