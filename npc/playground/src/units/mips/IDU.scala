@@ -20,11 +20,13 @@ class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstr
 	val hasIntr = Wire(Bool()) // 中断信号
 	val instr = io.in.bits.instr // 承接instr
 	val decodeList = ListLookup(instr, InstructionsMIPS.DecodeDefault, InstructionsMIPS.DecodeTable)
+//	val instrType :: fuType :: fuCtrl :: Nil = 
+//		InstructionsMIPS.DecodeDefault.zip(decodeList).map{ case (instr, dec) => Mux(
+//			hasIntr || io.in.bits.exceptionVec(instrPageFault) || io.out.bits.cf.exceptionVec(instrAccessFault),
+//			instr, dec
+//		)}
 	val instrType :: fuType :: fuCtrl :: Nil = 
-		InstructionsMIPS.DecodeDefault.zip(decodeList).map{ case (instr, dec) => Mux(
-			hasIntr || io.in.bits.exceptionVec(instrPageFault) || io.out.bits.cf.exceptionVec(instrAccessFault),
-			instr, dec
-		)}
+		InstructionsMIPS.DecodeDefault.zip(decodeList).map { case (instr, dec) => dec }
 	io.out.bits := DontCare
 
 	io.out.bits.ctrl.fuType := fuType
