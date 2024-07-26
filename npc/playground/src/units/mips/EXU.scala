@@ -78,7 +78,7 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	io.out.bits.commits(FuType.alu) := aluOut
 	io.out.bits.commits(FuType.lsu) := lsuOut
 	io.out.bits.commits(FuType.mdu) := mduOut
-	io.out.bits.commits(FuType.csr) := 0.U // csrOut
+	io.out.bits.commits(FuType.csr) := 0.U
 	io.out.bits.commits(FuType.mou) := 0.U
 
 	io.in.ready := !io.in.valid || io.out.fire
