@@ -91,10 +91,10 @@ class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstr
 	io.in.ready := !io.in.valid || io.out.fire && !hasIntr
 	io.out.bits.cf <> io.in.bits
 
-	val intrVec = WireInit(0.U(12.W)) // 中断的向量
-	BoringUtils.addSink(intrVec, "intrVecIDU") // 向外打包一个信号
-	io.out.bits.cf.intrVec.zip(intrVec.asBools).map{ case(x, y) => x := y } // asBools转化成bool序列
-	hasIntr := intrVec.orR // 每一位或，即有一个为true，则为true
+//	val intrVec = WireInit(0.U(12.W)) // 中断的向量
+//	BoringUtils.addSink(intrVec, "intrVecIDU") // 向外打包一个信号
+//	io.out.bits.cf.intrVec.zip(intrVec.asBools).map{ case(x, y) => x := y } // asBools转化成bool序列
+//	hasIntr := intrVec.orR // 每一位或，即有一个为true，则为true
 
 	io.out.bits.cf.exceptionVec.map(_ := false.B)
 	io.out.bits.cf.exceptionVec(illegalInstr) := (instrType === InstrN && !hasIntr) && io.in.valid
@@ -125,6 +125,6 @@ class IDU(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstrType
 	val checkpoint_id = RegInit(0.U(64.W))
 
 	// debug runahead
-	io.out(0).bits.cf.isBranch := decoder1.io.isBranch
-	io.out(0).bits.cf.runahead_checkpoint_id := checkpoint_id
+//	io.out(0).bits.cf.isBranch := decoder1.io.isBranch
+//	io.out(0).bits.cf.runahead_checkpoint_id := checkpoint_id
 }
