@@ -106,13 +106,8 @@ class UnpipelinedLSU extends MarCoreModule with HasLSUConst {
 			when (lsExecUnit.io.out.fire) { state := s_idle } // load finished
 		}
 	}
-//	when (io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned) {
-//		state := s_idle
-//		io.out.valid := true.B
-//		io.in.ready := true.B
-//	}
 
-	if (Settings.get("TraceLSU")) Debug(io.out.fire, "[LSU-AGU] state %x inv %x inr %x\n", state, io.in.valid, io.in.ready)
+//	if (Settings.get("TraceLSU")) Debug(io.out.fire, "[LSU-AGU] state %x inv %x inr %x\n", state, io.in.valid, io.in.ready)
 
 	// Controled by FSM
 	io.in.ready := lsExecUnit.io.in.ready
@@ -121,9 +116,6 @@ class UnpipelinedLSU extends MarCoreModule with HasLSUConst {
 
 	io.dmem <> lsExecUnit.io.dmem
 	io.out.bits := lsExecUnit.io.out.bits
-
-//	io.ioLoadAddrMisaligned := lsExecUnit.io.ioLoadAddrMisaligned
-//	io.ioStoreAddrMisaligned := lsExecUnit.io.ioStoreAddrMisaligned
 }
 
 // 具体操作LS行为的模型
@@ -241,12 +233,5 @@ class LSExecUnit extends MarCoreModule {
 		"b10".U	-> (addr(1, 0) === 0.U),	// w
 	))
 
-//	if (Settings.get("TraceLSU")) Debug(dmem.req.ready && dmem.resp.ready, "[LSU] state %x Write %x ReqAddr %x Fire %x Data %x AddrLatch %x RDataLatch %x RDataPartialLoad %x\n", state, dmem.req.bits.write, dmem.req.bits.addr, dmem.req.fire, dmem.req.bits.data, addrLatch(2, 0), rdataLatch, rdataPartialLoad)
-	
 	io.out.bits := Mux(partialLoad, rdataPartialLoad, rdata(XLEN-1, 0))
-
-//	io.ioLoadAddrMisaligned  := valid && !isStore && !addrAligned
-//	io.ioStoreAddrMisaligned := valid && isStore && !addrAligned
-
-//	if (Settings.get("TraceLSU")) Debug(io.ioLoadAddrMisaligned || io.ioStoreAddrMisaligned, "[EXCEPTION] misaligned addr detected\n")
 }
