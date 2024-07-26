@@ -15,7 +15,6 @@ class FrontendIO(implicit val p: MarCoreConfig) extends Bundle with HasMarCoreCo
 	val flushVec = Output(UInt(4.W))
 	val redirect = Flipped(new RedirectIO)
 	val bpFlush = Output(Bool())
-	val ipf = Input(Bool())
 	val bpuUpdate = Flipped(new BPUUpdate)
 }
 
@@ -32,7 +31,6 @@ class Frontend_embedded(implicit val p: MarCoreConfig) extends MarCoreModule {
 	io.redirect <> ifu.io.redirect
 	io.flushVec <> ifu.io.flushVec
 	io.bpFlush <> ifu.io.bpFlush
-	io.ipf <> ifu.io.ipf
 	io.imem <> ifu.io.imem
 	io.imem.req.bits.user.foreach { userIO =>
 		userIO := ifu.io.imem.req.bits.user.get
