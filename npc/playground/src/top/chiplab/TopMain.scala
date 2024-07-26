@@ -14,6 +14,8 @@ import module.cache._
 
 class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 	require(XLEN == 32)
+	require(VAddrBits == 32)
+	require(AddrBits == 32)
 	implicit val moduleName: String = this.name
 	class MarCoreIO extends Bundle {
 		val imem = new CacheBus()
