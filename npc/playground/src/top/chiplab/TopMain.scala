@@ -18,12 +18,12 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val imem = new CacheBus()
 		val dmem = new CacheBus()
 		val mmio = new CacheBus
-		val gpr = new RegsDiffIO(num = 32)
-		val csr = new RegsDiffIO(num = 4)
-		val difftest_commit = Decoupled(new CommitIO)
-		val difftest_instr = Output(UInt(XLEN.W))
-		val difftest_redirect = new RedirectIO
-		val debugBus = Flipped(new DebugBus)
+//		val gpr = new RegsDiffIO(num = 32)
+//		val csr = new RegsDiffIO(num = 4)
+//		val difftest_commit = Decoupled(new CommitIO)
+//		val difftest_instr = Output(UInt(XLEN.W))
+//		val difftest_redirect = new RedirectIO
+//		val debugBus = Flipped(new DebugBus)
 	}
 	val io = IO(new MarCoreIO)
 
@@ -65,24 +65,24 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 
 		io.mmio <> mmioXbar.io.out
 
-		io.gpr <> backend.io.gpr
-		io.csr <> backend.io.csr
-		io.difftest_commit <> backend.io.difftest_commit
-		io.difftest_instr <> backend.io.difftest_instr
-		io.difftest_redirect <> backend.io.difftest_redirect
+//		io.gpr <> backend.io.gpr
+//		io.csr <> backend.io.csr
+//		io.difftest_commit <> backend.io.difftest_commit
+//		io.difftest_instr <> backend.io.difftest_instr
+//		io.difftest_redirect <> backend.io.difftest_redirect
 
-		if (Settings.get("TraceLoadStore")) {
-			val iReq  = io.imem.req
-			val iResp = io.imem.resp
-			val dReq  = io.dmem.req
-			val dResp = io.dmem.resp
-			Debug("[Inst] Req(%d,%d)\t   addr 0x%x len %d size %d user %x id %d; Resp(%d,%d) data 0x%x last %d user %x id %d\n", iReq.valid, iReq.ready, iReq.bits.addr, iReq.bits.len, iReq.bits.size, iReq.bits.user.getOrElse(0.U), iReq.bits.id.getOrElse(0.U), iResp.valid, iResp.ready, iResp.bits.data, iResp.bits.last, iResp.bits.user.getOrElse(0.U), iResp.bits.id.getOrElse(0.U))
-			Debug("[Data] Req(%d,%d) isW %d addr 0x%x len %d size %d data 0x%x strb %b last %d user %d id %d; Resp(%d,%d) isW %d data 0x%x last %d resp %d user %x id %d\n", dReq.valid, dReq.ready, dReq.bits.write, dReq.bits.addr, dReq.bits.len, dReq.bits.size, dReq.bits.data, dReq.bits.strb, dReq.bits.last, dReq.bits.user.getOrElse(0.U), dReq.bits.id.getOrElse(0.U), dResp.valid, dResp.ready, dResp.bits.write, dResp.bits.data, dResp.bits.last, dResp.bits.user.getOrElse(0.U), dResp.bits.id.getOrElse(0.U))
-		}
-		if (Settings.get("TraceMMIO")) {
-			val mReq  = io.mmio.req
-			val mResp = io.mmio.resp
-			Debug("[MMIO] Req(%d,%d) isW %d addr 0x%x len %d size %d data 0x%x strb %b last %d user %d id %d; Resp(%d,%d) isW %d data 0x%x last %d resp %d user %x id %d\n", mReq.valid, mReq.ready, mReq.bits.write, mReq.bits.addr, mReq.bits.len, mReq.bits.size, mReq.bits.data, mReq.bits.strb, mReq.bits.last, mReq.bits.user.getOrElse(0.U), mReq.bits.id.getOrElse(0.U), mResp.valid, mResp.ready, mResp.bits.write, mResp.bits.data, mResp.bits.last, mResp.bits.user.getOrElse(0.U), mResp.bits.id.getOrElse(0.U))
-		}
+//		if (Settings.get("TraceLoadStore")) {
+//			val iReq  = io.imem.req
+//			val iResp = io.imem.resp
+//			val dReq  = io.dmem.req
+//			val dResp = io.dmem.resp
+//			Debug("[Inst] Req(%d,%d)\t   addr 0x%x len %d size %d user %x id %d; Resp(%d,%d) data 0x%x last %d user %x id %d\n", iReq.valid, iReq.ready, iReq.bits.addr, iReq.bits.len, iReq.bits.size, iReq.bits.user.getOrElse(0.U), iReq.bits.id.getOrElse(0.U), iResp.valid, iResp.ready, iResp.bits.data, iResp.bits.last, iResp.bits.user.getOrElse(0.U), iResp.bits.id.getOrElse(0.U))
+//			Debug("[Data] Req(%d,%d) isW %d addr 0x%x len %d size %d data 0x%x strb %b last %d user %d id %d; Resp(%d,%d) isW %d data 0x%x last %d resp %d user %x id %d\n", dReq.valid, dReq.ready, dReq.bits.write, dReq.bits.addr, dReq.bits.len, dReq.bits.size, dReq.bits.data, dReq.bits.strb, dReq.bits.last, dReq.bits.user.getOrElse(0.U), dReq.bits.id.getOrElse(0.U), dResp.valid, dResp.ready, dResp.bits.write, dResp.bits.data, dResp.bits.last, dResp.bits.user.getOrElse(0.U), dResp.bits.id.getOrElse(0.U))
+//		}
+//		if (Settings.get("TraceMMIO")) {
+//			val mReq  = io.mmio.req
+//			val mResp = io.mmio.resp
+//			Debug("[MMIO] Req(%d,%d) isW %d addr 0x%x len %d size %d data 0x%x strb %b last %d user %d id %d; Resp(%d,%d) isW %d data 0x%x last %d resp %d user %x id %d\n", mReq.valid, mReq.ready, mReq.bits.write, mReq.bits.addr, mReq.bits.len, mReq.bits.size, mReq.bits.data, mReq.bits.strb, mReq.bits.last, mReq.bits.user.getOrElse(0.U), mReq.bits.id.getOrElse(0.U), mResp.valid, mResp.ready, mResp.bits.write, mResp.bits.data, mResp.bits.last, mResp.bits.user.getOrElse(0.U), mResp.bits.id.getOrElse(0.U))
+//		}
 	}
 }
