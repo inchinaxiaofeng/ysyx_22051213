@@ -46,8 +46,6 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 
 		PipelineVector2Connect(new DecodeIO_MIPS, frontend.io.out(0), frontend.io.out(1), backend.io.in(0), backend.io.in(1), frontend.io.flushVec(1), 1)
 
-		frontend.io.ipf := false.B // Fixme maybe
-
 		// redirect
 		frontend.io.redirect <> backend.io.redirect
 		frontend.io.bpuUpdate <> backend.io.bpuUpdate
