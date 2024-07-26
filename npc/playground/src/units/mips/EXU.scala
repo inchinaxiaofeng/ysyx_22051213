@@ -83,7 +83,7 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	}
 	io.out.bits.decode.cf.pc := io.in.bits.cf.pc
 	io.out.bits.decode.cf.instr := io.in.bits.cf.instr
-	io.out.bits.decode.cf.runahead_checkpoint_id := io.in.bits.cf.runahead_checkpoint_id
+//	io.out.bits.decode.cf.runahead_checkpoint_id := io.in.bits.cf.runahead_checkpoint_id
 	io.out.bits.decode.cf.isBranch := io.in.bits.cf.isBranch
 	io.out.bits.decode.cf.redirect := alu.io.redirect
 //		Mux(csr.io.redirect.valid, csr.io.redirect, alu.io.redirect)
