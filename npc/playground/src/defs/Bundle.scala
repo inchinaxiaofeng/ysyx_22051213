@@ -131,7 +131,7 @@ class CtrlFlowIO_MIPS extends MarCoreBundle {
 }
 
 class DecodeIO_MIPS extends MarCoreBundle {
-	val cf = new CtrlFlowIO
+	val cf = new CtrlFlowIO_MIPS
 	val ctrl = new CtrlSignalIO
 	val data = new DataSrcIO
 	val isDelaySlot = Output(Bool())
