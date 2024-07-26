@@ -19,7 +19,6 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val flush = Input(Bool())
 		val dmem = new CacheBus
 		val forward = new ForwardIO
-//		val memMMU = Flipped(new MemMMUIO)
 		val bpuUpdate = new BPUUpdate
 	})
 	
@@ -44,11 +43,10 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 
 	/* LSU */
 	val lsu = Module(new UnpipelinedLSU)
-//	val lsuTlbPF = WireInit(false.B)
 	val lsuOut = lsu.access(valid = fuValids(FuType.lsu), srcA = srcA, srcB = io.in.bits.data.imm, ctrl = fuCtrl)
 	lsu.io.wdata := srcB
 	lsu.io.instr := io.in.bits.cf.instr
-	io.out.bits.isMMIO := false.B //lsu.io.isMMIO || (AddressSpace.isMMIO(io.in.bits.cf.pc) && io.out.valid)
+	io.out.bits.isMMIO := lsu.io.isMMIO// || (AddressSpace.isMMIO(io.in.bits.cf.pc) && io.out.valid)
 	io.dmem <> lsu.io.dmem
 	lsu.io.out.ready := true.B
 
@@ -65,10 +63,8 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	}
 	io.out.bits.decode.cf.pc := io.in.bits.cf.pc
 	io.out.bits.decode.cf.instr := io.in.bits.cf.instr
-//	io.out.bits.decode.cf.runahead_checkpoint_id := io.in.bits.cf.runahead_checkpoint_id
 	io.out.bits.decode.cf.isBranch := io.in.bits.cf.isBranch
 	io.out.bits.decode.cf.redirect := alu.io.redirect
-//		Mux(csr.io.redirect.valid, csr.io.redirect, alu.io.redirect)
 
 	io.out.valid := io.in.valid && MuxLookup(fuType, true.B, List(
 		FuType.lsu	-> lsu.io.out.valid,
