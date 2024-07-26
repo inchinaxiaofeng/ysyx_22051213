@@ -107,7 +107,7 @@ class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstr
 
 class IDU(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstrType {
 	val io = IO(new Bundle {
-		val in = Vec(2, Flipped(Decoupled(new CtrlFlowIO)))
+		val in = Vec(2, Flipped(Decoupled(new CtrlFlowIO_MIPS)))
 		val out = Vec(2, Decoupled(new DecodeIO_MIPS))
 	})
 
