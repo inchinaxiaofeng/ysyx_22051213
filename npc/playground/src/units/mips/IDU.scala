@@ -12,7 +12,7 @@ import utils._
 class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstrType {
 	implicit val moduleName: String = this.name
 	val io = IO(new Bundle {
-		val in = Flipped(Decoupled(new CtrlFlowIO))
+		val in = Flipped(Decoupled(new CtrlFlowIO_MIPS))
 		val out = Decoupled(new DecodeIO_MIPS)
 		val isBranch = Output(Bool())
 	})
