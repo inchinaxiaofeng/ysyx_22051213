@@ -98,6 +98,7 @@ class core_top extends Module {
 	arbiter.Arbiter.r.bits.last	:= rlast
 	arbiter.Arbiter.r.valid		:= rvalid
 	rready := arbiter.Arbiter.r.ready
+	arbiter.Arbiter.r.bits.user	:= 0.U
 	// Write request
 	awid	:= arbiter.Arbiter.aw.bits.id
 	awaddr	:= arbiter.Arbiter.aw.bits.addr
