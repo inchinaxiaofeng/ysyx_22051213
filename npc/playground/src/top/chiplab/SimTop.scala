@@ -121,6 +121,7 @@ class core_top extends Module {
 	arbiter.Arbiter.b.bits.resp	:= bresp
 	arbiter.Arbiter.b.valid		:= bvalid
 	bready := arbiter.Arbiter.b.ready
+	arbiter.Arbiter.b.bits.user	:= 0.U
 
 	debug0_wb_pc := RegNext(Mux(core.io.difftest_redirect.valid,
 		core.io.difftest_redirect.target,
