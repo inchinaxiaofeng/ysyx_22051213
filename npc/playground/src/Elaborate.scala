@@ -1,7 +1,7 @@
 import circt.stage._
 import module._
 import units._
-//import top._
+import top._
 import top.chiplab._
 
 object Elaborate extends App {
