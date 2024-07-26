@@ -117,10 +117,10 @@ class core_top extends Module {
 	wvalid	:= arbiter.Arbiter.w.valid
 	arbiter.Arbiter.w.ready := wready
 	// Write back
-	bid		:= arbiter.Arbiter.b.bits.id
-	bresp	:= arbiter.Arbiter.b.bits.resp
-	bvalid	:= arbiter.Arbiter.b.valid
-	arbiter.Arbiter.b.ready := bready
+	arbiter.Arbiter.b.bits.id	:= bid
+	arbiter.Arbiter.b.bits.resp	:= bresp
+	arbiter.Arbiter.b.valid		:= bvalid
+	bready := arbiter.Arbiter.b.ready
 
 	debug0_wb_pc := RegNext(Mux(core.io.difftest_redirect.valid,
 		core.io.difftest_redirect.target,
