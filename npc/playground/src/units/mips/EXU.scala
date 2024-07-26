@@ -20,7 +20,6 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val dmem = new CacheBus
 		val forward = new ForwardIO
 //		val memMMU = Flipped(new MemMMUIO)
-//		val csr = new RegsDiffIO(num = 4)
 		val bpuUpdate = new BPUUpdate
 	})
 	
@@ -58,23 +57,6 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	val mduOut = mdu.access(valid = fuValids(FuType.mdu), srcA = srcA, srcB = srcB, ctrl = fuCtrl)
 	mdu.io.out.ready := true.B
 
-	/* CSR, Done*/
-//	val csr = Module(new CSR)
-//	val csrOut = csr.access(valid = fuValids(FuType.csr), srcA = srcA, srcB = srcB, ctrl = fuCtrl)
-//	csr.io.cfIn := io.in.bits.cf
-//	csr.io.cfIn.exceptionVec(loadAddrMisaligned) := lsu.io.ioLoadAddrMisaligned
-//	csr.io.cfIn.exceptionVec(storeAddrMisaligned) := lsu.io.ioStoreAddrMisaligned
-//	csr.io.instrValid := io.in.valid && !io.flush
-//	csr.io.isBackendException := false.B
-//	io.out.bits.intrNO := csr.io.intrNO
-//	csr.io.isBackendException := false.B
-//	csr.io.out.ready := true.B
-
-//	csr.io.imemMMU <> io.memMMU.imem
-//	csr.io.dmemMMU <> io.memMMU.dmem
-
-	/* MOU did't need yet */
-
 	io.out.bits.decode := DontCare
 	(io.out.bits.decode.ctrl, io.in.bits.ctrl) match { case(o, i) => 
 		o.rfWen := i.rfWen// && (!lsu.io.ioLoadAddrMisaligned && !lsu.io.ioStoreAddrMisaligned || !fuValids(FuType.lsu)) && !(csr.io.wenFix && fuValids(FuType.csr))
@@ -88,8 +70,6 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	io.out.bits.decode.cf.redirect := alu.io.redirect
 //		Mux(csr.io.redirect.valid, csr.io.redirect, alu.io.redirect)
 
-//	if (Settings.get("TraceBasicInfo")) Debug(csr.io.redirect.valid || alu.io.redirect.valid, "[REDIRECT] flush: %d csr (%b,%x) alu (%b,%x)\n", io.flush, csr.io.redirect.valid, csr.io.redirect.target, alu.io.redirect.valid, alu.io.redirect.target)
-
 	io.out.valid := io.in.valid && MuxLookup(fuType, true.B, List(
 		FuType.lsu	-> lsu.io.out.valid,
 		FuType.mdu	-> mdu.io.out.valid
@@ -101,8 +81,6 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	io.out.bits.commits(FuType.csr) := 0.U // csrOut
 	io.out.bits.commits(FuType.mou) := 0.U
 
-//	if (Settings.get("TraceBasicInfo")) Debug(io.out.fire, "[FIRE] FuType %x alu %x lsu %x mdu %x csr %x\n", io.in.bits.ctrl.fuType, aluOut, lsuOut, mduOut, csrOut)
-
 	io.in.ready := !io.in.valid || io.out.fire
 
 	io.forward.valid := io.in.valid
@@ -112,27 +90,7 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	io.forward.fuType := io.in.bits.ctrl.fuType
 
 	val isBru = ALUCtrl.isBru(fuCtrl)
-	/* perfCntCondMlsuInstr */
 
-//	if (!p.FPGAPlatform) {
-//		val cycleCnt = WireInit(0.U(64.W))
-//		val instrCnt = WireInit(0.U(64.W))
-//		val marcoretrap = WireInit(io.in.bits.ctrl.isMarCoreTrap && io.in.valid)
-//
-//		BoringUtils.addSink(cycleCnt, "simCycleCnt")
-//		BoringUtils.addSink(instrCnt, "simInstrCnt")
-//		BoringUtils.addSource(marcoretrap, "marcoretrap")
-//
-//		val difftest = DifftestModule(new DiffTrapEvent)
-//		difftest.coreid		:= 0.U
-//		difftest.hasTrap	:= marcoretrap
-//		difftest.code		:= io.in.bits.data.srcA
-//		difftest.pc			:= io.in.bits.cf.pc
-//		difftest.cycleCnt	:= cycleCnt
-//		difftest.instrCnt	:= instrCnt
-//		difftest.hasWFI		:= false.B
-//	}
 	// For DiffTest
-//	io.csr <> csr.io.csr
 	io.out.bits.decode.cf.pnpc := io.in.bits.cf.pnpc
 }
