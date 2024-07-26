@@ -47,7 +47,7 @@ trait HasMarCoreParameter {
 	val CSRIDWidth	= 12
 	val BYTELEN		= 8
 //**********************************************
-	val XLEN = 32 // if (Settings.get("IsRV32")) 32 else 64
+	val XLEN = 64 // if (Settings.get("IsRV32")) 32 else 64
 	val HasICache = Settings.get("HasICache")
 	val HasDCache = Settings.get("HasDCache")
 	val HasMExtension = true
