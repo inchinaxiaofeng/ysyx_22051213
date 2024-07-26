@@ -44,6 +44,7 @@ class CacheBus2AXI4Converter[OT <: AXI4Lite](outType: OT, isFromCache: Boolean) 
 		axi4.ar.bits.qos	:= 0.U
 		axi4.ar.bits.user	:= 0.U
 		axi4.w.bits.last	:= mem.req.bits.write && mem.req.bits.last
+		axi4.w.bits.id		:= 0.U
 		wlast := axi4.w.bits.last
 		rlast := axi4.r.bits.last
 	}
