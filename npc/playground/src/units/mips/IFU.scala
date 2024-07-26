@@ -21,7 +21,6 @@ class IFU_embedded extends MarCoreModule with HasResetVector {
 		val out = Decoupled(new CtrlFlowIO_MIPS)
 		val redirect = Flipped(new RedirectIO)
 		val flushVec = Output(UInt(4.W))
-		val bpFlush = Output(Bool())
 		val bpuUpdate = Flipped(new BPUUpdate)
 	})
 
@@ -40,7 +39,6 @@ class IFU_embedded extends MarCoreModule with HasResetVector {
 	when (pcUpdate) { pc := npc }
 
 	io.flushVec := Mux(io.redirect.valid, "b1111".U, 0.U)
-	io.bpFlush := false.B
 
 	io.imem := DontCare
 	io.imem.req.bits.apply(
