@@ -19,7 +19,7 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val imem = new CacheBus()
 		val dmem = new CacheBus()
 		val mmio = new CacheBus
-		val difftest_commit = Decoupled(new CommitIO)
+		val difftest_commit = Decoupled(new CommitIO_MIPS)
 		val difftest_instr = Output(UInt(XLEN.W))
 		val difftest_redirect = new RedirectIO
 	}
