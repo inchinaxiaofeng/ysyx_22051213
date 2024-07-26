@@ -49,11 +49,3 @@ class Frontend_embedded(implicit val p: MarCoreConfig) extends MarCoreModule {
 	Debug(idu.io.in(0).valid, "IDU1: pc = 0x%x, instr = 0x%x, pnpc = 0x%x\n", idu.io.in(0).bits.pc, idu.io.in(0).bits.instr, idu.io.in(0).bits.pnpc)
 	Debug(idu.io.in(1).valid, "IDU2: pc = 0x%x, instr = 0x%x, pnpc = 0x%x\n", idu.io.in(1).bits.pc, idu.io.in(1).bits.instr, idu.io.in(1).bits.pnpc)
 }
-
-// class Frontend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
-// 	implicit val moduleName: String = this.name
-// 	val io = IO(new FrontendIO)
-// 	val ifu = Module(new IFU_inorder)
-// //	val ibf = Module(new )
-// 	
-// }
