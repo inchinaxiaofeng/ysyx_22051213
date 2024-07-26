@@ -1,10 +1,12 @@
 import circt.stage._
 import module._
 import units._
-import top._
+//import top._
+import top.chiplab._
 
 object Elaborate extends App {
-  def top = new SimTop()
+//  def top = new SimTop()
+  def top = new core_top()
   val useMFC = true // use MLIR-based firrtl compiler
   val generator = Seq(chisel3.stage.ChiselGeneratorAnnotation(() => top))
   val firtoolOptions = Seq (
