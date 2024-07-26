@@ -28,8 +28,8 @@ class core_top extends Module {
 	val arlock	= IO(Output(UInt(2.W)))
 	val arcache	= IO(Output(UInt(4.W)))
 	val arprot	= IO(Output(UInt(3.W)))
-	val arvalid	= IO(Output(UInt()))
-	val arready	= IO(Input(UInt()))
+	val arvalid	= IO(Output(UInt(1.W)))
+	val arready	= IO(Input(UInt(1.W)))
 	// Read back
 	val rid		= IO(Input(UInt(4.W)))
 	val rdata	= IO(Input(UInt(32.W)))
