@@ -17,7 +17,7 @@ class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstr
 		val isBranch = Output(Bool())
 	})
 
-	val hasIntr = Wire(Bool()) // 中断信号
+//	val hasIntr = Wire(Bool()) // 中断信号
 	val instr = io.in.bits.instr // 承接instr
 	val decodeList = ListLookup(instr, InstructionsMIPS.DecodeDefault, InstructionsMIPS.DecodeTable)
 //	val instrType :: fuType :: fuCtrl :: Nil = 
@@ -88,7 +88,7 @@ class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstr
 
 	// output signals
 	io.out.valid := io.in.valid
-	io.in.ready := !io.in.valid || io.out.fire && !hasIntr
+	io.in.ready := !io.in.valid || io.out.fire// && !hasIntr
 	io.out.bits.cf <> io.in.bits
 
 //	val intrVec = WireInit(0.U(12.W)) // 中断的向量
