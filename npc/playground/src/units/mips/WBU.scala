@@ -27,12 +27,12 @@ class WBU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	io.redirect.rtype := io.in.bits.decode.cf.redirect.rtype
 	io.redirect.valid := io.in.bits.decode.cf.redirect.valid && io.in.valid
 
-	Debug(io.in.valid, 
-		blink + magentaFG + "[COMMIT]" + resetColor + " pc = 0x%x inst %x wen %x wdst %x wdata %x mmio %x intrNO %x\n",
-		io.in.bits.decode.cf.pc, io.in.bits.decode.cf.instr, 
-		io.wb.rfWen, io.wb.rfDest, io.wb.rfData, 
-		io.in.bits.isMMIO, io.in.bits.intrNO
-	)
+//	Debug(io.in.valid, 
+//		blink + magentaFG + "[COMMIT]" + resetColor + " pc = 0x%x inst %x wen %x wdst %x wdata %x mmio %x intrNO %x\n",
+//		io.in.bits.decode.cf.pc, io.in.bits.decode.cf.instr, 
+//		io.wb.rfWen, io.wb.rfDest, io.wb.rfData, 
+//		io.in.bits.isMMIO, io.in.bits.intrNO
+//	)
 
 	io.difftest_commit <> io.in
 	io.difftest_instr <> io.in.bits.decode.cf.instr
