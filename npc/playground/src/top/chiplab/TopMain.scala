@@ -13,7 +13,7 @@ import bus.debugBus.{DebugBus, DebugBusCrossbar1toN}
 import module.cache._
 
 class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
-	require(XLEN = 32)
+	require(XLEN == 32)
 	implicit val moduleName: String = this.name
 	class MarCoreIO extends Bundle {
 		val imem = new CacheBus()
