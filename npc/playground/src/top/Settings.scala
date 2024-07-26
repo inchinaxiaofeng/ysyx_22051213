@@ -9,6 +9,7 @@ object DefaultSettings {
 		"MMIOSize"					-> 0x0000000040000000L,
 
 		"Arch"						-> "RISCV", // RISC V, LoongArch
+		"CPU_2CMT"					-> false, // FOR MIPS
 
 		"HasL2Cache"				-> false,
 		"HasPrefetch"				-> false,
