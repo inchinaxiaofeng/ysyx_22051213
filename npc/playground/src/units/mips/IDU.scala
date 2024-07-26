@@ -96,8 +96,8 @@ class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstr
 //	io.out.bits.cf.intrVec.zip(intrVec.asBools).map{ case(x, y) => x := y } // asBools转化成bool序列
 //	hasIntr := intrVec.orR // 每一位或，即有一个为true，则为true
 
-	io.out.bits.cf.exceptionVec.map(_ := false.B)
-	io.out.bits.cf.exceptionVec(illegalInstr) := (instrType === InstrN && !hasIntr) && io.in.valid
+//	io.out.bits.cf.exceptionVec.map(_ := false.B)
+//	io.out.bits.cf.exceptionVec(illegalInstr) := (instrType === InstrN && !hasIntr) && io.in.valid
 
 	io.out.bits.ctrl.isMarCoreTrap := (instr === MarCoreTrap.TRAP) && io.in.valid
 //	io.isWFI := (instr === Priviledged.WFI) && io.in.valid // 冻结芯片
