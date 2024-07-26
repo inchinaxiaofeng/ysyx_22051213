@@ -92,12 +92,12 @@ class core_top extends Module {
 	arvalid	:= arbiter.Arbiter.ar.valid
 	arbiter.Arbiter.ar.ready := arready
 	// Read back
-	rid		:= arbiter.Arbiter.r.bits.id
-	rdata	:= arbiter.Arbiter.r.bits.data
-	rresp	:= arbiter.Arbiter.r.bits.resp
-	rlast	:= arbiter.Arbiter.r.bits.last
-	rvalid	:= arbiter.Arbiter.r.valid
-	arbiter.Arbiter.r.ready := rready
+	arbiter.Arbiter.r.bits.id	:= rid
+	arbiter.Arbiter.r.bits.data	:= rdata
+	arbiter.Arbiter.r.bits.resp	:= rresp
+	arbiter.Arbiter.r.bits.last	:= rlast
+	arbiter.Arbiter.r.valid		:= rvalid
+	rready := arbiter.Arbiter.r.ready
 	// Write request
 	awid	:= arbiter.Arbiter.aw.bits.id
 	awaddr	:= arbiter.Arbiter.aw.bits.addr
