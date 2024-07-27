@@ -17,7 +17,6 @@ class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstr
 		val isBranch = Output(Bool())
 	})
 
-//	val hasIntr = Wire(Bool()) // 中断信号
 	val instr = io.in.bits.instr // 承接instr
 	val decodeList = ListLookup(instr, InstructionsMIPS.DecodeDefault, InstructionsMIPS.DecodeTable)
 //	val instrType :: fuType :: fuCtrl :: Nil = 
@@ -91,16 +90,7 @@ class Decoder(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstr
 	io.in.ready := !io.in.valid || io.out.fire// && !hasIntr
 	io.out.bits.cf <> io.in.bits
 
-//	val intrVec = WireInit(0.U(12.W)) // 中断的向量
-//	BoringUtils.addSink(intrVec, "intrVecIDU") // 向外打包一个信号
-//	io.out.bits.cf.intrVec.zip(intrVec.asBools).map{ case(x, y) => x := y } // asBools转化成bool序列
-//	hasIntr := intrVec.orR // 每一位或，即有一个为true，则为true
-
-//	io.out.bits.cf.exceptionVec.map(_ := false.B)
-//	io.out.bits.cf.exceptionVec(illegalInstr) := (instrType === InstrN && !hasIntr) && io.in.valid
-
 	io.out.bits.ctrl.isMarCoreTrap := (instr === MarCoreTrap.TRAP) && io.in.valid
-//	io.isWFI := (instr === Priviledged.WFI) && io.in.valid // 冻结芯片
 	io.isBranch := VecInit(MIPS32_BJInstr.table.map(i => i._2.tail(1) === fuCtrl).toIndexedSeq).asUInt.orR &&
 		fuType === FuType.bru
 }
@@ -121,10 +111,4 @@ class IDU(implicit val p: MarCoreConfig) extends MarCoreModule with HasInstrType
 		io.in(1).ready := false.B
 		decoder2.io.in.valid := false.B
 	}
-
-	val checkpoint_id = RegInit(0.U(64.W))
-
-	// debug runahead
-//	io.out(0).bits.cf.isBranch := decoder1.io.isBranch
-//	io.out(0).bits.cf.runahead_checkpoint_id := checkpoint_id
 }

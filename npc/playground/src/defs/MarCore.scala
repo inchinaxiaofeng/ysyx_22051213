@@ -64,9 +64,9 @@ trait HasMarCoreParameter {
 
 // NEW
 trait HasMarCoreConst extends HasMarCoreParameter {
-	val CacheReadWidth = 32//64
+	val CacheReadWidth = 64
 	val DCacheUserBundleWidth = 0
-	val ICacheUserBundleWidth = 64//64 * 2 // For PC and NPC
+	val ICacheUserBundleWidth = 64 * 2 // For PC and NPC
 	val IndependentBru = if (Settings.get("EnableOutOfOrderExec")) true else false
 }
 

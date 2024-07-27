@@ -12,7 +12,7 @@ import top.Settings
 
 class UnpipeLSUIO extends FuCtrlIO {
 	val wdata = Input(UInt(XLEN.W))
-	val instr = Input(UInt(32.W)) // Atom insts need aq rl funct3 bit from instr
+	val instr = Input(UInt(32.W))
 	val dmem = new CacheBus(addrBits = VAddrBits)
 }
 
@@ -34,8 +34,6 @@ class UnpipelinedLSU extends MarCoreModule with HasLSUConst {
 	// 暂时不需要任何关于原子操作的代码
 	val storeReq	= valid & LSUCtrl.isStore(ctrl)
 	val loadReq		= valid & LSUCtrl.isLoad(ctrl)
-
-	val funct3 = io.instr(14, 12)
 
 	// LSU control FSM state
 	val s_idle :: s_exec :: s_load :: Nil = Enum(3)
@@ -179,7 +177,7 @@ class LSExecUnit extends MarCoreModule {
 		is (s_partialLoad) { state := s_idle }
 	}
 
-	if (Settings.get("TraceLSU")) Debug(dmem.req.fire, "[LSU] addr %x, size %x, wdata_raw %x, isStore %x\n", addr, ctrl(1, 0), io.wdata, isStore)
+//	if (Settings.get("TraceLSU")) Debug(dmem.req.fire, "[LSU] addr %x, size %x, wdata_raw %x, isStore %x\n", addr, ctrl(1, 0), io.wdata, isStore)
 
 	val size = ctrl(1, 0)
 	val reqAddr  = if (XLEN == 32) SignExt(addr, VAddrBits)   else addr(VAddrBits-1, 0)
@@ -200,29 +198,27 @@ class LSExecUnit extends MarCoreModule {
 	io.out.valid := Mux(partialLoad, state === s_partialLoad, dmem.resp.fire && (state === s_wait_resp))
 	io.in.ready := state === s_idle
 
-//	if (Settings.get("TraceLSU")) Debug(io.out.fire, "[LSU-EXECUNIT] state %x Resp %x lm %x sm %x\n", state, dmem.resp.fire, io.ioLoadAddrMisaligned, io.ioStoreAddrMisaligned)
-
 	val rdata = dmem.resp.bits.data
 	val rdataLatch = RegNext(rdata)
 	// 在这里，因为地址为0x800002b4，后三位的读取为100
 	// 所以截取了(63, 32)，使得0x00000001成为了0x0000____
-	val rdataSel64 = LookupTree(addrLatch(2, 0), List(
-		"b000".U	-> rdataLatch(63, 0),
-		"b001".U	-> rdataLatch(63, 8),
-		"b010".U	-> rdataLatch(63, 16),
-		"b011".U	-> rdataLatch(63, 24),
-		"b100".U	-> rdataLatch(63, 32),
-		"b101".U	-> rdataLatch(63, 40),
-		"b110".U	-> rdataLatch(63, 48),
-		"b111".U	-> rdataLatch(63, 56)
-	))
+//	val rdataSel64 = LookupTree(addrLatch(2, 0), List(
+//		"b000".U	-> rdataLatch(63, 0),
+//		"b001".U	-> rdataLatch(63, 8),
+//		"b010".U	-> rdataLatch(63, 16),
+//		"b011".U	-> rdataLatch(63, 24),
+//		"b100".U	-> rdataLatch(63, 32),
+//		"b101".U	-> rdataLatch(63, 40),
+//		"b110".U	-> rdataLatch(63, 48),
+//		"b111".U	-> rdataLatch(63, 56)
+//	))
 	val rdataSel32 = LookupTree(addrLatch(1, 0), List(
 		"b00".U	-> rdataLatch(31, 0),
 		"b01".U	-> rdataLatch(31, 8),
 		"b10".U	-> rdataLatch(31, 16),
 		"b11".U	-> rdataLatch(31, 24)
 	))
-	val rdataSel = if (XLEN == 32) rdataSel32 else rdataSel64
+	val rdataSel = rdataSel32 // if (XLEN == 32) rdataSel32 else rdataSel64
 	// NOTE: 在这里，使用rdataLatch的情况是：不存在Cache，其访存返回的已经是截好的数据；如果是XLEN直接返回，则使用rdataSel32/rdtataSel64
 	val rdataPartialLoad = LookupTree(ctrl, List(
 		LSUCtrl.lb	-> SignExt(rdataSel/*rdataLatch*/(7, 0) , XLEN),
