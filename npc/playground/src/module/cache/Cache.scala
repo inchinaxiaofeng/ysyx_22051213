@@ -8,6 +8,7 @@ import defs._
 import utils._
 import top.Settings
 import bus.cacheBus._
+import module.cache.chiplab._
 import bus.debugBus.{DebugBus}
 import module.cache._
 
@@ -211,7 +212,7 @@ object Cache_MIPS {
 //					})
 //		val cache = Module(new Cache_fake)
 //		val cache = Module(new SRRIPCache)
-		val cache = Module(new LRUCache)
+		val cache = Module(new RANDCache)
 		cache.io.flush := flush
 		cache.io.in <> in
 		mmio(0) <> cache.io.mmio
