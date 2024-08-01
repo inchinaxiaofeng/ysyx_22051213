@@ -75,6 +75,11 @@ class core_top extends RawModule {
 	val core = withClockAndReset (aclk, !aresetn) { Module(new Core()(config)) }
 	val arbiter = withClockAndReset (aclk, !aresetn) { Module(new AXI4_Arbiter_MMIO) }
 
+	core.clock := aclk
+	core.reset := !aresetn
+	arbiter.clock := aclk
+	arbiter.arbiter := !aresetn
+
 	core.io.imem.toAXI4(isFromCache = true)		<> arbiter.InstFetch
 	core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore
 	core.io.mmio.toAXI4(isFromCache = false)	<> arbiter.MMIO
