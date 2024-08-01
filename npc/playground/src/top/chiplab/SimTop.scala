@@ -78,7 +78,7 @@ class core_top extends RawModule {
 	core.clock := aclk
 	core.reset := !aresetn
 	arbiter.clock := aclk
-	arbiter.arbiter := !aresetn
+	arbiter.reset := !aresetn
 
 	core.io.imem.toAXI4(isFromCache = true)		<> arbiter.InstFetch
 	core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore
