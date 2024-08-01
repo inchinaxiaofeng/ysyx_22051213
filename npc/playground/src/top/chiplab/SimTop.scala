@@ -72,6 +72,8 @@ class core_top extends RawModule {
 		val debug1_wb_rf_wdata	= IO(Output(UInt(32.W)))
 	}
 
+	val clock = aclk
+	val reset = !aresetn
 	val core = withClockAndReset (aclk, !aresetn) { Module(new Core()(config)) }
 	val arbiter = withClockAndReset (aclk, !aresetn) { Module(new AXI4_Arbiter_MMIO) }
 
