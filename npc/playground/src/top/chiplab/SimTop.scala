@@ -74,8 +74,8 @@ class core_top extends RawModule {
 
 //	val clock = aclk
 //	val reset = !aresetn
-	val core = withClockAndReset (aclk, !aresetn) { Module(new Core()(config)) }
-	val arbiter = withClockAndReset (aclk, !aresetn) { Module(new AXI4_Arbiter_MMIO) }
+	val core = withClockAndReset (aclk, aresetn) { Module(new Core()(config)) }
+	val arbiter = withClockAndReset (aclk, aresetn) { Module(new AXI4_Arbiter_MMIO) }
 
 //	core.clock := aclk
 //	core.reset := !aresetn
