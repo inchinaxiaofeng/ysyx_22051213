@@ -72,72 +72,69 @@ class core_top extends RawModule {
 		val debug1_wb_rf_wdata	= IO(Output(UInt(32.W)))
 	}
 
-	val clock = aclk
-	val reset = !aresetn
-	val core = withClockAndReset (aclk, !aresetn) { Module(new Core()(config)) }
-	val arbiter = withClockAndReset (aclk, !aresetn) { Module(new AXI4_Arbiter_MMIO) }
-
-	core.clock := aclk
-	core.reset := !aresetn
-	arbiter.clock := aclk
-	arbiter.reset := !aresetn
 	withClockAndReset (aclk, !aresetn) {
+
+		val core = Module(new Core()(config))
+		val arbiter = Module(new AXI4_Arbiter_MMIO)
+	
 		core.io.imem.toAXI4(isFromCache = true)		<> arbiter.InstFetch
 		core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore
 		core.io.mmio.toAXI4(isFromCache = false)	<> arbiter.MMIO
+	
+		// Read request
+		arid	:= arbiter.Arbiter.ar.bits.id
+		araddr	:= arbiter.Arbiter.ar.bits.addr
+		arlen	:= arbiter.Arbiter.ar.bits.len
+		arsize	:= arbiter.Arbiter.ar.bits.size
+		arburst	:= arbiter.Arbiter.ar.bits.burst
+		arlock	:= arbiter.Arbiter.ar.bits.lock
+		arcache	:= arbiter.Arbiter.ar.bits.cache
+		arprot	:= arbiter.Arbiter.ar.bits.prot
+		arvalid	:= arbiter.Arbiter.ar.valid
+		arbiter.Arbiter.ar.ready := arready
+		// Read back
+		arbiter.Arbiter.r.bits.id	:= rid
+		arbiter.Arbiter.r.bits.data	:= rdata
+		arbiter.Arbiter.r.bits.resp	:= rresp
+		arbiter.Arbiter.r.bits.last	:= rlast
+		arbiter.Arbiter.r.valid		:= rvalid
+		rready := arbiter.Arbiter.r.ready
+		arbiter.Arbiter.r.bits.user	:= 0.U
+		// Write request
+		awid	:= arbiter.Arbiter.aw.bits.id
+		awaddr	:= arbiter.Arbiter.aw.bits.addr
+		awlen	:= arbiter.Arbiter.aw.bits.len
+		awsize	:= arbiter.Arbiter.aw.bits.size
+		awburst	:= arbiter.Arbiter.aw.bits.burst
+		awlock	:= arbiter.Arbiter.aw.bits.lock
+		awcache	:= arbiter.Arbiter.aw.bits.cache
+		awprot	:= arbiter.Arbiter.aw.bits.prot
+		awvalid	:= arbiter.Arbiter.aw.valid
+		arbiter.Arbiter.aw.ready := awready
+		// Write data
+		wid		:= arbiter.Arbiter.w.bits.id
+		wdata	:= arbiter.Arbiter.w.bits.data
+		wstrb	:= arbiter.Arbiter.w.bits.strb
+		wlast	:= arbiter.Arbiter.w.bits.last
+		wvalid	:= arbiter.Arbiter.w.valid
+		arbiter.Arbiter.w.ready := wready
+		// Write back
+		arbiter.Arbiter.b.bits.id	:= bid
+		arbiter.Arbiter.b.bits.resp	:= bresp
+		arbiter.Arbiter.b.valid		:= bvalid
+		bready := arbiter.Arbiter.b.ready
+		arbiter.Arbiter.b.bits.user	:= 0.U
+	
+		debug0_wb_pc := RegNext(Mux(core.io.difftest_redirect.valid,
+			core.io.difftest_redirect.target,
+			core.io.difftest_commit.bits.decode.cf.pnpc))
+		debug0_wb_rf_wdata := 0.U
+		debug0_wb_rf_wnum := 0.U
+		debug0_wb_rf_wen := 0.U
+	
+		core.io.difftest_commit.ready := true.B
+
 	}
-	// Read request
-	arid	:= arbiter.Arbiter.ar.bits.id
-	araddr	:= arbiter.Arbiter.ar.bits.addr
-	arlen	:= arbiter.Arbiter.ar.bits.len
-	arsize	:= arbiter.Arbiter.ar.bits.size
-	arburst	:= arbiter.Arbiter.ar.bits.burst
-	arlock	:= arbiter.Arbiter.ar.bits.lock
-	arcache	:= arbiter.Arbiter.ar.bits.cache
-	arprot	:= arbiter.Arbiter.ar.bits.prot
-	arvalid	:= arbiter.Arbiter.ar.valid
-	arbiter.Arbiter.ar.ready := arready
-	// Read back
-	arbiter.Arbiter.r.bits.id	:= rid
-	arbiter.Arbiter.r.bits.data	:= rdata
-	arbiter.Arbiter.r.bits.resp	:= rresp
-	arbiter.Arbiter.r.bits.last	:= rlast
-	arbiter.Arbiter.r.valid		:= rvalid
-	rready := arbiter.Arbiter.r.ready
-	arbiter.Arbiter.r.bits.user	:= 0.U
-	// Write request
-	awid	:= arbiter.Arbiter.aw.bits.id
-	awaddr	:= arbiter.Arbiter.aw.bits.addr
-	awlen	:= arbiter.Arbiter.aw.bits.len
-	awsize	:= arbiter.Arbiter.aw.bits.size
-	awburst	:= arbiter.Arbiter.aw.bits.burst
-	awlock	:= arbiter.Arbiter.aw.bits.lock
-	awcache	:= arbiter.Arbiter.aw.bits.cache
-	awprot	:= arbiter.Arbiter.aw.bits.prot
-	awvalid	:= arbiter.Arbiter.aw.valid
-	arbiter.Arbiter.aw.ready := awready
-	// Write data
-	wid		:= arbiter.Arbiter.w.bits.id
-	wdata	:= arbiter.Arbiter.w.bits.data
-	wstrb	:= arbiter.Arbiter.w.bits.strb
-	wlast	:= arbiter.Arbiter.w.bits.last
-	wvalid	:= arbiter.Arbiter.w.valid
-	arbiter.Arbiter.w.ready := wready
-	// Write back
-	arbiter.Arbiter.b.bits.id	:= bid
-	arbiter.Arbiter.b.bits.resp	:= bresp
-	arbiter.Arbiter.b.valid		:= bvalid
-	bready := arbiter.Arbiter.b.ready
-	arbiter.Arbiter.b.bits.user	:= 0.U
-
-	debug0_wb_pc := RegNext(Mux(core.io.difftest_redirect.valid,
-		core.io.difftest_redirect.target,
-		core.io.difftest_commit.bits.decode.cf.pnpc))
-	debug0_wb_rf_wdata := 0.U
-	debug0_wb_rf_wnum := 0.U
-	debug0_wb_rf_wen := 0.U
-
-	core.io.difftest_commit.ready := true.B
 
 //	io.commit := RegNext(core.io.difftest_commit.valid)
 //	io.instr := RegNext(core.io.difftest_instr)
