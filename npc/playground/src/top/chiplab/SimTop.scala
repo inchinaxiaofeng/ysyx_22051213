@@ -16,7 +16,7 @@ class core_top extends RawModule {
 	lazy val config = MarCoreConfig(FPGAPlatform = false)
 	implicit val moduleName: String = this.name
 	val aclk	= IO(Input(Clock()))
-	val aresetn	= IO(Input(Reset()))
+	val aresetn	= IO(Input(Bool()))
 	val intrpt	= IO(Input(UInt(8.W)))
 	// NOTE: AXI Interface
 	// Read request
@@ -72,20 +72,20 @@ class core_top extends RawModule {
 		val debug1_wb_rf_wdata	= IO(Output(UInt(32.W)))
 	}
 
-//	val clock = aclk
-//	val reset = !aresetn
-	val core = withClockAndReset (aclk, aresetn) { Module(new Core()(config)) }
-	val arbiter = withClockAndReset (aclk, aresetn) { Module(new AXI4_Arbiter_MMIO) }
+	val clock = aclk
+	val reset = !aresetn
+	val core = withClockAndReset (aclk, !aresetn) { Module(new Core()(config)) }
+	val arbiter = withClockAndReset (aclk, !aresetn) { Module(new AXI4_Arbiter_MMIO) }
 
-//	core.clock := aclk
-//	core.reset := !aresetn
-//	arbiter.clock := aclk
-//	arbiter.reset := !aresetn
-
-	core.io.imem.toAXI4(isFromCache = true)		<> arbiter.InstFetch
-	core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore
-	core.io.mmio.toAXI4(isFromCache = false)	<> arbiter.MMIO
-
+	core.clock := aclk
+	core.reset := !aresetn
+	arbiter.clock := aclk
+	arbiter.reset := !aresetn
+	withClockAndReset (aclk, !aresetn) {
+		core.io.imem.toAXI4(isFromCache = true)		<> arbiter.InstFetch
+		core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore
+		core.io.mmio.toAXI4(isFromCache = false)	<> arbiter.MMIO
+	}
 	// Read request
 	arid	:= arbiter.Arbiter.ar.bits.id
 	araddr	:= arbiter.Arbiter.ar.bits.addr
