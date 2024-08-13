@@ -47,15 +47,15 @@ trait HasMarCoreParameter {
 	val CSRIDWidth	= 12
 	val BYTELEN		= 8
 //**********************************************
-	val XLEN = 32 // if (Settings.get("IsRV32")) 32 else 64
+	val XLEN = 64 // if (Settings.get("IsRV32")) 32 else 64
 	val HasICache = Settings.get("HasICache")
 	val HasDCache = Settings.get("HasDCache")
 	val HasMExtension = true
 	val HasCExtension = Settings.get("EnableRVC")
 	val HasDiv = true
-	val VAddrBits	= 32//64 // if (Settings.get("IsRV32")) 32 else 39 // VAddrBits is Virtual Memory addr bits
+	val VAddrBits	= 64//64 // if (Settings.get("IsRV32")) 32 else 39 // VAddrBits is Virtual Memory addr bits
 	val PAddrBits	= 32 // PAddrBits is Physical Memory address bits
-	val AddrBits	= 32//64
+	val AddrBits	= 64//64
 	val DataBits	= XLEN
 	val DataBytes	= DataBits / 8
 	val EnableMultiIssue = Settings.get("EnableMultiIssue")
