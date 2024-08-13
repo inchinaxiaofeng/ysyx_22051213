@@ -14,7 +14,7 @@ verilog:
 	mill -i __.test.runMain Elaborate -td $(BUILD_DIR)
 #	mv $(BUILD_DIR)/*.v $(VSRC_DIR)/
 	mv $(BUILD_DIR)/sv-gen/*.sv $(VSRC_DIR)/
-	mv $(NPC_HOME)/soc/resource/vsrc/*.v
+#	mv $(NPC_HOME)/soc/resource/vsrc/*.v
 
 help:
 	mill -i __.test.runMain Elaborate --help
