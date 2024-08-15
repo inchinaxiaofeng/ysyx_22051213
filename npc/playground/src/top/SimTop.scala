@@ -12,14 +12,14 @@ import top.Settings
 import bus.cacheBus._
 import bus.debugBus.{DebugBus}
 
-//class SimTopIO extends Bundle {
-//	val commit = Output(Bool())
-//	val pc = Output(UInt(64.W))
-//	val instr = Output(UInt(64.W))
-//	val gpr = new RegsDiffIO(num = 32)
-//	val csr = new RegsDiffIO(num = 4)
-//	val debugBus		= Flipped(new DebugBus)
-//}
+class SimpleIO extends Bundle {
+	val commit = Output(Bool())
+	val pc = Output(UInt(64.W))
+	val instr = Output(UInt(64.W))
+	val gpr = new RegsDiffIO(num = 32)
+	val csr = new RegsDiffIO(num = 4)
+	val debugBus		= Flipped(new DebugBus)
+}
 
 class SOC_AXI_SRAM_BRIDGE extends BlackBox(Map(
 	"BUS_WIDTH"		-> 32,
@@ -92,7 +92,7 @@ class SimTopIO extends Bundle {
 class SimTop extends Module {
 	lazy val config = MarCoreConfig(FPGAPlatform = false)
 	implicit val moduleName: String = this.name
-//	val io = IO(new SimTopIO())
+	val io = IO(new SimpleIO())
 	val ram = IO(new SimTopIO)
 	val bridge = Module(new SOC_AXI_SRAM_BRIDGE())
 	val core = Module(new Core()(config))
@@ -100,27 +100,27 @@ class SimTop extends Module {
 //	val mainMemory	= Module(new TP_SRAM(cnt = 8))
 //	val mmio		= Module(new TP_SRAM(cnt = 8))
 
-//	io.debugBus <> core.io.debugBus
+	io.debugBus <> core.io.debugBus
 
-//	if (Settings.get("DiffTestGPR")) {
-//		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.regs(i)
-//	} else {
-//		for (i <- 0 until 32) io.gpr.regs(i) := 0.U(64.W)
-//	}
-//
-//	if (Settings.get("DiffTestCSR")) {
-//		for (i <- 0 until 4) io.csr.regs(i) := core.io.csr.regs(i)
-//	} else {
-//		for (i <- 0 until 4) io.csr.regs(i) := 0.U(64.W)
-//	}
+	if (Settings.get("DiffTestGPR")) {
+		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.regs(i)
+	} else {
+		for (i <- 0 until 32) io.gpr.regs(i) := 0.U(64.W)
+	}
+
+	if (Settings.get("DiffTestCSR")) {
+		for (i <- 0 until 4) io.csr.regs(i) := core.io.csr.regs(i)
+	} else {
+		for (i <- 0 until 4) io.csr.regs(i) := 0.U(64.W)
+	}
 
 	core.io.difftest_commit.ready := true.B
 
-//	io.commit := RegNext(core.io.difftest_commit.valid)
-//	io.instr := RegNext(core.io.difftest_instr)
-//	io.pc := RegNext(Mux(core.io.difftest_redirect.valid,
-//		core.io.difftest_redirect.target,
-//		core.io.difftest_commit.bits.decode.cf.pnpc))
+	io.commit := RegNext(core.io.difftest_commit.valid)
+	io.instr := RegNext(core.io.difftest_instr)
+	io.pc := RegNext(Mux(core.io.difftest_redirect.valid,
+		core.io.difftest_redirect.target,
+		core.io.difftest_commit.bits.decode.cf.pnpc))
 	core.io.imem.toAXI4(isFromCache = true)		<> arbiter.InstFetch
 	core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore
 	core.io.mmio.toAXI4(isFromCache = false)	<> arbiter.MMIO
