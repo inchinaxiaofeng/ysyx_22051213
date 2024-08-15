@@ -81,11 +81,11 @@ class SOC_AXI_SRAM_BRIDGE extends BlackBox(Map(
 }
 
 class SimTopIO extends Bundle {
-	val raddr	= Output(UInt(PAddrBits.W))
-	val rdata	= Input(UInt(DataBits.W))
+	val raddr	= Output(UInt(32.W))
+	val rdata	= Input(UInt(64.W))
 	val ren		= Output(Bool())
-	val waddr	= Output(UInt(PAddrBits.W))
-	val wdata	= Output(UInt(DataBits.W))
+	val waddr	= Output(UInt(32.W))
+	val wdata	= Output(UInt(64.W))
 	val wen		= Output(Bool())
 }
 
