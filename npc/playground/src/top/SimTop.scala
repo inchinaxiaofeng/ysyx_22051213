@@ -18,7 +18,7 @@ class SimpleIO extends Bundle {
 	val instr = Output(UInt(64.W))
 	val gpr = new RegsDiffIO(num = 32)
 	val csr = new RegsDiffIO(num = 4)
-	val debugBus		= Flipped(new DebugBus)
+	val debugBus = Flipped(new DebugBus)
 }
 
 class SOC_AXI_SRAM_BRIDGE extends BlackBox(Map(
@@ -162,6 +162,7 @@ class SimTop extends Module {
 	bridge.io.m_bready := arbiter.Arbiter.b.ready
 	arbiter.Arbiter.b.bits.resp	:= bridge.io.m_bresp
 	arbiter.Arbiter.b.valid		:= bridge.io.m_bvalid
+	arbiter.Arbiter.b.bits.user	:= 0.U
 	// R
 	arbiter.Arbiter.r.bits.data	:= bridge.io.m_rdata
 	arbiter.Arbiter.r.bits.id	:= bridge.io.m_rid
@@ -169,6 +170,7 @@ class SimTop extends Module {
 	bridge.io.m_rready := arbiter.Arbiter.r.ready
 	arbiter.Arbiter.r.bits.resp	:= bridge.io.m_rresp
 	arbiter.Arbiter.r.valid		:= bridge.io.m_rvalid
+	arbiter.Arbiter.r.bits.user	:= 0.U
 	// W
 	bridge.io.m_wdata	:= arbiter.Arbiter.w.bits.data
 	bridge.io.m_wid		:= arbiter.Arbiter.w.bits.id
