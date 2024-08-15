@@ -127,7 +127,7 @@ class SimTop extends Module {
 
 	// clk n reset
 	bridge.io.aclk := clock
-	bridge.io.aresetn := !reset
+	bridge.io.aresetn := !reset.asBool
 	// RAM
 	ram.raddr	:= bridge.io.ram_raddr
 	bridge.io.ram_rdata := ram.rdata
