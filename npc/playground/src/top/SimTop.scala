@@ -21,7 +21,7 @@ class SimpleIO extends Bundle {
 	val debugBus = Flipped(new DebugBus)
 }
 
-class SOC_AXI_SRAM_BRIDGE extends BlackBox(Map(
+class soc_axi_sram_bridge extends BlackBox(Map(
 	"BUS_WIDTH"		-> 32,
 	"DATA_WIDTH"	-> 64,
 	"CPU_WIDTH"		-> 32)) {
