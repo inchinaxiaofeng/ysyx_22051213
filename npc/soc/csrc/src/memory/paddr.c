@@ -64,7 +64,7 @@ void init_mem() {
 // #endif
 //
 word_t paddr_read(paddr_t addr, int len) {
-    word_t ret;
+    word_t ret = 0;
     if (likely(in_pmem(addr)))
         ret = pmem_read(addr, len);
     IFDEF(CONFIG_MTRACE, mtrace_display(addr, len, 0, false));
