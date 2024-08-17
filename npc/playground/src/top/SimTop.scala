@@ -178,4 +178,8 @@ class SimTop extends Module {
 	arbiter.Arbiter.w.ready := bridge.io.m_wready
 	bridge.io.m_wstrb	:= arbiter.Arbiter.w.bits.strb
 	bridge.io.m_wvalid	:= arbiter.Arbiter.w.valid
+
+	Debug("[RAM] raddr %x rdata %x ren %d waddr %x wdata %x wen %b\n",
+		bridge.io.ram_raddr, bridge.io.ram_rdata, bridge.io.ram_ren,
+		bridge.io.ram_waddr, bridge.io.ram_wdata, bridge.io.ram_wen)
 }
