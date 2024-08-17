@@ -30,7 +30,7 @@ class VSimTop___024root final : public VerilatedModule {
         VL_OUT8(io_debugBus_resp_bits_resp,4,0);
         VL_OUT8(io_debugBus_resp_bits_len,2,0);
         VL_OUT8(ram_ren,0,0);
-        VL_OUT8(ram_wen,0,0);
+        VL_OUT8(ram_wen,7,0);
         CData/*0:0*/ SimTop__DOT___bridge_3_io_in_req_ready;
         CData/*0:0*/ SimTop__DOT___bridge_3_io_in_resp_valid;
         CData/*0:0*/ SimTop__DOT___bridge_3_io_out_aw_valid;

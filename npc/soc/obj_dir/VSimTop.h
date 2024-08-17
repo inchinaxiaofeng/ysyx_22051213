@@ -40,7 +40,7 @@ class VSimTop VL_NOT_FINAL : public VerilatedModel {
     VL_OUT8(&io_debugBus_resp_bits_resp,4,0);
     VL_OUT8(&io_debugBus_resp_bits_len,2,0);
     VL_OUT8(&ram_ren,0,0);
-    VL_OUT8(&ram_wen,0,0);
+    VL_OUT8(&ram_wen,7,0);
     VL_OUT(&ram_raddr,31,0);
     VL_OUT(&ram_waddr,31,0);
     VL_IN64(&io_debugBus_req_bits_user,63,0);

@@ -34,7 +34,7 @@ class soc_axi_sram_bridge extends BlackBox(Map(
 		val ram_ren		= Output(Bool())
 		val ram_waddr	= Output(UInt(32.W))
 		val ram_wdata	= Output(UInt(64.W))
-		val ram_wen		= Output(Bool())
+		val ram_wen		= Output(UInt(8.W))
 		// AXI
 		// AR
 		val m_araddr	= Input(UInt(32.W))
