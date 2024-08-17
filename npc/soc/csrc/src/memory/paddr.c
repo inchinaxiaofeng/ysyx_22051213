@@ -64,14 +64,13 @@ void init_mem() {
 // #endif
 //
 word_t paddr_read(paddr_t addr, int len) {
-    word_t ret = 0;
+    Log("Read addr %x", addr);
     if (likely(in_pmem(addr)))
-        ret = pmem_read(addr, len);
+        return pmem_read(addr, len);
     IFDEF(CONFIG_MTRACE, mtrace_display(addr, len, 0, false));
     IFDEF(CONFIG_DEVICE, return mmio_read(addr, len));
     out_of_bound(addr);
-    Log("Read addr %x data %x", addr, ret);
-    return ret;
+    return 0;
 }
 
 void paddr_write(paddr_t addr, int len, word_t data) {
