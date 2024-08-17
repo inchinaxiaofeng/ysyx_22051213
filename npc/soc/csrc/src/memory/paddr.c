@@ -64,7 +64,7 @@ void init_mem() {
 // #endif
 //
 word_t paddr_read(paddr_t addr, int len) {
-    Log("Read addr %x", addr);
+    // Log("Read addr %x", addr);
     if (likely(in_pmem(addr)))
         return pmem_read(addr, len);
     IFDEF(CONFIG_MTRACE, mtrace_display(addr, len, 0, false));
@@ -74,7 +74,7 @@ word_t paddr_read(paddr_t addr, int len) {
 }
 
 void paddr_write(paddr_t addr, int len, word_t data) {
-    Log("Write addr %x len %x data %x", addr, len, data);
+    // Log("Write addr %x len %x data %x", addr, len, data);
     if (likely(in_pmem(addr))) {
         pmem_write(addr, len, data);
         return;
