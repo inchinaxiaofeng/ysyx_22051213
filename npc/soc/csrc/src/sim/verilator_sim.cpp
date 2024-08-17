@@ -13,7 +13,6 @@ VSimTop *sim_cpu = NULL;
 extern CPU_state env_cpu;
 
 word_t soc_read_delay = 0; // so bad
-word_t soc_read_delay = 0; // so bad
 
 void debug_bus_req(int cmd, int id, uint64_t addr, int len, uint64_t data,
                    int strb, uint64_t user) {
