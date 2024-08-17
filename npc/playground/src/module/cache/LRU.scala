@@ -144,7 +144,6 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		// TODO use to distinguish prefetch re
 		val dataReadRespToL1 = Output(Bool())
 	}
-
 	val io = IO(new CacheStage3IO)
 	
 	val metaWriteArb = Module(new Arbiter(CacheMetaArrayWriteBus().req.bits, 2))
@@ -244,7 +243,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	io.mmio.req.bits := req
 	io.mmio.resp.ready := true.B
 	io.mmio.req.valid := (state === s_mmioReq)
-
+ 
 	// FlushSRAM bundle handshake signal
 	val afterFirstRead = RegInit(false.B)
 	val alreadyOutFire = RegEnable(true.B, false.B, io.out.fire) // Reset: false.B
@@ -372,7 +371,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	io.isFinish := Mux(hit || req.write,
 		io.out.fire,
 		(state === s_wait_resp) && (io.out.fire || alreadyOutFire))
-
+ 
 	io.in.ready := io.out.ready && (state === s_idle && !hitReadBurst) && !miss
 	io.dataReadRespToL1 := hitReadBurst && (state === s_idle && io.out.ready || state === s_release && state2 === s2_dataOK)
 
