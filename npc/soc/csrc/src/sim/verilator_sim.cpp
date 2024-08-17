@@ -12,6 +12,8 @@ VSimTop *sim_cpu = NULL;
 
 extern CPU_state env_cpu;
 
+word_t soc_read_delay = 0; // so bad
+
 void debug_bus_req(int cmd, int id, uint64_t addr, int len, uint64_t data,
                    int strb, uint64_t user) {
     //	printf("%d %d %lx %x %lx %x %lx\n", cmd, id, addr, len, data, strb,
@@ -122,9 +124,10 @@ inline void get_debug(CPU_state *state) {
 }
 
 inline void update(CPU_state *state) {
-    sim_cpu->ram_rdata =
+    soc_read_delay =
         soc_ram(sim_cpu->ram_raddr, sim_cpu->ram_ren, sim_cpu->ram_waddr,
                 sim_cpu->ram_wdata, sim_cpu->ram_wen);
+    sim_cpu->ram_rdata = soc_read_delay;
     return;
 }
 
