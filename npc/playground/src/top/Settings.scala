@@ -5,7 +5,7 @@ import scala.annotation.meta.field
 object DefaultSettings {
 	def apply() = Map(
 		"ResetVector"				-> 0x80000000L,
-		"MMIOBase"					-> 0x0000000040000000L,
+		"MMIOBase"					-> 0x00000000a0000000L,
 		"MMIOSize"					-> 0x0000000040000000L,
 
 		"Arch"						-> "RISCV", // RISC V, LoongArch
