@@ -12,8 +12,8 @@ VSimTop *sim_cpu = NULL;
 
 extern CPU_state env_cpu;
 
-word_t soc_read_delay1 = 0; // so bad
-word_t soc_read_delay2 = 0; // so bad
+word_t soc_read_delay = 0; // so bad
+word_t soc_read_delay = 0; // so bad
 
 void debug_bus_req(int cmd, int id, uint64_t addr, int len, uint64_t data,
                    int strb, uint64_t user) {
@@ -125,11 +125,10 @@ inline void get_debug(CPU_state *state) {
 }
 
 inline void update(CPU_state *state) {
-    soc_read_delay1 =
+    sim_cpu->ram_rdata = soc_read_delay;
+    soc_read_delay =
         soc_ram(sim_cpu->ram_raddr, sim_cpu->ram_ren, sim_cpu->ram_waddr,
                 sim_cpu->ram_wdata, sim_cpu->ram_wen);
-    soc_read_delay2 = soc_read_delay1;
-    sim_cpu->ram_rdata = soc_read_delay2;
     return;
 }
 
@@ -165,7 +164,7 @@ void run_sim_module_cycle() {
     update(&env_cpu);
     get_debug(&env_cpu);
     run_sim_step(0);
-    //    update(&env_cpu);
+    // update(&env_cpu);
     get_debug(&env_cpu);
 }
 
