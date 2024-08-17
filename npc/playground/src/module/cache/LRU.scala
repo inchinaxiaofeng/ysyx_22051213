@@ -401,7 +401,8 @@ class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with H
 	io.mmio		<> s3.io.mmio
 	io.empty	:= !s2.io.in.valid && !s3.io.in.valid
 	//TODO Prefetch
-	io.in.resp.valid := s3.io.out.valid || s3.io.dataReadRespToL1 metaArray.io.r(0)	<> s1.io.metaReadBus
+	io.in.resp.valid := s3.io.out.valid || s3.io.dataReadRespToL1
+	metaArray.io.r(0)	<> s1.io.metaReadBus
 //	val lruWay = lruMatrix(s1.io.metaReadBus.req.setIdx).lru_row
 	dataArray.io.r(0)	<> s1.io.dataReadBus
 	dataArray.io.r(1)	<> s3.io.dataReadBus
