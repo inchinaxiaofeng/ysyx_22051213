@@ -160,7 +160,7 @@ void run_sim_module_cycle() {
     update(&env_cpu);
     get_debug(&env_cpu);
     run_sim_step(0);
-    //    update(&env_cpu);
+    update(&env_cpu);
     get_debug(&env_cpu);
 }
 
