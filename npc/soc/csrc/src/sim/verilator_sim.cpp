@@ -32,6 +32,13 @@ void debug_bus_stop() {
     sim_cpu->io_debugBus_resp_ready = 0;
 }
 
+inline word_t soc_ram(paddr_t raddr, int ren, paddr_t waddr, word_t wdata,
+                      int wen) {
+    if (ren) {
+        paddr_read(raddr, )
+    }
+}
+
 inline void get_debug(CPU_state *state) {
     env_cpu.commit = sim_cpu->io_commit;
     env_cpu.instr = sim_cpu->io_instr;
