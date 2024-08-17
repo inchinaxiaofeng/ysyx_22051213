@@ -1,6 +1,7 @@
 #include <common.h>
 #include <isa.h>
 #include <isa/riscv64/riscv64.h>
+#include <memory/paddr.h>
 #include <sim/verilator_sim.h>
 
 VerilatedContext *contextp = NULL;

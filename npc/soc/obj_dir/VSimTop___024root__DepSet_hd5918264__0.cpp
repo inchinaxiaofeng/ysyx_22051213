@@ -44,7 +44,7 @@ VL_INLINE_OPT void VSimTop___024root___ico_sequent__TOP__0(VSimTop___024root* vl
                                                   & ((~ (IData)(vlSelf->reset)) 
                                                      & (IData)(vlSelf->SimTop__DOT__bridge__DOT__ram_w_allow_out)));
     vlSelf->ram_wen = ((IData)(vlSelf->SimTop__DOT__bridge__DOT__ram_w_wstrb) 
-                       & (IData)(vlSelf->SimTop__DOT__bridge__DOT__ram_w_en));
+                       & (- (IData)((IData)(vlSelf->SimTop__DOT__bridge__DOT__ram_w_en))));
     vlSelf->SimTop__DOT__bridge__DOT__ram_w_a_pop = 
         ((IData)(vlSelf->SimTop__DOT__bridge__DOT__ram_w_en) 
          & (IData)(vlSelf->SimTop__DOT__bridge__DOT__ram_w_wlast));

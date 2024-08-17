@@ -4326,7 +4326,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
             ? (IData)(vlSelf->SimTop__DOT__core__DOT__mmioXbar__DOT__inputArb__DOT__lockIdx)
             : (5U != (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state)));
     vlSelf->ram_wen = ((IData)(vlSelf->SimTop__DOT__bridge__DOT__ram_w_wstrb) 
-                       & (IData)(vlSelf->SimTop__DOT__bridge__DOT__ram_w_en));
+                       & (- (IData)((IData)(vlSelf->SimTop__DOT__bridge__DOT__ram_w_en))));
     vlSelf->SimTop__DOT__bridge__DOT__ram_w_a_pop = 
         ((IData)(vlSelf->SimTop__DOT__bridge__DOT__ram_w_en) 
          & (IData)(vlSelf->SimTop__DOT__bridge__DOT__ram_w_wlast));
