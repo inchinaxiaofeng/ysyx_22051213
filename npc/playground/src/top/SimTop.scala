@@ -94,7 +94,7 @@ class SimTop extends Module {
 	implicit val moduleName: String = this.name
 	val io = IO(new SimpleIO())
 	val ram = IO(new SimTopIO)
-	val bridge = Module(new SOC_AXI_SRAM_BRIDGE())
+	val bridge = Module(new soc_axi_sram_bridge())
 	val core = Module(new Core()(config))
 	val arbiter = Module(new AXI4_Arbiter_MMIO)
 //	val mainMemory	= Module(new TP_SRAM(cnt = 8))
