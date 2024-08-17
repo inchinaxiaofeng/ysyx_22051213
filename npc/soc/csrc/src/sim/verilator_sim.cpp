@@ -1,3 +1,4 @@
+#include <common.h>
 #include <isa.h>
 #include <isa/riscv64/riscv64.h>
 #include <sim/verilator_sim.h>
@@ -34,9 +35,32 @@ void debug_bus_stop() {
 
 inline word_t soc_ram(paddr_t raddr, int ren, paddr_t waddr, word_t wdata,
                       int wen) {
-    if (ren) {
-        paddr_read(raddr, )
+    int write_len;
+    word_t ret;
+    switch (wen) {
+    case 1:
+        write_len = 1;
+        break;
+    case 3:
+        write_len = 2;
+        break;
+    case 15:
+        write_len = 4;
+        break;
+    case 255:
+        write_len = 8;
+        break;
+    default:
+        write_len = 0;
+        break;
     }
+    if (wen) {
+        paddr_write(waddr, write_len, wdata);
+    }
+    if (ren) {
+        ret = paddr_read(raddr, 8);
+    }
+    return ret;
 }
 
 inline void get_debug(CPU_state *state) {
@@ -96,6 +120,13 @@ inline void get_debug(CPU_state *state) {
     env_cpu.len = sim_cpu->io_debugBus_resp_bits_len;
 }
 
+inline void update(CPU_state *state) {
+    sim_cpu->ram_rdata =
+        soc_ram(sim_cpu->ram_raddr, sim_cpu->ram_ren, sim_cpu->ram_waddr,
+                sim_cpu->ram_wdata, sim_cpu->ram_wen);
+    return;
+}
+
 void sim_init() {
     printf(FRONT_FONT "init cpu sim..." END_FONT "\n");
     contextp = new VerilatedContext;
@@ -125,8 +156,10 @@ static inline void run_sim_step(int _clock) {
 
 void run_sim_module_cycle() {
     run_sim_step(1);
+    update(&env_cpu);
     get_debug(&env_cpu);
     run_sim_step(0);
+    update(&env_cpu);
     get_debug(&env_cpu);
 }
 
