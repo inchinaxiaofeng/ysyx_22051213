@@ -86,7 +86,7 @@ class SimTopIO extends Bundle {
 	val ren		= Output(Bool())
 	val waddr	= Output(UInt(32.W))
 	val wdata	= Output(UInt(64.W))
-	val wen		= Output(Bool())
+	val wen		= Output(Bool(8.W))
 }
 
 class SimTop extends Module {
