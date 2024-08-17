@@ -1228,7 +1228,8 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__c_5);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"[MEM RESP any time] data%x last%1# write%1#\n",
+        VL_FWRITEF(0x80000002U,"[MEM RESP any time(%1#1)] data%x last%1# write%1#\n",
+                   1,vlSelf->SimTop__DOT___bridge_2_io_in_resp_valid,
                    64,vlSelf->SimTop__DOT___bridge_2_io_in_resp_bits_data,
                    1,(IData)(vlSelf->SimTop__DOT__bridge__DOT__ram_r_rlast),
                    1,vlSelf->SimTop__DOT__bridge_2__DOT__wen);
@@ -1407,7 +1408,8 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                    vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__c_5);
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"[MEM RESP any time] data%x last%1# write%1#\n",
+        VL_FWRITEF(0x80000002U,"[MEM RESP any time(%1#1)] data%x last%1# write%1#\n",
+                   1,vlSelf->SimTop__DOT___bridge_1_io_in_resp_valid,
                    64,vlSelf->SimTop__DOT__arbiter__DOT__casez_tmp_1,
                    1,(IData)(vlSelf->SimTop__DOT__bridge__DOT__ram_r_rlast),
                    1,vlSelf->SimTop__DOT__bridge_1__DOT__wen);
