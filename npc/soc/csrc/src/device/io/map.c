@@ -49,6 +49,7 @@ void init_map() {
 // 访问时, 可能会触发相应的回调函数, 对设备和目标空间的状态进行更新.
 word_t map_read(paddr_t addr, int len, IOMap *map) {
     assert(len >= 1 && len <= 8);
+    Log("Addr %x", addr);
     assert(0);
     check_bound(map, addr);
     paddr_t offset = addr - map->low;
