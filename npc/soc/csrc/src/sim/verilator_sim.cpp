@@ -38,6 +38,7 @@ void debug_bus_stop() {
 
 inline word_t soc_ram(paddr_t raddr, int ren, paddr_t waddr, word_t wdata,
                       int wen) {
+    Log("SOC raddr %x", raddr);
     int write_len;
     word_t ret;
     switch (wen) {
