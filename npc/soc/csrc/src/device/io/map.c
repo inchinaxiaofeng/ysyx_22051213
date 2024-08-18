@@ -19,7 +19,6 @@ uint8_t *new_space(int size) {
 
 static void check_bound(IOMap *map, paddr_t addr) {
     Log("addr %x\n", addr);
-    assert(0);
     if (NULL == map) {
         Assert(NULL != map,
                "address (" FMT_PADDR ") is out of bound at pc = " FMT_WORD,
