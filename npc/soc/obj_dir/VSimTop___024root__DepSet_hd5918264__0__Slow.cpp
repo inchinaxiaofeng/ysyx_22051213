@@ -2076,6 +2076,11 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
     vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___s3_io_in_bits_T 
         = ((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__valid) 
            & (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT___s3_io_in_ready));
+    vlSelf->SimTop__DOT___arbiter_Arbiter_aw_bits_burst 
+        = (2U & (((0U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__write_state))
+                   ? (~ (IData)(vlSelf->SimTop__DOT___bridge_3_io_out_aw_valid))
+                   : (~ (IData)((3U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__write_state))))) 
+                 << 1U));
     vlSelf->SimTop__DOT__bridge__DOT__ram_w_go = ((
                                                    (0U 
                                                     == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__write_state))
@@ -2110,7 +2115,6 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
            & (IData)(vlSelf->SimTop__DOT___bridge_2_io_out_aw_valid));
     if ((0U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__write_state))) {
         if (vlSelf->SimTop__DOT___bridge_3_io_out_aw_valid) {
-            vlSelf->SimTop__DOT___arbiter_Arbiter_aw_bits_burst = 1U;
             vlSelf->SimTop__DOT___arbiter_Arbiter_aw_bits_len 
                 = vlSelf->SimTop__DOT___bridge_3_io_out_aw_bits_len;
             vlSelf->SimTop__DOT___arbiter_Arbiter_aw_bits_size 
@@ -2121,7 +2125,6 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
                 = vlSelf->SimTop__DOT__bridge__DOT__ram_w_b_valid;
             SimTop__DOT___arbiter_MMIO_w_ready = SimTop__DOT___bridge_m_wready;
         } else {
-            vlSelf->SimTop__DOT___arbiter_Arbiter_aw_bits_burst = 2U;
             vlSelf->SimTop__DOT___arbiter_Arbiter_aw_bits_len = 3U;
             vlSelf->SimTop__DOT___arbiter_Arbiter_aw_bits_size = 3U;
             vlSelf->SimTop__DOT___arbiter_Arbiter_aw_bits_addr 
@@ -2136,7 +2139,6 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
                & (IData)(vlSelf->SimTop__DOT__bridge__DOT__ram_w_b_valid));
     } else {
         if ((3U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__write_state))) {
-            vlSelf->SimTop__DOT___arbiter_Arbiter_aw_bits_burst = 1U;
             vlSelf->SimTop__DOT___arbiter_Arbiter_aw_bits_len 
                 = vlSelf->SimTop__DOT___bridge_3_io_out_aw_bits_len;
             vlSelf->SimTop__DOT___arbiter_Arbiter_aw_bits_size 
@@ -2147,7 +2149,6 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
                 = vlSelf->SimTop__DOT__bridge__DOT__ram_w_b_valid;
             SimTop__DOT___arbiter_MMIO_w_ready = SimTop__DOT___bridge_m_wready;
         } else {
-            vlSelf->SimTop__DOT___arbiter_Arbiter_aw_bits_burst = 2U;
             vlSelf->SimTop__DOT___arbiter_Arbiter_aw_bits_len = 3U;
             vlSelf->SimTop__DOT___arbiter_Arbiter_aw_bits_size = 3U;
             vlSelf->SimTop__DOT___arbiter_Arbiter_aw_bits_addr 
@@ -2164,6 +2165,11 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
             = ((~ (IData)((3U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__write_state)))) 
                & (IData)(vlSelf->SimTop__DOT__bridge__DOT__ram_w_b_valid));
     }
+    vlSelf->SimTop__DOT___arbiter_Arbiter_ar_bits_burst 
+        = (2U & (((0U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__read_state))
+                   ? (~ (IData)(vlSelf->SimTop__DOT___bridge_3_io_out_ar_valid))
+                   : (~ (IData)((3U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__read_state))))) 
+                 << 1U));
     vlSelf->SimTop__DOT__bridge__DOT__ram_r_a_push 
         = ((~ (IData)(vlSelf->SimTop__DOT__bridge__DOT__ram_r_a_queue_valid)) 
            & ((0U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__read_state))
@@ -2186,7 +2192,6 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
            & (IData)(vlSelf->SimTop__DOT___bridge_2_io_out_ar_valid));
     if ((0U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__read_state))) {
         if (vlSelf->SimTop__DOT___bridge_3_io_out_ar_valid) {
-            vlSelf->SimTop__DOT___arbiter_Arbiter_ar_bits_burst = 1U;
             vlSelf->SimTop__DOT___arbiter_Arbiter_ar_bits_len 
                 = vlSelf->SimTop__DOT___bridge_3_io_out_aw_bits_len;
             vlSelf->SimTop__DOT___arbiter_Arbiter_ar_bits_size 
@@ -2196,7 +2201,6 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
             vlSelf->SimTop__DOT__arbiter__DOT__casez_tmp_0 
                 = SimTop__DOT___bridge_3_io_out_aw_bits_addr;
         } else {
-            vlSelf->SimTop__DOT___arbiter_Arbiter_ar_bits_burst = 2U;
             vlSelf->SimTop__DOT___arbiter_Arbiter_ar_bits_len = 3U;
             vlSelf->SimTop__DOT___arbiter_Arbiter_ar_bits_size = 3U;
             vlSelf->SimTop__DOT___bridge_3_io_in_resp_bits_data = 0ULL;
@@ -2222,7 +2226,6 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
                                                    & (IData)(vlSelf->SimTop__DOT__bridge__DOT__ram_r_rvalid));
     } else {
         if ((3U == (IData)(vlSelf->SimTop__DOT__arbiter__DOT__read_state))) {
-            vlSelf->SimTop__DOT___arbiter_Arbiter_ar_bits_burst = 1U;
             vlSelf->SimTop__DOT___arbiter_Arbiter_ar_bits_len 
                 = vlSelf->SimTop__DOT___bridge_3_io_out_aw_bits_len;
             vlSelf->SimTop__DOT___arbiter_Arbiter_ar_bits_size 
@@ -2230,7 +2233,6 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
             vlSelf->SimTop__DOT___bridge_3_io_in_resp_bits_data 
                 = vlSelf->ram_rdata;
         } else {
-            vlSelf->SimTop__DOT___arbiter_Arbiter_ar_bits_burst = 2U;
             vlSelf->SimTop__DOT___arbiter_Arbiter_ar_bits_len = 3U;
             vlSelf->SimTop__DOT___arbiter_Arbiter_ar_bits_size = 3U;
             vlSelf->SimTop__DOT___bridge_3_io_in_resp_bits_data = 0ULL;
