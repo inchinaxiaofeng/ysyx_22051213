@@ -38,7 +38,7 @@ class CacheBus2AXI4Converter[OT <: AXI4Lite](outType: OT, isFromCache: Boolean) 
 		axi4.ar.bits.len	:= mem.req.bits.len
 		axi4.ar.bits.size	:= mem.req.bits.size
 		axi4.ar.bits.burst	:= (if (isFromCache) AXI4Parameters.BURST_WRAP
-								else AXI4Parameters.BURST_FIXED)
+								else AXI4Parameters.BURST_INCR)
 		axi4.ar.bits.lock	:= false.B
 		axi4.ar.bits.cache	:= 0.U
 		axi4.ar.bits.qos	:= 0.U
