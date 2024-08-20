@@ -61,7 +61,6 @@ inline word_t soc_ram(paddr_t raddr, int ren, paddr_t waddr, word_t wdata,
         paddr_write(waddr, write_len, wdata);
     }
     if (ren) {
-        //        assert(raddr != 2147536656);
         ret = paddr_read(raddr, 8);
     }
     return ret;
