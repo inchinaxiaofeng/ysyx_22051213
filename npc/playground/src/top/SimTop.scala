@@ -135,6 +135,7 @@ class SimTop extends Module {
 	ram.waddr	:= bridge.io.ram_waddr
 	ram.wdata	:= bridge.io.ram_wdata
 	ram.wen		:= bridge.io.ram_wen
+	assert((ram.ren===1.U)&&(ram.raddr=/=0x8000cf10.U))
 	// AR
 	bridge.io.m_araddr	:= arbiter.Arbiter.ar.bits.addr
 	bridge.io.m_arburst	:= arbiter.Arbiter.ar.bits.burst
