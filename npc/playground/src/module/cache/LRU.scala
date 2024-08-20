@@ -262,7 +262,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 				state := s_release
 				readBeatCnt.value := Mux(addr.wordIndex === (LineBeats-1).U, 0.U, (addr.wordIndex+1.U))
 			}.elsewhen ((miss || mmio) && !io.flush) {
-//				Debug(meta.dirty, "DIRTY!\n")
+				Debug(meta.dirty, "DIRTY! Write Back!\b001\n")
 				state := Mux(mmio, s_mmioReq, Mux(!ro.B && meta.dirty, s_memWriteReq, s_memReadReq))
 			}
 		}
