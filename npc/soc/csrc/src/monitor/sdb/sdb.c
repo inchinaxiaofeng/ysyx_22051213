@@ -42,6 +42,7 @@ static int cmd_x(char *);
 static int cmd_p(char *);
 static int cmd_w(char *);
 static int cmd_db(char *);
+static int cmd_mv(char *);
 
 static struct {
     const char *name;
@@ -75,7 +76,11 @@ static struct {
      "SUBCMD(help)]. Through DebugBus.req, send a comand to module that is "
      "founded by id, and send the addr, len, data, strb user as args",
      cmd_db},
-};
+    {"mv",
+     "[mv EXPR]. Figure out the value of EXPR, use it as the starting mem "
+     "address, then move the data of REF to DUT, and output the result int hex "
+     "form as N consecutive 4-bytes",
+     cmd_mv}};
 
 static int db_start(char *);
 static int db_stop(char *);
@@ -328,6 +333,21 @@ static int cmd_w(char *args) {
                point->condation);
     }
     return 0;
+}
+
+static int cmd_mv(char *args) {
+    char *arg = strtok(NULL, " ");
+    if (NULL == arg) {
+        printf(ANSI_FG_RED "No exprs are given." ANSI_NONE "\n");
+        return 0;
+    }
+    // get num and base through sscanf
+    uint64_t num;
+    paddr_t addr = CONFIG_MBASE;
+    bool success = true;
+    addr = expr(arg + strlen(arg) + 1, &success);
+
+    if (!sscanf())
 }
 
 static int cmd_db(char *str) {
