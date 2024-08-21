@@ -232,12 +232,10 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		write = state =/= s_memReadReq, // Write is default, cuz Write transfer request w chanel.
 		last = writeBeatCnt.value === (LineBeats-1).U,
 		len = (LineBeats-1).U)
-//	Debug("STATE %d STATE2 %d last %d\n", state, state2, writeBeatCnt.value === (LineBeats-1).U)
 
 	// Mem Bundle HandShake signal
 	io.mem.resp.ready := true.B
 	io.mem.req.valid := (state === s_memReadReq) || ((state === s_memWriteReq) && (state2 === s2_dataOK))
-	Debug(io.mem.req.valid, "TRANS\n")
 
 	// MMIO Bundle Handshake signal
 	io.mmio.req.bits := req
@@ -262,7 +260,7 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 				state := s_release
 				readBeatCnt.value := Mux(addr.wordIndex === (LineBeats-1).U, 0.U, (addr.wordIndex+1.U))
 			}.elsewhen ((miss || mmio) && !io.flush) {
-				Debug(meta.dirty, "DIRTY! Write Back!\b001\n")
+				Debug(meta.dirty, "DIRTY! Write Back!\n")
 				state := Mux(mmio, s_mmioReq, Mux(!ro.B && meta.dirty, s_memWriteReq, s_memReadReq))
 			}
 		}
@@ -292,16 +290,13 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 		}
 
 		is (s_memWriteReq) {
-			when (io.mem.req.fire) { writeBeatCnt.inc()
-				Debug("WriteBeatCnt %d\n", writeBeatCnt.value) }
-			when (io.mem.req.bits.last && io.mem.req.fire) { state := s_memWriteResp 
-				Debug("To S_memWriteResp\n") }
+			when (io.mem.req.fire) { writeBeatCnt.inc() }
+			when (io.mem.req.bits.last && io.mem.req.fire) { state := s_memWriteResp }
 		}
 
 		is (s_memWriteResp) { when (io.mem.resp.fire) { state := s_memReadReq } }
 		is (s_wait_resp) { when (io.out.fire || needFlush || alreadyOutFire) { state := s_idle } }
 	}
-//	Debug("REQ fire %d, last %d\n", io.mem.req.fire, io.mem.req.bits.last)
 
 	// dataRefill (cyan)
 	val dataRefill = MaskData(io.mem.resp.bits.data, req.data, Mux(readingFirst, wordMask, 0.U(DataBits.W)))
