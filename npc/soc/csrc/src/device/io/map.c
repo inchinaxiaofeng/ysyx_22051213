@@ -18,9 +18,7 @@ uint8_t *new_space(int size) {
 }
 
 static void check_bound(IOMap *map, paddr_t addr) {
-    Log("addr %x\n", addr);
     if (NULL == map) {
-        Log("ADDR: %x\n", addr);
         Assert(NULL != map,
                "address (" FMT_PADDR ") is out of bound at pc = " FMT_WORD,
                addr, env_cpu.pc);
@@ -51,7 +49,6 @@ void init_map() {
 // 访问时, 可能会触发相应的回调函数, 对设备和目标空间的状态进行更新.
 word_t map_read(paddr_t addr, int len, IOMap *map) {
     assert(len >= 1 && len <= 8);
-    Log("Addr %x map %p", addr, map);
     check_bound(map, addr);
     paddr_t offset = addr - map->low;
     // prepare data to read
