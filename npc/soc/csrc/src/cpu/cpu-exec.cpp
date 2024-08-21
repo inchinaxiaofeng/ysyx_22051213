@@ -160,7 +160,7 @@ static void execute(uint64_t n) {
         if (env_cpu.commit)
             g_nr_guest_inst++;
         g_nr_guest_cycle_num++;
-        trace_and_difftest();
+        IFDEF(CONFIG_DIFFTEST, trace_and_difftest());
         if (SIM_RUNNING != sim_state.state)
             break;
         IFDEF(CONFIG_DEVICE, device_update());
