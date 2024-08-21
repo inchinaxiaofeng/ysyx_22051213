@@ -87,8 +87,8 @@ sealed class LRUCacheStage2(implicit val cacheConfig: CacheConfig) extends Cache
 			pickForwardMeta, forwardMeta.data.valid, forwardMeta.data.tag, forwardMeta.data.dirty)
 	forwardWaymask.zipWithIndex.map { case (w, i) =>
 		metaWay(i) := Mux(pickForwardMeta && w, forwardMeta.data, io.metaReadResp(i))
-		Debug(io.in.valid, "[Read Resp(S2)] ReadResp%d v%d tag%x d%d data%x\n",
-			i.U, io.metaReadResp(i).valid, io.metaReadResp(i).tag, io.metaReadResp(i).dirty, io.dataReadResp(i).data)
+		Debug(io.in.valid, "[Read Resp(S2)] ReadResp%d v%d tag%x d%d data%x victim %d\n",
+			i.U, io.metaReadResp(i).valid, io.metaReadResp(i).tag, io.metaReadResp(i).dirty, io.dataReadResp(i).data, waymask.asUInt(i))
 	}
 
 	val hitVec = VecInit(metaWay.map(m => m.valid && (m.tag === addr.tag) && io.in.valid)).asUInt // valid且tag相同为命中
