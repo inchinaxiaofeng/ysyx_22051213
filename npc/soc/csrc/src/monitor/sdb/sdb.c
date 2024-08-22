@@ -348,6 +348,8 @@ static int cmd_mv(char *args) {
     bool success = true;
     addr = expr(arg + strlen(arg) + 1, &success);
 
+    Log("Addr %x", addr);
+
     if (!sscanf(arg, "%lu", &num) || !success) {
         printf(ANSI_FG_RED "The argument should be given as: " ANSI_FG_YELLOW
                            "x [N] [EXPR]." ANSI_NONE "\n");
