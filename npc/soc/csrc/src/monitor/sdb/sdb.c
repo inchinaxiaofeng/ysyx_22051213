@@ -372,13 +372,14 @@ static int cmd_mv(char *args) {
         }
 
         for (size_t j = 0; j < 4; j++) {
-            uint8_t *pos = malloc(sizeof(uint8_t));
-            ref_difftest_memcpy(addr + i * 4 + j, pos, 1, DIFFTEST_TO_DUT);
+            //            uint8_t *pos = malloc(sizeof(uint8_t));
+            uint8_t byte = 0;
+            ref_difftest_memcpy(addr + i * 4 + j, &byte, 1, DIFFTEST_TO_DUT);
             // uint8_t *pos = guest_to_host(addr + i * 4 + j);
-            if (0 == *pos)
-                printf("\033[2;39m%.2x \033[0m", *pos);
+            if (0 == byte)
+                printf("\033[2;39m%.2x \033[0m", byte);
             else
-                printf("\033[0m%.2x ", *pos);
+                printf("\033[0m%.2x ", byte);
         }
         printf("\t");
     }
