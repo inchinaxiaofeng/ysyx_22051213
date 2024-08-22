@@ -1,5 +1,6 @@
 #include <cpu/difftest.h>
 #include <cpu/exec.h>
+#include <difftest-def.h>
 #include <isa.h>
 #include <memory/paddr.h>
 #include <monitor/expr.h>
@@ -347,7 +348,40 @@ static int cmd_mv(char *args) {
     bool success = true;
     addr = expr(arg + strlen(arg) + 1, &success);
 
-    if (!sscanf())
+    if (!sscanf(arg, "%lu", &num) || !success) {
+        printf(ANSI_FG_RED "The argument should be given as: " ANSI_FG_YELLOW
+                           "x [N] [EXPR]." ANSI_NONE "\n");
+        return 0;
+    }
+    if (!success) {
+        Log("Expr() not success.");
+        return 0;
+    }
+    // FIXME: Like cmd_x;
+    if (num == 0 || addr == 0x0) {
+        Log("The arguments is illigal. Num:%lu. Addr:%x", num, addr);
+        return 0;
+    }
+
+    for (size_t i = 0; i < num; i++) {
+        if (0 == i % 4) {
+            printf(ANSI_FG_RED "[INFO] " ANSI_FG_CYAN "%p: \t" ANSI_NONE,
+                   (void *)(addr + i * 4));
+        }
+
+        for (size_t j = 0; j < 4; j++) {
+            uint8_t *pos;
+            difftest_memcpy(addr + i * 4 + j, pos, 8, DIFFTEST_TO_DUT);
+            // uint8_t *pos = guest_to_host(addr + i * 4 + j);
+            if (0 == *pos)
+                printf("\033[2;39m%.2x \033[0m", *pos);
+            else
+                printf("\033[0m%.2x ", *pos);
+        }
+        printf("\t");
+    }
+
+    return 0;
 }
 
 static int cmd_db(char *str) {
