@@ -373,7 +373,7 @@ static int cmd_mv(char *args) {
 
         for (size_t j = 0; j < 4; j++) {
             uint8_t *pos;
-            ref_difftest_memcpy(addr + i * 4 + j, pos, 8, DIFFTEST_TO_DUT);
+            ref_difftest_memcpy(addr + i * 4 + j, pos, 1, DIFFTEST_TO_DUT);
             // uint8_t *pos = guest_to_host(addr + i * 4 + j);
             if (0 == *pos)
                 printf("\033[2;39m%.2x \033[0m", *pos);
