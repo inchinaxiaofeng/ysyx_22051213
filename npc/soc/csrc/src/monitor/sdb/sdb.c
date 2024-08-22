@@ -367,7 +367,7 @@ static int cmd_mv(char *args) {
 
     for (size_t i = 0; i < num; i++) {
         if (0 == i % 4) {
-            printf(ANSI_FG_RED "[INFO] " ANSI_FG_CYAN "%p: \t" ANSI_NONE,
+            printf("\n" ANSI_FG_RED "[INFO] " ANSI_FG_CYAN "%p: \t" ANSI_NONE,
                    (void *)(addr + i * 4));
         }
 
