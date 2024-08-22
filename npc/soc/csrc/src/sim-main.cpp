@@ -14,7 +14,8 @@ int main(int argc, char *argv[], char **env) {
         "​​into general-purpose registers when operating memory. Since the "
         "initial memory value of DUT is 0, the initial memory value of RET is "
         "a fixed pseudo-random number. When using Difftest, please turn off "
-        "the \"Initialize the memory with random values\" option in NEMU so "
+        "the \"Memory Configuration --- Initialize the memory with random "
+        "values\" option in NEMU so "
         "that you can use the Difftest function "
         "normally." ANSI_NONE);
     /* Initialize the monitor */
