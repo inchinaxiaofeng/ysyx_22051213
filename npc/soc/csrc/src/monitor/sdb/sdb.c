@@ -372,7 +372,7 @@ static int cmd_mv(char *args) {
         }
 
         for (size_t j = 0; j < 4; j++) {
-            uint8_t *pos = malloc(sizeof(uint8_t *));
+            uint8_t *pos = malloc(sizeof(uint8_t));
             ref_difftest_memcpy(addr + i * 4 + j, pos, 1, DIFFTEST_TO_DUT);
             // uint8_t *pos = guest_to_host(addr + i * 4 + j);
             if (0 == *pos)
