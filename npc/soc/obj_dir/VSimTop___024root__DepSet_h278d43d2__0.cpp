@@ -530,8 +530,9 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     __Vdly__SimTop__DOT__core__DOT__ringBufferTail 
         = vlSelf->SimTop__DOT__core__DOT__ringBufferTail;
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
-        VL_FWRITEF(0x80000002U,"needEnqueue 0%1#\n",
-                   1,vlSelf->SimTop__DOT__core__DOT__frontend__DOT__valid);
+        VL_FWRITEF(0x80000002U,"needEnqueue (%1#,%1#)(0,1)\n",
+                   1,vlSelf->SimTop__DOT__core__DOT__frontend__DOT__valid,
+                   1,(IData)(vlSelf->SimTop__DOT__core__DOT___frontend_io_out_0_ready_T_1));
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
         VL_FWRITEF(0x80000002U,"[DPQ] size %x head %x tail %x enq %x deq %x\n",
