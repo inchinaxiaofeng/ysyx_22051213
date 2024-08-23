@@ -20,7 +20,7 @@ object PipelineVector2Connect {
 		needEnqueue(0) := in1.valid
 		needEnqueue(1) := in2.valid
 		Debug(){
-			printf("needEnqueue %d%d\n", needEnqueue(1), needEnqueue(0))
+			printf("needEnqueue (%d)(%d)\n", needEnqueue(0), in1.ready, needEnqueue(1), in2.ready)
 		}
 		Debug() {
 //			printf("data0 %x data1 %x data2 %x\n", dataBuffer(0).bits.valid, dataBuffer(1).valid, dataBuffer(2).valid)
