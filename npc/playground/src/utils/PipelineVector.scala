@@ -14,18 +14,22 @@ object PipelineVector2Connect {
 		val ringBufferTail = RegInit(0.U(log2Up(bufferSize).W))
 		val ringBufferEmpty = ringBufferHead === ringBufferTail
 		val ringBufferAllowin = (0 to 1).map(i => (ringBufferHead + (i+1).U) =/= ringBufferTail).foldRight(true.B)((sum, i)=>sum&i)
-		
+
 		// enqueue
 		val needEnqueue = Wire(Vec(2, Bool()))
 		needEnqueue(0) := in1.valid
 		needEnqueue(1) := in2.valid
 		Debug(){
 			printf("needEnqueue (%d,%d)(%d,%d)\n", needEnqueue(0), in1.ready, needEnqueue(1), in2.ready)
+			printf("HEAD? pc0x%x instr0x%x; pc0x%x instr0x%x; pc0x%x instr0x%x ?END\n",
+				dataBuffer(ringBufferHead).bits.cf.pc, dataBuffer(ringBufferHead).bits.cf.instr,
+				dataBuffer(ringBufferHead+1.U).bits.cf.pc, dataBuffer(ringBufferHead+1.U).bits.cf.instr,
+				dataBuffer(ringBufferHead+2.U).bits.cf.pc, dataBuffer(ringBufferHead+2.U).bits.cf.instr)
 		}
-		
+
 		val enqueueSize = needEnqueue(0).asUInt+&needEnqueue(1).asUInt // count(true) in needEnqueue
 		val enqueueFire = (0 to 1).map(i => enqueueSize >= (i+1).U)
-		
+
 		val wen = in1.fire || in2.fire // i.e. ringBufferAllowin && in.valid
 		when (wen) {
 			when(enqueueFire(0)){dataBuffer(0.U + ringBufferHead) := Mux(needEnqueue(0), in1.bits, in2.bits)}
@@ -58,7 +62,7 @@ object PipelineVector2Connect {
 		    ringBufferHead := 0.U
 		    ringBufferTail := 0.U
 		}
-		
+
 		Debug(){
 		    printf("[DPQ] size %x head %x tail %x enq %x deq %x\n", (bufferSize.asUInt +& ringBufferHead.asUInt - ringBufferTail.asUInt) % bufferSize.asUInt, ringBufferHead, ringBufferTail, enqueueSize, dequeueSize)
 		}
