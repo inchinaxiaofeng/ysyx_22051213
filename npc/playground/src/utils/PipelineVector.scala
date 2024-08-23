@@ -22,9 +22,9 @@ object PipelineVector2Connect {
 		Debug(){
 			printf("needEnqueue (%d,%d)(%d,%d)\n", needEnqueue(0), in1.ready, needEnqueue(1), in2.ready)
 			printf("HEAD? pc0x%x instr0x%x; pc0x%x instr0x%x; pc0x%x instr0x%x ?END\n",
-				dataBuffer(ringBufferHead).bits.cf.pc, dataBuffer(ringBufferHead).bits.cf.instr,
-				dataBuffer(ringBufferHead+1.U).bits.cf.pc, dataBuffer(ringBufferHead+1.U).bits.cf.instr,
-				dataBuffer(ringBufferHead+2.U).bits.cf.pc, dataBuffer(ringBufferHead+2.U).bits.cf.instr)
+				dataBuffer(ringBufferHead).cf.pc, dataBuffer(ringBufferHead).cf.instr,
+				dataBuffer(ringBufferHead+1.U).cf.pc, dataBuffer(ringBufferHead+1.U).cf.instr,
+				dataBuffer(ringBufferHead+2.U).cf.pc, dataBuffer(ringBufferHead+2.U).cf.instr)
 		}
 
 		val enqueueSize = needEnqueue(0).asUInt+&needEnqueue(1).asUInt // count(true) in needEnqueue
