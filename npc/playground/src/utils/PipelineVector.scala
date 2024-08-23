@@ -22,9 +22,6 @@ object PipelineVector2Connect {
 		Debug(){
 			printf("needEnqueue (%d)(%d)\n", needEnqueue(0), in1.ready, needEnqueue(1), in2.ready)
 		}
-		Debug() {
-//			printf("data0 %x data1 %x data2 %x\n", dataBuffer(0).bits.valid, dataBuffer(1).valid, dataBuffer(2).valid)
-		}
 		
 		val enqueueSize = needEnqueue(0).asUInt+&needEnqueue(1).asUInt // count(true) in needEnqueue
 		val enqueueFire = (0 to 1).map(i => enqueueSize >= (i+1).U)
@@ -65,6 +62,5 @@ object PipelineVector2Connect {
 		Debug(){
 		    printf("[DPQ] size %x head %x tail %x enq %x deq %x\n", (bufferSize.asUInt +& ringBufferHead.asUInt - ringBufferTail.asUInt) % bufferSize.asUInt, ringBufferHead, ringBufferTail, enqueueSize, dequeueSize)
 		}
-	
 	}
 }
