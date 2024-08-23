@@ -1221,8 +1221,8 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
             ? (0xfffffff8U & vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_req_addr)
             : ((SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT___meta_T_24 
                 << 8U) | (0xe0U & vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3_io_in_bits_r_req_addr)));
-    vlSelf->SimTop__DOT__core__DOT___wen_T = ((IData)(vlSelf->SimTop__DOT__core__DOT___frontend_io_out_0_ready_T_1) 
-                                              & (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__valid));
+    vlSelf->SimTop__DOT__core__DOT__wen = ((IData)(vlSelf->SimTop__DOT__core__DOT___frontend_io_out_0_ready_T_1) 
+                                           & (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__valid));
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT___idu_io_in_0_ready 
         = (1U & ((~ (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__valid)) 
                  | ((IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__valid) 
@@ -3437,7 +3437,6 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__bridge__DOT__ram_w_wlast = 0;
     vlSelf->SimTop__DOT__bridge__DOT__ram_w_wstrb = 0;
     vlSelf->SimTop__DOT__bridge__DOT__ram_w_wvalid = 0;
-    vlSelf->SimTop__DOT__core__DOT___frontend_io_out_0_ready_T_1 = 0;
     vlSelf->SimTop__DOT__core__DOT___io_dmem_cache_io_in_req_ready = 0;
     vlSelf->SimTop__DOT__core__DOT___io_dmem_cache_io_in_resp_bits_data = 0;
     vlSelf->SimTop__DOT__core__DOT___backend_io_dmem_req_valid = 0;
@@ -3497,10 +3496,11 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__core__DOT__ringBufferHead = 0;
     vlSelf->SimTop__DOT__core__DOT__ringBufferTail = 0;
     vlSelf->SimTop__DOT__core__DOT___ringBufferAllowin_T_1 = 0;
-    vlSelf->SimTop__DOT__core__DOT___wen_T = 0;
+    vlSelf->SimTop__DOT__core__DOT___frontend_io_out_0_ready_T_1 = 0;
     vlSelf->SimTop__DOT__core__DOT___backend_io_in_0_valid_T = 0;
     vlSelf->SimTop__DOT__core__DOT___dequeueSize_T = 0;
     vlSelf->SimTop__DOT__core__DOT__c = 0;
+    vlSelf->SimTop__DOT__core__DOT__wen = 0;
     vlSelf->SimTop__DOT__core__DOT____Vcellinp__backend__io_in_0_bits_data_imm = 0;
     vlSelf->SimTop__DOT__core__DOT____Vcellinp__backend__io_in_0_bits_ctrl_rfDest = 0;
     vlSelf->SimTop__DOT__core__DOT____Vcellinp__backend__io_in_0_bits_ctrl_rfSrcB = 0;
