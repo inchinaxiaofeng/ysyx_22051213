@@ -19,7 +19,9 @@ object PipelineVector2Connect {
 		val needEnqueue = Wire(Vec(2, Bool()))
 		needEnqueue(0) := in1.valid
 		needEnqueue(1) := in2.valid
-		Debug("needEnqueue %d%d\n", needEnqueue(1), needEnqueue(0))
+		Debug(){
+			printf("needEnqueue %d%d\n", needEnqueue(1), needEnqueue(0))
+		}
 		
 		val enqueueSize = needEnqueue(0).asUInt+&needEnqueue(1).asUInt // count(true) in needEnqueue
 		val enqueueFire = (0 to 1).map(i => enqueueSize >= (i+1).U)
