@@ -93,6 +93,7 @@ class VSimTop___024root final : public VerilatedModule {
         CData/*0:0*/ SimTop__DOT__bridge__DOT__ram_w_wlast;
         CData/*7:0*/ SimTop__DOT__bridge__DOT__ram_w_wstrb;
         CData/*0:0*/ SimTop__DOT__bridge__DOT__ram_w_wvalid;
+        CData/*0:0*/ SimTop__DOT__core__DOT___frontend_io_out_0_ready_T_1;
         CData/*0:0*/ SimTop__DOT__core__DOT___io_dmem_cache_io_in_req_ready;
         CData/*0:0*/ SimTop__DOT__core__DOT___backend_io_dmem_req_valid;
         CData/*0:0*/ SimTop__DOT__core__DOT___backend_io_bpuUpdate_valid;
@@ -137,10 +138,9 @@ class VSimTop___024root final : public VerilatedModule {
         CData/*1:0*/ SimTop__DOT__core__DOT__ringBufferHead;
         CData/*1:0*/ SimTop__DOT__core__DOT__ringBufferTail;
         CData/*1:0*/ SimTop__DOT__core__DOT___ringBufferAllowin_T_1;
-        CData/*0:0*/ SimTop__DOT__core__DOT___frontend_io_out_0_ready_T_1;
+        CData/*0:0*/ SimTop__DOT__core__DOT___wen_T;
         CData/*0:0*/ SimTop__DOT__core__DOT___backend_io_in_0_valid_T;
         CData/*0:0*/ SimTop__DOT__core__DOT___dequeueSize_T;
-        CData/*0:0*/ SimTop__DOT__core__DOT__wen;
         CData/*4:0*/ SimTop__DOT__core__DOT____Vcellinp__backend__io_in_0_bits_ctrl_rfDest;
         CData/*4:0*/ SimTop__DOT__core__DOT____Vcellinp__backend__io_in_0_bits_ctrl_rfSrcB;
         CData/*4:0*/ SimTop__DOT__core__DOT____Vcellinp__backend__io_in_0_bits_ctrl_rfSrcA;
