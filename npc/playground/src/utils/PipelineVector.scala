@@ -23,7 +23,7 @@ object PipelineVector2Connect {
 			printf("needEnqueue %d%d\n", needEnqueue(1), needEnqueue(0))
 		}
 		Debug() {
-			printf("data0 %x data1 %x data2 %x\n", dataBuffer(0).bits.valid, dataBuffer(1).valid, dataBuffer(2).valid)
+//			printf("data0 %x data1 %x data2 %x\n", dataBuffer(0).bits.valid, dataBuffer(1).valid, dataBuffer(2).valid)
 		}
 		
 		val enqueueSize = needEnqueue(0).asUInt+&needEnqueue(1).asUInt // count(true) in needEnqueue
