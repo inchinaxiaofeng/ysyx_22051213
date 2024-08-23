@@ -17,10 +17,13 @@ object PipelineVector2Connect {
 		
 		// enqueue
 		val needEnqueue = Wire(Vec(2, Bool()))
-		needEnqueue(0) := in1.fire
-		needEnqueue(1) := in2.fire
+		needEnqueue(0) := in1.valid
+		needEnqueue(1) := in2.valid
 		Debug(){
 			printf("needEnqueue %d%d\n", needEnqueue(1), needEnqueue(0))
+		}
+		Debug() {
+			printf("data0 %x data1 %x data2 %x\n", dataBuffer(0), dataBuffer(1), dataBuffer(2))
 		}
 		
 		val enqueueSize = needEnqueue(0).asUInt+&needEnqueue(1).asUInt // count(true) in needEnqueue
