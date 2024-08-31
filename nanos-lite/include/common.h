@@ -7,6 +7,7 @@
 // #define MULTIPROGRAM
 // #define TIME_SHARING
 
+// 注意顺序，这里需要先引用am、klib、klib-macros、debug
 #include <am.h>
 #include <klib.h>
 #include <klib-macros.h>
