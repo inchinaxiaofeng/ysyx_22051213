@@ -156,7 +156,6 @@ void sys_gettimeofday(Context *c) {
 }
 
 void do_syscall(Context *c) {
-    Log("Syscall");
     // uintptr_t a[4];
     // a[0] = c->GPR1;
     switch (c->GPR1) {
