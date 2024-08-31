@@ -13,7 +13,7 @@
 #include <klib-macros.h>
 #include <debug.h>
 
-#define STRACE
+// #define STRACE
 extern const char *syscall_name[];
 
 #ifdef STRACE
