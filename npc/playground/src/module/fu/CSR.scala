@@ -20,15 +20,15 @@ object CSRCtrl {
 
 trait HasCSRConst {
 	// Supervisor Protection and Translation
-	val Satp		= 0x180		// Supervisor Address Translation and Protection
+	val Satp	= 0x180		// Supervisor Address Translation and Protection
 
 	// Machine Trap Setup
-	val Mstatus		= 0x300
-	val Mtvec		= 0x305
+	val Mstatus	= 0x300
+	val Mtvec	= 0x305
 
 	// Machine Trap Handing
-	val Mepc		= 0x341
-	val Mcause		= 0x342
+	val Mepc	= 0x341
+	val Mcause	= 0x342
 
 	// Machine Counter Setup (not implemented)
 	// Debug/Trace Register (shared with Debug Mode) (not implemented)
@@ -40,10 +40,10 @@ trait HasCSRConst {
 	def privSret	= 0x102.U
 	def privUret	= 0x002.U
 
-	def ModeM		= 0x3.U
-	def ModeH		= 0x2.U
-	def ModeS		= 0x1.U
-	def ModeU		= 0x0.U
+	def ModeM	= 0x3.U
+	def ModeH	= 0x2.U
+	def ModeS	= 0x1.U
+	def ModeU	= 0x0.U
 
 	def IRQ_UEIP	= 0
 	def IRQ_SEIP	= 1
@@ -67,18 +67,18 @@ trait HasCSRConst {
 trait HasExceptionNO {
 	def instrAddrMisaligned	= 0
 	def instrAccessFault	= 1
-	def illegalInstr		= 2
-	def breakPoint			= 3
+	def illegalInstr	= 2
+	def breakPoint		= 3
 	def loadAddrMisaligned	= 4
-	def loadAccessFault		= 5
+	def loadAccessFault	= 5
 	def storeAddrMisaligned	= 6
 	def storeAccessFault	= 7
-	def ecallU				= 8
-	def ecallS				= 9
-	def ecallM				= 11
-	def instrPageFault		= 12
-	def loadPageFault		= 13
-	def storePageFault		= 15
+	def ecallU		= 8
+	def ecallS		= 9
+	def ecallM		= 11
+	def instrPageFault	= 12
+	def loadPageFault	= 13
+	def storePageFault	= 15
 
 	val ExcPriority = Seq (
 		breakPoint,
@@ -233,7 +233,7 @@ class CSR (implicit val p: MarCoreConfig) extends MarCoreModule with HasCSRConst
 		CSRCtrl.wrt	-> srcA,
 		CSRCtrl.set	-> (rdata | srcA),
 		CSRCtrl.clr	-> (rdata & ~srcA),
-		CSRCtrl.wrti	-> csri, //TODO: csri --> srcB
+		CSRCtrl.wrti	-> csri, // TODO: csri --> srcB
 		CSRCtrl.seti	-> (rdata | csri),
 		CSRCtrl.clri	-> (rdata & ~csri)
 	))
@@ -265,11 +265,11 @@ class CSR (implicit val p: MarCoreConfig) extends MarCoreModule with HasCSRConst
 	// interrupts
 	val intrNO = IntPriority.foldRight(0.U)((i: Int, sum: UInt) => Mux(io.cfIn.intrVec(i), i.U, sum))
 	val raiseIntr = io.cfIn.intrVec.asUInt.orR
-    // exceptions
-    val csrExpectionVec = Wire(Vec(16, Bool()))
+	// exceptions
+	val csrExpectionVec = Wire(Vec(16, Bool()))
 	csrExpectionVec.map(_ := false.B)
 	csrExpectionVec(breakPoint) := io.in.valid && isEbreak
-    csrExpectionVec(ecallM) := priviledgeMode === ModeM && io.in.valid && isEcall
+	csrExpectionVec(ecallM) := priviledgeMode === ModeM && io.in.valid && isEcall
 	csrExpectionVec(ecallS) := priviledgeMode === ModeS && io.in.valid && isEcall
 	csrExpectionVec(ecallU) := priviledgeMode === ModeU && io.in.valid && isEcall
 	csrExpectionVec(illegalInstr) := (isIllegalAddr || isIllegalAccess) && wen && !io.isBackendException // Trigger an illegal instr exception when unimplemented csr is being read/written or not having enough privilege
