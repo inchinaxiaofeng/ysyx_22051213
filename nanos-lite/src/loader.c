@@ -24,7 +24,7 @@
 #endif
 
 static uintptr_t loader(PCB *pcb, const char *filename) {
-    Log("Searching file by name:%s", filename);
+    Log("Searching file by name:[%s]", filename);
     int invalid = 0; // 標定函數�行是否合法
     Elf_Ehdr *ehdr = NULL;
     Elf_Phdr *phdr = NULL;
