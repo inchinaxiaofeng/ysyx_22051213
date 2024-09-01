@@ -282,11 +282,11 @@ static int decode_exec(Decode *s) {
 
     // Environment Call and Breakpoints
     INSTPAT("0000000 00000 00000 000 00000 11100 11", ecall, N,
-            s->dnpc = isa_raise_intr(0x0b, s->pc + 4);
+            s->dnpc = isa_raise_intr(0x0b, s->pc);
             IFDEF(CONFIG_CSR_INSTR_TRACE,
                   printf("\33[1;46mecall--dnpc:\33[0m0x%016lx\n", s->dnpc)));
     INSTPAT("0000000 00001 00000 000 00000 11100 11", ebreak, N,
-            NEMUTRAP(s->pc + 4, R(10))); // R(10) is $a0
+            NEMUTRAP(s->pc, R(10))); // R(10) is $a0
 
     //
     INSTPAT("??????? ????? ????? ??? ????? ????? ??", inv, N,
