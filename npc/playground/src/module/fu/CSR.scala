@@ -304,7 +304,7 @@ class CSR (implicit val p: MarCoreConfig) extends MarCoreModule with HasCSRConst
 		mstatusNew.mpp := ModeU
 		mstatus := mstatusNew.asUInt
 //		lr := false.B
-		retTarget := mepc(VAddrBits-1, 0) + 4.U
+		retTarget := mepc(VAddrBits-1, 0)
 	}
 
 	when (raiseExceptionIntr) {
