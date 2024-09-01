@@ -20,7 +20,7 @@ case class CacheConfig (
 	userBits: Int = 0,
 	idBits: Int = 0,
 
-	cacheSize: Int = 4, // Kbytes
+	cacheSize: Int = 2, // Kbytes
 	ways: Int = 4,
 	lineSize: Int = 32, // byte
 	beatSize: Int = 8, // byte Transfer width
