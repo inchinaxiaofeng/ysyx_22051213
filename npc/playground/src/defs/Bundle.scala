@@ -233,7 +233,7 @@ class GPRIO extends MarCoreBundle {
 }
 
 class CSRDEBUG extends MarCoreBundle {
-    val mstatus	= Output(UInt(XLEN.W))
+	val mstatus	= Output(UInt(XLEN.W))
 	val mtvec	= Output(UInt(XLEN.W))
 	val mepc	= Output(UInt(XLEN.W))
 	val mcause	= Output(UInt(XLEN.W))

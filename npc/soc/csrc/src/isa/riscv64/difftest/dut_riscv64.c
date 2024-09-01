@@ -3,7 +3,7 @@
 #include <isa.h>
 
 bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
-    if (0 == memcmp(ref_r, &env_cpu, sizeof(vaddr_t) * 33)) {
+    if (0 == memcmp(ref_r, &env_cpu, sizeof(vaddr_t) * 37)) {
         return true;
     } else {
         difftest_display_ref(ref_r);
