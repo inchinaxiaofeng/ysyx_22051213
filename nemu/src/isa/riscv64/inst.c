@@ -276,7 +276,7 @@ static int decode_exec(Decode *s) {
 
     // machine-mode Exception Return
     INSTPAT("0011000 00010 00000 000 00000 11100 11", mret, N,
-            s->dnpc = isa_mret(), difftest_skip_ref();
+            s->dnpc = isa_mret() + 4, difftest_skip_ref();
             IFDEF(CONFIG_CSR_INSTR_TRACE,
                   printf("\33[1;46mmret--dnpc:\33[0m0x%016lx\n", s->dnpc)));
 
