@@ -436,10 +436,6 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
         [0x1eU];
     vlSelf->io_gpr_regs_31 = vlSelf->SimTop__DOT__core__DOT__backend__DOT__isu__DOT__rf_ext__DOT__Memory
         [0x1fU];
-    vlSelf->io_csr_regs_0 = vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__mstatus;
-    vlSelf->io_csr_regs_1 = vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__mtvec;
-    vlSelf->io_csr_regs_2 = vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__mepc;
-    vlSelf->io_csr_regs_3 = vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__mcause;
     vlSelf->ram_raddr = vlSelf->SimTop__DOT__bridge__DOT__ram_r_a_data_araddr;
     vlSelf->ram_ren = vlSelf->SimTop__DOT__bridge__DOT__ram_r_a_valid;
     vlSelf->SimTop__DOT__bridge__DOT__ram_w_b_pop = vlSelf->SimTop__DOT__bridge__DOT__ram_w_b_valid;
@@ -496,6 +492,10 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
     vlSelf->io_commit = vlSelf->SimTop__DOT__io_commit_REG;
     vlSelf->io_pc = vlSelf->SimTop__DOT__io_pc_REG;
     vlSelf->io_instr = vlSelf->SimTop__DOT__io_instr_REG;
+    vlSelf->io_csr_regs_0 = vlSelf->SimTop__DOT__core__DOT__backend__DOT__io_csr_REG_regs_0;
+    vlSelf->io_csr_regs_1 = vlSelf->SimTop__DOT__core__DOT__backend__DOT__io_csr_REG_regs_1;
+    vlSelf->io_csr_regs_2 = vlSelf->SimTop__DOT__core__DOT__backend__DOT__io_csr_REG_regs_2;
+    vlSelf->io_csr_regs_3 = vlSelf->SimTop__DOT__core__DOT__backend__DOT__io_csr_REG_regs_3;
     vlSelf->ram_waddr = vlSelf->SimTop__DOT__bridge__DOT__ram_w_a_data_awaddr;
     vlSelf->ram_wdata = vlSelf->SimTop__DOT__bridge__DOT__ram_w_wdata;
     vlSelf->SimTop__DOT__bridge__DOT__ram_w_b_queue_pop 
@@ -3732,6 +3732,10 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__core__DOT__backend__DOT__wbu_io_in_bits_r_commits_1 = 0;
     vlSelf->SimTop__DOT__core__DOT__backend__DOT__wbu_io_in_bits_r_commits_2 = 0;
     vlSelf->SimTop__DOT__core__DOT__backend__DOT__wbu_io_in_bits_r_commits_3 = 0;
+    vlSelf->SimTop__DOT__core__DOT__backend__DOT__io_csr_REG_regs_0 = 0;
+    vlSelf->SimTop__DOT__core__DOT__backend__DOT__io_csr_REG_regs_1 = 0;
+    vlSelf->SimTop__DOT__core__DOT__backend__DOT__io_csr_REG_regs_2 = 0;
+    vlSelf->SimTop__DOT__core__DOT__backend__DOT__io_csr_REG_regs_3 = 0;
     vlSelf->SimTop__DOT__core__DOT__backend__DOT___exu_io_in_bits_T = 0;
     vlSelf->SimTop__DOT__core__DOT__backend__DOT__isu__DOT__forwardRfWen = 0;
     vlSelf->SimTop__DOT__core__DOT__backend__DOT__isu__DOT__srcAForwardNextCycle = 0;
