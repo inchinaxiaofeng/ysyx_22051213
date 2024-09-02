@@ -78,9 +78,14 @@ class BPU_embedded extends MarCoreModule {
 	val pcLatch = RegEnable(io.in.pc.bits, io.in.pc.valid)
 	val	btbHit = btbRead.tag === btbAddr.getTag(pcLatch) && !flush && RegNext(btb.io.r.req.ready, init = false.B)
 
+	/* BHR */
+	val bhrLEN = 4
+	val bhr = Mem(NRbtb, UInt(bhrLEN.W))
+
 	/* PHT */
-	val pht = Mem(NRbtb, UInt(2.W))
-	val phtTaken = RegEnable(pht.read(btbAddr.getIdx(io.in.pc.bits))(1), io.in.pc.valid)
+	val phtLEN = 2
+	val pht = Mem(NRbtb, Vec(2^bhrLEN, UInt(phtLEN.W)))
+	val phtTaken = RegEnable(pht.read(btbAddr.getIdx(io.in.pc.bits)(bhr.read(btbAddr.getIdx(io.in.pc.bits))) )(1), io.in.pc.valid)
 
 	/* RAS */
 	val NRras = 16
@@ -89,7 +94,7 @@ class BPU_embedded extends MarCoreModule {
 	val rasTarget = RegEnable(ras.read(sp.value), io.in.pc.valid)
 
 	/* update */
-//	val req = WireInit(0.U.asTypeOf(new BPUUpdate))
+	//	val req = WireInit(0.U.asTypeOf(new BPUUpdate))
 	val btbWrite = WireInit(0.U.asTypeOf(btbEntry()))
 
 	btbWrite.tag := btbAddr.getTag(io.bpuUpdate.pc)
