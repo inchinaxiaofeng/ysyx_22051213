@@ -85,7 +85,7 @@ class BPU_embedded extends MarCoreModule {
 	/* PHT */
 	val phtLEN = 2
 	val pht = Mem(NRbtb, Vec(2^bhrLEN, UInt(phtLEN.W)))
-	val phtTaken = RegEnable(pht.read(btbAddr.getIdx(io.in.pc.bits)(bhr.read(btbAddr.getIdx(io.in.pc.bits))) )(1), io.in.pc.valid)
+	val phtTaken = RegEnable(pht.read(btbAddr.getIdx(io.in.pc.bits))(bhr.read(btbAddr.getIdx(io.in.pc.bits)))(1), io.in.pc.valid)
 
 	/* RAS */
 	val NRras = 16
