@@ -93,7 +93,7 @@ class BPU_embedded extends MarCoreModule {
 	 */
 	val LNRpht = 16
 	val bhr = Mem(NRbtb, UInt(log2Up(LNRpht).W))
-	val lphts = Mem(NRbtb*LNRbhr, UInt(phtLEN.W))
+	val lphts = Mem(NRbtb*LNRpht, UInt(phtLEN.W))
 	val lphtsAddr = Cat(btbAddr.getIdx(io.in.pc.bits), bhr.read(btbAddr.getIdx(io.in.pc.bits)))
 	val lphtsTaken = RegEnable(lphts.read(lphtsAddr)(phtLEN-1), io.in.pc.valid)
 
