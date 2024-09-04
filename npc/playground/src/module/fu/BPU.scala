@@ -157,10 +157,10 @@ class BPU_embedded extends MarCoreModule {
 		val newCnt = Mux(taken, cnt + 1.U, cnt - 1.U)
 		cpht.write(btbIdxReq, 1.U)
 		val wen = (taken && (cnt =/= "b11".U)) || (!taken && (cnt =/= "b00".U))
-		when (wen && cpht.read(cphtAddrReq)) {
+		when (wen && cpht.read(cphtAddrReq)(phtLEN-1)) {
 			ghr.write(btbIdxReq, Cat(ghr.read(btbIdxReq)(log2Up(GNRpht)-2, 0), taken))
 			gphts.write(gphtsAddrReq, newCnt)
-		}.elsewhen (wen && !cpht.read(cphtAddrReq)) {
+		}.elsewhen (wen && !cpht.read(cphtAddrReq)(phtLEN-1)) {
 			bhr.write(btbIdxReq, Cat(bhr.read(btbIdxReq)(log2Up(LNRpht)-2, 0), taken))
 			lphts.write(lphtsAddrReq, newCnt)
 		}
