@@ -142,16 +142,17 @@ class BPU_embedded extends MarCoreModule {
 	val gphtsAddrUpdt = Cat(btbAddr.getIdx(io.bpuUpdate.pc), ghr.read(0.U))
 	val cphtAddrUpdt = btbAddr.getIdx(io.bpuUpdate.pc)
 
-	val lphtsAddrReq = Cat(btbAddr.getIdx(reqLatch.pc), bhr.read(btbAddr.getIdx(reqLatch.pc)))
-	val gphtsAddrReq = Cat(btbAddr.getIdx(reqLatch.pc), ghr.read(btbAddr.getIdx(reqLatch.pc)))
-	val cphtAddrReq = btbAddr.getIdx(reqLatch.pc)
-
 	val cnt = RegNext(Mux(cpht.read(cphtAddrUpdt)(phtLEN-1),
 		gphts.read(gphtsAddrUpdt),
 		lphts.read(lphtsAddrUpdt))
 	)
 	val reqLatch = RegNext(io.bpuUpdate, 0.U)
 	val btbIdxReq = btbAddr.getIdx(reqLatch.pc)
+
+	val lphtsAddrReq = Cat(btbAddr.getIdx(reqLatch.pc), bhr.read(btbAddr.getIdx(reqLatch.pc)))
+	val gphtsAddrReq = Cat(btbAddr.getIdx(reqLatch.pc), ghr.read(btbAddr.getIdx(reqLatch.pc)))
+	val cphtAddrReq = btbAddr.getIdx(reqLatch.pc)
+
 	when (reqLatch.valid && ALUCtrl.isBranch(reqLatch.fuCtrl)) {
 		val taken = reqLatch.actualTaken
 		val newCnt = Mux(taken, cnt + 1.U, cnt - 1.U)
