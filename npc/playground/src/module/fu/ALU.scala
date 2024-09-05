@@ -133,7 +133,7 @@ class ALU extends MarCoreModule {
 	io.redirect.target := Mux(!taken && isBranch, Mux(isRVC, io.cfIn.pc + 2.U, io.cfIn.pc + 4.U), target)
 	// with branch predictor, this is actually to fix the wrong prediction
 	io.redirect.valid := valid && isBru && predictWrong
-	Debug("{CHECKCHECK} valid(%d) Is taken %d is Branch %d target %x\n", io.redirec.valid, taken, isBranch, io.redirect.target)
+	Debug("{CHECKCHECK} valid(%d) Is taken %d is Branch %d target %x\n", io.redirect.valid, taken, isBranch, io.redirect.target)
 
 	val redirectRtype = if (EnableOutOfOrderExec) 1.U else 0.U
 	io.redirect.rtype := redirectRtype
