@@ -146,7 +146,7 @@ class BPU_embedded extends MarCoreModule {
 		gphts.read(gphtsAddrUpdt),
 		lphts.read(lphtsAddrUpdt))
 	)
-	val reqLatch = RegNext(io.bpuUpdate, 0.U)
+	val reqLatch = RegNext(io.bpuUpdate)
 	val btbIdxReq = btbAddr.getIdx(reqLatch.pc)
 
 	val lphtsAddrReq = Cat(btbAddr.getIdx(reqLatch.pc), bhr.read(btbAddr.getIdx(reqLatch.pc)))
