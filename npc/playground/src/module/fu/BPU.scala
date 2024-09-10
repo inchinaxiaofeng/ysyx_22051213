@@ -242,7 +242,7 @@ class BPU_inorder extends MarCoreModule {
 	*/
 	val GNRpht = 64
 	val ghr = Mem(1, UInt(log2Up(GNRpht).W))
-	val gphts = Mem(NRbtb*GNRpht, UInt(phtLEN).W))
+	val gphts = Mem(NRbtb*GNRpht, UInt(phtLEN.W))
 	val gphtsAddr = Cat(btbAddr.getIdx(io.in.pc.bits), ghr.read(0.U))
 	val gphtsTaken = RegEnable(gphts.read(gphtsAddr)(phtLEN-1), io.in.pc.valid)
 
