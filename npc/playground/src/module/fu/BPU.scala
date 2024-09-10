@@ -190,6 +190,7 @@ class BPU_inorder extends MarCoreModule {
 		val flush = Input(Bool())
 		val brIdx = Output(UInt(3.W))
 		val crosslineJump = Output(Bool())
+		val bpuUpdate = Flipped(new BPUUpdate)
 	})
 
 	val flush = BoolStopWatch(io.flush, io.in.pc.valid, startHighPriority = true)
@@ -210,7 +211,7 @@ class BPU_inorder extends MarCoreModule {
 //	val flushBTB = WireInit(false.B)
 //	val flushTLB = WireInit(false.B)
 	btb.io.r.req.valid := io.in.pc.valid
-	btb.io.r.req.bits.setIdx = btbAddr.getIdx(io.in.pc.bits)
+	btb.io.r.req.bits.setIdx := btbAddr.getIdx(io.in.pc.bits)
 
 	val btbRead = Wire(btbEntry())
 	btbRead := btb.io.r.resp.data(0)
@@ -267,9 +268,9 @@ class BPU_inorder extends MarCoreModule {
 	/* update */
 	val btbWrite = WireInit(0.U.asTypeOf(btbEntry()))
 
-	Debug(io.bpuUpdate.valid, "[BTBUP] pc=%x tag=%x index=%x brIdx=%x tgt=%x type=%x\n",
-		io.bpuUpdate.pc, btbAddr.getIdx(io.bpuUpdate.pc), btbAddr.getIdx(io.bpuUpdate.pc),
-		Cat(io.bpuUpdate.pc(1), ~io.bpuUpdate.pc(1), io.bpuUpdate.actualTarget, io.bpuUpdate.btbType))
+//	Debug(io.bpuUpdate.valid, "[BTBUP] pc=%x tag=%x index=%x brIdx=%x tgt=%x type=%x\n",
+//		io.bpuUpdate.pc, btbAddr.getIdx(io.bpuUpdate.pc), btbAddr.getIdx(io.bpuUpdate.pc),
+//		Cat(io.bpuUpdate.pc(1), ~io.bpuUpdate.pc(1), io.bpuUpdate.actualTarget, io.bpuUpdate.btbType))
 
 	btbWrite.tag := btbAddr.getTag(io.bpuUpdate.pc)
 	btbWrite.target := io.bpuUpdate.actualTarget
