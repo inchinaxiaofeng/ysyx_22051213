@@ -197,7 +197,7 @@ class BPU_inorder extends MarCoreModule {
 	// BTB
 	val NRbtb = 512
 	val btbAddr = new TableAddr(log2Up(NRbtb))
-	val btbEntry() = new Bundle {
+	def btbEntry() = new Bundle {
 		val tag = UInt(btbAddr.tagBits.W)
 		val _type = UInt(2.W)
 		val target = UInt(VAddrBits.W)
