@@ -184,7 +184,7 @@ class BPU_embedded extends MarCoreModule {
 }
 
 class BPU_inorder extends MarCoreModule {
-	val io = IO(new Bunlde {
+	val io = IO(new Bundle {
 		val in = new Bundle { val pc = Flipped(Valid(UInt(VAddrBits.W))) }
 		val out = new RedirectIO
 		val flush = Input(Bool())
