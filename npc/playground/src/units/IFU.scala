@@ -14,13 +14,6 @@ trait HasResetVector {
 	val resetVector = Settings.getLong("ResetVector")
 }
 
-class ICacheUserBundle extends MarCoreModule {
-	val pc = UInt(VAddrBits.W)
-	val brIdx = UInt(4.W) // mark if an inst is predicted to branch
-	val pnpc = UInt(VAddrBits.W)
-	val instValid = UInt(4.W) // mark which part of this inst line is valid
-}
-
 class IFU_inorder extends MarCoreModule with HasResetVector {
 	val io = IO(new Bundle {
 		val imem = new CacheBus(addrBits = VAddrBits, userBits = ICacheUserBundleWidth)
@@ -81,9 +74,9 @@ class IFU_inorder extends MarCoreModule with HasResetVector {
 
 	io.out.bits := DontCare
 
-	Debug(io.imem.req.fire, "[IFI] pc %x redirect %x npc %x pc %x pnpc %x\n", io.imem.req.bits.addr, io.redirect.valid, npc, pc, bpu.io.out.target)
-	Debug(io.out.fire, "[IFO] pc %x inst %x npc %x\n", io.out.bits.pc, io.out.bits.instr, io.out.bits.pnpc, io.ipf)
-	Debug(io.redirect.valid, "[Redirect] target %x rtype %b\n", io.redirect.target, io.redirect.rtype)
+//	Debug(io.imem.req.fire, "[IFI] pc %x redirect %x npc %x pc %x pnpc %x\n", io.imem.req.bits.addr, io.redirect.valid, npc, pc, bpu.io.out.target)
+//	Debug(io.out.fire, "[IFO] pc %x inst %x npc %x\n", io.out.bits.pc, io.out.bits.instr, io.out.bits.pnpc, io.ipf)
+//	Debug(io.redirect.valid, "[Redirect] target %x rtype %b\n", io.redirect.target, io.redirect.rtype)
 
 	io.out.bits.instr := io.imem.resp.bits.rdata
 	io.imem.resp.bits.user.map{ case x =>
