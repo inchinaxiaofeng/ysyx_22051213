@@ -314,7 +314,7 @@ class BPU_inorder extends MarCoreModule {
 
 	val rasIdx = Mux(rasResetState, rasResetIdx, sp.value + 1.U)
 //	val rasWdata = Mux(rasResetState, 0.U, req.pc = Mux(io.bpuUpdate.isRVC, 2.U, 4.U))
-	val rasWdata = Mux(rasResetState, 0.U, io.bpuUpdate.pc = 4.U)
+	val rasWdata = Mux(rasResetState, 0.U, io.bpuUpdate.pc := 4.U)
 	val rasWen = rasResetState || (io.bpuUpdate.valid && (io.bpuUpdate.valid && (io.bpuUpdate.fuCtrl === ALUCtrl.call)))
 	when (rasWen) { ras.write(rasIdx, rasWdata) }
 	when (io.bpuUpdate.valid) {
@@ -327,6 +327,6 @@ class BPU_inorder extends MarCoreModule {
 	}
 	io.out.target := Mux(btbRead._type === BTBtype.R, rasTarget, btbRead.target)
 	io.brIdx := btbRead.brIdx & Cat(true.B, crosslineJump, Fill(2, io.out.valid))
-	io.out.valid := btbHit && Mux(btbRead._type === BTBtype.b, phtTaken)
+	io.out.valid := btbHit && Mux(btbRead._type === BTBtype.B, phtTaken, true.B && rasTarget =/= 0.U)
 	io.out.rtype := 0.U
 }
