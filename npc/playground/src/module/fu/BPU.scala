@@ -275,7 +275,8 @@ class BPU_inorder extends MarCoreModule {
 	btbWrite.tag := btbAddr.getTag(io.bpuUpdate.pc)
 	btbWrite.target := io.bpuUpdate.actualTarget
 	btbWrite._type := io.bpuUpdate.btbType
-	btbWrite.brIdx := Cat(io.bpuUpdate.pc(2,0)==="h6".U && !io.bpuUpdate.isRVC, io.bpuUpdate.pc(1), ~io.bpuUpdate.pc(1))
+//	btbWrite.brIdx := Cat(io.bpuUpdate.pc(2,0)==="h6".U && !io.bpuUpdate.isRVC, io.bpuUpdate.pc(1), ~io.bpuUpdate.pc(1))
+	btbWrite.brIdx := Cat(io.bpuUpdate.pc(2,0)==="h6".U, io.bpuUpdate.pc(1), ~io.bpuUpdate.pc(1))
 	btbWrite.valid := true.B
 
 	btb.io.w.req.valid := io.bpuUpdate.isMissPredict && io.bpuUpdate.valid
@@ -312,7 +313,8 @@ class BPU_inorder extends MarCoreModule {
 	}
 
 	val rasIdx = Mux(rasResetState, rasResetIdx, sp.value + 1.U)
-	val rasWdata = Mux(rasResetState, 0.U, req.pc = Mux(io.bpuUpdate.isRVC, 2.U, 4.U))
+//	val rasWdata = Mux(rasResetState, 0.U, req.pc = Mux(io.bpuUpdate.isRVC, 2.U, 4.U))
+	val rasWdata = Mux(rasResetState, 0.U, req.pc = 4.U)
 	val rasWen = rasResetState || (io.bpuUpdate.valid && (io.bpuUpdate.valid && (io.bpuUpdate.fuCtrl === ALUCtrl.call)))
 	when (rasWen) { ras.write(rasIdx, rasWdata) }
 	when (io.bpuUpdate.valid) {
