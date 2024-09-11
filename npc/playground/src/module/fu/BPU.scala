@@ -276,7 +276,7 @@ class BPU_inorder extends MarCoreModule {
 	btbWrite.target := io.bpuUpdate.actualTarget
 	btbWrite._type := io.bpuUpdate.btbType
 //	btbWrite.brIdx := Cat(io.bpuUpdate.pc(2,0)==="h6".U && !io.bpuUpdate.isRVC, io.bpuUpdate.pc(1), ~io.bpuUpdate.pc(1))
-	btbWrite.brIdx := Cat(io.bpuUpdate.pc(2,0)==="h6".U && !io.bpuUpdate.isRVC, io.bpuUpdate.pc(1), ~io.bpuUpdate.pc(1))
+	btbWrite.brIdx := Cat(io.bpuUpdate.pc(2,0)==="h6".U, io.bpuUpdate.pc(1), ~io.bpuUpdate.pc(1))
 	btbWrite.valid := true.B
 
 	btb.io.w.req.valid := io.bpuUpdate.isMissPredict && io.bpuUpdate.valid
@@ -326,7 +326,7 @@ class BPU_inorder extends MarCoreModule {
 		}
 	}
 	io.out.target := Mux(btbRead._type === BTBtype.R, rasTarget, btbRead.target)
-	io.out.brIdx := btbRead.brIdx & Cat(true.B, crosslineJump, Fill(2, io.out.valid))
+	io.brIdx := btbRead.brIdx & Cat(true.B, crosslineJump, Fill(2, io.out.valid))
 	io.out.valid := btbHit && Mux(btbRead._type === BTBtype.b, phtTaken)
 	io.out.rtype := 0.U
 }
