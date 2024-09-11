@@ -81,7 +81,7 @@ class BPU_embedded extends MarCoreModule {
 	// Since there is one cycle latency to read SyncReadMem,
 	// we should latch the input PC for one cycle
 	val pcLatch = RegEnable(io.in.pc.bits, io.in.pc.valid)
-	val	btbHit = btbRead.tag === btbAddr.getTag(pcLatch) && !flush && RegNext(btb.io.r.req.ready, init = false.B)
+	val btbHit = btbRead.tag === btbAddr.getTag(pcLatch) && !flush && RegNext(btb.io.r.req.ready, init = false.B)
 
 	/* PHT, 2 bits */
 	val phtLEN = 2
@@ -314,7 +314,7 @@ class BPU_inorder extends MarCoreModule {
 
 	val rasIdx = Mux(rasResetState, rasResetIdx, sp.value + 1.U)
 //	val rasWdata = Mux(rasResetState, 0.U, req.pc = Mux(io.bpuUpdate.isRVC, 2.U, 4.U))
-	val rasWdata = Mux(rasResetState, 0.U, io.bpuUpdate.pc := 4.U)
+	val rasWdata = Mux(rasResetState, 0.U, io.bpuUpdate.pc + 4.U)
 	val rasWen = rasResetState || (io.bpuUpdate.valid && (io.bpuUpdate.valid && (io.bpuUpdate.fuCtrl === ALUCtrl.call)))
 	when (rasWen) { ras.write(rasIdx, rasWdata) }
 	when (io.bpuUpdate.valid) {

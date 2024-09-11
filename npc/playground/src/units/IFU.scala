@@ -73,8 +73,8 @@ class IFU_inorder extends MarCoreModule with HasResetVector {
 		len = 1.U,
 		size = "b10".U,
 		last = true.B,
-		write = false.B
-		user = Cat(brIdx(3,0), npc(VAddrBits-1, 0), pc(VAddrBits-1, 0))
+		write = false.B,
+		user = Cat(brIdx(3,0), pc(VAddrBits-1, 0), npc(VAddrBits-1, 0))
 		)
 	io.imem.req.valid := io.out.ready
 	io.imem.req.ready := io.out.ready || io.flushVec(0)
