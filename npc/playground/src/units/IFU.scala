@@ -78,7 +78,7 @@ class IFU_inorder extends MarCoreModule with HasResetVector {
 //	Debug(io.out.fire, "[IFO] pc %x inst %x npc %x\n", io.out.bits.pc, io.out.bits.instr, io.out.bits.pnpc, io.ipf)
 //	Debug(io.redirect.valid, "[Redirect] target %x rtype %b\n", io.redirect.target, io.redirect.rtype)
 
-	io.out.bits.instr := io.imem.resp.bits.rdata
+	io.out.bits.instr := io.imem.resp.bits.data
 	io.imem.resp.bits.user.map{ case x =>
 		io.out.bits.brIdx := x(VAddrBits*2+3, VAddrBits*2)
 		io.out.bits.pc := x(2*VAddrBits-1, VAddrBits)
