@@ -33,7 +33,7 @@ void init_proc() {
     // naive_uload(NULL, "/bin/event-test");
     // naive_uload(NULL, "/bin/bmp-test");
     // naive_uload(NULL, "/bin/fixedpt-test");
-    // naive_uload(NULL, "/bin/nslider"); // FIXME
+    naive_uload(NULL, "/bin/nslider"); // FIXME
     // naive_uload(NULL, "/bin/menu"); // FIXME
     // naive_uload(NULL, "/bin/nterm"); // FIXME
     // naive_uload(NULL, "/bin/bird");
