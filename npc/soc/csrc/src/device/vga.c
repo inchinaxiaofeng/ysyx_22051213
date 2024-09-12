@@ -5,17 +5,15 @@
 #define SCREEN_H (MUXDEF(CONFIG_VGA_SIZE_800x600, 600, 300))
 
 static uint32_t screen_width() {
-	return MUXDEF(CONFIG_TARGET_AM, 
-		io_read(AM_GPU_CONFIG).width, SCREEN_W);
+    return MUXDEF(CONFIG_TARGET_AM, io_read(AM_GPU_CONFIG).width, SCREEN_W);
 }
 
 static uint32_t screen_height() {
-	return MUXDEF(CONFIG_TARGET_AM,
-		io_read(AM_GPU_CONFIG).height, SCREEN_H);
+    return MUXDEF(CONFIG_TARGET_AM, io_read(AM_GPU_CONFIG).height, SCREEN_H);
 }
 
 static uint32_t screen_size() {
-	return screen_width() * screen_height() * sizeof(uint32_t);
+    return screen_width() * screen_height() * sizeof(uint32_t);
 }
 
 static void *vmem = NULL;
@@ -26,66 +24,62 @@ static uint32_t *vgactl_port_base = NULL;
 #include <SDL2/SDL.h>
 
 static SDL_Renderer *renderer = NULL; // 渲染管线
-static SDL_Texture *texture = NULL; // 纹理
+static SDL_Texture *texture = NULL;   // 纹理
 
 static void init_screen() {
-	Log("Init screen...");
-	SDL_Window *window = NULL;
-	char title[128];
-	sprintf(title, "%s-NPC", str(__GUEST_ISA__));
-	SDL_Init(SDL_INIT_VIDEO);
-	SDL_CreateWindowAndRenderer(
-		SCREEN_W * (MUXDEF(CONFIG_VGA_SIZE_400x300, 2, 1)),
-		SCREEN_H * (MUXDEF(CONFIG_VGA_SIZE_400x300, 2, 1)),
-		0, &window, &renderer
-	);
-	SDL_SetWindowTitle(window, title);
-	texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888,
-		SDL_TEXTUREACCESS_STATIC, SCREEN_W, SCREEN_H);
-	// texture 是一个 SDL_Texture 类型的全局变量，用于保存屏幕缓冲区的纹理
-	// SDL_Texture 是 SDL 库中用于表示纹理数据的结构体，
-	// 其中就包含了纹理的像素格式，访问方式，宽度和高度等信息，可以用于在屏幕上显示图像和动画
+    Log("Init screen...");
+    SDL_Window *window = NULL;
+    char title[128];
+    sprintf(title, "%s-NPC", str(__GUEST_ISA__));
+    SDL_Init(SDL_INIT_VIDEO);
+    SDL_CreateWindowAndRenderer(
+        SCREEN_W * (MUXDEF(CONFIG_VGA_SIZE_400x300, 2, 1)),
+        SCREEN_H * (MUXDEF(CONFIG_VGA_SIZE_400x300, 2, 1)), 0, &window,
+        &renderer);
+    SDL_SetWindowTitle(window, title);
+    texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888,
+                                SDL_TEXTUREACCESS_STATIC, SCREEN_W, SCREEN_H);
+    // texture 是一个 SDL_Texture 类型的全局变量，用于保存屏幕缓冲区的纹理
+    // SDL_Texture 是 SDL 库中用于表示纹理数据的结构体，
+    // 其中就包含了纹理的像素格式，访问方式，宽度和高度等信息，可以用于在屏幕上显示图像和动画
 }
 
 static inline void update_screen() {
-	SDL_UpdateTexture(texture, NULL, vmem, 
-		SCREEN_W * sizeof(uint32_t));
-	SDL_RenderClear(renderer);
-	SDL_RenderCopy(renderer, texture, NULL, NULL);
-	SDL_RenderPresent(renderer);
+    SDL_UpdateTexture(texture, NULL, vmem, SCREEN_W * sizeof(uint32_t));
+    SDL_RenderClear(renderer);
+    SDL_RenderCopy(renderer, texture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 }
 #else
 static void init_screen() {}
 
 static inline void update_screen() {
-	io_write(AM_GPU_FBDRAW, 0, 0, vmem,
-		screen_width(), screen_height(), true);
+    io_write(AM_GPU_FBDRAW, 0, 0, vmem, screen_width(), screen_height(), true);
 }
 #endif
 #endif
 
 void vga_update_screen() {
-	if (vgactl_port_base[1]) { // sync reg (in gpu)
-		update_screen();
-		vgactl_port_base[1] = false;
-	}
+    if (vgactl_port_base[1]) { // sync reg (in gpu)
+        Log("Update");
+        update_screen();
+        vgactl_port_base[1] = false;
+    }
 }
 
 void init_vga() {
-	Log("Init VGA...");
-	vgactl_port_base = (uint32_t *)new_space(8);
-	vgactl_port_base[0] = (screen_width() << 16) | screen_height(); // 将长宽信息通过一个寄存器传递
+    Log("Init VGA...");
+    vgactl_port_base = (uint32_t *)new_space(8);
+    vgactl_port_base[0] = (screen_width() << 16) |
+                          screen_height(); // 将长宽信息通过一个寄存器传递
 #ifdef CONFIG_HAS_PORT_IO
-	add_pio_map("vgactl", CONFIG_VGA_CTL_PORT, 
-		vgactl_port_base, 8, NULL);
+    add_pio_map("vgactl", CONFIG_VGA_CTL_PORT, vgactl_port_base, 8, NULL);
 #else
-	add_mmio_map("vgactl", CONFIG_VGA_CTL_MMIO,
-		vgactl_port_base, 8, NULL);
+    add_mmio_map("vgactl", CONFIG_VGA_CTL_MMIO, vgactl_port_base, 8, NULL);
 #endif
 
-	vmem = new_space(screen_size());
-	add_mmio_map("vmem", CONFIG_FB_ADDR, 
-		vmem, screen_size(), NULL);
-	IFDEF(CONFIG_VGA_SHOW_SCREEN, init_screen());
-	IFDEF(CONFIG_VGA_SHOW_SCREEN, memset(vmem, 0, screen_size()));
+    vmem = new_space(screen_size());
+    add_mmio_map("vmem", CONFIG_FB_ADDR, vmem, screen_size(), NULL);
+    IFDEF(CONFIG_VGA_SHOW_SCREEN, init_screen());
+    IFDEF(CONFIG_VGA_SHOW_SCREEN, memset(vmem, 0, screen_size()));
 }
