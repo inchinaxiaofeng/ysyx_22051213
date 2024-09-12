@@ -60,10 +60,11 @@ static inline void update_screen() {
 #endif
 
 void vga_update_screen() {
-    //    if (vgactl_port_base[1]) { // sync reg (in gpu)
-    update_screen();
-    vgactl_port_base[1] = false;
-    //    }
+    if (vgactl_port_base[1]) { // sync reg (in gpu)
+        assert(0);
+        update_screen();
+        vgactl_port_base[1] = false;
+    }
 }
 
 void init_vga() {
