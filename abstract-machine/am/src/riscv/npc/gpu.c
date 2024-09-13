@@ -30,13 +30,13 @@ void __am_gpu_config(AM_GPU_CONFIG_T *cfg) {
 
 void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl) {
     int i, j;
-    uint32_t *pixels = ctl->pixels;
-    int x = ctl->x, y = ctl->y;
-    int w = ctl->w, h = ctl->h;
-    bool sync = ctl->sync;
-    uint32_t *fb;
+    uint32_t *pixels = ctl->pixels; // 获取像素数据的指针
+    int x = ctl->x, y = ctl->y;     // 获取绘制区的左上角坐标
+    int w = ctl->w, h = ctl->h;     // 获取绘制区的宽度和高度
+    bool sync = ctl->sync;          // 是否需要刷新
+    uint32_t *fb;                   // 帧缓冲
 
-    int idx;
+    int idx; // 计算当前下标
 
     for (i = 0; i < h; i++) {
         for (j = 0; j < w; j++) {
