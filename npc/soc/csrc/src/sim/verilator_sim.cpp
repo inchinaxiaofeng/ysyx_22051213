@@ -38,7 +38,6 @@ void debug_bus_stop() {
 
 inline word_t soc_ram(paddr_t raddr, int ren, paddr_t waddr, word_t wdata,
                       int wen) {
-    paddr_t modified_waddr = waddr;
     int write_len;
     word_t ret;
     switch (wen) {
@@ -55,14 +54,10 @@ inline word_t soc_ram(paddr_t raddr, int ren, paddr_t waddr, word_t wdata,
         break;
     case 192: // b1100_0000
         write_len = 2;
-        modified_waddr += 6;
         break;
     case 240: // b1111_0000
         write_len = 4;
-        modified_waddr += 4;
-        Log("wen %b waddr %x modified %x len %d", wen, waddr, modified_waddr,
-            write_len);
-
+        Log("wen %b waddr %x len %d", wen, waddr, write_len);
         break;
     case 255:
         write_len = 8;
