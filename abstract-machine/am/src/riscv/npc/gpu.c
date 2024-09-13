@@ -10,13 +10,14 @@
 #define HEIGHT 300
 
 void __am_gpu_init() {
+
+    assert(0);
     int i;
     int w = 400;
     int h = 300;
     uint32_t *fb = (uint32_t *)(uintptr_t)FB_ADDR;
     for (i = 0; i < w * h; i++)
         fb[i] = i;
-    assert(0);
     outl(SYNC_ADDR, 1);
 }
 
