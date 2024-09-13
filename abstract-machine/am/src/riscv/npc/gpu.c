@@ -3,7 +3,7 @@
 #include <klib.h>
 
 #define VGACTL_ADDR 0xa0000100
-#define SYNC_ADDR (VGACTL_ADDR + 4)
+#define SYNC_ADDR (VGACTL_ADDR + 8)
 #define FB_ADDR 0xa1000000
 
 #define WIDTH 400
