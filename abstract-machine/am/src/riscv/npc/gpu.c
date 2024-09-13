@@ -20,11 +20,12 @@ void __am_gpu_init() {
 }
 
 void __am_gpu_config(AM_GPU_CONFIG_T *cfg) {
-    uint32_t config_info = inl(VGACTL_ADDR);
-    *cfg = (AM_GPU_CONFIG_T){.present = true,
-                             .has_accel = false,
-                             .width = config_info >> 16,
-                             .height = (config_info << 16) >> 16,
+    uint32_t config_info =
+        inl(VGACTL_ADDR); // 从MMIO中VGA约定的地址读取设备信息
+    *cfg = (AM_GPU_CONFIG_T){.present = true,    // 表示可用
+                             .has_accel = false, // 表示是否支持硬件加速
+                             .width = config_info >> 16,          // 表示宽
+                             .height = (config_info << 16) >> 16, // 表示高
                              .vmemsz = 0};
 }
 
@@ -49,7 +50,7 @@ void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl) {
     }
 
     if (sync) {
-        outl(SYNC_ADDR, 1);
+        outl(SYNC_ADDR + 4, 1);
     }
 }
 
