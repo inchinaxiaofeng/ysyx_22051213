@@ -89,8 +89,6 @@ void sys_write(Context *c) {
     //   ret = c->GPR4;
     // } else ret = -1;
 
-    Log("Sys_Write FileNO:%d", c->GPR2);
-
     ret = fs_write(c->GPR2, (void *)c->GPR3, c->GPR4);
 
 #ifdef STRACE
