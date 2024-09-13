@@ -58,6 +58,9 @@ word_t map_read(paddr_t addr, int len, IOMap *map) {
 }
 
 void map_write(paddr_t addr, int len, word_t data, IOMap *map) {
+    if (!(len >= 1 && len <= 8)) {
+        Log("Addr %x len %d data %x", addr, len, data);
+    }
     assert(len >= 1 && len <= 8);
     paddr_t offset = addr - map->low;
     host_write(map->space + offset, len, data);
