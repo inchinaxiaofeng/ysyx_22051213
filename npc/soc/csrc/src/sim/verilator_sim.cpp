@@ -41,6 +41,8 @@ inline word_t soc_ram(paddr_t raddr, int ren, paddr_t waddr, word_t wdata,
     int write_len;
     word_t ret;
     switch (wen) {
+    case 0:
+        break;
     case 1:
         write_len = 1;
         break;
