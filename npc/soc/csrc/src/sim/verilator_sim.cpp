@@ -42,22 +42,22 @@ inline word_t soc_ram(paddr_t raddr, int ren, paddr_t waddr, word_t wdata,
     int write_len;
     word_t ret;
     switch (wen) {
-    case 0:
+    case 0: // b0000_0000
         break;
-    case 1:
+    case 1: // b0000_0001
         write_len = 1;
         break;
-    case 3:
+    case 3: // b0000_0011
         write_len = 2;
         break;
-    case 15:
+    case 15: // b0000_1111
         write_len = 4;
         break;
-    case 192:
+    case 192: // b1100_0000
         write_len = 2;
         modified_waddr += 6;
         break;
-    case 240:
+    case 240: // b1111_0000
         write_len = 4;
         modified_waddr += 4;
         break;
@@ -70,7 +70,7 @@ inline word_t soc_ram(paddr_t raddr, int ren, paddr_t waddr, word_t wdata,
         break;
     }
     if (wen) {
-        paddr_write(waddr, write_len, wdata);
+        paddr_write(modified_waddr, write_len, wdata);
     }
     if (ren) {
         ret = paddr_read(raddr, 8);
