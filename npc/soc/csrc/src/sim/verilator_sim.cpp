@@ -52,6 +52,9 @@ inline word_t soc_ram(paddr_t raddr, int ren, paddr_t waddr, word_t wdata,
     case 15:
         write_len = 4;
         break;
+    case 240:
+        write_len = break;
+
     case 255:
         write_len = 8;
         break;
