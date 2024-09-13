@@ -48,7 +48,7 @@ void init_map() {
 // 映射的訪問接口，用於將地址addr映射到map所指示的目標空間， 並進行訪問
 // 访问时, 可能会触发相应的回调函数, 对设备和目标空间的状态进行更新.
 word_t map_read(paddr_t addr, int len, IOMap *map) {
-    // assert(len >= 1 && len <= 8);
+    assert(len >= 1 && len <= 8);
     check_bound(map, addr);
     paddr_t offset = addr - map->low;
     // prepare data to read
@@ -58,7 +58,7 @@ word_t map_read(paddr_t addr, int len, IOMap *map) {
 }
 
 void map_write(paddr_t addr, int len, word_t data, IOMap *map) {
-    // assert(len >= 1 && len <= 8);
+    assert(len >= 1 && len <= 8);
     paddr_t offset = addr - map->low;
     host_write(map->space + offset, len, data);
     invoke_callback(map->callback, offset, len, true);
