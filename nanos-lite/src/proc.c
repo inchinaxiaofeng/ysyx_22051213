@@ -33,10 +33,10 @@ void init_proc() {
     // naive_uload(NULL, "/bin/event-test");
     // naive_uload(NULL, "/bin/bmp-test");
     // naive_uload(NULL, "/bin/fixedpt-test");
-    // naive_uload(NULL, "/bin/nslider"); // FIXME @VGA
+    naive_uload(NULL, "/bin/nslider"); // FIXME @VGA
     // naive_uload(NULL, "/bin/menu"); // FIXME @VGA
     // naive_uload(NULL, "/bin/nterm"); // FIXME @VGA
-    naive_uload(NULL, "/bin/bird"); // FIXME @VGA
+    // naive_uload(NULL, "/bin/bird"); // FIXME @VGA
 }
 
 Context *schedule(Context *prev) { return NULL; }
