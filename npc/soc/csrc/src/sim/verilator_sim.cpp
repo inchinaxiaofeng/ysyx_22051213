@@ -58,10 +58,11 @@ inline word_t soc_ram(paddr_t raddr, int ren, paddr_t waddr, word_t wdata,
         modified_waddr += 6;
         break;
     case 240: // b1111_0000
-        Log("wen %b waddr %x modified %x len %d", wen, waddr, modified_waddr,
-            write_len);
         write_len = 4;
         modified_waddr += 4;
+        Log("wen %b waddr %x modified %x len %d", wen, waddr, modified_waddr,
+            write_len);
+
         break;
     case 255:
         write_len = 8;
