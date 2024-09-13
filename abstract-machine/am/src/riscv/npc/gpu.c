@@ -50,7 +50,6 @@ void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl) {
     }
 
     if (sync) {
-        assert(0);
         outl(SYNC_ADDR, 1);
     }
 }
