@@ -46,6 +46,8 @@ void init_fs() {
     AM_GPU_CONFIG_T cfg = io_read(AM_GPU_CONFIG);
 
     file_table[FD_FB].size = cfg.width * cfg.height * 4; // 方案1
+    Log("FBuffer size=%x width=%x height=%x", file_table[FD_FB].size, cfg.width,
+        cfg.height);
     // file_table[FD_FB].size = cfg.width * cfg.height;     // 方案2
 }
 
