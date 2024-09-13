@@ -20,7 +20,6 @@ void __am_gpu_init() {
 }
 
 void __am_gpu_config(AM_GPU_CONFIG_T *cfg) {
-    assert(0);
     uint32_t config_info =
         inl(VGACTL_ADDR); // 从MMIO中VGA约定的地址读取设备信息
     *cfg = (AM_GPU_CONFIG_T){.present = true,    // 表示可用
@@ -51,6 +50,7 @@ void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl) {
     }
 
     if (sync) {
+        assert(0);
         outl(SYNC_ADDR, 1);
     }
 }
