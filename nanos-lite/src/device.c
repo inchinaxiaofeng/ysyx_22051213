@@ -64,7 +64,6 @@ extern size_t open_offset;
 /// @param len 寫書數據的長度
 /// @return [UB]總是返回0
 size_t fb_write(const void *buf, size_t offset, size_t len) {
-    assert(0);
     assert(NULL != buf);
 
     AM_GPU_CONFIG_T cfg = io_read(AM_GPU_CONFIG);
