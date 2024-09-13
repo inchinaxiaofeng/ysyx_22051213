@@ -45,10 +45,10 @@ size_t open_offset = 0;
 void init_fs() {
     AM_GPU_CONFIG_T cfg = io_read(AM_GPU_CONFIG);
 
-    file_table[FD_FB].size = cfg.width * cfg.height * 4; // 方案1
+    // file_table[FD_FB].size = cfg.width * cfg.height * 4; // 方案1
+    file_table[FD_FB].size = cfg.width * cfg.height; // 方案2
     Log("FBuffer size=%d width=%d height=%d", file_table[FD_FB].size, cfg.width,
         cfg.height);
-    // file_table[FD_FB].size = cfg.width * cfg.height;     // 方案2
 }
 
 #ifdef STRACE
