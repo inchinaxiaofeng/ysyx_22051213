@@ -54,6 +54,8 @@ inline word_t soc_ram(paddr_t raddr, int ren, paddr_t waddr, word_t wdata,
         write_len = 8;
         break;
     default:
+        Log("Spec LEN");
+        assert(0);
         write_len = 0;
         break;
     }
