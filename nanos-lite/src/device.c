@@ -72,17 +72,17 @@ size_t fb_write(const void *buf, size_t offset, size_t len) {
     fbd.pixels = (void *)buf;
     fbd.sync = true;
 
-    // // 方案1：只寫一次w，使用循環寫完所有，支持native
-    // fbd.x = (offset / 4) % cfg.width;
-    // fbd.y = (offset / 4) / cfg.width;
-    // fbd.w = len / 4;
-    // fbd.h = 1;
+    // 方案1：只寫一次w，使用循環寫完所有，支持native
+    fbd.x = (offset / 4) % cfg.width;
+    fbd.y = (offset / 4) / cfg.width;
+    fbd.w = len / 4;
+    fbd.h = 1;
 
-    // 方案2：使用高32位ie存儲w，低32位存儲h，但是這個方法不支持native
-    fbd.x = offset % cfg.width;
-    fbd.y = offset / cfg.width;
-    fbd.w = len >> 32;                // 高32位
-    fbd.h = len & 0x00000000FFFFFFFF; // 低32位
+    // // 方案2：使用高32位ie存儲w，低32位存儲h，但是這個方法不支持native
+    // fbd.x = offset % cfg.width;
+    // fbd.y = offset / cfg.width;
+    // fbd.w = len >> 32;                // 高32位
+    // fbd.h = len & 0x00000000FFFFFFFF; // 低32位
 
     io_write(AM_GPU_FBDRAW, fbd.x, fbd.y, fbd.pixels, fbd.w, fbd.h, fbd.sync);
     open_offset = offset + len;
