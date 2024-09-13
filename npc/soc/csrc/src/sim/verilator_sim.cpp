@@ -68,7 +68,7 @@ inline word_t soc_ram(paddr_t raddr, int ren, paddr_t waddr, word_t wdata,
         break;
     }
     if (wen) {
-        paddr_write(modified_waddr, write_len, wdata);
+        paddr_write(waddr, write_len, wdata);
     }
     if (ren) {
         ret = paddr_read(raddr, 8);
