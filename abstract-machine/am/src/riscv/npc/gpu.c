@@ -10,8 +10,6 @@
 #define HEIGHT 300
 
 void __am_gpu_init() {
-
-    assert(0);
     int i;
     int w = 400;
     int h = 300;
@@ -22,6 +20,7 @@ void __am_gpu_init() {
 }
 
 void __am_gpu_config(AM_GPU_CONFIG_T *cfg) {
+    assert(0);
     uint32_t config_info =
         inl(VGACTL_ADDR); // 从MMIO中VGA约定的地址读取设备信息
     *cfg = (AM_GPU_CONFIG_T){.present = true,    // 表示可用
