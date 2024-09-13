@@ -31,9 +31,9 @@ void init_proc() {
     // naive_uload(NULL, "/bin/file-test");
     // naive_uload(NULL, "/bin/timer-test");
     // naive_uload(NULL, "/bin/event-test");
-    // naive_uload(NULL, "/bin/bmp-test"); // FIXME @LEN
+    naive_uload(NULL, "/bin/bmp-test"); // FIXME @LEN
     // naive_uload(NULL, "/bin/fixedpt-test");
-    naive_uload(NULL, "/bin/nslider"); // FIXME @VGA&LEN
+    // naive_uload(NULL, "/bin/nslider"); // FIXME @VGA&LEN
     // naive_uload(NULL, "/bin/menu"); // FIXME @VGA
     // naive_uload(NULL, "/bin/nterm"); // FIXME @VGA
     // naive_uload(NULL, "/bin/bird"); // FIXME @VGA
