@@ -34,7 +34,7 @@ static void sh_printf(const char *format, ...) {
 }
 
 static void sh_banner() {
-    sh_printf("Built-in Shell in NTerm (NJU Terminal) TEST\n\n");
+    sh_printf("Built-in Shell in NTerm (NJU Terminal)\n\n");
 }
 
 static void sh_prompt() { sh_printf("sh> "); }
@@ -53,7 +53,7 @@ static void sh_handle_cmd(const char *_cmd) {
     int i = 0;
     for (; NR_CMD > i; i++) {
         if (0 == strcmp(cmd, cmd_table[i].name)) {
-            if (0 > cmd_table[i].handler(args))
+            if (0 == cmd_table[i].handler(args))
                 return;
             break;
         }
