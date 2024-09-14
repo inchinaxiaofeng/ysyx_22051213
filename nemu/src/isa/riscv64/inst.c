@@ -150,14 +150,14 @@ static int decode_exec(Decode *s) {
             R(rd) = UEXT(src1 >> BITS(s->isa.inst.val, 25, 20), 64)); // FIXME
     INSTPAT("0000000 ????? ????? 001 ????? 00110 11", slliw, I,
             R(rd) =
-                SEXT(BITS(src1, 31, 0) << BITS(s->isa.inst.val, 24, 20), 64));
+                SEXT(BITS(src1, 31, 0) << BITS(s->isa.inst.val, 24, 20), 32));
     INSTPAT("0000000 ????? ????? 101 ????? 00110 11", srliw, I,
             R(rd) =
-                SEXT(BITS(src1, 31, 0) >> BITS(s->isa.inst.val, 24, 20), 64));
+                SEXT(BITS(src1, 31, 0) >> BITS(s->isa.inst.val, 24, 20), 32));
     INSTPAT("0100000 ????? ????? 101 ????? 00110 11", sraiw, I,
             R(rd) =
                 SEXT((signed)BITS(src1, 31, 0) >> BITS(s->isa.inst.val, 24, 20),
-                     64));
+                     32));
 
     INSTPAT("??????? ????? ????? ??? ????? 01101 11", lui, U, R(rd) = imm);
     INSTPAT("??????? ????? ????? ??? ????? 00101 11", auipc, U,
