@@ -61,7 +61,6 @@ static inline void update_screen() {
 
 void vga_update_screen() {
     if (vgactl_port_base[1]) { // sync reg (in gpu)
-        Log("Update");
         update_screen();
         vgactl_port_base[1] = false;
     }

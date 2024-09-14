@@ -87,8 +87,9 @@ size_t fb_write(const void *buf, size_t offset, size_t len) {
     io_write(AM_GPU_FBDRAW, fbd.x, fbd.y, fbd.pixels, fbd.w, fbd.h, fbd.sync);
     open_offset = offset + len;
 
-    Log("gpu frame write at position (x,y)=(%d,%d), size (w,h)=(%d,%d)", fbd.x,
-        fbd.y, fbd.w, fbd.h);
+    //    Log("gpu frame write at position (x,y)=(%d,%d), size (w,h)=(%d,%d)",
+    //    fbd.x,
+    //        fbd.y, fbd.w, fbd.h);
     return 0;
 }
 
