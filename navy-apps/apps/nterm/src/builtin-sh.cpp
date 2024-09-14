@@ -41,11 +41,11 @@ static void sh_prompt() { sh_printf("sh> "); }
 
 static void sh_handle_cmd(const char *_cmd) {
     sh_printf("len %d, last char:'%c', full str:'%s'\n", strlen(_cmd),
-              _cmd + sizeof(char *) * strlen(_cmd), _cmd);
+              _cmd + sizeof(char *) * strlen(_cmd) - 1, _cmd);
     char *str = (char *)_cmd;
     *(str + sizeof(char *) * strlen(str) - 1) = '\0';
 
-    sh_printf("%s\n", str);
+    sh_printf("[%s]\n", str);
     char *cmd_end = (char *)str + strlen(str);
     char *cmd = strtok((char *)str, " ");
     if (NULL == cmd)
