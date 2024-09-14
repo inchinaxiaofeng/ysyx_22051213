@@ -13,9 +13,9 @@ static struct {
     const char *man;
     int (*handler)(char *);
 } cmd_table[] = {
-    {"help", "help [-dms] [模式 ...]",
+    {"help", "help [-dms] [mode ...]",
      "Display information about builtin commands.", "No entry", cmd_help},
-    {"echo", "echo [-neE] [参数 ...]",
+    {"echo", "echo [-neE] [args ...]",
      "Write arguments to the standard output.", "No entry", cmd_echo}};
 #define NR_CMD 2
 
