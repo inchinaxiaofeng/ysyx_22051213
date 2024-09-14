@@ -40,8 +40,12 @@ static void sh_banner() {
 static void sh_prompt() { sh_printf("sh> "); }
 
 static void sh_handle_cmd(const char *_cmd) {
+    sh_printf("Begin pos %p, end pos %p", _cmd, _cmd + strlen(_cmd));
     sh_printf("len %d, last char:'%c', full str:'%s'\n", strlen(_cmd),
-              _cmd + sizeof(char *) * strlen(_cmd) - 1, _cmd);
+              _cmd + strlen(_cmd) - 1, _cmd);
+    sh_printf("%c,%c,%c,%c,%c\n", _cmd, _cmd + 1, _cmd + 2, _cmd + 3, _cmd + 4);
+
+    // Debug
     char *str = (char *)_cmd;
     *(str + sizeof(char *) * strlen(str) - 1) = '\0';
 
