@@ -6,9 +6,6 @@
 static int cmd_help(char *);
 static int cmd_echo(char *);
 
-static int cmd_help(char *args) { return 0; }
-static int cmd_echo(char *args) { return 0; }
-
 static struct {
     const char *name;
     const char *shortIntro;
@@ -41,8 +38,6 @@ static void sh_prompt() { sh_printf("sh> "); }
 
 static void sh_handle_cmd(const char *_cmd) {
     char *str = strtok((char *)_cmd, "\n");
-
-    sh_printf("[%s]\n", str);
     char *cmd_end = (char *)str + strlen(str);
     char *cmd = strtok((char *)str, " ");
     if (NULL == cmd)
@@ -53,8 +48,8 @@ static void sh_handle_cmd(const char *_cmd) {
         args = NULL;
     }
 
-    int i = 0;
-    for (; NR_CMD > i; i++) {
+    int i;
+    for (i = 0; NR_CMD > i; i++) {
         if (0 == strcmp(cmd, cmd_table[i].name)) {
             if (0 == cmd_table[i].handler(args))
                 return;
@@ -86,3 +81,18 @@ void builtin_sh_run() {
         refresh_terminal();
     }
 }
+
+static int cmd_help(char *args) {
+    char *arg = strtok(NULL, " ");
+    int i;
+    if (NULL == arg) {
+        for (i = 0; i < NR_CMD; i++) {
+            sh_printf("%s\n", cmd_table[i].shortIntro);
+        }
+    } else {
+        sh_printf("Not support yet.\n");
+    }
+    return 0;
+}
+
+static int cmd_echo(char *args) { return 0; }
