@@ -40,9 +40,10 @@ static void sh_banner() {
 static void sh_prompt() { sh_printf("sh> "); }
 
 static void sh_handle_cmd(const char *_cmd) {
-    sh_printf("%s\n", _cmd);
-    char *cmd_end = (char *)_cmd + strlen(_cmd);
-    char *cmd = strtok((char *)_cmd, " ");
+    char *str = (char *)_cmd;
+    *(str + sizeof(str) * strlen(str)) = '\0';
+    char *cmd_end = (char *)str + strlen(str);
+    char *cmd = strtok((char *)str, " ");
     if (NULL == cmd)
         return;
 
