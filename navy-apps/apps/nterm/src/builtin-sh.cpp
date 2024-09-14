@@ -11,7 +11,7 @@ static int cmd_echo(char *args) { return 0; }
 
 static struct {
     const char *name;
-    const char *short;
+    const char *shortIntro;
     const char *description;
     const char *man;
     int (*handler)(char *);
@@ -40,8 +40,8 @@ static void sh_banner() {
 static void sh_prompt() { sh_printf("sh> "); }
 
 static void sh_handle_cmd(const char *_cmd) {
-    char *cmd_end = _cmd + strlen(_cmd);
-    char *cmd = strtok(_cmd, " ");
+    char *cmd_end = (char *)_cmd + strlen(_cmd);
+    char *cmd = strtok((char *)_cmd, " ");
     if (NULL == cmd)
         return;
 
