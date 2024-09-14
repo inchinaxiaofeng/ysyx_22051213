@@ -147,7 +147,7 @@ static int decode_exec(Decode *s) {
     INSTPAT("000000? ????? ????? 101 ????? 00100 11", srli, I,
             R(rd) = src1 >> BITS(s->isa.inst.val, 25, 20));
     INSTPAT("010000? ????? ????? 101 ????? 00100 11", srai, I,
-            R(rd) = UEXT((signed)src1 >> BITS(s->isa.inst.val, 25, 20), 64));
+            R(rd) = UEXT(src1 >> BITS(s->isa.inst.val, 25, 20), 64));
     INSTPAT("0000000 ????? ????? 001 ????? 00110 11", slliw, I,
             R(rd) =
                 SEXT(BITS(src1, 31, 0) << BITS(s->isa.inst.val, 24, 20), 64));
