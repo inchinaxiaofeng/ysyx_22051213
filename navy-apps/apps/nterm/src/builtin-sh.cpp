@@ -84,14 +84,14 @@ void builtin_sh_run() {
 
 static int cmd_help(char *args) {
     char *arg = strtok(NULL, " ");
-    int i;
-    if (NULL == arg) {
-        for (i = 0; i < NR_CMD; i++) {
-            sh_printf("%s\n", cmd_table[i].shortIntro);
-        }
-    } else {
-        sh_printf("Not support yet.\n");
-    }
+    //    int i;
+    //    if (NULL == arg) {
+    //        for (i = 0; i < NR_CMD; i++) {
+    //            sh_printf("%s\n", cmd_table[i].shortIntro);
+    //        }
+    //    } else {
+    //        sh_printf("Not support yet.\n");
+    //    }
     return 0;
 }
 
