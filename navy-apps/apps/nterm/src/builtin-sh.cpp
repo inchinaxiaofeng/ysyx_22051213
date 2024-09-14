@@ -87,7 +87,7 @@ static int cmd_help(char *args) {
     int i;
     if (NULL == arg) {
         for (i = 0; i < NR_CMD; i++) {
-            //            sh_printf("%s\n", cmd_table[i].shortIntro);
+            sh_printf("%s\n", cmd_table[i].shortIntro);
         }
     } else {
         sh_printf("Not support yet.\n");
