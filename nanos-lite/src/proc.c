@@ -27,15 +27,15 @@ void init_proc() {
     // load program here
     // naive_uload(NULL, "/bin/dummy");
     // naive_uload(NULL, "/bin/hello");
-    naive_uload(NULL, "/bin/file-test");
+    // naive_uload(NULL, "/bin/file-test");
     // naive_uload(NULL, "/bin/timer-test");
     // naive_uload(NULL, "/bin/event-test");
     // naive_uload(NULL, "/bin/bmp-test");
-    naive_uload(NULL, "/bin/fixedpt-test");
+    // naive_uload(NULL, "/bin/fixedpt-test");
     // naive_uload(NULL, "/bin/nslider");
     // naive_uload(NULL, "/bin/menu");
-    naive_uload(NULL, "/bin/nterm");
-    // naive_uload(NULL, "/bin/bird"); // FIXME @VGA
+    // naive_uload(NULL, "/bin/nterm");
+    naive_uload(NULL, "/bin/bird");
 }
 
 Context *schedule(Context *prev) { return NULL; }
