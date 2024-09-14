@@ -11,6 +11,8 @@ int SDL_RemoveTimer(SDL_TimerID id) { return 1; }
 
 uint32_t SDL_GetTicks() {
     int ticks = NDL_GetTicks();
+    // Get the number of milliseconds since the SDL library initialization. Note
+    // that this value wraps if the program runs for more than ~49 days.
     return ticks % 4233600000;
 }
 
