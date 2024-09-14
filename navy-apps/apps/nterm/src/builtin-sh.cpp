@@ -95,4 +95,8 @@ static int cmd_help(char *args) {
     return 0;
 }
 
-static int cmd_echo(char *args) { return 0; }
+static int cmd_echo(char *args) {
+    char *arg = strtok(NULL, " ");
+    sh_printf("%s\n", arg);
+    return 0;
+}
