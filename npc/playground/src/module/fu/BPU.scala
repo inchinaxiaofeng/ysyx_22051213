@@ -192,8 +192,8 @@ class BPU_embedded extends MarCoreModule {
 
 	statistic_pred_choice.io.clk := clock
 	statistic_pred_choice.io.rst := reset
-	statistic_pred_choice.io.pGlobal := io.out.valid && cpht.read(cphtAddr)(0) === 0.U // cphtGlobal
-	statistic_pred_choice.io.pLocal := io.out.valid && cpht.read(cphtAddr)(0) === 1.U // !cphtGlobal
+	statistic_pred_choice.io.pGlobal := io.out.valid && cpht.read(cphtAddr) === 0.U // cphtGlobal
+	statistic_pred_choice.io.pLocal := io.out.valid && cpht.read(cphtAddr) =/= 1.U // !cphtGlobal
 
 	io.out.target := Mux(btbRead._type === BTBtype.R, rasTarget, btbRead.target)
 	io.out.valid := btbHit && Mux(btbRead._type === BTBtype.B, phtTaken, true.B)
