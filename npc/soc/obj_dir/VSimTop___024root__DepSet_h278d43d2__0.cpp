@@ -6080,7 +6080,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
                                                                                 | (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__miss)));
     VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__statistic_bp__DOT__statistic_bp_TOP(
                                                                                 (&(vlSymsp->__Vscope_SimTop__core__backend__exu__alu__statistic_bp)), 
-                                                                                "/home/marinatoo/ysyx-workbench/npc/playground/resources/Statistic.sv", 0x24U, 
+                                                                                "/home/marinatoo/ysyx-workbench/npc/playground/resources/Statistic.sv", 0x2aU, 
                                                                                 (1U 
                                                                                 & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl) 
                                                                                 >> 4U)), 
