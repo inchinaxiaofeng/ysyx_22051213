@@ -83,9 +83,6 @@ class BPU_embedded extends MarCoreModule {
 	val pcLatch = RegEnable(io.in.pc.bits, io.in.pc.valid)
 	val btbHit = btbRead.tag === btbAddr.getTag(pcLatch) && !flush && RegNext(btb.io.r.req.ready, init = false.B)
 
-	/* PHT, 2 bits */
-	val phtLEN = 2
-
 	// Local history
 	/* BHR, local history branch history register.
 	 * Entry: 4 bits, which equals 16 entry per pht.
@@ -93,9 +90,9 @@ class BPU_embedded extends MarCoreModule {
 	 */
 	val LNRpht = 16
 	val bhr = Mem(NRbtb, UInt(log2Up(LNRpht).W))
-	val lphts = Mem(NRbtb*LNRpht, UInt(phtLEN.W))
+	val lphts = Mem(NRbtb*LNRpht, UInt(2.W))
 	val lphtsAddr = Cat(btbAddr.getIdx(io.in.pc.bits), bhr.read(btbAddr.getIdx(io.in.pc.bits)))
-	val lphtsTaken = RegEnable(lphts.read(lphtsAddr)(phtLEN-1), io.in.pc.valid)
+	val lphtsTaken = RegEnable(lphts.read(lphtsAddr)(1), io.in.pc.valid)
 
 	// Global history
 	/* GHR, global history branch history register
@@ -103,17 +100,18 @@ class BPU_embedded extends MarCoreModule {
 	 */
 	val GNRpht = 64
 	val ghr = Mem(1, UInt(log2Up(GNRpht).W))
-	val gphts = Mem(NRbtb*GNRpht, UInt(phtLEN.W))
+	val gphts = Mem(NRbtb*GNRpht, UInt(2.W))
 	val gphtsAddr = Cat(btbAddr.getIdx(io.in.pc.bits), ghr.read(0.U))
-	val gphtsTaken = RegEnable(gphts.read(gphtsAddr)(phtLEN-1), io.in.pc.valid)
+	val gphtsTaken = RegEnable(gphts.read(gphtsAddr)(1), io.in.pc.valid)
 
 	// Choice PHT, 1 is global, 0 is local
-	val cpht = Mem(NRbtb, UInt(phtLEN.W))
+	val cpht = Mem(NRbtb, UInt(2.W))
 	val cphtAddr = btbAddr.getIdx(io.in.pc.bits)
-	val cphtGlobal = RegEnable(cpht.read(cphtAddr)(phtLEN-1), io.in.pc.valid)
+	val cphtGlobal = RegEnable(cpht.read(cphtAddr)(1), io.in.pc.valid)
 	// TODO 这里的REG是什么啊
 
-	val phtTaken = Mux(cphtGlobal, gphtsTaken, lphtsTaken)
+//	val phtTaken = Mux(cphtGlobal, gphtsTaken, lphtsTaken)
+	val phtTaken = lphtsTaken
 
 	/* RAS */
 	val NRras = 16
@@ -142,28 +140,41 @@ class BPU_embedded extends MarCoreModule {
 	val gphtsAddrUpdt = Cat(btbAddr.getIdx(io.bpuUpdate.pc), ghr.read(0.U))
 	val cphtAddrUpdt = btbAddr.getIdx(io.bpuUpdate.pc)
 
-	val cnt = RegNext(Mux(cpht.read(cphtAddrUpdt)(phtLEN-1),
+	val cnt = RegNext(Mux(cpht.read(cphtAddrUpdt)(1),
 		gphts.read(gphtsAddrUpdt),
 		lphts.read(lphtsAddrUpdt))
 	)
+	val cphtCnt = RegNext(cpht.read(cphtAddrUpdt))
+
 	val reqLatch = RegNext(io.bpuUpdate)
 	val btbIdxReq = btbAddr.getIdx(reqLatch.pc)
 
 	val lphtsAddrReq = Cat(btbAddr.getIdx(reqLatch.pc), bhr.read(btbAddr.getIdx(reqLatch.pc)))
-	val gphtsAddrReq = Cat(btbAddr.getIdx(reqLatch.pc), ghr.read(btbAddr.getIdx(reqLatch.pc)))
+	val gphtsAddrReq = Cat(btbAddr.getIdx(reqLatch.pc), ghr.read(0.U))
 	val cphtAddrReq = btbAddr.getIdx(reqLatch.pc)
+	val cphtGlobalReq = cpht.read(cphtAddrReq)(1)
 
 	when (reqLatch.valid && ALUCtrl.isBranch(reqLatch.fuCtrl)) {
 		val taken = reqLatch.actualTaken
-		val newCnt = Mux(taken, cnt + 1.U, cnt - 1.U)
-		cpht.write(btbIdxReq, 1.U)
+		val newCnt = Mux(taken, cnt + 1.U,cnt - 1.U)
+		val newCphtCnt = Mux(cphtGlobalReq,
+			Mux(taken, cphtCnt + 1.U, cphtCnt - 1.U),
+			Mux(taken, cphtCnt - 1.U, cphtCnt + 1.U)
+		)
+		val cphtWen = (cphtGlobalReq && (cphtCnt =/= "b11".U)) || (!cphtGlobalReq && (cphtCnt =/= "b00".U))
 		val wen = (taken && (cnt =/= "b11".U)) || (!taken && (cnt =/= "b00".U))
-		when (wen && cpht.read(cphtAddrReq)(phtLEN-1)) {
-			ghr.write(btbIdxReq, Cat(ghr.read(btbIdxReq)(log2Up(GNRpht)-2, 0), taken))
-			gphts.write(gphtsAddrReq, newCnt)
-		}.elsewhen (wen && !cpht.read(cphtAddrReq)(phtLEN-1)) {
-			bhr.write(btbIdxReq, Cat(bhr.read(btbIdxReq)(log2Up(LNRpht)-2, 0), taken))
-			lphts.write(lphtsAddrReq, newCnt)
+		when (cphtGlobalReq) {
+			when (cphtWen) {cpht.write(cphtAddrReq, newCphtCnt) }
+			when (wen) {
+				ghr.write(btbIdxReq, Cat(ghr.read(0.U)(log2Up(GNRpht)-2, 0), taken))
+				gphts.write(gphtsAddrReq, newCnt)
+			}
+		}.elsewhen (!cphtGlobalReq) {
+			when (cphtWen) { cpht.write(cphtAddrReq, newCphtCnt) }
+			when (wen) {
+				bhr.write(btbIdxReq, Cat(bhr.read(btbIdxReq)(log2Up(LNRpht)-2, 0), taken))
+				lphts.write(lphtsAddrReq, newCnt)
+			}
 		}
 	}
 	when (io.bpuUpdate.valid) {
@@ -252,8 +263,7 @@ class BPU_inorder extends MarCoreModule {
 	val cphtAddr = btbAddr.getIdx(io.in.pc.bits)
 	val cphtGlobal = RegEnable(cpht.read(cphtAddr)(phtLEN-1), io.in.pc.valid)
 
-//	val phtTaken = Mux(cphtGlobal, gphtsTaken, lphtsTaken)
-	val phtTaken = gphtsTaken
+	val phtTaken = Mux(cphtGlobal, gphtsTaken, lphtsTaken)
 
    /* RAS */
 	val NRras = 16
