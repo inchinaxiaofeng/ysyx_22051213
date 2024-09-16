@@ -162,7 +162,7 @@ class BPU_embedded extends MarCoreModule {
 			Mux(taken, cphtCnt + 1.U, cphtCnt - 1.U),
 			Mux(taken, cphtCnt - 1.U, cphtCnt + 1.U)
 		)
-		val cphtWen = (cphtGlobalReq && (cphtCnt =/= "b11".U) && !takne) || (!cphtGlobalReq && (cphtCnt =/= "b00".U) && !taken)
+		val cphtWen = (cphtGlobalReq && (cphtCnt =/= "b11".U) && !taken) || (!cphtGlobalReq && (cphtCnt =/= "b00".U) && !taken)
 		val wen = (taken && (cnt =/= "b11".U)) || (!taken && (cnt =/= "b00".U))
 		when (cphtGlobalReq) {
 			when (cphtWen) { cpht.write(cphtAddrReq, newCphtCnt) }
