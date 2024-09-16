@@ -165,6 +165,7 @@ class BPU_embedded extends MarCoreModule {
 		val cphtWen = (cphtGlobalReq && (cphtCnt =/= "b11".U)) || (!cphtGlobalReq && (cphtCnt =/= "b00".U))
 		val wen = (taken && (cnt =/= "b11".U)) || (!taken && (cnt =/= "b00".U))
 		when (cphtGlobalReq) {
+			assert(0)
 			when (cphtWen) {cpht.write(cphtAddrReq, newCphtCnt) }
 			when (wen) {
 				ghr.write(btbIdxReq, Cat(ghr.read(0.U)(log2Up(GNRpht)-2, 0), taken))
