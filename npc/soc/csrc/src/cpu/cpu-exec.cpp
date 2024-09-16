@@ -181,7 +181,7 @@ static void statistic() {
         env_cpu.icacheHit + env_cpu.icacheMiss, env_cpu.icacheHit,
         env_cpu.icacheMiss, env_cpu.dcacheHit + env_cpu.dcacheMiss,
         env_cpu.dcacheHit, env_cpu.dcacheMiss);
-    Log("Branch Predict num %d right %d(%f)", env_cpu.predictNR,
+    Log("Branch Predict num %ld right %ld(%f)", env_cpu.predictNR,
         env_cpu.predictRight, (float)env_cpu.predictRight / env_cpu.predictNR);
     if (0 < g_timer)
         Log("simulation frequency = " NUMBERIC_FMT " inst/s",
