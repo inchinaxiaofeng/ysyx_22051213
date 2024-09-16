@@ -43,3 +43,10 @@ extern "C" void statistic_bp(int predictValid, int predictRight) {
     if (predictValid && predictRight)
         env_cpu.predictRight++;
 }
+
+extern "C" void statistic_pred_choice(int pGlobal, int pLocal) {
+    if (pGlobal)
+        env_cpu.pG++;
+    if (pLocal)
+        env_cpu.pL++;
+}

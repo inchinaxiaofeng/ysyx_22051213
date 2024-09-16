@@ -7,6 +7,7 @@ import chisel3.util.experimental.BoringUtils
 import utils._
 import top.Settings
 import defs._
+import blackbox._
 
 // TODO 避免“破坏性别名”问题，对整个PC进行Hash，再用k位数值去寻址entry
 // TODO 通过记录历史，解决复杂问题：BHR（自适应两级分支预测），BHR位数应等与序列里最长单字序列位数
@@ -62,6 +63,7 @@ class BPU_embedded extends MarCoreModule {
 	})
 
 	val flush = BoolStopWatch(io.flush, io.in.pc.valid, startHighPriority = true)
+	val statistic_pred_choice = Module(new STATISTIC_PRED_CHOICE)
 
 	/* BTB */
 	val NRbtb = 512
@@ -187,7 +189,12 @@ class BPU_embedded extends MarCoreModule {
 
 	val flushBTB = WireInit(false.B)
 	val flushTLB = WireInit(false.B)
-	
+
+	statistic_pred_choice.io.clk := clock
+	statistic_pred_choice.io.rst := reset
+	statistic_pred_choice.io.pGlobal := io.out.valid && cphtGlobal
+	statistic_pred_choice.io.pLocal := io.out.valid && !cphtGlobal
+
 	io.out.target := Mux(btbRead._type === BTBtype.R, rasTarget, btbRead.target)
 	io.out.valid := btbHit && Mux(btbRead._type === BTBtype.B, phtTaken, true.B)
 	io.out.rtype := 0.U

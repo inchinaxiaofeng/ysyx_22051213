@@ -23,3 +23,12 @@ class STATISTIC_BP extends BlackBox {
         val predictRight = Input(Bool())
     })
 }
+
+class STATISTIC_PRED_CHOICE extends BlackBox {
+    val io = IO(new Bundle {
+        val clk = Input(Clock())
+        val rst = Input(Bool())
+        val pGlobal = Input(Bool())
+        val pLocal = Input(Bool())
+    })
+}

@@ -183,6 +183,7 @@ static void statistic() {
         env_cpu.dcacheHit, env_cpu.dcacheMiss);
     Log("Branch Predict num %ld right %ld(%f)", env_cpu.predictNR,
         env_cpu.predictRight, (float)env_cpu.predictRight / env_cpu.predictNR);
+    Log("Predict Use Local %ld Global %ld", env_cpu.pL, env_cpu.pG);
     if (0 < g_timer)
         Log("simulation frequency = " NUMBERIC_FMT " inst/s",
             g_nr_guest_inst * 1000000 / g_timer);
