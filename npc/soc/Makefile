@@ -50,7 +50,7 @@ CFLAGS += -Wall
 #CFLAGS += -DBETTER_OUTPUT
 
 # 执行
-EXEC_FLAGS = -d $(NEMU_HOME)/build/$(SO)
+EXEC_FLAGS = -d $(NEMU_HOME)/build/$(SO) -j 20
 #EXEC_FLAGS += -b
 #EXEC_FLAGS += -f $(IMAGE).elf
 NEMU_EXEC := $(BIN) $(EXEC_FLAGS) $(ARGS) $(IMG)
