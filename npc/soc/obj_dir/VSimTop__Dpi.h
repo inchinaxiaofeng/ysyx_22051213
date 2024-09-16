@@ -16,6 +16,8 @@ extern "C" {
 
 
     // DPI IMPORTS
+    // DPI import at /home/marinatoo/ysyx-workbench/npc/playground/resources/Statistic.sv:30:39
+    extern void statistic_bp(int predictValid, int predictRight);
     // DPI import at /home/marinatoo/ysyx-workbench/npc/playground/resources/Statistic.sv:10:39
     extern void statistic_cache(int id, int stat);
 

@@ -8,6 +8,19 @@
 #include "VSimTop__Syms.h"
 #include "VSimTop___024root.h"
 
+extern "C" void statistic_bp(int predictValid, int predictRight);
+
+VL_INLINE_OPT void VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__statistic_bp__DOT__statistic_bp_TOP(const VerilatedScope* __Vscopep, const char* __Vfilenamep, IData/*31:0*/ __Vlineno, IData/*31:0*/ predictValid, IData/*31:0*/ predictRight) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__statistic_bp__DOT__statistic_bp_TOP\n"); );
+    // Body
+    int predictValid__Vcvt;
+    for (size_t predictValid__Vidx = 0; predictValid__Vidx < 1; ++predictValid__Vidx) predictValid__Vcvt = predictValid;
+    int predictRight__Vcvt;
+    for (size_t predictRight__Vidx = 0; predictRight__Vidx < 1; ++predictRight__Vidx) predictRight__Vcvt = predictRight;
+    Verilated::dpiContext(__Vscopep, __Vfilenamep, __Vlineno);
+    statistic_bp(predictValid__Vcvt, predictRight__Vcvt);
+}
+
 extern "C" void statistic_cache(int id, int stat);
 
 VL_INLINE_OPT void VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__io_dmem_cache__DOT__statistic_hm__DOT__statistic_cache_TOP(const VerilatedScope* __Vscopep, const char* __Vfilenamep, IData/*31:0*/ __Vlineno, IData/*31:0*/ id, IData/*31:0*/ stat) {
@@ -684,7 +697,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                 (3U 
                                                  & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_instr)))))) 
                                  | (~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT___alu_io_out_valid)))))))) {
-        VL_WRITEF("[%0t] %%Error: ALU.sv:116: Assertion failed in %NSimTop.core.backend.exu.alu: Assertion failed\n    at ALU.scala:132 assert(io.cfIn.instr(1, 0) === \"b11\".U || isRVC || !valid)\n\n",
+        VL_WRITEF("[%0t] %%Error: ALU.sv:116: Assertion failed in %NSimTop.core.backend.exu.alu: Assertion failed\n    at ALU.scala:139 assert(io.cfIn.instr(1, 0) === \"b11\".U || isRVC || !valid)\n\n",
                   64,VL_TIME_UNITED_Q(1),-12,vlSymsp->name());
         VL_STOP_MT("/home/marinatoo/ysyx-workbench/npc/soc/vsrc/ALU.sv", 116, "");
         VL_WRITEF("[%0t] %%Error: ALU.sv:118: Assertion failed in %NSimTop.core.backend.exu.alu\n",
@@ -6065,4 +6078,12 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
                                                                                 (((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__hit) 
                                                                                 << 1U) 
                                                                                 | (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__miss)));
+    VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__statistic_bp__DOT__statistic_bp_TOP(
+                                                                                (&(vlSymsp->__Vscope_SimTop__core__backend__exu__alu__statistic_bp)), 
+                                                                                "/home/marinatoo/ysyx-workbench/npc/playground/resources/Statistic.sv", 0x24U, 
+                                                                                (1U 
+                                                                                & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl) 
+                                                                                >> 4U)), 
+                                                                                (1U 
+                                                                                & (~ (IData)(vlSelf->SimTop__DOT__core__DOT___backend_io_bpuUpdate_isMissPredict))));
 }

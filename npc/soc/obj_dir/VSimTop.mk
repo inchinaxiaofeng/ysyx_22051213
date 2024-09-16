@@ -59,7 +59,7 @@ VM_USER_CLASSES = \
 	keyboard \
 	serial \
 	vga \
-	statistic_cache \
+	statistic \
 	engine_init \
 	final \
 	hostcall \
@@ -124,7 +124,7 @@ serial.o: /home/marinatoo/ysyx-workbench/npc/soc/csrc/src/device/serial.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 vga.o: /home/marinatoo/ysyx-workbench/npc/soc/csrc/src/device/vga.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-statistic_cache.o: /home/marinatoo/ysyx-workbench/npc/soc/csrc/src/dpi_c/statistic_cache.cpp
+statistic.o: /home/marinatoo/ysyx-workbench/npc/soc/csrc/src/dpi_c/statistic.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 engine_init.o: /home/marinatoo/ysyx-workbench/npc/soc/csrc/src/engine/engine_init.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
