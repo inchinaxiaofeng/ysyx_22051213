@@ -10,34 +10,36 @@
    */
 
 typedef struct {
-	word_t gpr[32];
-	vaddr_t pc_commit; // same with NEMU's dnpc
-	word_t csr[4]; 
-/*
-	csr[0] = mstatus
-	csr[1] = mtvec
-	csr[2] = mepc
-	csr[3] = mcause
-*/
+    word_t gpr[32];
+    vaddr_t pc_commit; // same with NEMU's dnpc
+    word_t csr[4];
+    /*
+            csr[0] = mstatus
+            csr[1] = mtvec
+            csr[2] = mepc
+            csr[3] = mcause
+    */
 
-	vaddr_t pc; // Reg
-	int commit;
-	// Pipeline Debug
+    vaddr_t pc; // Reg
+    int commit;
+    // Pipeline Debug
 
-   	uint32_t instr; // same cycle with pc_commit
-   	// Debug
-   	vaddr_t pc_dynamic; // NPC's dnpc
-   	bool stallF, stallD, flushE;
-   	int8_t exu_forwardA, exu_forwardB, 
-			idu_forwardA, idu_forwardB;
+    uint32_t instr; // same cycle with pc_commit
+    // Debug
+    vaddr_t pc_dynamic; // NPC's dnpc
+    bool stallF, stallD, flushE;
+    int8_t exu_forwardA, exu_forwardB, idu_forwardA, idu_forwardB;
 
-	uint64_t icacheHit, icacheMiss, dcacheHit, dcacheMiss;
+    uint64_t icacheHit, icacheMiss, dcacheHit, dcacheMiss;
+    uint64_t predictNR, predictRight;
 
-	// Debug Bus
-	// Req
-	int req_ready;
-	// Resp
-	int resp_valid; uint64_t data[8], user; int id, resp, len;
+    // Debug Bus
+    // Req
+    int req_ready;
+    // Resp
+    int resp_valid;
+    uint64_t data[8], user;
+    int id, resp, len;
 } CPU_state;
 
 // decode

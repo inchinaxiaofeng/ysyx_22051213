@@ -36,3 +36,10 @@ extern "C" void statistic_cache(int id, int stat) {
         assert(0);
     }
 }
+
+extern "C" void statistic_bp(int predictValid, int predictRight) {
+    if (predictValid)
+        env_cpu.predictNR++;
+    if (predictRight)
+        env_cpu.predictRight++;
+}

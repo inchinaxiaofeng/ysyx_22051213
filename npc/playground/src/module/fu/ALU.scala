@@ -9,6 +9,7 @@ import utils._
 import module.fu.BPUUpdate
 import isa.riscv._
 import top.Settings
+import blackbox._
 
 object ALUCtrl {
 /* [6]: Add bit.
@@ -68,6 +69,7 @@ class ALUIO extends FuCtrlIO {
 class ALU extends MarCoreModule {
 	implicit val moduleName: String = this.name
 	val io = IO(new ALUIO)
+	val statistic_bp = Module(new STATISTIC_BP)
 
 	val (valid, srcA, srcB, ctrl) = (io.in.valid, io.in.bits.srcA, io.in.bits.srcB, io.in.bits.ctrl)
 	def access(valid: Bool, srcA: UInt, srcB: UInt, ctrl: UInt): UInt = {
@@ -128,8 +130,13 @@ class ALU extends MarCoreModule {
 	val target = Mux(isBranch, /*jumpTarget*/io.cfIn.pc + io.offset, adderRes)(VAddrBits-1, 0)
 //	val predictWrong = Mux(!taken && isBranch, io.cfIn.brIdx(0), !io.cfIn.brIdx(0) || (io.redirect.target =/= io.cfIn.pnpc))
 	val predictWrong = Mux(isBru, io.redirect.target =/= io.cfIn.pnpc, false.B)
-	val isRVC = (io.cfIn.instr(1, 0) =/= "b11".U)
-	assert(io.cfIn.instr(1, 0) === "b11".U || isRVC || !valid)
+	statistic_bp.io.clk := clock
+	statistic_bp.io.rst := reset
+	statistic_bp.predictValid := isBru
+	statistic_bp.predictRight := !predictWrong
+
+//	val isRVC = (io.cfIn.instr(1, 0) =/= "b11".U)
+//	assert(io.cfIn.instr(1, 0) === "b11".U || isRVC || !valid)
 	if (Settings.get("TraceALU")) Debug(valid && (io.cfIn.instr(1, 0) === "b11".U) =/= !isRVC, "[ERROR] pc %x inst %x rvc %x\n", io.cfIn.pc, io.cfIn.instr, isRVC)
 	io.redirect.target := Mux(!taken && isBranch, Mux(isRVC, io.cfIn.pc + 2.U, io.cfIn.pc + 4.U), target)
 	// with branch predictor, this is actually to fix the wrong prediction
