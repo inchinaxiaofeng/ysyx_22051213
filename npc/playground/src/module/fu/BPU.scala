@@ -163,16 +163,13 @@ class BPU_embedded extends MarCoreModule {
 			Mux(taken, Mux(cphtCnt === "b00".U, cphtCnt, cphtCnt - 1.U), cphtCnt + 1.U)
 		)
 		cpht.write(cphtAddrReq, newCphtCnt)
-//		val cphtWen = (cphtGlobalReq && (cphtCnt =/= "b11".U) && !taken) || (!cphtGlobalReq && (cphtCnt =/= "b00".U) && !taken)
 		val wen = (taken && (cnt =/= "b11".U)) || (!taken && (cnt =/= "b00".U))
 		when (cphtGlobalReq) {
-//			when (cphtWen) { cpht.write(cphtAddrReq, newCphtCnt) }
 			when (wen) {
 				ghr.write(btbIdxReq, Cat(ghr.read(0.U)(log2Up(GNRpht)-2, 0), taken))
 				gphts.write(gphtsAddrReq, newCnt)
 			}
 		}.elsewhen (!cphtGlobalReq) {
-//			when (cphtWen) { cpht.write(cphtAddrReq, newCphtCnt) }
 			when (wen) {
 				bhr.write(btbIdxReq, Cat(bhr.read(btbIdxReq)(log2Up(LNRpht)-2, 0), taken))
 				lphts.write(lphtsAddrReq, newCnt)
@@ -193,8 +190,8 @@ class BPU_embedded extends MarCoreModule {
 
 	statistic_pred_choice.io.clk := clock
 	statistic_pred_choice.io.rst := reset
-	statistic_pred_choice.io.pGlobal := io.out.valid && cpht.read(cphtAddr) === 0.U // cphtGlobal
-	statistic_pred_choice.io.pLocal := io.out.valid && cpht.read(cphtAddr) =/= 0.U // !cphtGlobal
+	statistic_pred_choice.io.pGlobal := io.out.valid && /*cpht.read(cphtAddr) === 0.U*/ cphtGlobal
+	statistic_pred_choice.io.pLocal := io.out.valid && /*cpht.read(cphtAddr) =/= 0.U*/ !cphtGlobal
 
 	io.out.target := Mux(btbRead._type === BTBtype.R, rasTarget, btbRead.target)
 	io.out.valid := btbHit && Mux(btbRead._type === BTBtype.B, phtTaken, true.B)
