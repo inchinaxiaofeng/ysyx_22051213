@@ -39,8 +39,6 @@ VM_USER_CFLAGS = \
 	-I/home/marinatoo/ysyx-workbench/abstract-machine/klib/include/ \
 	-I/home/marinatoo/ysyx-workbench/abstract-machine/am/include/ \
 	-DTOP_NAME="VSimTop -CFLAGS " \
-	-Wall \
-	-O3 \
 
 # User LDLIBS (from -LDFLAGS on Verilator command line)
 VM_USER_LDLIBS = \
