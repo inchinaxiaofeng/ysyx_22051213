@@ -40,6 +40,6 @@ extern "C" void statistic_cache(int id, int stat) {
 extern "C" void statistic_bp(int predictValid, int predictRight) {
     if (predictValid)
         env_cpu.predictNR++;
-    if (predictRight)
+    if (predictValid && predictRight)
         env_cpu.predictRight++;
 }
