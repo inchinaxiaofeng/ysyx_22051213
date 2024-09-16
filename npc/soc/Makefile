@@ -35,7 +35,7 @@ LDFLAGS += -lreadline -ldl -lSDL2
 #LDFLAGS += -L/$(NEMU_HOME)/$(SO)
 CFLAGS += $(INCFLAGS) -DTOP_NAME="\"V$(TOPNAME)\"" # 传递给g++参数，包括包含路径和TOP_NAME的定义
 #CFLAGS += -fsanitize=address -fsanitize-recover=address
-CFLAGS += -Wall -O3
+#CFLAGS += -Wall -O3
 #CFLAGS += $(LLVM_CXXFLAGS) # -CFLAGS向Verilator传递g++参数，用于向生成的Makefile文件中的g++中添加参数；用于添加链接LLVM的参数
 #CFLAGS += "-DTARGET_AM"
 #CFLAGS += "-DPTR_EXCUTE"
