@@ -39,7 +39,7 @@ void debug_bus_stop() {
 inline word_t soc_ram(paddr_t raddr, int ren, paddr_t waddr, word_t wdata,
                       int wen) {
     int write_len;
-    word_t ret;
+    word_t ret = 0;
     switch (wen) {
     case 0: // b0000_0000
         break;
