@@ -159,19 +159,21 @@ class BPU_embedded extends MarCoreModule {
 		val taken = reqLatch.actualTaken
 		val newCnt = Mux(taken, cnt + 1.U,cnt - 1.U)
 		val newCphtCnt = Mux(cphtGlobalReq,
-			Mux(taken, cphtCnt + 1.U, cphtCnt - 1.U),
-			Mux(taken, cphtCnt - 1.U, cphtCnt + 1.U)
+			Mux(taken, Mux(cphtCnt === "b11".U, cphtCnt, cphtCnt + 1.U), cphtCnt - 1.U),
+			Mux(taken, Mux(cphtCnt === "b00".U, cphtCnt, cphtCnt - 1.U), cphtCnt + 1.U)
 		)
-		val cphtWen = (cphtGlobalReq && (cphtCnt =/= "b11".U) && !taken) || (!cphtGlobalReq && (cphtCnt =/= "b00".U) && !taken)
+//		val cphtWen = (cphtGlobalReq && (cphtCnt =/= "b11".U) && !taken) || (!cphtGlobalReq && (cphtCnt =/= "b00".U) && !taken)
 		val wen = (taken && (cnt =/= "b11".U)) || (!taken && (cnt =/= "b00".U))
 		when (cphtGlobalReq) {
-			when (cphtWen) { cpht.write(cphtAddrReq, newCphtCnt) }
+//			when (cphtWen) { cpht.write(cphtAddrReq, newCphtCnt) }
+			cpht.write(cphtAddrReq, newCphtCnt)
 			when (wen) {
 				ghr.write(btbIdxReq, Cat(ghr.read(0.U)(log2Up(GNRpht)-2, 0), taken))
 				gphts.write(gphtsAddrReq, newCnt)
 			}
 		}.elsewhen (!cphtGlobalReq) {
-			when (cphtWen) { cpht.write(cphtAddrReq, newCphtCnt) }
+//			when (cphtWen) { cpht.write(cphtAddrReq, newCphtCnt) }
+			cpht.write(cphtAddrReq, newCphtCnt)
 			when (wen) {
 				bhr.write(btbIdxReq, Cat(bhr.read(btbIdxReq)(log2Up(LNRpht)-2, 0), taken))
 				lphts.write(lphtsAddrReq, newCnt)
