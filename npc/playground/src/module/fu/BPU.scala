@@ -110,8 +110,7 @@ class BPU_embedded extends MarCoreModule {
 	val cphtGlobal = RegEnable(cpht.read(cphtAddr)(1), io.in.pc.valid)
 	// TODO 这里的REG是什么啊
 
-//	val phtTaken = Mux(cphtGlobal, gphtsTaken, lphtsTaken)
-	val phtTaken = lphtsTaken
+	val phtTaken = Mux(cphtGlobal, gphtsTaken, lphtsTaken)
 
 	/* RAS */
 	val NRras = 16
