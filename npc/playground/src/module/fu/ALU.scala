@@ -132,11 +132,11 @@ class ALU extends MarCoreModule {
 	val predictWrong = Mux(isBru, io.redirect.target =/= io.cfIn.pnpc, false.B)
 	statistic_bp.io.clk := clock
 	statistic_bp.io.rst := reset
-	statistic_bp.predictValid := isBru
-	statistic_bp.predictRight := !predictWrong
+	statistic_bp.io.predictValid := isBru
+	statistic_bp.io.predictRight := !predictWrong
 
-//	val isRVC = (io.cfIn.instr(1, 0) =/= "b11".U)
-//	assert(io.cfIn.instr(1, 0) === "b11".U || isRVC || !valid)
+	val isRVC = (io.cfIn.instr(1, 0) =/= "b11".U)
+	assert(io.cfIn.instr(1, 0) === "b11".U || isRVC || !valid)
 	if (Settings.get("TraceALU")) Debug(valid && (io.cfIn.instr(1, 0) === "b11".U) =/= !isRVC, "[ERROR] pc %x inst %x rvc %x\n", io.cfIn.pc, io.cfIn.instr, isRVC)
 	io.redirect.target := Mux(!taken && isBranch, Mux(isRVC, io.cfIn.pc + 2.U, io.cfIn.pc + 4.U), target)
 	// with branch predictor, this is actually to fix the wrong prediction
