@@ -6515,21 +6515,24 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
     VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__statistic_pred_choice__DOT__statistic_pred_choice_TOP(
                                                                                 (&(vlSymsp->__Vscope_SimTop__core__frontend__ifu__bpu__statistic_pred_choice)), 
                                                                                 "/home/marinatoo/ysyx-workbench/npc/playground/resources/Statistic.sv", 0x40U, 
-                                                                                ((~ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT___bpu_io_out_valid) 
+                                                                                & (0U 
+                                                                                == 
                                                                                 vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cpht_ext__DOT__Memory
                                                                                 [
                                                                                 (0x1ffU 
                                                                                 & (IData)(
                                                                                 (vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__npc 
-                                                                                >> 2U)))]) 
-                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT___bpu_io_out_valid)), 
+                                                                                >> 2U)))])), 
                                                                                 ((IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT___bpu_io_out_valid) 
-                                                                                & vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cpht_ext__DOT__Memory
+                                                                                & (1U 
+                                                                                != 
+                                                                                vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cpht_ext__DOT__Memory
                                                                                 [
                                                                                 (0x1ffU 
                                                                                 & (IData)(
                                                                                 (vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__npc 
-                                                                                >> 2U)))]));
+                                                                                >> 2U)))])));
     VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__io_dmem_cache__DOT__statistic_hm__DOT__statistic_cache_TOP(
                                                                                 (&(vlSymsp->__Vscope_SimTop__core__io_imem_cache__s3__statistic_cache)), 
                                                                                 "/home/marinatoo/ysyx-workbench/npc/playground/resources/Statistic.sv", 0x13U, 1U, 
