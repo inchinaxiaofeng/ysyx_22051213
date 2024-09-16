@@ -253,7 +253,7 @@ class BPU_inorder extends MarCoreModule {
 	val cphtGlobal = RegEnable(cpht.read(cphtAddr)(phtLEN-1), io.in.pc.valid)
 
 //	val phtTaken = Mux(cphtGlobal, gphtsTaken, lphtsTaken)
-	val phtTaken = lphtsTaken
+	val phtTaken = gphtsTaken
 
    /* RAS */
 	val NRras = 16
