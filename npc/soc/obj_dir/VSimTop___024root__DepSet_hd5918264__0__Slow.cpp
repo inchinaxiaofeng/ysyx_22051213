@@ -920,14 +920,14 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
     vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__mmio 
         = ((IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3_io_in_bits_r_mmio) 
            & (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__valid_1));
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT____VdfgTmp_ha1970278__0 
-        = ((3U == (3U & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_instr)))
-            ? (4ULL + vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc)
-            : (2ULL + vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc));
     SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT___cpht_ext_R2_data 
         = vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cpht_ext__DOT__Memory
         [(0x1ffU & (IData)((vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__reqLatch_pc 
                             >> 2U)))];
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT____VdfgTmp_ha1970278__0 
+        = ((3U == (3U & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_instr)))
+            ? (4ULL + vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc)
+            : (2ULL + vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc));
     if (vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__btb__DOT__array_0_ext__DOT___GEN) {
         vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__btb__DOT___array_0_ext_R0_data[0U] 
             = vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__btb__DOT__array_0_ext__DOT__Memory
@@ -1264,25 +1264,24 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__newCphtCnt 
         = (3U & ((2U & (IData)(SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT___cpht_ext_R2_data))
                   ? ((IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__reqLatch_actualTaken)
-                      ? ((IData)(1U) + (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cphtCnt))
+                      ? ((3U == (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cphtCnt))
+                          ? (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cphtCnt)
+                          : ((IData)(1U) + (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cphtCnt)))
                       : ((IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cphtCnt) 
                          - (IData)(1U))) : ((IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__reqLatch_actualTaken)
-                                             ? ((IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cphtCnt) 
-                                                - (IData)(1U))
+                                             ? ((0U 
+                                                 == (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cphtCnt))
+                                                 ? (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cphtCnt)
+                                                 : 
+                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cphtCnt) 
+                                                 - (IData)(1U)))
                                              : ((IData)(1U) 
                                                 + (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cphtCnt)))));
-    vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cphtWen 
-        = ((((IData)(SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT___cpht_ext_R2_data) 
-             >> 1U) & ((~ (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__reqLatch_actualTaken)) 
-                       & (3U != (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cphtCnt)))) 
-           | ((~ ((IData)(SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT___cpht_ext_R2_data) 
-                  >> 1U)) & ((~ (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__reqLatch_actualTaken)) 
-                             & (0U != (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cphtCnt)))));
-    vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT____VdfgTmp_h46676078__0 
+    vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT____Vcellinp__cpht_ext__W1_en 
         = ((IData)(SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT___T_2) 
            & (~ ((IData)(SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT___cpht_ext_R2_data) 
                  >> 1U)));
-    vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT____VdfgTmp_h0c79197a__0 
+    vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT____Vcellinp__cpht_ext__W0_en 
         = ((IData)(SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT___T_2) 
            & ((IData)(SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT___cpht_ext_R2_data) 
               >> 1U));
@@ -1607,10 +1606,10 @@ VL_ATTR_COLD void VSimTop___024root___stl_sequent__TOP__0(VSimTop___024root* vlS
         = ((IData)(vlSelf->SimTop__DOT__bridge__DOT__ram_r_a_queue_valid) 
            & (IData)(vlSelf->SimTop__DOT__bridge__DOT__ram_r_a_pop));
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT___GEN_0 
-        = ((IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT____VdfgTmp_h46676078__0) 
+        = ((IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT____Vcellinp__cpht_ext__W1_en) 
            & (IData)(SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__wen));
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT___GEN 
-        = ((IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT____VdfgTmp_h0c79197a__0) 
+        = ((IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT____Vcellinp__cpht_ext__W0_en) 
            & (IData)(SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__wen));
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT___bpu_io_out_target 
         = ((3U == (3U & SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__btb__DOT___rdata_T_2_0[2U]))
@@ -3836,13 +3835,12 @@ VL_ATTR_COLD void VSimTop___024root___ctor_var_reset(VSimTop___024root* vlSelf) 
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__reqLatch_fuCtrl = 0;
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__newCnt = 0;
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__newCphtCnt = 0;
-    vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cphtWen = 0;
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT___GEN = 0;
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT___GEN_0 = 0;
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT___T_10 = 0;
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT____Vcellinp__ghr_ext__W0_data = 0;
-    vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT____VdfgTmp_h0c79197a__0 = 0;
-    vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT____VdfgTmp_h46676078__0 = 0;
+    vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT____Vcellinp__cpht_ext__W1_en = 0;
+    vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT____Vcellinp__cpht_ext__W0_en = 0;
     VL_ZERO_RESET_W(119, vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__btb__DOT___array_0_ext_R0_data);
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__btb__DOT___resetState = 0;
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__btb__DOT___resetSet = 0;
