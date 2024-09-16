@@ -167,7 +167,7 @@ class BPU_embedded extends MarCoreModule {
 		when (cphtGlobalReq) {
 			when (cphtWen) {cpht.write(cphtAddrReq, newCphtCnt) }
 			when (wen) {
-				ghr.write(btbIdxReq, Cat(ghr.read(0.U)(log2Uvim 如何设置table的宽度p(GNRpht)-2, 0), taken))
+				ghr.write(btbIdxReq, Cat(ghr.read(0.U)(log2Up(GNRpht)-2, 0), taken))
 				gphts.write(gphtsAddrReq, newCnt)
 			}
 		}.elsewhen (!cphtGlobalReq) {
