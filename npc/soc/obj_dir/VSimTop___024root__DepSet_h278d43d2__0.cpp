@@ -6525,7 +6525,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
                                                                                 (vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__npc 
                                                                                 >> 2U)))])), 
                                                                                 ((IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT___bpu_io_out_valid) 
-                                                                                & (1U 
+                                                                                & (0U 
                                                                                 != 
                                                                                 vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cpht_ext__DOT__Memory
                                                                                 [
