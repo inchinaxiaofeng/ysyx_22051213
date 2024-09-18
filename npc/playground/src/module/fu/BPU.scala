@@ -162,7 +162,8 @@ class BPU_embedded extends MarCoreModule {
 			Mux(taken, Mux(cphtCnt === "b11".U, cphtCnt, cphtCnt + 1.U), cphtCnt - 1.U),
 			Mux(taken, Mux(cphtCnt === "b00".U, cphtCnt, cphtCnt - 1.U), cphtCnt + 1.U)
 		)
-		cpht.write(cphtAddrReq, newCphtCnt)
+		// cpht.write(cphtAddrReq, newCphtCnt)
+		cpht.write(cphtAddrReq, "b11".U)
 		val wen = (taken && (cnt =/= "b11".U)) || (!taken && (cnt =/= "b00".U))
 		when (cphtGlobalReq) {
 			when (wen) {
@@ -262,14 +263,14 @@ class BPU_inorder extends MarCoreModule {
 	val gphtsAddr = Cat(btbAddr.getIdx(io.in.pc.bits), ghr.read(0.U))
 	val gphtsTaken = RegEnable(gphts.read(gphtsAddr)(phtLEN-1), io.in.pc.valid)
 
-   // Choice PHT, 1 is global, 0 is local
+	// Choice PHT, 1 is global, 0 is local
 	val cpht = Mem(NRbtb, UInt(phtLEN.W))
 	val cphtAddr = btbAddr.getIdx(io.in.pc.bits)
 	val cphtGlobal = RegEnable(cpht.read(cphtAddr)(phtLEN-1), io.in.pc.valid)
 
 	val phtTaken = Mux(cphtGlobal, gphtsTaken, lphtsTaken)
 
-   /* RAS */
+	/* RAS */
 	val NRras = 16
 	val rasResetState = RegInit(true.B)
 	val (rasResetIdx, rasResetFinish) = Counter(rasResetState, NRras)
