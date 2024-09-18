@@ -107,7 +107,7 @@ class BPU_embedded extends MarCoreModule {
 	val gphtsTaken = RegEnable(gphts.read(gphtsAddr)(1), io.in.pc.valid)
 
 	// Choice PHT, 1 is global, 0 is local
-	val cpht = Mem(NRbtb, UInt(1.U(2.W)))
+	val cpht = Mem(NRbtb, UInt(2.W))
 	val cphtAddr = btbAddr.getIdx(io.in.pc.bits)
 	val cphtGlobal = RegEnable(cpht.read(cphtAddr)(1), io.in.pc.valid)
 	// TODO 这里的REG是什么啊
