@@ -8,7 +8,7 @@ import chisel3.util.experimental.BoringUtils
 import defs._
 import top.Settings
 import module.fu._
-import module.ooo.HasBackendConst
+//import module.ooo.HasBackendConst
 
 trait HasColorfulLog {
 	val enable = Settings.get("IsChiselTest")
