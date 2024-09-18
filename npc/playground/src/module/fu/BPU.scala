@@ -155,6 +155,7 @@ class BPU_embedded extends MarCoreModule {
 	val cphtAddrReq = btbAddr.getIdx(reqLatch.pc)
 	val cphtGlobalReq = cpht.read(cphtAddrReq)(1)
 
+	cpht.write(cphtAddrReq, "b11".U)
 	when (reqLatch.valid && ALUCtrl.isBranch(reqLatch.fuCtrl)) {
 		val taken = reqLatch.actualTaken
 		val newCnt = Mux(taken, cnt + 1.U,cnt - 1.U)
@@ -163,7 +164,6 @@ class BPU_embedded extends MarCoreModule {
 			Mux(taken, Mux(cphtCnt === "b00".U, cphtCnt, cphtCnt - 1.U), cphtCnt + 1.U)
 		)
 		// cpht.write(cphtAddrReq, newCphtCnt)
-		cpht.write(cphtAddrReq, "b11".U)
 		val wen = (taken && (cnt =/= "b11".U)) || (!taken && (cnt =/= "b00".U))
 		when (cphtGlobalReq) {
 			when (wen) {
