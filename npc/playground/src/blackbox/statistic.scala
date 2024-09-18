@@ -32,3 +32,12 @@ class STATISTIC_PRED_CHOICE extends BlackBox {
         val pLocal = Input(Bool())
     })
 }
+
+//class STATISTIC_BUFFER extends BlackBox {
+//    val io = IO(new Bundle {
+//        val clk = Input(Clock())
+//        val rst = Input(Bool())
+//        val empty = Input(Bool())
+//        val full = Input(Bool())
+//    })
+//}

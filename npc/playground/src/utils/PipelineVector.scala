@@ -20,7 +20,7 @@ object PipelineVector2Connect {
 		needEnqueue(0) := in1.valid
 		needEnqueue(1) := in2.valid
 		Debug(){
-			printf("needEnqueue (%d,%d)(%d,%d)\n", needEnqueue(0), in1.ready, needEnqueue(1), in2.ready)
+//			printf("needEnqueue (%d,%d)(%d,%d)\n", needEnqueue(0), in1.ready, needEnqueue(1), in2.ready)
 //			printf("HEAD? pc0x%x instr0x%x; pc0x%x instr0x%x; pc0x%x instr0x%x ?END\n",
 //				dataBuffer(ringBufferHead).cf.pc, dataBuffer(ringBufferHead).cf.instr,
 //				dataBuffer(ringBufferHead+1.U).cf.pc, dataBuffer(ringBufferHead+1.U).cf.instr,
