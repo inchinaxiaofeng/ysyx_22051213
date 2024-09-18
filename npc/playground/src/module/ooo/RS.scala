@@ -202,5 +202,58 @@
 // 	if (storeBarrier) {
 // 		require(!println)
 // 		require(!fifo)
+// 		val needStore = Reg(Vec(rsSize, Bool()))
+// 		val dequeueSelectVec = VecInit(List.tabulate(rsSize)(i => {
+// 			valid(i) &&
+// 			Mux(
+// 				needStore(i),
+// 				!(priorityMask(i).asUInt.orR), // there is no other inst ahead
+// 				!((priorityMask(i).asUInt & needStore.asUInt).orR) // there is no store (with no valid addr) ahead
+// 			) &&
+// 			!(priorityMask(i).asUInt &  instRdy.asUInt).orR & instRdy(i)
+// 		}))
+// 		dequeueSelect := OHToUInt(dequeueSelectVec)
+// 		io.out.valid := instRdy(dequeueSelect) && dequeueSelectVec(dequeueSelect)
+// 		// update priorityMask
+// 		List.tabulate(rsSize)(i =>
+// 			when (needMispredictionRecovery(brMask(i))) {
+// 				List.tabulate(rsSize)(j =>
+// 					priorityMask(j)(i) := false.B
+// 				)
+// 			}
+// 		)
+// 		when (io.in.fire) {
+// 			priorityMask(enqueueSelect) := valid
+// 			needStore(enqueueSelect) := LSUOpType.needMemWrite(io.in.bits.decode.ctrl.fuOpType)
+// 		}
+// 		when (io.out.fire) { (0 until rsSize).map(i => priorityMask(i)(dequeueSelect) := false.B) }
+// 		when (io.flush) { (0 unitl rsSize).map(i => priorityMask(i) := VecInit(Seq.fill(rsSize)(false.B))) }
+// 	}
+// 
+// 	if (storeSeq) {
+// 		require(!priority || !fifo || !storeBarrier)
+// 		val stMask = Reg(Vec(rsSizem Vec(robSize, Bool())))
+// 		val needStore = Reg(Vec(rsSize, Bool()))
+// 		val stMaskReg = RegInit(VecInit(Seq.fill(robSize)(false.B)))
+// 		if (EnableOutOfOrderMemAccess) {
+// 			val dequeueSelectVec = VecInit(List.tabulate(rsSize)(i => {
+// 				valid(i),
+// 				Mux(
+// 					needStore(i),
+// 					!(priorityMask(I).asUInt.orR), // there is no other inst ahead
+// 					true.B
+// 				) &&
+// 				!(priorityMask(i).asUInt & instRdy.asUInt).orR & instRdy(i)
+// 			}))
+// 			dequeueSelect := OHToUInt(dequeueSelectVec)
+// 			io.out.valid := instRdy(dequeueSelect) && dequeueSelectVec(dequeueSelect)
+// 		} else {
+// 			dequeueSelect := OHToUInt(List.tabulate(rsSize)(i => {
+// 				!priorityMask(i).asUInt.orR && valid(i)
+// 			}))
+// 			io.out.valid := instRdy(dequeueSelect) && !priorityMask(dequeueSelect).asUInt.orR && valid(dequeueSelect)
+// 		}
+// 		// update priorityMask
+// 		List.tabulate
 // 	}
 // }
