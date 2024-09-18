@@ -8,8 +8,6 @@ import defs._
 import module._
 import java.rmi.server.UID
 
-//-------------------- new ---------------------------
-
 class ForwardIO extends MarCoreBundle {
 	val valid = Output(Bool())
 	val wb = new WriteBackIO
@@ -110,6 +108,14 @@ class CommitIO extends MarCoreBundle {
 	val commits = Output(Vec(FuType.num, UInt(XLEN.W)))
 }
 
+class OOCommitIO extends MarCoreBundle {
+	val decode = new DecodeIO
+	val idMMIO = Output(Bool())
+	val intrNO = Output(UInt(XLEN.W))
+	val commits = Output(Vec(FuType.num, UInt(XLEN.W)))
+	val prfidx = Output(UInt(prfAddrWidth.W)) // also as robidx
+}
+
 class RegsDiffIO(val num: Int = 0) extends MarCoreBundle {
 	val regs = Output(Vec(num, UInt(XLEN.W)))
 }
@@ -143,7 +149,3 @@ class CommitIO_MIPS extends MarCoreBundle {
 //	val intrNO = Output(UInt(XLEN.W))
 	val commits = Output(Vec(FuType.num, UInt(XLEN.W)))
 }
-
-//------------------------ end -----------------------
-
-

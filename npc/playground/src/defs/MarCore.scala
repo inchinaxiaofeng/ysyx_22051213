@@ -62,6 +62,21 @@ trait HasMarCoreParameter {
 	val EnableOutOfOrderExec = Settings.get("EnableOutOfOrderExec")
 }
 
+trait HasBackendConst {
+	val robSize = 16
+	val robWidth = 2
+	val robInstCapacity = robSize*robWidth
+	val checkpointSize = 4 // register map checkpoint size
+	val brTagWidth = log2Up(checkpointSize)
+	val prfAddrWidth = log2Up(robSize) + log2Up(robWidth) // physical rf addr width
+
+	val DispatchWidth = 2
+	val CommitWidth = 2
+	val RetireWidth = 2
+
+	val enablCheckpoint = true
+}
+
 // NEW
 trait HasMarCoreConst extends HasMarCoreParameter {
 	val CacheReadWidth = 64
