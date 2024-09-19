@@ -8,6 +8,7 @@ import utils._
 import bus.cacheBus._
 import module.cache._
 import module.fu.BPUUpdate
+import top.Settings
 
 class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 	implicit val moduleName: String = this.name
@@ -21,9 +22,9 @@ class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 		// DiffTest
 		val gpr = new RegsDiffIO(num = 32)
 		val csr = new RegsDiffIO(num = 4)
-		val difftest_commit = Decoupled(new CommitIO)
-		val difftest_redirect = new RedirectIO
-		val difftest_instr = Output(UInt(XLEN.W))
+		val difftest_commit = if (Settings.get("EnableDifftest")) Some(Decoupled(new CommitIO)) else None
+		val difftest_redirect = if (Settings.get("EnableDifftest")) Some(new RedirectIO) else None
+		val difftest_instr = if (Settings.get("EnableDifftest")) Some(Output(UInt(XLEN.W))) else None
 	})
 
 	val isu = Module(new ISU)
@@ -54,7 +55,9 @@ class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 
 	io.gpr <> isu.io.gpr
 	io.csr <> RegNext(exu.io.csr)
-	io.difftest_commit <> wbu.io.difftest_commit
-	io.difftest_instr <> wbu.io.difftest_instr
-	io.difftest_redirect <> wbu.io.difftest_redirect
+	if (Settings.get("EnableDifftest")) {
+		io.difftest_commit.get <> wbu.io.difftest_commit.get
+		io.difftest_instr.get <> wbu.io.difftest_instr.get
+		io.difftest_redirect.get <> wbu.io.difftest_redirect.get
+	}
 }
