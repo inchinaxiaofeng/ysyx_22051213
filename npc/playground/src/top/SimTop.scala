@@ -102,14 +102,14 @@ class SimTop extends Module {
 
 	io.debugBus <> core.io.debugBus
 
-	if (Settings.get("DiffTestGPR")) {
-		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.regs(i)
+	if (Settings.get("DiffTestGPR") && Settings.get("DifftestEnable")) {
+		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.get.regs(i)
 	} else {
 		for (i <- 0 until 32) io.gpr.regs(i) := 0.U(64.W)
 	}
 
 	if (Settings.get("DiffTestCSR")) {
-		for (i <- 0 until 4) io.csr.regs(i) := core.io.csr.regs(i)
+		for (i <- 0 until 4) io.csr.regs(i) := core.io.csr.get.regs(i)
 	} else {
 		for (i <- 0 until 4) io.csr.regs(i) := 0.U(64.W)
 	}
