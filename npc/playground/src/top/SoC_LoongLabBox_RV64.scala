@@ -8,8 +8,7 @@ import top._
 import defs._
 
 class SoC_LoongLabBox extends Module with SoC_LoongLabBox_ConstReq with General_ConstReq_RV64 {
-	/* GPIO */
-	val led = IO(new Bundle {
+	/* GPIO */ val led = IO(new Bundle {
 		val led = Output(UInt(16.W))
 		val rg0	= Output(UInt(2.W))
 		val rg1	= Output(UInt(2.W))
@@ -106,4 +105,5 @@ class SoC_LoongLabBox extends Module with SoC_LoongLabBox_ConstReq with General_
 		val HSYNC = Output(UInt(1.W))
 	})
 	/* USB */
+	val core = Module(new Core()(config))
 }
