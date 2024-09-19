@@ -53,9 +53,9 @@ trait HasMarCoreParameter {
 	val HasMExtension = true
 	val HasCExtension = Settings.get("EnableRVC")
 	val HasDiv = true
-	val VAddrBits	= 64//64 // if (Settings.get("IsRV32")) 32 else 39 // VAddrBits is Virtual Memory addr bits
+	val VAddrBits	= 64 // if (Settings.get("IsRV32")) 32 else 39 // VAddrBits is Virtual Memory addr bits
 	val PAddrBits	= 32 // PAddrBits is Physical Memory address bits
-	val AddrBits	= 64//64
+	val AddrBits	= 64
 	val DataBits	= XLEN
 	val DataBytes	= DataBits / 8
 	val EnableMultiIssue = Settings.get("EnableMultiIssue")

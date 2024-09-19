@@ -114,6 +114,9 @@ class OOCommitIO extends MarCoreBundle {
 	val intrNO = Output(UInt(XLEN.W))
 	val commits = Output(Vec(FuType.num, UInt(XLEN.W)))
 	val prfidx = Output(UInt(prfAddrWidth.W)) // also as robidx
+	val exception = Output(Bool())
+	val store = Output(Bool())
+	val brMask = Output(UInt(checkpointSize.W))
 }
 
 class RegsDiffIO(val num: Int = 0) extends MarCoreBundle {
