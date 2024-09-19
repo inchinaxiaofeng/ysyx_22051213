@@ -611,6 +611,15 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     __Vdlyvset__SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__bhr_ext__DOT__Memory__v0 = 0U;
     __Vdlyvset__SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cpht_ext__DOT__Memory__v0 = 0U;
     __Vdlyvset__SimTop__DOT__core__DOT__backend__DOT__isu__DOT__rf_ext__DOT__Memory__v0 = 0U;
+    if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->reset))))) {
+        VL_FWRITEF(0x80000002U,"[DPQ] size %x head %x tail %x enq %x deq %x\n",
+                   4,(7U & (((IData)(8U) + (IData)(vlSelf->SimTop__DOT__core__DOT__ringBufferHead)) 
+                            - (IData)(vlSelf->SimTop__DOT__core__DOT__ringBufferTail))),
+                   3,(IData)(vlSelf->SimTop__DOT__core__DOT__ringBufferHead),
+                   3,vlSelf->SimTop__DOT__core__DOT__ringBufferTail,
+                   2,(IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__valid),
+                   2,vlSelf->SimTop__DOT__core__DOT___dequeueSize_T);
+    }
     if (VL_UNLIKELY(((~ (IData)(vlSelf->reset)) & (0U 
                                                    == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s2_io_out_bits_waymask))))) {
         VL_WRITEF("[%0t] %%Error: LRUCacheStage2_1.sv:205: Assertion failed in %NSimTop.core.io_imem_cache.s2: Assertion failed\n    at LRU.scala:106 assert(waymask.orR)\n\n",
