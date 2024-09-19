@@ -6,6 +6,7 @@ import chisel3.util.experimental.BoringUtils
 import utils.LogLevel.LogLevel
 
 import defs._
+import tops.Settings
 
 object LogLevel extends Enumeration {
 	type LogLevel = Value
@@ -20,10 +21,7 @@ object LogLevel extends Enumeration {
 
 object LogUtil {
 	def displayLog: Bool = {
-//		val enableDisplay = WireInit(false.B)
-//		BoringUtils.addSink(enableDisplay, "DISPLAY_ENABLE")
-//		enableDisplay
-		true.B
+		Settings.get("EnableDisplay")
 	}
 
 	def apply(debugLevel: LogLevel)

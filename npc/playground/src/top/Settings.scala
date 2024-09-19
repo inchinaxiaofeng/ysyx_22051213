@@ -24,7 +24,8 @@ object DefaultSettings {
 		"IsRV32"					-> false,
 
 		"FPGAPlatform"				-> false,
-		"EnableDebug"				-> false,
+		"EnableDebug"				-> true,
+		"EnableDisplay"				-> true, // 在终端打印调试信息
 		"EnableTrace"				-> true,
 		"EnableRVC"					-> false,
 
