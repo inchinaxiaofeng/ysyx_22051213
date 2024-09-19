@@ -24,7 +24,7 @@ object DefaultSettings {
 		"IsRV32"					-> false,
 
 		"FPGAPlatform"				-> false,
-		"EnableDebug"				-> true,
+		"EnableDebug"				-> false,
 		"EnableTrace"				-> true,
 		"EnableRVC"					-> false,
 
@@ -74,7 +74,16 @@ object Settings {
 	}
 }
 
-trait SimConstReq {
+trait Sim_ConstReq_RISCV64 {
+	require(Settings.getString("Arch") == "RISCV")
 	require(Settings.get("EnableDifftest"))
 	require(Settings.get("EnableDebugBus"))
+	require(Settings.get("Statistic"))
+}
+
+trait SoC_LoongLabBox_ConstReq_RISCV64 {
+	require(Settings.getString("Arch") == "RISCV")
+	require(!Settings.get("EnableDifftest"))
+	require(!Settings.get("EnableDebugBus"))
+	require(!Settings.get("Statistic"))
 }
