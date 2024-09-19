@@ -19,8 +19,8 @@ object DefaultSettings {
 		"HasDTLB"					-> false,
 		"HasICache"					-> true,
 		"HasDCache"					-> true,
-		"ICacheSwapPolicy"			-> "SRRIP",
-		"DCacheSwapPolicy"			-> "SRRIP",
+		"ICacheSwapPolicy"			-> "LRU",
+		"DCacheSwapPolicy"			-> "LRU",
 		"IsRV32"					-> false,
 
 		"FPGAPlatform"				-> false,
@@ -48,7 +48,6 @@ object DefaultSettings {
 		"TmpSet"					-> true, // 
 		// Difftest
 		"DiffTestGPR"				-> true,
-		"DiffTestCSR"				-> true,
 		// Statistics
 		"Statistic"					-> true,
 		// DebugBus
