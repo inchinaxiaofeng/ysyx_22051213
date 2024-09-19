@@ -18,12 +18,12 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val imem = new CacheBus()
 		val dmem = new CacheBus()
 		val mmio = new CacheBus
-		val gpr = new RegsDiffIO(num = 32)
-		val csr = new RegsDiffIO(num = 4)
-		val difftest_commit = Decoupled(new CommitIO)
-		val difftest_instr = Output(UInt(XLEN.W))
-		val difftest_redirect = new RedirectIO
-		val debugBus = Flipped(new DebugBus)
+		val gpr = if (Settings.get("DifftestEnable")) Some(new RegsDiffIO(num = 32)) else None
+		val csr = if (Settings.get("DifftestEnable")) Some(new RegsDiffIO(num = 4)) else None
+		val difftest_commit = if (Settings.get("DifftestEnable")) Some(Decoupled(new CommitIO)) else None
+		val difftest_instr = if (Settings.get("DifftestEnable")) Some(Output(UInt(XLEN.W))) else None
+		val difftest_redirect = if (Settings.get("DifftestEnable")) Some(new RedirectIO) else None
+		val debugBus = if (Settings.get("DifftestEnable")) Some(Flipped(new DebugBus)) else None
 	}
 	val io = IO(new MarCoreIO)
 
@@ -64,12 +64,13 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 		Debug("flush = %b, 0: frontend:(%d,%d), backend:(%d,%d); " + "1: frontend:(%d,%d), backend:(%d,%d)\n", frontend.io.flushVec.asUInt, frontend.io.out(0).valid, frontend.io.out(0).ready, backend.io.in(0).valid, backend.io.in(0).ready, frontend.io.out(1).valid, frontend.io.out(1).ready, backend.io.in(1).valid, backend.io.in(1).ready)
 
 		io.mmio <> mmioXbar.io.out
-
-		io.gpr <> backend.io.gpr
-		io.csr <> backend.io.csr
-		io.difftest_commit <> backend.io.difftest_commit
-		io.difftest_instr <> backend.io.difftest_instr
-		io.difftest_redirect <> backend.io.difftest_redirect
+		if (Settings.get("DifftestEnable")) {
+			io.gpr.get <> backend.io.gpr
+			io.csr.get <> backend.io.csr
+			io.difftest_commit.get <> backend.io.difftest_commit
+			io.difftest_instr.get <> backend.io.difftest_instr
+			io.difftest_redirect.get <> backend.io.difftest_redirect
+		}
 
 		if (Settings.get("TraceLoadStore")) {
 			val iReq  = io.imem.req

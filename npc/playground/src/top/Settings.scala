@@ -47,7 +47,9 @@ object DefaultSettings {
 		// Tmp, should remove as quickly.
 		"TmpSet"					-> true, // 
 		// Difftest
-		"DiffTestGPR"				-> true,
+		"DifftestEnable"			-> true,
+		"DiffTestGPR"				-> true, // Done
+		"DiffTestCSR"				-> true, // Done
 		// Statistics
 		"Statistic"					-> true,
 		// DebugBus
