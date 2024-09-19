@@ -90,6 +90,7 @@ class SimTopIO extends Bundle {
 }
 
 class SimTop extends Module {
+	require(Settings.get("EnableDifftest"))
 	lazy val config = MarCoreConfig(FPGAPlatform = false)
 	implicit val moduleName: String = this.name
 	val io = IO(new SimpleIO())
@@ -102,7 +103,7 @@ class SimTop extends Module {
 
 	io.debugBus <> core.io.debugBus
 
-	if (Settings.get("DiffTestGPR") && Settings.get("DifftestEnable")) {
+	if (Settings.get("DiffTestGPR")) {
 		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.get.regs(i)
 	} else {
 		for (i <- 0 until 32) io.gpr.regs(i) := 0.U(64.W)
@@ -114,7 +115,7 @@ class SimTop extends Module {
 		for (i <- 0 until 4) io.csr.regs(i) := 0.U(64.W)
 	}
 
-	if (Settings.get("DifftestEnable")) {
+	if (Settings.get("EnableDifftest")) {
 		core.io.difftest_commit.get.ready := true.B
 		io.commit := RegNext(core.io.difftest_commit.get.valid)
 		io.instr := RegNext(core.io.difftest_instr.get)
