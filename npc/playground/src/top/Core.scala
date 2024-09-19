@@ -29,7 +29,7 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 
 	// Frontend
 	val frontend = (Settings.get("EnableOutOfOrderExec")) match {
-		case (false)		=> Module(new Frontend_embedded)
+		case (false)	=> Module(new Frontend_embedded)
 	}
 
 	// Backend

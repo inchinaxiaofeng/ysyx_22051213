@@ -75,15 +75,18 @@ object Settings {
 	}
 }
 
-trait Sim_ConstReq_RISCV64 {
+trait General_ConstReq_RV64 {
+	require(!Settings.get("IsRV32"))
 	require(Settings.getString("Arch") == "RISCV")
+}
+
+trait Sim_ConstReq {
 	require(Settings.get("EnableDifftest"))
 	require(Settings.get("EnableDebugBus"))
 	require(Settings.get("Statistic"))
 }
 
-trait SoC_LoongLabBox_ConstReq_RISCV64 {
-	require(Settings.getString("Arch") == "RISCV")
+trait SoC_LoongLabBox_ConstReq {
 	require(!Settings.get("EnableDifftest"))
 	require(!Settings.get("EnableDebugBus"))
 	require(!Settings.get("Statistic"))
