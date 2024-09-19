@@ -6,7 +6,7 @@ import chisel3.util.experimental.BoringUtils
 import utils.LogLevel.LogLevel
 
 import defs._
-import tops.Settings
+import top.Settings
 
 object LogLevel extends Enumeration {
 	type LogLevel = Value
