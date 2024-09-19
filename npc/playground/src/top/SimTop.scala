@@ -114,13 +114,15 @@ class SimTop extends Module {
 		for (i <- 0 until 4) io.csr.regs(i) := 0.U(64.W)
 	}
 
-	core.io.difftest_commit.ready := true.B
+	if (Settings.get("DifftestEnable")) {
+		core.io.difftest_commit.get.ready := true.B
+		io.commit := RegNext(core.io.difftest_commit.get.valid)
+		io.instr := RegNext(core.io.difftest_instr.get)
+		io.pc := RegNext(Mux(core.io.difftest_redirect.get.valid,
+			core.io.difftest_redirect.get.target,
+			core.io.difftest_commit.get.bits.decode.cf.pnpc))
+	}
 
-	io.commit := RegNext(core.io.difftest_commit.valid)
-	io.instr := RegNext(core.io.difftest_instr)
-	io.pc := RegNext(Mux(core.io.difftest_redirect.valid,
-		core.io.difftest_redirect.target,
-		core.io.difftest_commit.bits.decode.cf.pnpc))
 	core.io.imem.toAXI4(isFromCache = true)		<> arbiter.InstFetch
 	core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore
 	core.io.mmio.toAXI4(isFromCache = false)	<> arbiter.MMIO
