@@ -28,9 +28,8 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 	val io = IO(new MarCoreIO)
 
 	// Frontend
-	val frontend = (Settings.get("IsRV32"), Settings.get("EnableOutOfOrderExec")) match {
-//		case (true, _)		=> Module(new Frontend_embedded)
-		case (false, _)		=> Module(new Frontend_embedded)
+	val frontend = (Settings.get("EnableOutOfOrderExec")) match {
+		case (false)		=> Module(new Frontend_embedded)
 	}
 
 	// Backend

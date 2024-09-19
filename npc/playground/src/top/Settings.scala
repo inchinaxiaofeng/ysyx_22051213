@@ -25,7 +25,7 @@ object DefaultSettings {
 
 		"FPGAPlatform"				-> false,
 		"EnableDebug"				-> true,
-		"EnableDisplay"				-> true, // 在终端打印调试信息
+		"EnableDisplay"				-> false, // 在终端打印调试信息
 		"EnableTrace"				-> true,
 		"EnableRVC"					-> false,
 
@@ -48,13 +48,13 @@ object DefaultSettings {
 		// Tmp, should remove as quickly.
 		"TmpSet"					-> true, // 
 		// Difftest
-		"EnableDifftest"			-> true,
-		"DiffTestGPR"				-> true, // Done
-		"DiffTestCSR"				-> true, // Done
+		"EnableDifftest"			-> true, // 启动Difftest
+		"DiffTestGPR"				-> true, // 对GPR进行Difftest
+		"DiffTestCSR"				-> true, // 对CSR进行Difftest
 		// Statistics
-		"Statistic"					-> true,
+		"Statistic"					-> true, // 引入统计模块，进行性能分析
 		// DebugBus
-		"EnableDebugBus"			-> true //TODO
+		"EnableDebugBus"			-> true // 开启调试总线
 	)
 }
 
