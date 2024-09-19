@@ -23,7 +23,7 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val difftest_commit = if (Settings.get("DifftestEnable")) Some(Decoupled(new CommitIO)) else None
 		val difftest_instr = if (Settings.get("DifftestEnable")) Some(Output(UInt(XLEN.W))) else None
 		val difftest_redirect = if (Settings.get("DifftestEnable")) Some(new RedirectIO) else None
-		val debugBus = if (Settings.get("DifftestEnable")) Some(Flipped(new DebugBus)) else None
+		val debugBus = Flipped(new DebugBus)
 	}
 	val io = IO(new MarCoreIO)
 
