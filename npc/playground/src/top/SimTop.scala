@@ -89,11 +89,6 @@ class SimTopIO extends Bundle {
 	val wen		= Output(UInt(8.W))
 }
 
-trait SimConstReq {
-	require(Settings.get("EnableDifftest"))
-	require(Settings.get("EnableDebugBus"))
-}
-
 class SimTop extends Module with SimConstReq{
 	lazy val config = MarCoreConfig(FPGAPlatform = false)
 	implicit val moduleName: String = this.name
