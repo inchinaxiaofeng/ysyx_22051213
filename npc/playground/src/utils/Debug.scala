@@ -21,7 +21,7 @@ object LogLevel extends Enumeration {
 
 object LogUtil {
 	def displayLog: Bool = {
-		Settings.get("EnableDisplay")
+		Settings.get("EnableDisplay").asBool
 	}
 
 	def apply(debugLevel: LogLevel)
