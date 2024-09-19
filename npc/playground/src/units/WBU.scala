@@ -5,16 +5,17 @@ import chisel3.util._
 
 import defs._
 import utils._
+import top.Settings
 
 class WBU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	implicit val moduleName: String = this.name
-    val io = IO(new Bundle {
+	val io = IO(new Bundle {
 		val in = Flipped(Decoupled(new CommitIO))
 		val wb = new WriteBackIO
 		val redirect = new RedirectIO
-		val difftest_commit = Decoupled(new CommitIO)
-		val difftest_instr = Output(UInt(XLEN.W))
-		val difftest_redirect = new RedirectIO
+		val difftest_commit = if (Settings.get("EnableDifftest")) Some(Decoupled(new CommitIO)) else None
+		val difftest_instr = if (Settings.get("EnableDifftest")) Some(Output(UInt(XLEN.W))) else None
+		val difftest_redirect = if (Settings.get("EnableDifftest")) Some(new RedirectIO) else None
 	})
 
 	io.wb.rfWen := io.in.bits.decode.ctrl.rfWen && io.in.valid
@@ -34,13 +35,11 @@ class WBU(implicit val p: MarCoreConfig) extends MarCoreModule {
 		io.in.bits.isMMIO, io.in.bits.intrNO
 	)
 
-	io.difftest_commit <> io.in
-	io.difftest_instr <> io.in.bits.decode.cf.instr
-	io.difftest_redirect.target := io.in.bits.decode.cf.redirect.target
-	io.difftest_redirect.rtype := io.in.bits.decode.cf.redirect.rtype
-	io.difftest_redirect.valid := io.in.bits.decode.cf.redirect.valid && io.in.valid
-
-//	val falseWire = WireInit(false.B) // make BoringUtils.addSource happy
-//	BoringUtils.addSource(io.in.valid, "perfCntCondMinstret")
-//	BoringUtils.addSource(falseWire, "perfCntCondMultiCommit")
+	if (Settings.get("EnableDifftest")) {
+		io.difftest_commit.get <> io.in
+		io.difftest_instr.get <> io.in.bits.decode.cf.instr
+		io.difftest_redirect.get.target := io.in.bits.decode.cf.redirect.target
+		io.difftest_redirect.get.rtype := io.in.bits.decode.cf.redirect.rtype
+		io.difftest_redirect.get.valid := io.in.bits.decode.cf.redirect.valid && io.in.valid
+	}
 }
