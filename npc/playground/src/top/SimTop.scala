@@ -91,6 +91,7 @@ class SimTopIO extends Bundle {
 
 trait SimConstReq {
 	require(Settings.get("EnableDifftest"))
+	require(Settings.get("EnableDebugBus"))
 }
 
 class SimTop extends Module with SimConstReq{
@@ -101,8 +102,6 @@ class SimTop extends Module with SimConstReq{
 	val bridge = Module(new soc_axi_sram_bridge())
 	val core = Module(new Core()(config))
 	val arbiter = Module(new AXI4_Arbiter_MMIO)
-//	val mainMemory	= Module(new TP_SRAM(cnt = 8))
-//	val mmio		= Module(new TP_SRAM(cnt = 8))
 
 	io.debugBus <> core.io.debugBus
 

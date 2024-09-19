@@ -73,3 +73,8 @@ object Settings {
 		settings(field).asInstanceOf[String]
 	}
 }
+
+trait SimConstReq {
+	require(Settings.get("EnableDifftest"))
+	require(Settings.get("EnableDebugBus"))
+}
