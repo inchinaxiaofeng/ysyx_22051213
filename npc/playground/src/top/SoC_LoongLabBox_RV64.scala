@@ -105,5 +105,6 @@ class SoC_LoongLabBox extends Module with SoC_LoongLabBox_ConstReq with General_
 		val HSYNC = Output(UInt(1.W))
 	})
 	/* USB */
+	lazy val config = MarCoreConfig(FPGAPlatform = false)
 	val core = Module(new Core()(config))
 }
