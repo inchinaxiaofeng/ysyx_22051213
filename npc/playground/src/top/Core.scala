@@ -66,9 +66,9 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 		if (Settings.get("EnableDifftest")) {
 			io.gpr.get <> backend.io.gpr
 			io.csr.get <> backend.io.csr
-			io.difftest_commit.get <> backend.io.difftest_commit
-			io.difftest_instr.get <> backend.io.difftest_instr
-			io.difftest_redirect.get <> backend.io.difftest_redirect
+			io.difftest_commit.get <> backend.io.difftest_commit.get
+			io.difftest_instr.get <> backend.io.difftest_instr.get
+			io.difftest_redirect.get <> backend.io.difftest_redirect.get
 		}
 
 		if (Settings.get("TraceLoadStore")) {
