@@ -1,6 +1,7 @@
 TOPNAME = SimTop # SimTop
 BIN = $(BUILD_DIR)/$(TOPNAME)
 INC_PATH += $(NPC_HOME)/soc/csrc/include/ $(AM_HOME)/klib/include/ $(AM_HOME)/am/include/
+INC_V += $(NPC_HOME)/soc/include/
 SO = riscv64-nemu-interpreter-so
 GTK = gtkwave
 IMG ?= $(AM_KERNELS_HOME)/tests/cpu-tests/build/recursion-riscv64-nemu.bin
@@ -87,4 +88,5 @@ $(BIN): $(CSRCS) $(VSRCS)
 		$^ \
 		$(addprefix -LDFLAGS , $(LDFLAGS)) \
 		$(addprefix -CFLAGS , $(CFLAGS)) \
+		-I $(INC_V) \
 		--Mdir $(OBJ_DIR) --exe -o $(abspath $(BIN))
