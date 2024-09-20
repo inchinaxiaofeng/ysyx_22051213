@@ -34,7 +34,7 @@ class SoC_LoongLabBox extends Module with SoC_LoongLabBox_ConstReq with General_
 		val wr = Output(UInt(1.W))
 		val rd = Output(UInt(1.W))
 		val data_io = Analog(16.W)
-		val bl_ctr = Output(Uint(1.W))
+		val bl_ctr = Output(UInt(1.W))
 	})
 	val ct = IO(new Bundle {
 		val int = Analog(1.W)
