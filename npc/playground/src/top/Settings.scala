@@ -2,7 +2,7 @@ package top
 
 import scala.annotation.meta.field
 	enum VGAMode {
-		case 640x480at60, 640x480at75//, "800x600@60", "800x600@75", "1024x768@60", "1024x768@75", "1280x1024@60"
+		case _640x480at60, _640x480at75//, "800x600@60", "800x600@75", "1024x768@60", "1024x768@75", "1280x1024@60"
 	}
 
 
