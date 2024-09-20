@@ -8,7 +8,8 @@ import top._
 import defs._
 
 class SoC_LoongLabBox extends Module with SoC_LoongLabBox_ConstReq with General_ConstReq_RV64 {
-	/* GPIO */ val led = IO(new Bundle {
+	/* GPIO */
+	val led = IO(new Bundle {
 		val led = Output(UInt(16.W))
 		val rg0	= Output(UInt(2.W))
 		val rg1	= Output(UInt(2.W))
@@ -22,6 +23,24 @@ class SoC_LoongLabBox extends Module with SoC_LoongLabBox_ConstReq with General_
 		val key_col = Output(UInt(4.W))
 		val key_row = Input(UInt(4.W))
 		val step = Input(UInt(2.W))
+	})
+	/* si exec */
+	val btn_clk = IO(Input(UInt(1.W)))
+	/* lcd 触摸屏的相关接口 */
+	val lcd = IO(new Bundle {
+		val rst = Output(UInt(1.W))
+		val cs = Output(UInt(1.W))
+		val rs = Output(UInt(1.W))
+		val wr = Output(UInt(1.W))
+		val rd = Output(UInt(1.W))
+		val data_io = Analog(16.W)
+		val bl_ctr = Output(Uint(1.W))
+	})
+	val ct = IO(new Bundle {
+		val int = Analog(1.W)
+		val sda = Analog(1.W)
+		val scl = Output(UInt(1.W))
+		val rstn = Output(UInt(1.W))
 	})
 	/* DDR3 interface */
 	val ddr3 = IO(new Bundle {
@@ -107,4 +126,10 @@ class SoC_LoongLabBox extends Module with SoC_LoongLabBox_ConstReq with General_
 	/* USB */
 	lazy val config = MarCoreConfig(FPGAPlatform = true)
 	val core = Module(new Core()(config))
+
+
+	val display_valid = RegNext(next, 0.U)
+	val display_name = RegNext(next, 0.U(40.W))
+	val display_value = RegNext(next, 0.U(32.W))
+	// TODO: LCD (DCP文件)
 }
