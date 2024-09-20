@@ -63,7 +63,7 @@ object DefaultSettings {
 
 		/* FPGA Settings */
 	   // VGA
-	   "VGAScale"
+//	   "VGAScale"
 	)
 }
 
