@@ -2,6 +2,10 @@ package top
 
 import scala.annotation.meta.field
 
+enum VGAMode {
+	case "640x480@60", "640x480@75", "800x600@60", "800x600@75", "1024x768@60", "1024x768@75", "1280x1024@60"
+}
+
 object DefaultSettings {
 	def apply() = Map(
 		"ResetVector"				-> 0x80000000L,
@@ -55,6 +59,10 @@ object DefaultSettings {
 		"Statistic"					-> true, // 引入统计模块，进行性能分析
 		// DebugBus
 		"EnableDebugBus"			-> true // 开启调试总线
+
+		/* FPGA Settings */
+	   // VGA
+	   "VGAScale"
 	)
 }
 
