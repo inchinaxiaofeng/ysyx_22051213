@@ -6,8 +6,7 @@ import scala.annotation.meta.field
 
 object DefaultSettings {
 	enum VGAMode {
-		case 646 => "640x480@60": String;
-		case 647 => "640x480@75": String//, "800x600@60", "800x600@75", "1024x768@60", "1024x768@75", "1280x1024@60"
+		case 640x480at60, 640x480at75//, "800x600@60", "800x600@75", "1024x768@60", "1024x768@75", "1280x1024@60"
 	}
 	def apply() = Map(
 		"ResetVector"				-> 0x80000000L,
