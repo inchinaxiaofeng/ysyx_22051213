@@ -128,8 +128,8 @@ class SoC_LoongLabBox extends Module with SoC_LoongLabBox_ConstReq with General_
 	val core = Module(new Core()(config))
 
 
-	val display_valid = RegNext(next, 0.U)
-	val display_name = RegNext(next, 0.U(40.W))
-	val display_value = RegNext(next, 0.U(32.W))
+//	val display_valid = RegNext(next, 0.U)
+//	val display_name = RegNext(next, 0.U(40.W))
+//	val display_value = RegNext(next, 0.U(32.W))
 	// TODO: LCD (DCP文件)
 }
