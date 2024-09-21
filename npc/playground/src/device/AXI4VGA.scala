@@ -5,7 +5,7 @@ import chisel3.util._
 
 import bus.axi4._
 import utils._
-import top.Settings
+import top._
 
 trait HasVGAConst_800x600at60 {
 	val ScreenW = 800

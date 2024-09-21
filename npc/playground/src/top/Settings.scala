@@ -7,7 +7,6 @@ case class VGAMode(mode:String,
 	vsync:Int, vback:Int, vtop:Int, vvalid:Int, vbottom:Int, vfront:Int, vtotal:Int)
 
 object VGAMode extends Enumeration {
-	type VGAMode = Value
 	val _640x480at60	= VGAMode("640x480@60",
 		96, 40, 8, 640, 8, 8, 800,
 		2, 25, 8, 480, 8, 2, 525)
@@ -34,7 +33,6 @@ object VGAMode extends Enumeration {
 case class RGBMode(mode: String, r: Int, g: Int, b:Int)
 
 object RGBMode extends Enumeration {
-	type RGBMode = Value
 	val _444 = RGBMode("ARGB444", 4, 4, 4)
 }
 
