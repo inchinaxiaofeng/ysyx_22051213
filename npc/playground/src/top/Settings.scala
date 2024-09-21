@@ -33,7 +33,7 @@ object VGAMode extends Enumeration {
 case class RGBMode(mode: String, r: Int, g: Int, b:Int)
 
 object RGBMode extends Enumeration {
-	val _444 = RGBMode("ARGB444", 4, 4, 4)
+	val _444 = Value(RGBMode("ARGB444", 4, 4, 4))
 }
 
 object DefaultSettings {
