@@ -88,10 +88,12 @@ object DefaultSettings {
 		// Statistics
 		"Statistic"					-> true, // 引入统计模块，进行性能分析
 		// DebugBus
-		"EnableDebugBus"			-> true // 开启调试总线
+		"EnableDebugBus"			-> true, // 开启调试总线
 
 		/* FPGA Settings */
 	   // VGA
+	   "VGAMode"					-> VGAMode._800x600at60,
+	   "RGBMode"					-> RGBMode._444
 //	   "VGAScale"
 	)
 }
@@ -110,6 +112,9 @@ object Settings {
 	}
 	def getString(field: String) = {
 		settings(field).asInstanceOf[String]
+	}
+	def getT(field: String, type: T) = {
+		settings(field).asInstanceOf[type]
 	}
 }
 
