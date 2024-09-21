@@ -134,5 +134,5 @@ trait SoC_LoongLabBox_ConstReq {
 	require(!Settings.get("EnableDifftest"))
 	require(!Settings.get("EnableDebugBus"))
 	require(!Settings.get("Statistic"))
-	require(Settings.getT("VGAMode").mode == "800x600@60")
+	require(Settings.getT("VGAMode") == VGAMode._800x600at60)
 }
