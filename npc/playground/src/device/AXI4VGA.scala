@@ -42,7 +42,7 @@ trait HasVGAConst_800x600at60 {
 //}
 
 class VGABundle extends Bundle {
-	val rgbMode = Settings.getT("RGBMode", RGBMode)
+	val rgbMode = Settings.getT("RGBMode")
 	val rgb = Output(UInt(().W))
 	val hsync = Output(Bool())
 	val vsync = Output(Bool())
