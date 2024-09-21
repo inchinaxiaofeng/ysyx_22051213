@@ -113,8 +113,8 @@ object Settings {
 	def getString(field: String) = {
 		settings(field).asInstanceOf[String]
 	}
-	def getT(field: String, type: Any) = {
-		settings(field).asInstanceOf[type]
+	def getT(field: String, T: Any) = {
+		settings(field).asInstanceOf[T]
 	}
 }
 
