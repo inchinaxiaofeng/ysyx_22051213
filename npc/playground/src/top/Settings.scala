@@ -33,7 +33,7 @@ object VGAMode extends Enumeration {
 case class RGBMode(mode: String, r: Int, g: Int, b:Int)
 
 object RGBMode extends Enumeration {
-	val _444 = Value(RGBMode("ARGB444", 4, 4, 4))
+	val _444 = RGBMode("ARGB444", 4, 4, 4)
 }
 
 object DefaultSettings {
@@ -113,8 +113,8 @@ object Settings {
 	def getString(field: String) = {
 		settings(field).asInstanceOf[String]
 	}
-	def getT(field: String) = {
-		settings(field)
+	def getT(field: String, type: Any) = {
+		settings(field).asInstanceOf(type)
 	}
 }
 
