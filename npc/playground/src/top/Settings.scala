@@ -34,6 +34,7 @@ case class RGBMode(mode: String, r: Int, g: Int, b:Int)
 
 object RGBMode extends Enumeration {
 	val _444 = RGBMode("ARGB444", 4, 4, 4)
+	val _888 = RGBMode("ARGB888", 8, 8, 8)
 }
 
 object DefaultSettings {
@@ -133,4 +134,5 @@ trait SoC_LoongLabBox_ConstReq {
 	require(!Settings.get("EnableDifftest"))
 	require(!Settings.get("EnableDebugBus"))
 	require(!Settings.get("Statistic"))
+	require(Settings.getT("VGAMode").mode == "800x600@60")
 }
