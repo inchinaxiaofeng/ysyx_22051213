@@ -135,4 +135,5 @@ trait SoC_LoongLabBox_ConstReq {
 	require(!Settings.get("EnableDebugBus"))
 	require(!Settings.get("Statistic"))
 	require(Settings.getT("VGAMode").asInstanceOf[VGAMode].mode == "800x600@60")
+	require(Settings.getT("RGBMode").asInstanceOf[RGBMode].mode === "ARGB444")
 }
