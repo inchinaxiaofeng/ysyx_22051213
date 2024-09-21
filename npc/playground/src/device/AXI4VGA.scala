@@ -1,12 +1,32 @@
-//package device
-//
-//import chisel3._
-//import chisel3.util._
-//
-//import bus.axi4._
-//import utils._
-//import top.Settings
-//
+package device
+
+import chisel3._
+import chisel3.util._
+
+import bus.axi4._
+import utils._
+import top.Settings
+
+trait HasVGAConst_800x600at60 {
+	val ScreenW = 800
+	val ScreenH = 600
+
+	val H_Sync = 128
+	val H_Back = 88
+	val H_Left = 0
+	val H_Valid = 800
+	val H_Right = 0
+	val H_Front = 40
+	val H_Total = 1056
+
+	val V_Sync = 4
+	val V_Back = 23
+	val V_Top = 0
+	val V_Valid = 600
+	val V_Bottom = 0
+	val V_Front = 1
+	val V_Total = 628
+}
 //trait HasVGAConst_800X600at60 {
 //	val ScreenW = 800
 //	val ScreenH = 600
@@ -20,13 +40,13 @@
 //	val VBackPorch = VActive + ScreenH
 //	val VTotal = VBackPorch + 23
 //}
-//
-//class VGABundle extends Bundle {
-//	val rgb = Output(UInt(24.W))
-//	val hsync = Output(Bool())
-//	val vsync = Output(Bool())
-//	val valid = Output(Bool())
-//}
+
+class VGABundle extends Bundle {
+	val rgb = Output(UInt(24.W))
+	val hsync = Output(Bool())
+	val vsync = Output(Bool())
+	val valid = Output(Bool())
+}
 //
 //class VGACtrlBundle extends Bundle {
 //	val sync = Output(Bool())
