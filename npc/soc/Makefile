@@ -88,5 +88,4 @@ $(BIN): $(CSRCS) $(VSRCS)
 		$^ \
 		$(addprefix -LDFLAGS , $(LDFLAGS)) \
 		$(addprefix -CFLAGS , $(CFLAGS)) \
-		-I $(INC_V) \
 		--Mdir $(OBJ_DIR) --exe -o $(abspath $(BIN))
