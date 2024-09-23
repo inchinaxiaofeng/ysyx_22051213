@@ -14,7 +14,7 @@ abstract class AXI4SlaveModule[T <: AXI4Lite, B <: Data](_type: T = new AXI4, _e
 	})
 	val in = io.in
 
-	val fullMask = MaskExpand(in.w.bits.strb)
+	val fullMask = MaskExpend(in.w.bits.strb)
 	def genWdata(originData: UInt) = (originData & ~fullMask) | (in.w.bits.data & fullMask)
 
 	val raddr = Wire(UInt())
