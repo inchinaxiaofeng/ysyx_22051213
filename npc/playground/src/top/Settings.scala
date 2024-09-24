@@ -37,6 +37,30 @@ object RGBMode extends Enumeration {
 	val _888 = RGBMode("ARGB888", 8, 8, 8)
 }
 
+object AXI4Settings {
+	def apply() = Map(
+		"AWaddr"	-> ???,
+		"AWlen"		-> ???,
+		"AWsize"	-> ???,
+		"AWburst"	-> ???,
+		"AWlock"	-> ???,
+		"AWcache"	-> ???,
+		"AWprot"	-> ???,
+		"Wdata"		-> ???,
+		"Wstrb"		-> ???,
+		"Bresp"		-> ???,
+		"ARaddr"	-> ???,
+		"ARlen"		-> ???,
+		"ARsize"	-> ???,
+		"ARburst"	-> ???,
+		"ARlock"	-> ???,
+		"ARcache"	-> ???,
+		"ARprot"	-> ???,
+		"Rdata"		-> ???,
+		"Rresp"		-> ???
+	)
+}
+
 object DefaultSettings {
 	def apply() = Map(
 		"ResetVector"				-> 0x80000000L,
@@ -81,7 +105,7 @@ object DefaultSettings {
 		// Trace Cache
 		"TraceCache"				-> true,
 		// Tmp, should remove as quickly.
-		"TmpSet"					-> true, // 
+		"TmpSet"					-> true,
 		// Difftest
 		"EnableDifftest"			-> true, // 启动Difftest
 		"DiffTestGPR"				-> true, // 对GPR进行Difftest
@@ -92,10 +116,9 @@ object DefaultSettings {
 		"EnableDebugBus"			-> true, // 开启调试总线
 
 		/* FPGA Settings */
-	   // VGA
-	   "VGAMode"					-> VGAMode._800x600at60,
-	   "RGBMode"					-> RGBMode._444
-//	   "VGAScale"
+		// VGA
+		"VGAMode"					-> VGAMode._800x600at60,
+		"RGBMode"					-> RGBMode._444
 	)
 }
 

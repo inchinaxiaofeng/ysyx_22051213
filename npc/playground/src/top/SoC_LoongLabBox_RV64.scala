@@ -127,6 +127,8 @@ class SoC_LoongLabBox extends Module with SoC_LoongLabBox_ConstReq with General_
 	lazy val config = MarCoreConfig(FPGAPlatform = true)
 	val core = Module(new Core()(config))
 
+	val 
+
 
 //	val display_valid = RegNext(next, 0.U)
 //	val display_name = RegNext(next, 0.U(40.W))
