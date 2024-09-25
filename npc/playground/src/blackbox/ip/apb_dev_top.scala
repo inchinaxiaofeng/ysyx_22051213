@@ -30,12 +30,6 @@ class AXI2APB_MISC extends BlackBox(Map(
 	// Some thing
 	"LID"		-> AXI4Parameters.idBits
 )){
-//	  def ADDR_APB = 20
-//	  def DATA_APB = 8
-//	  def L_ADDR = 64
-//	  def L_ID = 8
-//	  def L_DATA = 128
-//	  def L_MASK = 16
 	val io = IO(new Bundle {
 		val clk = Input(Clock())
 		val rst_n = Input(Bool())
@@ -50,8 +44,8 @@ class AXI2APB_MISC extends BlackBox(Map(
 		val axi_s_awvalid = Input(UInt(1.W))
 		val axi_s_awready = Output(UInt(1.W))
 		val axi_s_wid = Input(UInt(AXI4Parameters.idBits.W))
-		val axi_s_wdata = Input(UInt(AXI4Parameters.dataBits))
-		val axi_s_wstrb = Input(UInt(AXI4Parameters.dataBits/8))
+		val axi_s_wdata = Input(UInt(AXI4Parameters.dataBits.W))
+		val axi_s_wstrb = Input(UInt((AXI4Parameters.dataBits/8).W))
 		val axi_s_wlast = Input(UInt(1.W))
 		val axi_s_wvalid = Input(UInt(1.W))
 		val axi_s_wready = Output(UInt(1.W))
