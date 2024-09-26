@@ -6,6 +6,8 @@ import chisel3.experimental._
 
 import top._
 import defs._
+import device._
+import bus.axi4._
 
 class SoC_LoongLabBox extends Module with SoC_LoongLabBox_ConstReq with General_ConstReq_RV64 {
 	/* GPIO */
