@@ -72,7 +72,8 @@ object DefaultSettings {
 
     "IsSimCore"               -> true,
     "IsSimSoC"               -> false, // TODO
-		"FPGAPlatform"				-> true,
+    "STA_Core"            -> true,
+		"FPGAPlatform"				-> false,
 		"EnableDebug"				-> true,
 		"EnableDisplay"				-> false, // 在终端打印调试信息
 		"EnableTrace"				-> true,
@@ -145,7 +146,7 @@ trait Sim_ConstReq {
 }
 
 trait STACore_ConstReq {
-  require(Settings.get("FPGAPlatform"))
+  require(Settings.get("STA_Core"))
   require(!Settings.get("EnableDifftest"))
   require(!Settings.get("EnableDebugBus"))
   require(!Settings.get("Statistic"))
