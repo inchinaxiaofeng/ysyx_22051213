@@ -9,13 +9,13 @@ case class VGAMode(mode:String,
 
 case class ElabMode(name: String, module: Any)
 
-object ElabMode {
-  val SimCore = ElabMode("SimTop", new SimTop())
-//  val SimSoC = ElabMode("SimSoC", new SimSoc())
-  val STACore = ElabMode("Core", new Core())
-//  val STASoC = ElabMode("???")
-  val FPGALoong = ElabMode("SoC_LoongLabBox", new SoC_LoongLabBox())
-}
+//object ElabMode {
+//  val SimCore = ElabMode("SimTop", new SimTop())
+////  val SimSoC = ElabMode("SimSoC", new SimSoc())
+//  val STACore = ElabMode("Core", new Core())
+////  val STASoC = ElabMode("???")
+//  val FPGALoong = ElabMode("SoC_LoongLabBox", new SoC_LoongLabBox())
+//}
 
 object VGAMode extends Enumeration {
 	val _640x480at60	= VGAMode("640x480@60",
