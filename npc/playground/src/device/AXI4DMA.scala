@@ -80,8 +80,8 @@ class AXI4DMA extends AXI4SlaveModule(new AXI4Lite, new DMABundle) {
   dma.b.ready := (state === s_write_wait_resp)
 
   val mapping = Map(
-    RegMap(0x0, dest)
-    RegMap(0x4, src)
+    RegMap(0x0, dest),
+    RegMap(0x4, src),
     RegMap(0x8, len)
   )
 
