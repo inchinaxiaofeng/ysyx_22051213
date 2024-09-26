@@ -82,6 +82,8 @@ object DefaultSettings {
 		"DCacheSwapPolicy"			-> "LRU",
 		"IsRV32"					-> false,
 
+    "IsSimCore"               -> true,
+    "IsSimSoC"               -> false, // TODO
 		"FPGAPlatform"				-> false,
 		"EnableDebug"				-> true,
 		"EnableDisplay"				-> false, // 在终端打印调试信息
@@ -111,7 +113,7 @@ object DefaultSettings {
 		"DiffTestGPR"				-> true, // 对GPR进行Difftest
 		"DiffTestCSR"				-> true, // 对CSR进行Difftest
 		// Statistics
-		"Statistic"					-> false, // 引入统计模块，进行性能分析
+		"Statistic"					-> true, // 引入统计模块，进行性能分析
 		// DebugBus
 		"EnableDebugBus"			-> true, // 开启调试总线
 
@@ -150,7 +152,7 @@ trait General_ConstReq_RV64 {
 trait Sim_ConstReq {
 	require(Settings.get("EnableDifftest"))
 	require(Settings.get("EnableDebugBus"))
-//	require(Settings.get("Statistic"))
+	require(Settings.get("Statistic"))
 }
 
 trait SoC_LoongLabBox_ConstReq {
