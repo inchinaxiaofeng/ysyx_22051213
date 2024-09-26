@@ -130,15 +130,15 @@ class SoC_LoongLabBox extends Module with SoC_LoongLabBox_ConstReq with General_
 	val core = Module(new Core()(config))
 
 	/* nand controller */
-	val axi2apb_misc = Module(new AXI2APB_MISC)
-	axi2apb_misc.nand_type := 2.U
-	NAND.CLE := axi2apb_misc.nand_cle
-	NAND.ALE := axi2apb_misc.nand_ale
-	axi2apb_misc.nand_rdy := Cat(0.U(3.W), NAND.RDY)
-	// TODO: IOBUF
-	NAND.RD := axi2apb_misc.nand_rd
-	NAND.CE := axi2apb_misc.nand_ce(0) // low active
-	NAND.WR := axi2apb_misc.nand_wr
+//	val axi2apb_misc = Module(new AXI2APB_MISC)
+//	axi2apb_misc.nand_type := 2.U
+//	NAND.CLE := axi2apb_misc.nand_cle
+//	NAND.ALE := axi2apb_misc.nand_ale
+//	axi2apb_misc.nand_rdy := Cat(0.U(3.W), NAND.RDY)
+//	// TODO: IOBUF
+//	NAND.RD := axi2apb_misc.nand_rd
+//	NAND.CE := axi2apb_misc.nand_ce(0) // low active
+//	NAND.WR := axi2apb_misc.nand_wr
 	
 	// TODO: UART controller
 
