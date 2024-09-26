@@ -10,7 +10,7 @@ object Elaborate extends App {
   } else if (Settings.get("IsSimCore")){
     new SimTop()
   } else {
-    new SimTop() // TODO: 
+    new SimTop() // FIXME: 
   }
 //  def top = new core_top()
   val useMFC = true // use MLIR-based firrtl compiler
