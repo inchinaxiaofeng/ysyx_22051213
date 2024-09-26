@@ -151,6 +151,7 @@ void VSimTop___024root___eval_act(VSimTop___024root* vlSelf) {
 }
 
 void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vlSelf);
+void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vlSelf);
 
 void VSimTop___024root___eval_nba(VSimTop___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
@@ -159,6 +160,9 @@ void VSimTop___024root___eval_nba(VSimTop___024root* vlSelf) {
     // Body
     if (vlSelf->__VnbaTriggered.at(0U)) {
         VSimTop___024root___nba_sequent__TOP__0(vlSelf);
+    }
+    if (vlSelf->__VnbaTriggered.at(1U)) {
+        VSimTop___024root___nba_sequent__TOP__1(vlSelf);
     }
 }
 
@@ -180,7 +184,7 @@ void VSimTop___024root___eval(VSimTop___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    VSimTop___024root___eval\n"); );
     // Init
     CData/*0:0*/ __VicoContinue;
-    VlTriggerVec<1> __VpreTriggered;
+    VlTriggerVec<2> __VpreTriggered;
     IData/*31:0*/ __VnbaIterCount;
     CData/*0:0*/ __VnbaContinue;
     // Body
