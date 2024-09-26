@@ -30,6 +30,7 @@ class AXI2APB_MISC extends BlackBox(Map(
 	// Some thing
 	"LID"		-> AXI4Parameters.idBits
 )){
+  def ADDR_APB = 20
 	val io = IO(new Bundle {
 		val clk = Input(Clock())
 		val rst_n = Input(Bool())
