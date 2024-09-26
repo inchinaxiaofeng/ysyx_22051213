@@ -8,73 +8,6 @@
 #include "VSimTop__Syms.h"
 #include "VSimTop___024root.h"
 
-extern "C" void statistic_pred_choice(int pGlobal, int pLocal);
-
-VL_INLINE_OPT void VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__statistic_pred_choice__DOT__statistic_pred_choice_TOP(const VerilatedScope* __Vscopep, const char* __Vfilenamep, IData/*31:0*/ __Vlineno, IData/*31:0*/ pGlobal, IData/*31:0*/ pLocal) {
-    VL_DEBUG_IF(VL_DBG_MSGF("+    VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__statistic_pred_choice__DOT__statistic_pred_choice_TOP\n"); );
-    // Body
-    int pGlobal__Vcvt;
-    for (size_t pGlobal__Vidx = 0; pGlobal__Vidx < 1; ++pGlobal__Vidx) pGlobal__Vcvt = pGlobal;
-    int pLocal__Vcvt;
-    for (size_t pLocal__Vidx = 0; pLocal__Vidx < 1; ++pLocal__Vidx) pLocal__Vcvt = pLocal;
-    Verilated::dpiContext(__Vscopep, __Vfilenamep, __Vlineno);
-    statistic_pred_choice(pGlobal__Vcvt, pLocal__Vcvt);
-}
-
-extern "C" void statistic_front_hunger(int ifu_hun, int idu_hun);
-
-VL_INLINE_OPT void VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__frontend__DOT__statistic_front_hunger__DOT__statistic_front_hunger_TOP(const VerilatedScope* __Vscopep, const char* __Vfilenamep, IData/*31:0*/ __Vlineno, IData/*31:0*/ ifu_hun, IData/*31:0*/ idu_hun) {
-    VL_DEBUG_IF(VL_DBG_MSGF("+    VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__frontend__DOT__statistic_front_hunger__DOT__statistic_front_hunger_TOP\n"); );
-    // Body
-    int ifu_hun__Vcvt;
-    for (size_t ifu_hun__Vidx = 0; ifu_hun__Vidx < 1; ++ifu_hun__Vidx) ifu_hun__Vcvt = ifu_hun;
-    int idu_hun__Vcvt;
-    for (size_t idu_hun__Vidx = 0; idu_hun__Vidx < 1; ++idu_hun__Vidx) idu_hun__Vcvt = idu_hun;
-    Verilated::dpiContext(__Vscopep, __Vfilenamep, __Vlineno);
-    statistic_front_hunger(ifu_hun__Vcvt, idu_hun__Vcvt);
-}
-
-extern "C" void statistic_bp(int predictValid, int predictRight);
-
-VL_INLINE_OPT void VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__statistic_bp__DOT__statistic_bp_TOP(const VerilatedScope* __Vscopep, const char* __Vfilenamep, IData/*31:0*/ __Vlineno, IData/*31:0*/ predictValid, IData/*31:0*/ predictRight) {
-    VL_DEBUG_IF(VL_DBG_MSGF("+    VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__statistic_bp__DOT__statistic_bp_TOP\n"); );
-    // Body
-    int predictValid__Vcvt;
-    for (size_t predictValid__Vidx = 0; predictValid__Vidx < 1; ++predictValid__Vidx) predictValid__Vcvt = predictValid;
-    int predictRight__Vcvt;
-    for (size_t predictRight__Vidx = 0; predictRight__Vidx < 1; ++predictRight__Vidx) predictRight__Vcvt = predictRight;
-    Verilated::dpiContext(__Vscopep, __Vfilenamep, __Vlineno);
-    statistic_bp(predictValid__Vcvt, predictRight__Vcvt);
-}
-
-extern "C" void statistic_back_hunger(int isu_hun, int exu_hun, int wbu_hun);
-
-VL_INLINE_OPT void VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__backend__DOT__statistic_back_hunger__DOT__statistic_back_hunger_TOP(const VerilatedScope* __Vscopep, const char* __Vfilenamep, IData/*31:0*/ __Vlineno, IData/*31:0*/ isu_hun, IData/*31:0*/ exu_hun, IData/*31:0*/ wbu_hun) {
-    VL_DEBUG_IF(VL_DBG_MSGF("+    VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__backend__DOT__statistic_back_hunger__DOT__statistic_back_hunger_TOP\n"); );
-    // Body
-    int isu_hun__Vcvt;
-    for (size_t isu_hun__Vidx = 0; isu_hun__Vidx < 1; ++isu_hun__Vidx) isu_hun__Vcvt = isu_hun;
-    int exu_hun__Vcvt;
-    for (size_t exu_hun__Vidx = 0; exu_hun__Vidx < 1; ++exu_hun__Vidx) exu_hun__Vcvt = exu_hun;
-    int wbu_hun__Vcvt;
-    for (size_t wbu_hun__Vidx = 0; wbu_hun__Vidx < 1; ++wbu_hun__Vidx) wbu_hun__Vcvt = wbu_hun;
-    Verilated::dpiContext(__Vscopep, __Vfilenamep, __Vlineno);
-    statistic_back_hunger(isu_hun__Vcvt, exu_hun__Vcvt, wbu_hun__Vcvt);
-}
-
-extern "C" void statistic_cache(int id, int stat);
-
-VL_INLINE_OPT void VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__statistic_cache__DOT__statistic_cache_TOP(const VerilatedScope* __Vscopep, const char* __Vfilenamep, IData/*31:0*/ __Vlineno, IData/*31:0*/ id, IData/*31:0*/ stat) {
-    VL_DEBUG_IF(VL_DBG_MSGF("+    VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__statistic_cache__DOT__statistic_cache_TOP\n"); );
-    // Body
-    int id__Vcvt;
-    for (size_t id__Vidx = 0; id__Vidx < 1; ++id__Vidx) id__Vcvt = id;
-    int stat__Vcvt;
-    for (size_t stat__Vidx = 0; stat__Vidx < 1; ++stat__Vidx) stat__Vcvt = stat;
-    Verilated::dpiContext(__Vscopep, __Vfilenamep, __Vlineno);
-    statistic_cache(id__Vcvt, stat__Vcvt);
-}
-
 #ifdef VL_DEBUG
 VL_ATTR_COLD void VSimTop___024root___dump_triggers__ico(VSimTop___024root* vlSelf);
 #endif  // VL_DEBUG
@@ -103,8 +36,6 @@ void VSimTop___024root___eval_triggers__act(VSimTop___024root* vlSelf) {
     // Body
     vlSelf->__VactTriggered.at(0U) = ((IData)(vlSelf->clock) 
                                       & (~ (IData)(vlSelf->__Vtrigrprev__TOP__clock)));
-    vlSelf->__VactTriggered.at(1U) = ((~ (IData)(vlSelf->clock)) 
-                                      & (IData)(vlSelf->__Vtrigrprev__TOP__clock));
     vlSelf->__Vtrigrprev__TOP__clock = vlSelf->clock;
 #ifdef VL_DEBUG
     if (VL_UNLIKELY(vlSymsp->_vm_contextp__->debug())) {
@@ -150,6 +81,8 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     SimTop__DOT__core__DOT___io_dmem_cache_io_in_resp_valid = 0;
     CData/*0:0*/ SimTop__DOT__core__DOT___backend_io_dmem_req_valid;
     SimTop__DOT__core__DOT___backend_io_dmem_req_valid = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT___backend_io_in_0_valid_T;
+    SimTop__DOT__core__DOT___backend_io_in_0_valid_T = 0;
     CData/*0:0*/ SimTop__DOT__core__DOT__frontend__DOT___idu_io_in_0_ready;
     SimTop__DOT__core__DOT__frontend__DOT___idu_io_in_0_ready = 0;
     CData/*0:0*/ SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__wen;
@@ -300,6 +233,8 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__dataRefill = 0;
     CData/*0:0*/ SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT____VdfgTmp_h4bf9a0ff__0;
     SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT____VdfgTmp_h4bf9a0ff__0 = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_out_valid;
+    SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_out_valid = 0;
     CData/*0:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT___s2_io_in_ready;
     SimTop__DOT__core__DOT__io_imem_cache__DOT___s2_io_in_ready = 0;
     CData/*0:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT___s1_io_out_valid;
@@ -334,6 +269,8 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     SimTop__DOT__core__DOT__io_imem_cache__DOT__s2__DOT__hitVec = 0;
     CData/*0:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT____Vcellinp__metaWriteArb__io_in_1_valid;
     SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT____Vcellinp__metaWriteArb__io_in_1_valid = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT____VdfgTmp_h3e9ad4b0__0;
+    SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT____VdfgTmp_h3e9ad4b0__0 = 0;
     CData/*0:0*/ SimTop__DOT__arbiter__DOT____VdfgTmp_hf3af721a__0;
     SimTop__DOT__arbiter__DOT____VdfgTmp_hf3af721a__0 = 0;
     CData/*0:0*/ SimTop__DOT__arbiter__DOT____VdfgTmp_h8b98c332__0;
@@ -2064,6 +2001,10 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     }
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__sp_value 
         = __Vdly__SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__sp_value;
+    if (__Vdlyvset__SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cpht_ext__DOT__Memory__v0) {
+        vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cpht_ext__DOT__Memory[__Vdlyvdim0__SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cpht_ext__DOT__Memory__v0] 
+            = __Vdlyvval__SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cpht_ext__DOT__Memory__v0;
+    }
     if (vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_in_bits_T) {
         vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3_io_in_bits_r_req_last 
             = vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s2_io_in_bits_r_req_last;
@@ -2096,10 +2037,6 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     }
     vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__state2 
         = __Vdly__SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__state2;
-    if (__Vdlyvset__SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cpht_ext__DOT__Memory__v0) {
-        vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cpht_ext__DOT__Memory[__Vdlyvdim0__SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cpht_ext__DOT__Memory__v0] 
-            = __Vdlyvval__SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cpht_ext__DOT__Memory__v0;
-    }
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cphtCnt 
         = vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT___cpht_ext_R0_data;
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__reqLatch_actualTaken 
@@ -3830,7 +3767,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         [__Vtableidx4];
     vlSelf->SimTop__DOT__core__DOT___ringBufferAllowin_T_1 
         = (7U & ((IData)(1U) + (IData)(vlSelf->SimTop__DOT__core__DOT__ringBufferHead)));
-    vlSelf->SimTop__DOT__core__DOT___backend_io_in_0_valid_T 
+    SimTop__DOT__core__DOT___backend_io_in_0_valid_T 
         = ((IData)(vlSelf->SimTop__DOT__core__DOT__ringBufferHead) 
            != (IData)(vlSelf->SimTop__DOT__core__DOT__ringBufferTail));
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT___idu_io_out_0_valid 
@@ -4633,7 +4570,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         = (2U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state));
     vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT___T_51 
         = (3U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state));
-    vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT____VdfgTmp_h3e9ad4b0__0 
+    SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT____VdfgTmp_h3e9ad4b0__0 
         = ((8U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state)) 
            & (2U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state2)));
     vlSelf->SimTop__DOT___core_io_imem_req_valid = 
@@ -5287,7 +5224,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
            & (2U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state2)));
     vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT___respToL1Last_T_6 
         = (((0U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state)) 
-            | (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT____VdfgTmp_h3e9ad4b0__0)) 
+            | (IData)(SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT____VdfgTmp_h3e9ad4b0__0)) 
            & (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT___T_29));
     vlSelf->SimTop__DOT__core__DOT___backend_io_bpuUpdate_valid 
         = ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT___alu_io_out_valid) 
@@ -5401,7 +5338,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
               & ((IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_dataWriteBus_req_bits_setIdx) 
                  == (0x3fU & (vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s2_io_in_bits_r_req_addr 
                               >> 3U)))));
-    vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_out_valid 
+    SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_out_valid 
         = ((IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__valid_1) 
            & ((1U != (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3_io_in_bits_r_req_len))
                ? ((IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_dataWriteBus_req_valid) 
@@ -5499,15 +5436,15 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     }
     vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT___io_isFinish_T_3 
         = ((IData)(vlSelf->SimTop__DOT__core__DOT___frontend_io_imem_resp_ready) 
-           & (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_out_valid));
+           & (IData)(SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_out_valid));
     vlSelf->SimTop__DOT__core__DOT__frontend__DOT___idu_io_in_0_bits_T 
         = ((IData)(SimTop__DOT__core__DOT__frontend__DOT___idu_io_in_0_ready) 
            & ((~ (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT____Vcellinp__s3__io_flush)) 
               & (((IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__hitReadBurst) 
                   & (((0U == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state)) 
                       & (IData)(vlSelf->SimTop__DOT__core__DOT___frontend_io_imem_resp_ready)) 
-                     | (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT____VdfgTmp_h3e9ad4b0__0))) 
-                 | (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_out_valid))));
+                     | (IData)(SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT____VdfgTmp_h3e9ad4b0__0))) 
+                 | (IData)(SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_out_valid))));
     vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT__wen 
         = ((IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__metaArray__DOT__ram__DOT___resetState) 
            | (IData)(SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT____Vcellinp__metaWriteArb__io_in_1_valid));
@@ -6051,7 +5988,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     vlSelf->SimTop__DOT__core__DOT__backend__DOT___exu_io_in_bits_T 
         = (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__valid)) 
             | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT___exu_io_out_valid)) 
-           & ((IData)(vlSelf->SimTop__DOT__core__DOT___backend_io_in_0_valid_T) 
+           & ((IData)(SimTop__DOT__core__DOT___backend_io_in_0_valid_T) 
               & (((~ (vlSelf->SimTop__DOT__core__DOT__backend__DOT__isu__DOT__busy 
                       >> (IData)(vlSelf->SimTop__DOT__core__DOT__casez_tmp_7))) 
                   | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__isu__DOT__srcAForwardNextCycle) 
@@ -6250,9 +6187,9 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
             = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__r_3_valid;
     }
     vlSelf->SimTop__DOT__core__DOT___dequeueSize_T 
-        = (((~ (IData)(vlSelf->SimTop__DOT__core__DOT___backend_io_in_0_valid_T)) 
+        = (((~ (IData)(SimTop__DOT__core__DOT___backend_io_in_0_valid_T)) 
             | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT___exu_io_in_bits_T)) 
-           & (IData)(vlSelf->SimTop__DOT__core__DOT___backend_io_in_0_valid_T));
+           & (IData)(SimTop__DOT__core__DOT___backend_io_in_0_valid_T));
     vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__resetSatp 
         = ((0x180U == (0xfffU & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_data_srcB))) 
            & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT___wen_T_4));
@@ -6497,60 +6434,4 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
             & (0U == (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl))) 
            | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__raiseExceptionIntr) 
               | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__csr__DOT__resetSatp)));
-}
-
-VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vlSelf) {
-    if (false && vlSelf) {}  // Prevent unused
-    VSimTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+    VSimTop___024root___nba_sequent__TOP__1\n"); );
-    // Body
-    VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__statistic_pred_choice__DOT__statistic_pred_choice_TOP(
-                                                                                (&(vlSymsp->__Vscope_SimTop__core__frontend__ifu__bpu__statistic_pred_choice)), 
-                                                                                "/home/marinatoo/ysyx-workbench/npc/playground/resources/Statistic.sv", 0x40U, 
-                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT___bpu_io_out_valid) 
-                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cphtGlobal)), 
-                                                                                ((~ (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cphtGlobal)) 
-                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT___bpu_io_out_valid)));
-    VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__statistic_cache__DOT__statistic_cache_TOP(
-                                                                                (&(vlSymsp->__Vscope_SimTop__core__io_imem_cache__s3__statistic_cache)), 
-                                                                                "/home/marinatoo/ysyx-workbench/npc/playground/resources/Statistic.sv", 0x13U, 1U, 
-                                                                                (((IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__hit) 
-                                                                                << 1U) 
-                                                                                | (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__miss)));
-    VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__statistic_cache__DOT__statistic_cache_TOP(
-                                                                                (&(vlSymsp->__Vscope_SimTop__core__io_dmem_cache__s3__statistic_cache)), 
-                                                                                "/home/marinatoo/ysyx-workbench/npc/playground/resources/Statistic.sv", 0x13U, 2U, 
-                                                                                (((IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__hit) 
-                                                                                << 1U) 
-                                                                                | (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__miss)));
-    VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__backend__DOT__statistic_back_hunger__DOT__statistic_back_hunger_TOP(
-                                                                                (&(vlSymsp->__Vscope_SimTop__core__backend__statistic_back_hunger)), 
-                                                                                "/home/marinatoo/ysyx-workbench/npc/playground/resources/Statistic.sv", 0x72U, 
-                                                                                (1U 
-                                                                                & (~ (IData)(vlSelf->SimTop__DOT__core__DOT___backend_io_in_0_valid_T))), 
-                                                                                (1U 
-                                                                                & (~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__valid))), 
-                                                                                (1U 
-                                                                                & (~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__valid_1))));
-    VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__frontend__DOT__statistic_front_hunger__DOT__statistic_front_hunger_TOP(
-                                                                                (&(vlSymsp->__Vscope_SimTop__core__frontend__statistic_front_hunger)), 
-                                                                                "/home/marinatoo/ysyx-workbench/npc/playground/resources/Statistic.sv", 0x57U, 
-                                                                                (1U 
-                                                                                & (~ 
-                                                                                (((IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__hitReadBurst) 
-                                                                                & (((0U 
-                                                                                == (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT__state)) 
-                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT___frontend_io_imem_resp_ready)) 
-                                                                                | (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT__s3__DOT____VdfgTmp_h3e9ad4b0__0))) 
-                                                                                | (IData)(vlSelf->SimTop__DOT__core__DOT__io_imem_cache__DOT___s3_io_out_valid)))), 
-                                                                                (1U 
-                                                                                & (~ (IData)(vlSelf->SimTop__DOT__core__DOT__frontend__DOT__valid))));
-    VSimTop___024root____Vdpiimwrap_SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__statistic_bp__DOT__statistic_bp_TOP(
-                                                                                (&(vlSymsp->__Vscope_SimTop__core__backend__exu__alu__statistic_bp)), 
-                                                                                "/home/marinatoo/ysyx-workbench/npc/playground/resources/Statistic.sv", 0x2aU, 
-                                                                                (1U 
-                                                                                & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl) 
-                                                                                >> 4U)), 
-                                                                                (1U 
-                                                                                & (~ (IData)(vlSelf->SimTop__DOT__core__DOT___backend_io_bpuUpdate_isMissPredict))));
 }
