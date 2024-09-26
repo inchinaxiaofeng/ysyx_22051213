@@ -63,7 +63,6 @@ class BPU_embedded extends MarCoreModule {
 	})
 
 	val flush = BoolStopWatch(io.flush, io.in.pc.valid, startHighPriority = true)
-	val statistic_pred_choice = Module(new STATISTIC_PRED_CHOICE)
 
 	/* BTB */
 	val NRbtb = 512
@@ -188,14 +187,16 @@ class BPU_embedded extends MarCoreModule {
 	val flushBTB = WireInit(false.B)
 	val flushTLB = WireInit(false.B)
 
-	statistic_pred_choice.io.clk := clock
-	statistic_pred_choice.io.rst := reset
-	statistic_pred_choice.io.pGlobal := io.out.valid && /*cpht.read(cphtAddr) === 0.U*/ cphtGlobal
-	statistic_pred_choice.io.pLocal := io.out.valid && /*cpht.read(cphtAddr) =/= 0.U*/ !cphtGlobal
-
 	io.out.target := Mux(btbRead._type === BTBtype.R, rasTarget, btbRead.target)
 	io.out.valid := btbHit && Mux(btbRead._type === BTBtype.B, phtTaken, true.B)
 	io.out.rtype := 0.U
+  if (Settings.get("Statistic")) {
+	  val statistic_pred_choice = Module(new STATISTIC_PRED_CHOICE)
+	  statistic_pred_choice.io.clk := clock
+	  statistic_pred_choice.io.rst := reset
+	  statistic_pred_choice.io.pGlobal := io.out.valid && /*cpht.read(cphtAddr) === 0.U*/ cphtGlobal
+	  statistic_pred_choice.io.pLocal := io.out.valid && /*cpht.read(cphtAddr) =/= 0.U*/ !cphtGlobal
+  }
 }
 
 class BPU_inorder extends MarCoreModule {
