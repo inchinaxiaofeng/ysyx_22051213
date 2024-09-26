@@ -6,6 +6,16 @@ case class VGAMode(mode:String,
 	hsync:Int, hback:Int, hleft:Int, hvalid:Int, hright:Int, hfront:Int, htotal:Int,
 	vsync:Int, vback:Int, vtop:Int, vvalid:Int, vbottom:Int, vfront:Int, vtotal:Int)
 
+case class ElabMode(name: String, module: Module)
+
+object ElabMode {
+  val SimCore = ElabMode("SimTop", new SimTop())
+//  val SimSoC = ElabMode("SimSoC", new SimSoc())
+  val STACore = ElabMode("Core", new Core())
+//  val STASoC = ElabMode("???")
+  val FPGALoong = ElabMode("SoC_LoongLabBox", new SoC_LoongLabBox())
+}
+
 object VGAMode extends Enumeration {
 	val _640x480at60	= VGAMode("640x480@60",
 		96, 40, 8, 640, 8, 8, 800,
@@ -152,10 +162,12 @@ trait General_ConstReq_RV64 {
 trait Sim_ConstReq {
 	require(Settings.get("EnableDifftest"))
 	require(Settings.get("EnableDebugBus"))
-	require(Settings.get("Statistic"))
+//	require(Settings.get("Statistic"))
+  require(Settings.get("IsSimCore"))
 }
 
 trait SoC_LoongLabBox_ConstReq {
+  require(Settings.get("FPGAPlatform"))
 	require(!Settings.get("EnableDifftest"))
 	require(!Settings.get("EnableDebugBus"))
 	require(!Settings.get("Statistic"))
