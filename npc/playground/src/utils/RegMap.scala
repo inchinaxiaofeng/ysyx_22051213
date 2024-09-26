@@ -7,7 +7,7 @@ import top.Settings
 
 object RegMap {
 	def Unwritable = null
-	def apply(addr: Int, reg: Int, wfn: UInt => UInt = (x => x)) = (addr, (reg, wfn)) // [key, (reg, function)]
+	def apply(addr: Int, reg: UInt, wfn: UInt => UInt = (x => x)) = (addr, (reg, wfn)) // [key, (reg, function)]
 	def generate(mapping: Map[Int, (UInt, UInt => UInt)], raddr: UInt, rdata: UInt,
 		waddr: UInt, wen: Bool, wdata: UInt, wmask: UInt): Unit = {
 		val chiselMapping = mapping.map { case (a, (r, w)) => (a.U, r, w) }
