@@ -6,7 +6,7 @@ import chisel3.util._
 import defs._
 import utils._
 import bus.axi4._
-import bus.cachebus._
+import bus.cacheBus._
 import device._
 
 class SimMMIO extends Module {
