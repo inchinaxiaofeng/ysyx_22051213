@@ -69,7 +69,6 @@ class ALUIO extends FuCtrlIO {
 class ALU extends MarCoreModule {
 	implicit val moduleName: String = this.name
 	val io = IO(new ALUIO)
-	val statistic_bp = Module(new STATISTIC_BP)
 
 	val (valid, srcA, srcB, ctrl) = (io.in.valid, io.in.bits.srcA, io.in.bits.srcB, io.in.bits.ctrl)
 	def access(valid: Bool, srcA: UInt, srcB: UInt, ctrl: UInt): UInt = {
@@ -130,10 +129,6 @@ class ALU extends MarCoreModule {
 	val target = Mux(isBranch, /*jumpTarget*/io.cfIn.pc + io.offset, adderRes)(VAddrBits-1, 0)
 //	val predictWrong = Mux(!taken && isBranch, io.cfIn.brIdx(0), !io.cfIn.brIdx(0) || (io.redirect.target =/= io.cfIn.pnpc))
 	val predictWrong = Mux(isBru, io.redirect.target =/= io.cfIn.pnpc, false.B)
-	statistic_bp.io.clk := clock
-	statistic_bp.io.rst := reset
-	statistic_bp.io.predictValid := isBru
-	statistic_bp.io.predictRight := !predictWrong
 
 	val isRVC = (io.cfIn.instr(1, 0) =/= "b11".U)
 	assert(io.cfIn.instr(1, 0) === "b11".U || isRVC || !valid)
@@ -166,4 +161,11 @@ class ALU extends MarCoreModule {
 	io.bpuUpdate.actualTaken := taken
 	io.bpuUpdate.fuCtrl := ctrl
 	io.bpuUpdate.btbType := LookupTree(ctrl, RV32I_BRUInstr.bruCtrl2BtbTypeTable)
+  if (Settings.get("Statistic")) {
+	  val statistic_bp = Module(new STATISTIC_BP)
+	  statistic_bp.io.clk := clock
+	  statistic_bp.io.rst := reset
+	  statistic_bp.io.predictValid := isBru
+	  statistic_bp.io.predictRight := !predictWrong
+  }
 }
