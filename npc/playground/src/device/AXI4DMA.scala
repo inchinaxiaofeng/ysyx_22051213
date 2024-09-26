@@ -45,7 +45,7 @@ class AXI4DMA extends AXI4SlaveModule(new AXI4Lite, new DMABundle) {
   val wSend = Wire(Bool())
   val wlast = dma.w.bits.last
   val awAck = BoolStopWatch(dma.aw.fire, wSend)
-  val wAck = BoolStopWatch(dma.w.fire &&& wlast, wSend)
+  val wAck = BoolStopWatch(dma.w.fire && wlast, wSend)
   wSend := (dma.aw.fire && dma.w.fire && wlast) || (awAck && wAck)
 
   when (state === s_write_req && wSend) { state := s_write_wait_resp }
@@ -85,6 +85,6 @@ class AXI4DMA extends AXI4SlaveModule(new AXI4Lite, new DMABundle) {
   )
 
   RegMap.generate(mapping, raddr(3,0), in.r.bits.data,
-    waddr(3,0), in.w.fire, in.w.bits.data(31,0), MaskExpand(in.w.bits.strb >> waddr(2,0))(31,0)
+    waddr(3,0), in.w.fire, in.w.bits.data(31,0), MaskExpend(in.w.bits.strb >> waddr(2,0))(31,0)
   )
 }
