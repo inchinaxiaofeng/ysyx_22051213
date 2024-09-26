@@ -27,5 +27,5 @@ class AXI4UART extends AXI4SlaveModule(new AXI4Lite, _extra = new UARTIO) {
 	)
 	
 	RegMap.generate(mapping, raddr(3,0), in.r.bits.data,
-		waddr(3,0), in.w.fire, in.w.bits.data(31,0), MaskExpend(in.w.bits.strb >> waddr(2,0)))(31,0)
+		waddr(3,0), in.w.fire, in.w.bits.data(31,0), MaskExpend(in.w.bits.strb >> waddr(2,0))(31,0)
 }
