@@ -144,6 +144,13 @@ trait Sim_ConstReq {
   require(Settings.get("IsSimCore"))
 }
 
+trait STACore_ConstReq {
+  require(Settings.get("FPGAPlatform"))
+  require(!Settings.get("EnableDifftest"))
+  require(!Settings.get("EnableDebugBus"))
+  require(!Settings.get("Statistic"))
+}
+
 trait SoC_LoongLabBox_ConstReq {
   require(Settings.get("FPGAPlatform"))
 	require(!Settings.get("EnableDifftest"))
