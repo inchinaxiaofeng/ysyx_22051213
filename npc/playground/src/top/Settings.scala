@@ -2,6 +2,7 @@ package top
 
 import scala.annotation.meta.field
 import top._
+import top.sta._
 
 case class VGAMode(mode:String,
 	hsync:Int, hback:Int, hleft:Int, hvalid:Int, hright:Int, hfront:Int, htotal:Int,
@@ -12,7 +13,7 @@ case class ElabMode(name: String, module: Any)
 object ElabMode {
   val SimCore = ElabMode("SimTop", new SimTop())
 //  val SimSoC = ElabMode("SimSoC", new SimSoc())
-  val STACore = ElabMode("Core", new Core())
+  val STACore = ElabMode("Core", new STA_Core())
 //  val STASoC = ElabMode("???")
   val FPGALoong = ElabMode("SoC_LoongLabBox", new SoC_LoongLabBox())
 }
