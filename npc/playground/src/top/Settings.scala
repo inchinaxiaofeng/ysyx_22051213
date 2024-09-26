@@ -72,7 +72,7 @@ object DefaultSettings {
 
     "IsSimCore"               -> true,
     "IsSimSoC"               -> false, // TODO
-		"FPGAPlatform"				-> false,
+		"FPGAPlatform"				-> true,
 		"EnableDebug"				-> true,
 		"EnableDisplay"				-> false, // 在终端打印调试信息
 		"EnableTrace"				-> true,
@@ -97,13 +97,13 @@ object DefaultSettings {
 		// Tmp, should remove as quickly.
 		"TmpSet"					-> true,
 		// Difftest
-		"EnableDifftest"			-> true, // 启动Difftest
+		"EnableDifftest"			-> false, // 启动Difftest
 		"DiffTestGPR"				-> true, // 对GPR进行Difftest
 		"DiffTestCSR"				-> true, // 对CSR进行Difftest
 		// Statistics
-		"Statistic"					-> true, // 引入统计模块，进行性能分析
+		"Statistic"					-> false, // 引入统计模块，进行性能分析
 		// DebugBus
-		"EnableDebugBus"			-> true, // 开启调试总线
+		"EnableDebugBus"			-> false, // 开启调试总线
 
 		/* FPGA Settings */
 		// VGA
