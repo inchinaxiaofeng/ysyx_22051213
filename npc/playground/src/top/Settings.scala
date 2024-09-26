@@ -1,6 +1,7 @@
 package top
 
 import scala.annotation.meta.field
+import top._
 
 case class VGAMode(mode:String,
 	hsync:Int, hback:Int, hleft:Int, hvalid:Int, hright:Int, hfront:Int, htotal:Int,
