@@ -185,6 +185,7 @@ static void statistic() {
         env_cpu.predictRight, (float)env_cpu.predictRight / env_cpu.predictNR);
     Log("BP Local %ld Global %ld L:G %f", env_cpu.pL, env_cpu.pG,
         (float)env_cpu.pL / env_cpu.pG);
+    Log("");
     if (0 < g_timer)
         Log("simulation frequency = " NUMBERIC_FMT " inst/s",
             g_nr_guest_inst * 1000000 / g_timer);

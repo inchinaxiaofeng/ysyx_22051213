@@ -52,17 +52,17 @@ extern "C" void statistic_pred_choice(int pGlobal, int pLocal) {
 }
 
 extern "C" void statistic_front_hunger(int ifu_hun, int idu_hun) {
-    if (ifu_hunger)
+    if (ifu_hun)
         env_cpu.ifu_hun++;
-    if (idu_hunger)
+    if (idu_hun)
         env_cpu.idu_hun++;
 }
 
 extern "C" void statistic_back_hunger(int isu_hun, int exu_hun, int wbu_hun) {
-    if (isu_hunger)
+    if (isu_hun)
         env_cpu.isu_hun++;
-    if (exu_hunger)
+    if (exu_hun)
         env_cpu.exu_hun++;
-    if (wbu_hunger)
+    if (wbu_hun)
         env_cpu.wbu_hun++;
 }
