@@ -4,6 +4,7 @@ import chisel3._
 import chisel3.util._
 
 import top._
+import bus.cacheBus._
 
 class STA_Core extends RawModule {
   val clk = IO(Input(Clock()))
