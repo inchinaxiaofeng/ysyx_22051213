@@ -158,17 +158,6 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	val meta		= Mux1H(io.in.bits.waymask, io.in.bits.metas)
 	assert(!(mmio && hit), "MMIO request should not hit in cache")
 
-	val statistic_cache = Module(new STATISTIC_CACHE())
-	statistic_cache.io.clk	:= clock
-	statistic_cache.io.rst	:= reset
-	statistic_cache.io.stat	:= Cat(hit, miss)
-	if (cacheName == "icache")
-		statistic_cache.io.id := 1.U
-	else if (cacheName == "dcache")
-		statistic_cache.io.id := 2.U
-	else
-		statistic_cache.io.id := 0.U
-
 	val useForwardData = io.in.bits.isForwardData && io.in.bits.waymask === io.in.bits.forwardData.waymask.getOrElse("b1".U)
 	val dataReadArray = Mux1H(io.in.bits.waymask, io.in.bits.datas).data
 	val dataRead = Mux(useForwardData, io.in.bits.forwardData.data.data, dataReadArray)
@@ -373,6 +362,18 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 	assert(!(metaHitWriteBus.req.valid && metaRefillWriteBus.req.valid))
 	assert(!(dataHitWriteBus.req.valid && dataRefillWriteBus.req.valid))
 	assert(!(!ro.B && io.flush), "only allow to flush icache")
+  if (Settings.get("Statistic")) {
+  	val statistic_cache = Module(new STATISTIC_CACHE())
+  	statistic_cache.io.clk	:= clock
+  	statistic_cache.io.rst	:= reset
+  	statistic_cache.io.stat	:= Cat(hit, miss)
+  	if (cacheName == "icache")
+  		statistic_cache.io.id := 1.U
+  	else if (cacheName == "dcache")
+  		statistic_cache.io.id := 2.U
+  	else
+  	  statistic_cache.io.id := 0.U
+  }
 }
 
 class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO with HasLRUConst {
