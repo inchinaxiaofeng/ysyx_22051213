@@ -6,7 +6,7 @@ case class VGAMode(mode:String,
 	hsync:Int, hback:Int, hleft:Int, hvalid:Int, hright:Int, hfront:Int, htotal:Int,
 	vsync:Int, vback:Int, vtop:Int, vvalid:Int, vbottom:Int, vfront:Int, vtotal:Int)
 
-case class ElabMode(name: String, module: top._)
+case class ElabMode(name: String, module: top)
 
 object ElabMode {
   val SimCore = ElabMode("SimTop", new SimTop())
