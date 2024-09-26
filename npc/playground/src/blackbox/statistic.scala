@@ -33,6 +33,34 @@ class STATISTIC_PRED_CHOICE extends BlackBox {
     })
 }
 
+class STATISTIC_FRONT_HUNGER extends BlackBox {
+  val io = IO(new Bundle {
+    val clk = Input(Clock())
+    val rst = Input(Bool())
+    val ifu_hunger = Input(Bool())
+    val idu_hunger = Input(Bool())
+  })
+}
+
+class STATISTIC_BACK_HUNGER extends BlackBox {
+  val io = IO(new Bundle {
+    val clk = Input(Clock())
+    val rst = Input(Bool())
+    val isu_hunger = Input(Bool())
+    val exu_hunger = Input(Bool())
+    val wbu_hunger = Input(Bool())
+  })
+}
+
+//class STATISTIC_FB_HUNGER extends BlackBox {
+//  val io = IO(new Bundle {
+//    val clk = Input(Clock())
+//    val rst = Input(Bool())
+//    val front_hunger = Input(Bool())
+//    val back_hunger = Input(Bool())
+//  })
+//}
+
 //class STATISTIC_BUFFER extends BlackBox {
 //    val io = IO(new Bundle {
 //        val clk = Input(Clock())

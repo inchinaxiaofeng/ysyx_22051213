@@ -10,6 +10,7 @@ import utils._
 import bus.cacheBus._
 import bus.debugBus.{DebugBus, DebugBusCrossbar1toN}
 import module.cache._
+import blackbox._
 
 class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 	require(XLEN == 64)
@@ -84,5 +85,11 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 			val mResp = io.mmio.resp
 			Info("[MMIO] Req(%d,%d) isW %d addr 0x%x len %d size %d data 0x%x strb %b last %d user %d id %d; Resp(%d,%d) isW %d data 0x%x last %d resp %d user %x id %d\n", mReq.valid, mReq.ready, mReq.bits.write, mReq.bits.addr, mReq.bits.len, mReq.bits.size, mReq.bits.data, mReq.bits.strb, mReq.bits.last, mReq.bits.user.getOrElse(0.U), mReq.bits.id.getOrElse(0.U), mResp.valid, mResp.ready, mResp.bits.write, mResp.bits.data, mResp.bits.last, mResp.bits.user.getOrElse(0.U), mResp.bits.id.getOrElse(0.U))
 		}
+//    if (Settings.get("Statistic")) {
+//      val statistic_fb_hunger = Module(new STATISTIC_FB_HUNGER)
+//      statistic_fb_hunger.io.clk := clock
+//      statistic_fb_hunger.io.rst := reset
+//      statistic_fb_hunger.io.front_hunger := 
+//    }
 	}
 }

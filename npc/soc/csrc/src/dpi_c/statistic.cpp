@@ -50,3 +50,19 @@ extern "C" void statistic_pred_choice(int pGlobal, int pLocal) {
     if (pLocal)
         env_cpu.pL++;
 }
+
+extern "C" void statistic_front_hunger(int ifu_hun, int idu_hun) {
+    if (ifu_hunger)
+        env_cpu.ifu_hun++;
+    if (idu_hunger)
+        env_cpu.idu_hun++;
+}
+
+extern "C" void statistic_back_hunger(int isu_hun, int exu_hun, int wbu_hun) {
+    if (isu_hunger)
+        env_cpu.isu_hun++;
+    if (exu_hunger)
+        env_cpu.exu_hun++;
+    if (wbu_hunger)
+        env_cpu.wbu_hun++;
+}

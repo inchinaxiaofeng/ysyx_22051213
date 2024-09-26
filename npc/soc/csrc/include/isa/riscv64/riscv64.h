@@ -33,6 +33,7 @@ typedef struct {
     uint64_t icacheHit, icacheMiss, dcacheHit, dcacheMiss;
     uint64_t predictNR, predictRight;
     uint64_t pG, pL;
+    uint64_t ifu_hun, idu_hun, isu_hun, exu_hun, wbu_hun;
 
     // Debug Bus
     // Req

@@ -9,6 +9,7 @@ import bus.cacheBus._
 import module.cache._
 import module.fu.BPUUpdate
 import top.Settings
+import blackbox._
 
 class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 	implicit val moduleName: String = this.name
@@ -60,4 +61,13 @@ class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 		io.difftest_instr.get <> wbu.io.difftest_instr.get
 		io.difftest_redirect.get <> wbu.io.difftest_redirect.get
 	}
+
+  if (Settings.get("Statistic")) {
+    val statistic_back_hunger = Module(new STATISTIC_BACK_HUNGER)
+    statistic_back_hunger.io.clk := clock
+    statistic_back_hunger.io.rst := reset
+    statistic_back_hunger.io.isu_hunger := !isu.io.in.valid
+    statistic_back_hunger.io.exu_hunger := !exu.io.in.valid
+    statistic_back_hunger.io.wbu_hunger := !wbu.io.in.valid
+  }
 }
