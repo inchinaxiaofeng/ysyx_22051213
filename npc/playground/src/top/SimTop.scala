@@ -98,7 +98,7 @@ class SimTop extends Module with Sim_ConstReq with General_ConstReq_RV64 {
 	val core = Module(new Core()(config))
 	val arbiter = Module(new AXI4_Arbiter_MMIO)
 
-	io.debugBus <> core.io.debugBus.get
+	io.debugBus := DontCare//<> core.io.debugBus.get
 
 	if (Settings.get("DiffTestGPR")) {
 		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.get.regs(i)
