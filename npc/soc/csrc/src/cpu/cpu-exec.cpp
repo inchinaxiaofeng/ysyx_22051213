@@ -185,7 +185,12 @@ static void statistic() {
         env_cpu.predictRight, (float)env_cpu.predictRight / env_cpu.predictNR);
     Log("BP Local %ld Global %ld L:G %f", env_cpu.pL, env_cpu.pG,
         (float)env_cpu.pL / env_cpu.pG);
-    Log("");
+    Log("Hunger ifu %ld(%f) idu(0) %ld(%f) isu(0) %ld(%f) exu %ld(%f) wbu %ld(%f)",
+        env_cpu.ifu_hun, (float)env_cpu.ifu_hun/g_nr_guest_cycle_num,
+        env_cpu.idu_hun, (float)env_cpu.idu_hun/g_nr_guest_cycle_num,
+        env_cpu.isu_hun, (float)env_cpu.isu_hun/g_nr_guest_cycle_num,
+        env_cpu.exu_hun, (float)env_cpu.exu_hun/g_nr_guest_cycle_num,
+        env_cpu.wbu_hun, (float)env_cpu.wbu_hun/g_nr_guest_cycle_num);
     if (0 < g_timer)
         Log("simulation frequency = " NUMBERIC_FMT " inst/s",
             g_nr_guest_inst * 1000000 / g_timer);
