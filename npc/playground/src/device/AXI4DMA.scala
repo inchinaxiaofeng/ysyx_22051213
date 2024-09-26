@@ -6,6 +6,7 @@ import chisel3.util._
 import bus.axi4._
 import defs._
 import utils._
+import device._
 
 class DMABundle extends Bundle {
   val dma = new AXI4
