@@ -8,6 +8,19 @@ import defs._
 import module._
 import java.rmi.server.UID
 
+// UARR IO, if needed should be inited in SimTop ForwardIO
+// If not needed, just hardwire all output to 0
+class UARTIO extends Bundle {
+  val out = new Bundle {
+    val valid = Output(Bool())
+    val ch = Output(UInt(8.W))
+  }
+  val in = new Bundle {
+    val valid = Output(Bool())
+    val ch = Input(UInt(8.W))
+  }
+}
+
 class ForwardIO extends MarCoreBundle {
 	val valid = Output(Bool())
 	val wb = new WriteBackIO
