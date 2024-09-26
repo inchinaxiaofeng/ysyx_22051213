@@ -379,7 +379,6 @@ sealed class LRUCacheStage3(implicit val cacheConfig: CacheConfig) extends Cache
 class LRUCache(implicit val cacheConfig: CacheConfig) extends CacheModule with HasCacheIO with HasLRUConst {
 	implicit val moduleName: String = cacheName
 	val io = IO(new CacheIO)
-//	val statistic_hm = Module(new STATISTIC_CACHE)
 
 	val s1 = Module(new LRUCacheStage1)
 	val s2 = Module(new LRUCacheStage2)
