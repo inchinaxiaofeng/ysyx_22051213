@@ -24,7 +24,7 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val difftest_commit = if (Settings.get("EnableDifftest")) Some(Decoupled(new CommitIO)) else None
 		val difftest_instr = if (Settings.get("EnableDifftest")) Some(Output(UInt(XLEN.W))) else None
 		val difftest_redirect = if (Settings.get("EnableDifftest")) Some(new RedirectIO) else None
-		val debugBus = Flipped(new DebugBus)
+		val debugBus = if (Settings.get("EnableDebugBus")) Some(Flipped(new DebugBus)) else None
 	}
 	val io = IO(new MarCoreIO)
 
@@ -42,16 +42,22 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 
 		val itlb = Reg(Bool())
 		val dtlb = Reg(Bool())
+  	val xbarDebug = if (Settings.get("EnableDebugBus")) Some(Module(new DebugBusCrossbar1toN(2))) else None
+    if (Settings.get("EnableDebugBus")) {
+  		// Debug Bus
+  		xbarDebug.get.io.outs(0) := DontCare
+  //		xbarDebug.io.outs(0).resp.valid := false.B
+  		xbarDebug.get.io.outs(1) := DontCare
+  		xbarDebug.get.io.in <> io.debugBus.get
+    }
 
-		// Debug Bus
-		val xbarDebug = Module(new DebugBusCrossbar1toN(2))
-		xbarDebug.io.outs(0) := DontCare
-//		xbarDebug.io.outs(0).resp.valid := false.B
-		xbarDebug.io.outs(1) := DontCare
-		xbarDebug.io.in <> io.debugBus
-
-		io.dmem <> Cache(in = backend.io.dmem, mmio = mmioXbar.io.in.drop(1), flush = "b00".U, empty = dtlb, swapPolicy = Settings.getString("DCacheSwapPolicy"), enable = HasDCache, debugBus = xbarDebug.io.outs(1))(CacheConfig(ro = false, name = "dcache", userBits = DCacheUserBundleWidth, cacheLevel = 2))
-		io.imem <> Cache(in = frontend.io.imem, mmio = mmioXbar.io.in.take(1), flush = Fill(2, frontend.io.flushVec(0)), empty = itlb, swapPolicy = Settings.getString("ICacheSwapPolicy"), enable = HasICache, debugBus = xbarDebug.io.outs(0))(CacheConfig(ro = true, name = "icache", userBits = ICacheUserBundleWidth, cacheLevel = 2))
+//		io.dmem <> Cache(in = backend.io.dmem, mmio = mmioXbar.io.in.drop(1), flush = "b00".U, empty = dtlb, swapPolicy = Settings.getString("DCacheSwapPolicy"), enable = HasDCache, debugBus = xbarDebug.io.outs(1))(CacheConfig(ro = false, name = "dcache", userBits = DCacheUserBundleWidth, cacheLevel = 2))
+//		io.imem <> Cache(in = frontend.io.imem, mmio = mmioXbar.io.in.take(1), flush = Fill(2, frontend.io.flushVec(0)), empty = itlb, swapPolicy = Settings.getString("ICacheSwapPolicy"), enable = HasICache, debugBus = xbarDebug.io.outs(0))(CacheConfig(ro = true, name = "icache", userBits = ICacheUserBundleWidth, cacheLevel = 2))
+//
+		io.dmem <> Cache(in = backend.io.dmem, mmio = mmioXbar.io.in.drop(1), flush = "b00".U, empty = dtlb, swapPolicy = Settings.getString("DCacheSwapPolicy"), enable = HasDCache, debugBus = if (Settings.get("EnableDebugBus")) Some(xbarDebug.io.outs(1)).get else DontCare)
+      (CacheConfig(ro = false, name = "dcache", userBits = DCacheUserBundleWidth, cacheLevel = 2))
+		io.imem <> Cache(in = frontend.io.imem, mmio = mmioXbar.io.in.take(1), flush = Fill(2, frontend.io.flushVec(0)), empty = itlb, swapPolicy = Settings.getString("ICacheSwapPolicy"), enable = HasICache, debugBus = if (Settings.get("EnableDebugBus")) Some(xbarDebug.io.outs(0)).get else DontCare)
+      (CacheConfig(ro = true, name = "icache", userBits = ICacheUserBundleWidth, cacheLevel = 2))
 
 		PipelineVector2Connect(new DecodeIO, frontend.io.out(0), frontend.io.out(1), backend.io.in(0), backend.io.in(1), frontend.io.flushVec(1), 8)
 
