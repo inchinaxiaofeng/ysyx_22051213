@@ -7,6 +7,7 @@ import defs._
 import top._
 import utils._
 import bus.axi4._
+import device._
 
 class AXI4UART extends AXI4SlaveModule(new AXI4Lite, _extra = new UARTIO) {
 	val rxfifo = RegInit(0.U(32.W))
