@@ -43,7 +43,7 @@ class SimMMIO extends Module {
 //  vga.io.in.ctrl <> xbar.io.out(2).toAXI4Lite
 //  dma.io.in <> xbar.io.out(6).toAXI4Lite
 //  io.dma <> dma.io.extra.get.dma
-  io.meip := meipGen.io.extra.get.meip
+  io.meip := DontCare // meipGen.io.extra.get.meip
   uart.io.extra.get <> io.uart
 //  vga.io.vga := DontCare
 }
