@@ -1,7 +1,7 @@
 package blackbox.ip
 
-import chisel._
-import chisel.util._
+import chisel3._
+import chisel3.util._
 
 import defs._
 import utils._
