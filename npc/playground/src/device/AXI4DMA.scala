@@ -17,7 +17,7 @@ class AXI4DMA extends AXI4SlaveModule(new AXI4Lite, new DMABundle) {
   val autoStart = false
 
   val dest = Reg(UInt(32.W))
-  val src = Reg(Uint(32.W))
+  val src = Reg(UInt(32.W))
   val len = RegInit(0.U(32.W))
 
   val dma = io.extra.get.dma
@@ -45,7 +45,7 @@ class AXI4DMA extends AXI4SlaveModule(new AXI4Lite, new DMABundle) {
   val wSend = Wire(Bool())
   val wlast = dma.w.bits.last
   val awAck = BoolStopWatch(dma.aw.fire, wSend)
-  val wAck = BoolStopWatch(dam.w.fire &&& wlast, wSend)
+  val wAck = BoolStopWatch(dma.w.fire &&& wlast, wSend)
   wSend := (dma.aw.fire && dma.w.fire && wlast) || (awAck && wAck)
 
   when (state === s_write_req && wSend) { state := s_write_wait_resp }
@@ -56,7 +56,7 @@ class AXI4DMA extends AXI4SlaveModule(new AXI4Lite, new DMABundle) {
     state := Mux(len <= step.U, s_idle, s_read_req)
   }
 
-  dma.ar.bits.prot := AXI4Parameters.PROT_PRIVILEGED
+  dma.ar.bits.prot := AXI4Parameters.PROT_PRIVILEDGED
   dma.ar.bits.id := 0.U
   dma.ar.bits.size := log2Ceil(step).U
   dma.ar.bits.burst := AXI4Parameters.BURST_INCR

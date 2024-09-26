@@ -40,7 +40,7 @@ class dma_master extends BlackBox(Map(
 		val arsize	= Output(UInt(AXI4Parameters.sizeBits.W))
 		val arburst	= Output(UInt(AXI4Parameters.burstBits.W))
 		val arlock	= Output(UInt(1.W))
-		val arcache	= Output(UInt(AXI4Parameters.cacheBist.W))
+		val arcache	= Output(UInt(AXI4Parameters.cacheBits.W))
 		val arprot	= Output(UInt(AXI4Parameters.protBits.W))
 		val arvalid	= Output(UInt(1.W))
 		val arready	= Input(UInt(1.W))
@@ -80,7 +80,7 @@ class dma_master extends BlackBox(Map(
 		val dma_req_in = Input(UInt(1.W))
 		val dma_ack_out = Output(UInt(1.W))
 		val finish_read_order = Output(UInt(1.W))
-		val write_dma_end = OUtput(UInt(1.W))
+		val write_dma_end = Output(UInt(1.W))
 		val dma_gnt = Input(UInt(1.W))
 		
 		val apb_valid_req = Output(UInt(1.W))
