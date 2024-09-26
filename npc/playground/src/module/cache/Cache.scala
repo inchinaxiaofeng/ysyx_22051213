@@ -191,8 +191,6 @@ object Cache {
 //						case "SRRIP"	=> (Module(new SRRIPCache))
 //						case _			=> throw new IllegalArgumentException("Unsupported swap policy")
 //					})
-//		val cache = Module(new Cache_fake)
-//		val cache = Module(new SRRIPCache)
 		val cache = Module(new LRUCache)
 		cache.io.flush := flush
 		cache.io.in <> in

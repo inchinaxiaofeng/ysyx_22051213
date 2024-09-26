@@ -111,7 +111,7 @@ object DefaultSettings {
 		"DiffTestGPR"				-> true, // 对GPR进行Difftest
 		"DiffTestCSR"				-> true, // 对CSR进行Difftest
 		// Statistics
-		"Statistic"					-> true, // 引入统计模块，进行性能分析
+		"Statistic"					-> false, // 引入统计模块，进行性能分析
 		// DebugBus
 		"EnableDebugBus"			-> true, // 开启调试总线
 
