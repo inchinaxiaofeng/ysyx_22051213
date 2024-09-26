@@ -8,6 +8,8 @@ import utils._
 import bus.cacheBus._
 import module.cache._
 import module.fu.BPUUpdate
+import top.Settings
+import blackbox._
 
 class FrontendIO(implicit val p: MarCoreConfig) extends Bundle with HasMarCoreConst {
 	val imem = new CacheBus(userBits = ICacheUserBundleWidth)
