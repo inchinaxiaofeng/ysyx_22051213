@@ -66,7 +66,7 @@ class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
     val statistic_back_hunger = Module(new STATISTIC_BACK_HUNGER)
     statistic_back_hunger.io.clk := clock
     statistic_back_hunger.io.rst := reset
-    statistic_back_hunger.io.isu_hunger := !isu.io.in.valid
+    statistic_back_hunger.io.isu_hunger := !isu.io.in(0).valid
     statistic_back_hunger.io.exu_hunger := !exu.io.in.valid
     statistic_back_hunger.io.wbu_hunger := !wbu.io.in.valid
   }

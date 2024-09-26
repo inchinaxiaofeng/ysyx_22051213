@@ -56,7 +56,7 @@ class Frontend_embedded(implicit val p: MarCoreConfig) extends MarCoreModule {
     statistic_front_hunger.io.clk := clock
     statistic_front_hunger.io.rst := reset
     statistic_front_hunger.io.ifu_hunger := !ifu.io.in.valid
-    statistic_front_hunger.io.idu_hunger := !idu.io.in.valid
+    statistic_front_hunger.io.idu_hunger := !idu.io.in(0).valid
   }
 }
 
