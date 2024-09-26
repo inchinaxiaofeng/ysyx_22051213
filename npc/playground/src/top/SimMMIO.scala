@@ -6,6 +6,7 @@ import chisel3.util._
 import defs._
 import utils._
 import bus.axi4._
+import bus.cachebus._
 import device._
 
 class SimMMIO extends Module {
@@ -34,15 +35,15 @@ class SimMMIO extends Module {
   xbar.io.in <> io.rw
 
   val uart = Module(new AXI4UART)
-  val vga = Module(new AXI4VGA(sim = true))
-  val flash = Module(new AXI4Flash)
-  val dma = Module(new AXI4DMA)
+//  val vga = Module(new AXI4VGA(sim = true))
+//  val flash = Module(new AXI4Flash)
+//  val dma = Module(new AXI4DMA)
   uart.io.in <> xbar.io.out(0).toAXI4Lite
-  vga.io.in.fb <> xbar.io.out(1).toAXI4Lite
-  vga.io.in.ctrl <> xbar.io.out(2).toAXI4Lite
-  dma.io.in <> xbar.io.out(6).toAXI4Lite
-  io.dma <> dma.io.extra.get.dma
+//  vga.io.in.fb <> xbar.io.out(1).toAXI4Lite
+//  vga.io.in.ctrl <> xbar.io.out(2).toAXI4Lite
+//  dma.io.in <> xbar.io.out(6).toAXI4Lite
+//  io.dma <> dma.io.extra.get.dma
   io.meip := meipGen.io.extra.get.meip
   uart.io.extra.get <> io.uart
-  vga.io.vga := DontCare
+//  vga.io.vga := DontCare
 }
