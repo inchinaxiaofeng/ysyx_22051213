@@ -1,4 +1,4 @@
-package blackbox.fu._
+package blackbox.fu
 
 import chisel3._
 import chisel3.util._
