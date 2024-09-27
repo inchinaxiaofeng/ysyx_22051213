@@ -51,66 +51,66 @@ object RGBMode extends Enumeration {
 
 object DefaultSettings {
 	def apply() = Map(
-		"ResetVector"				-> 0x80000000L,
-		"MMIOBase"					-> 0x00000000a0000000L,
-		"MMIOSize"					-> 0x0000000010000000L,
+		"ResetVector"				      -> 0x80000000L,
+		"MMIOBase"					      -> 0x00000000a0000000L,
+		"MMIOSize"					      -> 0x0000000010000000L,
 
-		"Arch"						-> "RISCV", // RISC V, LoongArch
-		"CPU_2CMT"					-> false, // FOR MIPS
+		"Arch"						        -> "RISCV", // RISC V, LoongArch
+		"CPU_2CMT"					      -> false, // FOR MIPS
 
-		"HasL2Cache"				-> false,
-		"HasPrefetch"				-> false,
-		"EnableMultiIssue"			-> false,
+		"HasL2Cache"				      -> false,
+		"HasPrefetch"				      -> false,
+		"EnableMultiIssue"			  -> false,
 		"EnableOutOfOrderExec"		-> false,
-		"HasITLB"					-> false,
-		"HasDTLB"					-> false,
-		"HasICache"					-> true,
-		"HasDCache"					-> true,
-		"ICacheSwapPolicy"			-> "LRU",
-		"DCacheSwapPolicy"			-> "LRU",
-		"IsRV32"					-> false,
+		"HasITLB"					        -> false,
+		"HasDTLB"					        -> false,
+		"HasICache"					      -> true,
+		"HasDCache"					      -> true,
+		"ICacheSwapPolicy"			  -> "LRU",
+		"DCacheSwapPolicy"			  -> "LRU",
+		"IsRV32"					        -> false,
 
-    "ElabMode"              -> ElabMode.STACore,
+    "ElabMode"                -> ElabMode.STACore,
     "IsSimCore"               -> true,
-    "IsSimSoC"               -> false, // TODO
-    "STA_Core"            -> true,
-		"FPGAPlatform"				-> false,
-		"EnableDebug"				-> true,
-		"EnableDisplay"				-> false, // 在终端打印调试信息
-		"EnableTrace"				-> true,
-		"EnableRVC"					-> false,
+    "IsSimSoC"                -> false, // TODO
+    "STA_Core"                -> true,
+		"FPGAPlatform"				    -> false,
+		"EnableDebug"				      -> true,
+		"EnableDisplay"				    -> false, // 在终端打印调试信息
+		"EnableTrace"				      -> true,
+		"EnableRVC"					      -> false,
 
 		/* Simualtion Settings */
 		// If not set true when Elaborating, firtool will fail and exit with code 134
-		"IsChiselTest"				-> false,
+		"IsChiselTest"				    -> false,
 		// BasicInfo
-		"TraceBasicInfo"			-> true,
+		"TraceBasicInfo"			    -> true,
 		// Trace Func Unit
-		"TraceLSU"					-> false,
-		"TraceALU"					-> false,
-		"TraceMDU"					-> false,
+		"TraceLSU"					      -> false,
+		"TraceALU"					      -> false,
+		"TraceMDU"					      -> false,
 		// Trace Pipeline Level
-		"TraceEXU"					-> false,
+		"TraceEXU"					      -> false,
 		// Trace Top IO
-		"TraceLoadStore"			-> false,
-		"TraceMMIO"					-> false,
+		"TraceLoadStore"			    -> false,
+		"TraceMMIO"					      -> false,
 		// Trace Cache
-		"TraceCache"				-> true,
+		"TraceCache"				      -> true,
 		// Tmp, should remove as quickly.
-		"TmpSet"					-> true,
+		"TmpSet"					        -> true,
 		// Difftest
-		"EnableDifftest"			-> false, // 启动Difftest
-		"DiffTestGPR"				-> true, // 对GPR进行Difftest
-		"DiffTestCSR"				-> true, // 对CSR进行Difftest
+		"EnableDifftest"			    -> false, // 启动Difftest
+		"DiffTestGPR"				      -> true, // 对GPR进行Difftest
+		"DiffTestCSR"				      -> true, // 对CSR进行Difftest
 		// Statistics
-		"Statistic"					-> false, // 引入统计模块，进行性能分析
+		"Statistic"					      -> false, // 引入统计模块，进行性能分析
 		// DebugBus
-		"EnableDebugBus"			-> false, // 开启调试总线
+		"EnableDebugBus"			    -> false, // 开启调试总线
 
 		/* FPGA Settings */
 		// VGA
-		"VGAMode"					-> VGAMode._800x600at60,
-		"RGBMode"					-> RGBMode._444
+		"VGAMode"					        -> VGAMode._800x600at60,
+		"RGBMode"					        -> RGBMode._444
 	)
 }
 
