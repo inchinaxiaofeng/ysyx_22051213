@@ -119,7 +119,11 @@ class SimTop extends Module with Sim_ConstReq with General_ConstReq_RV64 {
 		io.pc := RegNext(Mux(core.io.difftest_redirect.get.valid,
 			core.io.difftest_redirect.get.target,
 			core.io.difftest_commit.get.bits.decode.cf.pnpc))
-	}
+	} else {
+    io.commit := 0.U
+    io.instr := 0.U
+    io.pc := 0.U
+  }
 
 	core.io.imem.toAXI4(isFromCache = true)		<> arbiter.InstFetch
 	core.io.dmem.toAXI4(isFromCache = true)		<> arbiter.LoadStore
