@@ -4,16 +4,16 @@ import scala.annotation.meta.field
 import top._
 import top.sta._
 
-case class ElabMode(name:String, test: Int/*module:chisel3.RawModule*/)
+case class ElabMode(name:String, module:chisel3.RawModule)
 case class VGAMode(mode:String,
 	hsync:Int, hback:Int, hleft:Int, hvalid:Int, hright:Int, hfront:Int, htotal:Int,
 	vsync:Int, vback:Int, vtop:Int, vvalid:Int, vbottom:Int, vfront:Int, vtotal:Int)
 case class RGBMode(mode:String, r:Int, g:Int, b:Int)
 
 object ElabMode extends Enumeration {
-  val SimCore   = ElabMode("SimTop", 1/*new SimTop()*/)
-  val STACore   = ElabMode("Core", 2/*new STA_Core()*/)
-  val FPGALoong = ElabMode("SoC_LoongLabBox", 3/*new SoC_LoongLabBox()*/)
+  val SimCore   = ElabMode("SimTop", new SimTop())
+  val STACore   = ElabMode("Core", new STA_Core())
+  val FPGALoong = ElabMode("SoC_LoongLabBox", new SoC_LoongLabBox())
 }
 
 object VGAMode extends Enumeration {
