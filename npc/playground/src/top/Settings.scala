@@ -13,10 +13,8 @@ case class ElabMode(name: String, module: chisel3.RawModule)
 case class RGBMode(mode: String, r: Int, g: Int, b:Int)
 
 object ElabMode extends Enumeration {
-  val SimCore = ElabMode("SimTop", new SimTop())
-//  val SimSoC = ElabMode("SimSoC", new SimSoc())
-  val STACore = ElabMode("Core", new STA_Core())
-//  val STASoC = ElabMode("???")
+  val SimCore   = ElabMode("SimTop", new SimTop())
+  val STACore   = ElabMode("Core", new STA_Core())
   val FPGALoong = ElabMode("SoC_LoongLabBox", new SoC_LoongLabBox())
 }
 
@@ -70,7 +68,7 @@ object DefaultSettings {
 		"DCacheSwapPolicy"			  -> "LRU",
 		"IsRV32"					        -> false,
 
-    "ElabMode"                -> ElabMode.STACore,
+//    "ElabMode"                -> ElabMode.STACore,
     "IsSimCore"               -> true,
     "IsSimSoC"                -> false, // TODO
     "STA_Core"                -> true,
