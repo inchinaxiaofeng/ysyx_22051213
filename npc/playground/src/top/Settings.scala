@@ -10,6 +10,8 @@ case class VGAMode(mode:String,
 
 case class ElabMode(name: String, module: chisel3.RawModule)
 
+case class RGBMode(mode: String, r: Int, g: Int, b:Int)
+
 object ElabMode extends Enumeration {
   val SimCore = ElabMode("SimTop", new SimTop())
 //  val SimSoC = ElabMode("SimSoC", new SimSoc())
@@ -41,8 +43,6 @@ object VGAMode extends Enumeration {
 		112, 248, 0, 1280, 0, 48, 1688,
 		3, 38, 0, 1024, 0, 1, 1066)
 }
-
-case class RGBMode(mode: String, r: Int, g: Int, b:Int)
 
 object RGBMode extends Enumeration {
 	val _444 = RGBMode("ARGB444", 4, 4, 4)
