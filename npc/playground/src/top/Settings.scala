@@ -67,7 +67,7 @@ object DefaultSettings {
 		"IsRV32"					        -> false,
 
 //    "ElabMode"                -> ElabMode.STACore,
-    "IsSimCore"               -> true,
+    "IsSimCore"               -> false,
     "IsSimSoC"                -> false, // TODO
     "STA_Core"                -> true,
 		"FPGAPlatform"				    -> false,
