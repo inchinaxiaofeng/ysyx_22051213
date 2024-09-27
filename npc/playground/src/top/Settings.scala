@@ -139,10 +139,9 @@ trait General_ConstReq_RV64 {
 }
 
 trait Sim_ConstReq {
-	require(Settings.get("EnableDifftest"))
-	require(Settings.get("EnableDebugBus"))
-//	require(Settings.get("Statistic"))
-  require(Settings.get("IsSimCore"))
+//	require(Settings.get("EnableDifftest"))
+//	require(Settings.get("EnableDebugBus"))
+//  require(Settings.get("IsSimCore"))
 }
 
 trait STACore_ConstReq {
