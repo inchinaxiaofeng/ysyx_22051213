@@ -23,8 +23,8 @@ class STA_Core extends RawModule with STACore_ConstReq {
   core.io.mmio.toAXI4(isFromCache = false)  <> arbiter.MMIO
 
 	// clk n reset
-	bridge.io.aclk := clock
-	bridge.io.aresetn := !reset.asBool
+	bridge.io.aclk := clk
+	bridge.io.aresetn := rst_n
 	// RAM
 	ram.raddr	:= bridge.io.ram_raddr
 	bridge.io.ram_rdata := ram.rdata
