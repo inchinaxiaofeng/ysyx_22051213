@@ -18,10 +18,11 @@ class STA_Core extends RawModule with STACore_ConstReq {
   val core = withClockAndReset(clk, !rst_n) { Module(new Core()(config)) }
   val arbiter = withClockAndReset(clk, !rst_n) { Module(new AXI4_Arbiter_MMIO) }
   val bridge = Module(new soc_axi_sram_bridge())
-
-  core.io.imem.toAXI4(isFromCache = true)   <> arbiter.InstFetch
-  core.io.dmem.toAXI4(isFromCache = true)   <> arbiter.LoadStore
-  core.io.mmio.toAXI4(isFromCache = false)  <> arbiter.MMIO
+  withClockAndReset(clk, !rst_n) {
+    core.io.imem.toAXI4(isFromCache = true)   <> arbiter.InstFetch
+    core.io.dmem.toAXI4(isFromCache = true)   <> arbiter.LoadStore
+    core.io.mmio.toAXI4(isFromCache = false)  <> arbiter.MMIO
+  }
 
 	// clk n reset
 	bridge.io.aclk := clk
