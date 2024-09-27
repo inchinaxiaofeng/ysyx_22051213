@@ -55,6 +55,25 @@
      ]
     ],
     "__class__": "VerilogDesignUnit"
+   },
+   {
+    "owner": {
+     "name": "/home/marinatoo/ysyx-workbench/npc/playground/resources/mul64/sign_oppo.v",
+     "__class__": "Path"
+    },
+    "type_": "entity",
+    "name": {
+     "name": "sign_oppo",
+     "case_sensitive": true,
+     "__class__": "VerilogIdentifier"
+    },
+    "locations": [
+     [
+      0,
+      6
+     ]
+    ],
+    "__class__": "VerilogDesignUnit"
    }
   ],
   "__class__": "Database"

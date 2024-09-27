@@ -69,8 +69,8 @@ class Core(implicit val p: MarCoreConfig) extends MarCoreModule {
 
 		io.mmio <> mmioXbar.io.out
 		if (Settings.get("EnableDifftest")) {
-			io.gpr.get <> backend.io.gpr
-			io.csr.get <> backend.io.csr
+			if (Settings.get("DiffTestGPR")) io.gpr.get <> backend.io.gpr.get
+			if (Settings.get("DiffTestCSR")) io.csr.get <> backend.io.csr
 			io.difftest_commit.get <> backend.io.difftest_commit.get
 			io.difftest_instr.get <> backend.io.difftest_instr.get
 			io.difftest_redirect.get <> backend.io.difftest_redirect.get

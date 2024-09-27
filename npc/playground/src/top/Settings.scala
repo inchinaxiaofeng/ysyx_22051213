@@ -67,9 +67,9 @@ object DefaultSettings {
 		"IsRV32"					        -> false,
 
 //    "ElabMode"                -> ElabMode.STACore,
-    "IsSimCore"               -> false,
+    "IsSimCore"               -> true,
     "IsSimSoC"                -> false, // TODO
-    "STA_Core"                -> true,
+    "IsSTACore"                -> false,
 		"FPGAPlatform"				    -> false,
 		"EnableDebug"				      -> true,
 		"EnableDisplay"				    -> false, // 在终端打印调试信息
@@ -136,13 +136,16 @@ trait General_ConstReq_RV64 {
 }
 
 trait Sim_ConstReq {
-//	require(Settings.get("EnableDifftest"))
-//	require(Settings.get("EnableDebugBus"))
-//  require(Settings.get("IsSimCore"))
+//  require(Settings.get("Is"))
+	require(Settings.get("EnableDifftest"))
+	require(Settings.get("EnableDebugBus"))
+  require(Settings.get("IsSimCore"))
 }
 
 trait STACore_ConstReq {
-  require(Settings.get("STA_Core"))
+  require(Settings.get("IsSTACore"))
+  require(!Settings.get("IsSimCore"))
+  require(!Settings.get("IsSimSoC"))
   require(!Settings.get("EnableDifftest"))
   require(!Settings.get("EnableDebugBus"))
   require(!Settings.get("Statistic"))
