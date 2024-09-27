@@ -134,7 +134,7 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 	// For DiffTest
   if (Settings.get("EnableDifftest")) {
     if (Settings.get("DiffTestCSR")) {
-	    io.csr <> csr.io.csr
+	    io.csr.get <> csr.io.csr
     }
   }
 	io.out.bits.decode.cf.pnpc := io.in.bits.cf.pnpc
