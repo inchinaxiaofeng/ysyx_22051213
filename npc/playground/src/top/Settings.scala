@@ -70,7 +70,7 @@ object DefaultSettings {
 		"DCacheSwapPolicy"			-> "LRU",
 		"IsRV32"					-> false,
 
-    "ElabMode"              -> ElabMode.STA_Core
+    "ElabMode"              -> ElabMode.STA_Core,
     "IsSimCore"               -> true,
     "IsSimSoC"               -> false, // TODO
     "STA_Core"            -> true,
