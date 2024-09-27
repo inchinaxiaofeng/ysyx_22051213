@@ -1,8 +1,6 @@
 {
  "builder": {
-  "_version": "<undefined>",
   "_logger": "hdl_checker.builders.fallback",
-  "_work_folder": "/home/marinatoo/ysyx-workbench/.hdl_checker",
   "_builtin_libraries": [],
   "_added_libraries": [
    {
@@ -11,6 +9,8 @@
     "__class__": "Identifier"
    }
   ],
+  "_version": "<undefined>",
+  "_work_folder": "/home/marinatoo/ysyx-workbench/.hdl_checker",
   "__class__": "Fallback"
  },
  "config_file": null,
@@ -26,6 +26,25 @@
     "type_": "entity",
     "name": {
      "name": "Core",
+     "case_sensitive": true,
+     "__class__": "VerilogIdentifier"
+    },
+    "locations": [
+     [
+      58,
+      7
+     ]
+    ],
+    "__class__": "VerilogDesignUnit"
+   },
+   {
+    "owner": {
+     "name": "/home/marinatoo/ysyx-workbench/npc/soc/vsrc/STA_Core.sv",
+     "__class__": "Path"
+    },
+    "type_": "entity",
+    "name": {
+     "name": "STA_Core",
      "case_sensitive": true,
      "__class__": "VerilogIdentifier"
     },

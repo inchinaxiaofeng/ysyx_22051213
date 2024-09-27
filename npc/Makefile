@@ -15,7 +15,7 @@ verilog:
 #	mv $(BUILD_DIR)/*.v $(VSRC_DIR)/
 	mv $(BUILD_DIR)/sv-gen/*.sv $(VSRC_DIR)/
 	cp $(NPC_HOME)/playground/resources/include/*.h $(NPC_HOME)/soc/include/
-#	mv $(NPC_HOME)/soc/resource/vsrc/*.v
+	mv $(NPC_HOME)/soc/resource/vsrc/*.v
 
 help:
 	mill -i __.test.runMain Elaborate --help
