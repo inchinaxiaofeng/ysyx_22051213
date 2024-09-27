@@ -10,7 +10,7 @@ case class VGAMode(mode:String,
 
 case class ElabMode(name: String, module: chisel3.RawModule)
 
-object ElabMode {
+object ElabMode extends Enumeration {
   val SimCore = ElabMode("SimTop", new SimTop())
 //  val SimSoC = ElabMode("SimSoC", new SimSoc())
   val STACore = ElabMode("Core", new STA_Core())
