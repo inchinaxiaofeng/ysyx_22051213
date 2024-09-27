@@ -22,7 +22,7 @@ class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val bpuUpdate = new BPUUpdate
 		// DiffTest
 		val gpr = if (Settings.get("EnableDifftest") && Settings.get("DiffTestGPR")) Some(new RegsDiffIO(num = 32)) else None
-		val csr = if (Settings.get("EnableDifftest") && Settings.get("DiffTestCSR")) Some(RegsDiffIO(num = 4)) else None
+		val csr = if (Settings.get("EnableDifftest") && Settings.get("DiffTestCSR")) Some(new RegsDiffIO(num = 4)) else None
 		val difftest_commit = if (Settings.get("EnableDifftest")) Some(Decoupled(new CommitIO)) else None
 		val difftest_redirect = if (Settings.get("EnableDifftest")) Some(new RedirectIO) else None
 		val difftest_instr = if (Settings.get("EnableDifftest")) Some(Output(UInt(XLEN.W))) else None
