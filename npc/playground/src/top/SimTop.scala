@@ -100,13 +100,13 @@ class SimTop extends Module with Sim_ConstReq with General_ConstReq_RV64 {
 
 	io.debugBus := DontCare//<> core.io.debugBus.get
 
-	if (Settings.get("DiffTestGPR")) {
+	if (Settings.get("DiffTestGPR") && Settings.get("EnableDifftest")) {
 		for (i <- 0 until 32) io.gpr.regs(i) := core.io.gpr.get.regs(i)
 	} else {
 		for (i <- 0 until 32) io.gpr.regs(i) := 0.U(64.W)
 	}
 
-	if (Settings.get("DiffTestCSR")) {
+	if (Settings.get("DiffTestCSR") && Settings.get("EnableDifftest")) {
 		for (i <- 0 until 4) io.csr.regs(i) := core.io.csr.get.regs(i)
 	} else {
 		for (i <- 0 until 4) io.csr.regs(i) := 0.U(64.W)
