@@ -16,7 +16,6 @@ class STA_Core extends RawModule with STACore_ConstReq {
   lazy val config = MarCoreConfig(FPGAPlatform = false)
   val core = withClockAndReset(clk, !rst_n) { Module(new Core()(config)) }
   val arbiter = withClockAndReset(clk, !rst_n) { Module(new AXI4_Arbiter_MMIO) }
-  val bridge = withClockAndReset(clk, !rst_n) { Module(new soc_axi_sram_bridge()) }
   val bridge = Module(new soc_axi_sram_bridge())
 
   core.io.imem.toAXI4(isFromCache = true)   <> arbiter.InstFetch
