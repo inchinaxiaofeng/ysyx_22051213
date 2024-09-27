@@ -10,9 +10,9 @@ import defs._
 class STA_Core extends RawModule with STACore_ConstReq {
   val clk = IO(Input(Clock()))
   val rst_n = IO(Input(Bool()))
-  val imem = Flipped(new CacheBus)
-  val dmem = Flipped(new CacheBus)
-  val mmio = Flipped(new CacheBus)
+  val imem = IO(Flipped(new CacheBus))
+  val dmem = IO(Flipped(new CacheBus))
+  val mmio = IO(Flipped(new CacheBus))
 
   withClockAndReset (clk, !rst_n) {
 	  lazy val config = MarCoreConfig(FPGAPlatform = false)
