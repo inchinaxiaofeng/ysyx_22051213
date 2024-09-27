@@ -11,9 +11,7 @@ import utils._
 class STA_Core extends RawModule with STACore_ConstReq {
   val clk = IO(Input(Clock()))
   val rst_n = IO(Input(Bool()))
-  val imem = IO(new CacheBus)
-  val dmem = IO(new CacheBus)
-  val mmio = IO(new CacheBus)
+  val ram = IO(new SimTopIO)
 
   lazy val config = MarCoreConfig(FPGAPlatform = false)
   val core = withClockAndReset(clk, !rst_n) { Module(new Core()(config)) }
