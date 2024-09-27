@@ -55,8 +55,8 @@ class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 	Debug(wbu.io.in.valid, "WBU: pc = 0x%x instr = 0x%x pnpc = 0x%x\n", wbu.io.in.bits.decode.cf.pc, wbu.io.in.bits.decode.cf.instr, wbu.io.in.bits.decode.cf.pnpc)
 
 	if (Settings.get("EnableDifftest")) {
-    if (Settings.get("DiffTestGPR")) io.gpr.get <> isu.io.gpr
-  	if (Settings.get("DiffTestCSR")) io.csr.get <> RegNext(exu.io.csr)
+    if (Settings.get("DiffTestGPR")) io.gpr.get <> isu.io.gpr.get
+  	if (Settings.get("DiffTestCSR")) io.csr.get <> RegNext(exu.io.csr.get)
 		io.difftest_commit.get <> wbu.io.difftest_commit.get
 		io.difftest_instr.get <> wbu.io.difftest_instr.get
 		io.difftest_redirect.get <> wbu.io.difftest_redirect.get

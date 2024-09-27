@@ -19,7 +19,7 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val dmem = new CacheBus
 		val forward = new ForwardIO
 //		val memMMU = Flipped(new MemMMUIO)
-		val csr = new RegsDiffIO(num = 4)
+		val csr = if (Settings.get("EnableDifftest") && Settings.get("DiffTestCSR")) Some(new RegsDiffIO(num = 4)) else None
 		val bpuUpdate = new BPUUpdate
 	})
 	
@@ -132,6 +132,10 @@ class EXU(implicit val p: MarCoreConfig) extends MarCoreModule {
 //		difftest.hasWFI		:= false.B
 //	}
 	// For DiffTest
-	io.csr <> csr.io.csr
+  if (Settings.get("EnableDifftest")) {
+    if (Settings.get("DiffTestCSR")) {
+	    io.csr <> csr.io.csr
+    }
+  }
 	io.out.bits.decode.cf.pnpc := io.in.bits.cf.pnpc
 }
