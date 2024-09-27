@@ -15,7 +15,7 @@ object Elaborate extends App {
 //  } else {
 //    new SimTop()
 //  }
-  def top = Settings.getT("ElabMode").module
+  def top = Settings.getT("ElabMode").asInstanceOf[ElabMode].module
 //  def top = new core_top()
   val useMFC = true // use MLIR-based firrtl compiler
   val generator = Seq(chisel3.stage.ChiselGeneratorAnnotation(() => top))
