@@ -4,13 +4,11 @@ import scala.annotation.meta.field
 import top._
 import top.sta._
 
+case class ElabMode(name:String, module:chisel3.RawModule)
 case class VGAMode(mode:String,
 	hsync:Int, hback:Int, hleft:Int, hvalid:Int, hright:Int, hfront:Int, htotal:Int,
 	vsync:Int, vback:Int, vtop:Int, vvalid:Int, vbottom:Int, vfront:Int, vtotal:Int)
-
-case class ElabMode(name: String, module: chisel3.RawModule)
-
-case class RGBMode(mode: String, r: Int, g: Int, b:Int)
+case class RGBMode(mode:String, r:Int, g:Int, b:Int)
 
 object ElabMode extends Enumeration {
   val SimCore   = ElabMode("SimTop", new SimTop())
@@ -113,7 +111,7 @@ object DefaultSettings {
 }
 
 object Settings {
-//	var settings: Map[String, AnyVal] = DefaultSettings()
+//var settings: Map[String, AnyVal] = DefaultSettings()
 	var settings: Map[String, Any] = DefaultSettings()
 	def get(field: String) = {
 		settings(field).asInstanceOf[Boolean]
