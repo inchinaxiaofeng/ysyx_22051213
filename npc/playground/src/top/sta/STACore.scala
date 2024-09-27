@@ -7,6 +7,7 @@ import top._
 import bus.cacheBus._
 import defs._
 import utils._
+import bus.axi4._
 
 class STA_Core extends RawModule with STACore_ConstReq {
   val clk = IO(Input(Clock()))
