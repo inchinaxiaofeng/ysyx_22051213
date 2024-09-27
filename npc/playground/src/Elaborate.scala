@@ -6,15 +6,16 @@ import top.chiplab._
 import top.sta._
 
 object Elaborate extends App {
-  def top = if (Settings.get("FPGAPlatform")) {
-    new SoC_LoongLabBox()
-  } else if (Settings.get("IsSimCore")) {
-    new SimTop()
-  } else if (Settings.get("STA_Core")) {
-    new STA_Core() // FIXME: 如何处理这里的问题
-  } else {
-    new SimTop()
-  }
+//  def top = if (Settings.get("FPGAPlatform")) {
+//    new SoC_LoongLabBox()
+//  } else if (Settings.get("IsSimCore")) {
+//    new SimTop()
+//  } else if (Settings.get("STA_Core")) {
+//    new STA_Core() // FIXME: 如何处理这里的问题
+//  } else {
+//    new SimTop()
+//  }
+  def top = if (Settings.get)
 //  def top = new core_top()
   val useMFC = true // use MLIR-based firrtl compiler
   val generator = Seq(chisel3.stage.ChiselGeneratorAnnotation(() => top))
