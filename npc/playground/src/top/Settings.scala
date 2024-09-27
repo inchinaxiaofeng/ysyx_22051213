@@ -70,7 +70,7 @@ object DefaultSettings {
 		"DCacheSwapPolicy"			-> "LRU",
 		"IsRV32"					-> false,
 
-    "ElabMode"              -> ElabMode.STACore,
+  //  "ElabMode"              -> ElabMode.STACore,
     "IsSimCore"               -> true,
     "IsSimSoC"               -> false, // TODO
     "STA_Core"            -> true,
@@ -115,8 +115,8 @@ object DefaultSettings {
 }
 
 object Settings {
-//	var settings: Map[String, AnyVal] = DefaultSettings()
-	var settings: Map[String, Any] = DefaultSettings()
+	var settings: Map[String, AnyVal] = DefaultSettings()
+//	var settings: Map[String, Any] = DefaultSettings()
 	def get(field: String) = {
 		settings(field).asInstanceOf[Boolean]
 	}
