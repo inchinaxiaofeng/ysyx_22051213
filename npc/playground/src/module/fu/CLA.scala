@@ -6,7 +6,7 @@ import chisel3.util._
 import defs._
 import utils._
 
- 全加器迭代单元
+// 全加器迭代单元
 class FullAdder extends Module {
   val io = IO(new Bundle {
     val A = Input(UInt(1.W))
