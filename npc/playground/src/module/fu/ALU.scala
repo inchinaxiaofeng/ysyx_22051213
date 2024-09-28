@@ -123,7 +123,7 @@ class ALU extends MarCoreModule {
 		ALUCtrl.getBranchType(ALUCtrl.bltu)	-> sltu
 	)
 
-  val (jumpTarget, jumpTargetC) =
+  val jumpTarget =
     if ((64==XLEN || 32==XLEN) && Settings.get("ImplBetterAdder")) {
       AdderGen(XLEN, io.cfIn.pc, io.offset, 0.U)._1
     } else {
