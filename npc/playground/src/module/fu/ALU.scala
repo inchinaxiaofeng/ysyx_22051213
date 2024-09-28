@@ -129,7 +129,7 @@ class ALU extends MarCoreModule {
 	)
 
   val (jumpTarget, jumpTargetCarry) =
-    if (64 == XLEN && Settings.get("ImplBetterAdder") {
+    if (64 == XLEN && Settings.get("ImplBetterAdder")) {
       AdderGen(XLEN, io.cfIn.pc, io.offset, 0.U)
     } else if (32 == XLEN && Settings.get("ImplBetterAdder")) {
       val (target16L, tCarryL) = AdderGen(16, io.cfIn.pc(15,0), io.offset(15,0), 0.U)
