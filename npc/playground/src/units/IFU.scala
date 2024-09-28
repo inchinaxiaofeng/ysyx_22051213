@@ -151,8 +151,8 @@ class IFU_embedded extends MarCoreModule with HasResetVector {
 	io.out.valid := io.imem.resp.valid && !io.flushVec(0)
 
 	Debug(io.imem.req.fire, "[IFI] pc=%x redirect %x npc %x pc %x pnpc %x\n", io.imem.req.bits.addr, io.redirect.valid, npc, pc, bpu.io.out.target)
-	Debug(io.out.fire, [IFO] pc=%x inst=%x npc=%x ipf %x\n", io.out.bits.pc, io.out.bits.instr, io.out.bits.pnpc, io.ipf)
-	Debug(io.redirect.valid, [Redirect] target 0x%x rtype %b\n", io.redirect.target, io.redirect.rtype)
+	Debug(io.out.fire, "[IFO] pc=%x inst=%x npc=%x ipf %x\n", io.out.bits.pc, io.out.bits.instr, io.out.bits.pnpc, io.ipf)
+	Debug(io.redirect.valid, "[Redirect] target 0x%x rtype %b\n", io.redirect.target, io.redirect.rtype)
 
 	// 需要实现，用于做性能计数器
 //	BoringUtils.addSource(BoolStopWatch(io.imem.req.valid, io.imem.resp.fire), "perfCntCondMimemStall")
