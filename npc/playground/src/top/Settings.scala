@@ -93,13 +93,13 @@ object DefaultSettings {
 		// Trace Cache
 		"TraceCache"				      -> true,
 		// Tmp, should remove as quickly.
-		"TmpSet"					        -> true,
+		"TmpSet"					        -> true, // NOTE: not use
 		// Difftest
-		"EnableDifftest"			    -> false, // 启动Difftest
+		"EnableDifftest"			    -> true, // 启动Difftest
 		"DiffTestGPR"				      -> true, // 对GPR进行Difftest
 		"DiffTestCSR"				      -> true, // 对CSR进行Difftest
 		// Statistics
-		"Statistic"					      -> false, // 引入统计模块，进行性能分析
+		"Statistic"					      -> true, // 引入统计模块，进行性能分析
 		// DebugBus
 		"EnableDebugBus"			    -> false, // 开启调试总线
 
