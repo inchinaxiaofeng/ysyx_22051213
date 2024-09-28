@@ -81,19 +81,15 @@ class ALU extends MarCoreModule {
 
 	val isAddrSub	= !ALUCtrl.isAdd(ctrl)
   val (adderRes, adderCarry) =
-    if (Settings.get("ImplAdderForSim")) {
-      val newAdderRes	= ((srcA +& (srcB ^ Fill(XLEN, isAddrSub))) + isAddrSub)
-      (newAdderRes(XLEN-1, 0), newAdderRes(XLEN))
-    } else if (64 == XLEN) {
+    if (64 == XLEN && Settings.get("ImplBetterAdder")) {
       AdderGen(XLEN, srcA, (srcB ^ Fill(XLEN,isAddrSub)), isAddrSub)
-    } else if (32 == XLEN) {
-      // TODO: not test yet
+    } else if (32 == XLEN && Settings.get("ImplBetterAdder")) {
       val newSrcB = srcB^Fill(XLEN,isAddrSub)
       val (adderRes16L, adderCarry16L) = AdderGen(16, srcA(15,0), newSrcB(15,0), isAddrSub)
       val (adderRes16H, adderCarry16H) = AdderGen(16, srcA(XLEN-1,16), newSrcB(XLEN-1,16), adderCarry16L)
       (Cat(adderRes16H, adderRes16L), adderCarry16H)
     } else {
-      println(prompt+blink+redBG+"ERROR@ALU, XLEN wrong"+resetColor)
+      if (!Settings.get("ImplBetterAdder")) println(prompt+blink+redBG+"ERROR@ALU, XLEN wrong"+resetColor)
       val newAdderRes	= ((srcA +& (srcB ^ Fill(XLEN, isAddrSub))) + isAddrSub)
       (newAdderRes(XLEN-1, 0), newAdderRes(XLEN))
     }
@@ -132,16 +128,18 @@ class ALU extends MarCoreModule {
 		ALUCtrl.getBranchType(ALUCtrl.bltu)	-> sltu
 	)
 
-  val (jumpTarget, jumpTargetCarry) = if (XLEN == 64) {
-    AdderGen(XLEN, io.cfIn.pc, io.offset, 0.U)
-  } else if (XLEN == 32) {
-    val (target16L, tCarryL) = AdderGen(16, io.cfIn.pc(15,0), io.offset(15,0), 0.U)
-    val (target16H, tCarryH) = AdderGen(16, io.cfIn.pc(XLEN-1, 16), io.offset(XLEN-1, 16), tCarryL)
-    (Cat(target16H, target16L), tCarryH)
-  } else {
-    println(prompt+blink+redBG+"ERROR@ALU, XLEN wrong"+resetColor)
-    io.cfIn.pc + io.offset
-  }
+  val (jumpTarget, jumpTargetCarry) =
+    if (64 == XLEN && Settings.get("ImplBetterAdder") {
+      AdderGen(XLEN, io.cfIn.pc, io.offset, 0.U)
+    } else if (32 == XLEN && Settings.get("ImplBetterAdder")) {
+      val (target16L, tCarryL) = AdderGen(16, io.cfIn.pc(15,0), io.offset(15,0), 0.U)
+      val (target16H, tCarryH) = AdderGen(16, io.cfIn.pc(XLEN-1, 16), io.offset(XLEN-1, 16), tCarryL)
+      (Cat(target16H, target16L), tCarryH)
+    } else {
+      if (!Settings.get("ImplBetterAdder")) println(prompt+blink+redBG+"ERROR@ALU, XLEN wrong"+resetColor)
+      val newTarget = io.cfIn.pc + io.offset
+      (newTarget(XLEN-1, 0), 0.U)
+    }
 
 	val isBranch = ALUCtrl.isBranch(ctrl)
 	val isBru = ALUCtrl.isBru(ctrl)

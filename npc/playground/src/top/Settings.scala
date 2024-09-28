@@ -81,11 +81,13 @@ object DefaultSettings {
 
     /* Impl Settings 
      * NOTE:
-     * All Impl Settings are suggested as "False"
-     * False will impl module which is good 
-     * at Sim but bad at FPGA.
+     * All Impl Settings are suggested as "True".
+     * "True" will impl module that has
+     * good performance at FPGA with lowest gate level.
+     * "False" will impl module that has
+     * good performance at SIM cuz its simple enough.
      */
-    "ImplAdderForSim"         -> false,
+    "ImplBetterAdder"         -> true,
 
 		/* Simualtion Settings */
 		// If not set true when Elaborating, firtool will fail and exit with code 134
