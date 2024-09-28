@@ -86,7 +86,7 @@ class ALU extends MarCoreModule {
       val newAdderRes	= ((srcA +& (srcB ^ Fill(XLEN, isAddrSub))) + isAddrSub)
       (newAdderRes(XLEN-1, 0), newAdderRes(XLEN))
     } else if (64 == XLEN) {
-      println(prompt+redBG+"ERROR@ALU, XLEN wrong")
+      println(prompt+redBG+"ERROR@ALU, XLEN wrong"+resetColor) // FIXME:
       AdderGen(XLEN, srcA, (srcB ^ Fill(XLEN,isAddrSub)), isAddrSub)
     } else if (32 == XLEN) {
       // TODO: not test yet
