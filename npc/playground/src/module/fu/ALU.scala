@@ -93,7 +93,9 @@ class ALU extends MarCoreModule {
       val (adderRes16H, adderCarry16H) = AdderGen(XLEN, srcA(XLEN-1,16), newSrcB(XLEN-1,16), adderCarry16L)
       (Cat(adderRes16H, adderRes16L), adderCarry16H)
     } else {
-      println("error")
+      println("ERROR@ALU, XLEN wrong")
+      val newAdderRes	= ((srcA +& (srcB ^ Fill(XLEN, isAddrSub))) + isAddrSub)
+      (newAdderRes(XLEN-1, 0), newAdderRes(XLEN))
     }
 	val xorRes		= srcA ^ srcB
 	val sltu		= !adderCarry//!adderRes(XLEN)
