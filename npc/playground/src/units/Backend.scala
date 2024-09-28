@@ -17,7 +17,6 @@ class Backend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
 		val in = Vec(2, Flipped(Decoupled(new DecodeIO)))
 		val flush = Input(UInt(2.W))
 		val dmem = new CacheBus
-
 		val redirect = new RedirectIO
 		val bpuUpdate = new BPUUpdate
 		// DiffTest

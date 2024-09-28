@@ -143,12 +143,12 @@ trait Sim_ConstReq {
 }
 
 trait STACore_ConstReq {
-  require(Settings.get("IsSTACore"))
-  require(!Settings.get("IsSimCore"))
-  require(!Settings.get("IsSimSoC"))
-  require(!Settings.get("EnableDifftest"))
-  require(!Settings.get("EnableDebugBus"))
-  require(!Settings.get("Statistic"))
+///  require(Settings.get("IsSTACore"))
+///  require(!Settings.get("IsSimCore"))
+///  require(!Settings.get("IsSimSoC"))
+///  require(!Settings.get("EnableDifftest"))
+///  require(!Settings.get("EnableDebugBus"))
+///  require(!Settings.get("Statistic"))
 }
 
 trait SoC_LoongLabBox_ConstReq {

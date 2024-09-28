@@ -60,10 +60,8 @@ class Frontend_embedded(implicit val p: MarCoreConfig) extends MarCoreModule {
   }
 }
 
-class Frontend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
-	implicit val moduleName: String = this.name
-	val io = IO(new FrontendIO)
-	val ifu = Module(new IFU_inorder)
-//	val ibf = Module(new )
-	
-}
+//class Frontend_inorder(implicit val p: MarCoreConfig) extends MarCoreModule {
+//	implicit val moduleName: String = this.name
+//	val io = IO(new FrontendIO)
+//	val ifu = Module(new IFU_inorder)
+//}
