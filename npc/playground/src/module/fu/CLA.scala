@@ -121,8 +121,7 @@ class AdderGen(n:Int) extends MarCoreModule {
     io.S := s
     io.CO := cg | (cp & io.CI)
   } else {
-      println(prompt+blink+redBG+"ERROR@ALU, XLEN wrong"+resetColor)
-///    println("error")
+    println(prompt+blink+redBG+"ERROR@ALU, XLEN wrong"+resetColor)
   }
 }
 

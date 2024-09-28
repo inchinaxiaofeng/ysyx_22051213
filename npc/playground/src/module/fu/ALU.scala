@@ -126,6 +126,7 @@ class ALU extends MarCoreModule {
   val jumpTarget =
     if (Settings.get("ImplBetterAdder")) AdderGen(XLEN, io.cfIn.pc, io.offset, 0.U)._1
     else (io.cfIn.pc + io.offset)(XLEN-1,0)
+
 	val isBranch = ALUCtrl.isBranch(ctrl)
 	val isBru = ALUCtrl.isBru(ctrl)
 	val taken = LookupTree(ALUCtrl.getBranchType(ctrl), branchOpTable) ^ ALUCtrl.isBranchInvert(ctrl)
@@ -134,16 +135,8 @@ class ALU extends MarCoreModule {
 	val predictWrong = Mux(isBru, io.redirect.target =/= io.cfIn.pnpc, false.B)
 
   val (starget, stargetC) =
-    if ((64==XLEN || 32==XLEN) && Settings.get("ImplBetterAdder")) {
-      AdderGen(XLEN, io.cfIn.pc, 4.U, 0.U)
-//    } else if (32==XLEN && Settings.get("ImplBetterAdder")) {
-//      val (starget16L, stargetCL) = AdderGen(16, io.cfIn.pc(15,0), 4.U, 0.U)
-//      val (starget16H, stargetCH) = AdderGen(16, io.cfIn.pc(XLEN-1, 16), 0.U, stargetCL)
-//      (Cat(starget16H, starget16L), stargetCH)
-    } else {
-      if (!Settings.get("ImplBetterAdder")) println(prompt+blink+redBG+"ERROR@ALU, XLEN wrong"+resetColor)
-      ((io.cfIn.pc + 4.U)(XLEN-1,0), 0.U)
-    }
+    if (Settings.get("ImplBetterAdder")) AdderGen(XLEN, io.cfIn.pc, 4.U, 0.U)._1
+    else (io.cfIn.pc + 4.U)(XLEN-1,0)
 	if (Settings.get("TraceALU")) Debug(valid, "[ERROR] pc %x inst %x\n", io.cfIn.pc, io.cfIn.instr)
 	io.redirect.target := Mux(!taken && isBranch, starget, target)
 	// with branch predictor, this is actually to fix the wrong prediction
