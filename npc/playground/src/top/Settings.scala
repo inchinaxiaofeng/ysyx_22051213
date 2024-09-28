@@ -76,8 +76,13 @@ object DefaultSettings {
 		"EnableTrace"				      -> true,
 		"EnableRVC"					      -> false,
 
-    /* Impl Settings */
-    "ImplCLA"                 -> true, // False is normal adder
+    /* Impl Settings 
+     * NOTE:
+     * All Impl Settings are suggested as "False"
+     * False will impl module which is good 
+     * at Sim but bad at FPGA.
+     */
+    "ImplAdderForSim"         -> false,
 
 		/* Simualtion Settings */
 		// If not set true when Elaborating, firtool will fail and exit with code 134
