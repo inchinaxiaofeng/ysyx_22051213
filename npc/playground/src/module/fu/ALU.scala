@@ -124,11 +124,8 @@ class ALU extends MarCoreModule {
 	)
 
   val jumpTarget =
-    if (Settings.get("ImplBetterAdder")) {
-      AdderGen(XLEN, io.cfIn.pc, io.offset, 0.U)._1
-    } else {
-      (io.cfIn.pc + io.offset)(XLEN-1,0)
-    }
+    if (Settings.get("ImplBetterAdder")) AdderGen(XLEN, io.cfIn.pc, io.offset, 0.U)._1
+    else (io.cfIn.pc + io.offset)(XLEN-1,0)
 	val isBranch = ALUCtrl.isBranch(ctrl)
 	val isBru = ALUCtrl.isBru(ctrl)
 	val taken = LookupTree(ALUCtrl.getBranchType(ctrl), branchOpTable) ^ ALUCtrl.isBranchInvert(ctrl)
