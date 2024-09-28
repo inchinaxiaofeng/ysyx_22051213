@@ -101,7 +101,7 @@ object DefaultSettings {
 		// Statistics
 		"Statistic"					      -> true, // 引入统计模块，进行性能分析
 		// DebugBus
-		"EnableDebugBus"			    -> false, // 开启调试总线
+		"EnableDebugBus"			    -> true, // 开启调试总线
 
 		/* FPGA Settings */
 		// VGA
