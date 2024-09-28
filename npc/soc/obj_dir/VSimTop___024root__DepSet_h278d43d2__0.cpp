@@ -880,38 +880,38 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_io_CO_1 = 0;
     CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_io_CO_2;
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_io_CO_2 = 0;
-    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_3__DOT___io_CP4_T;
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_3__DOT___io_CP4_T = 0;
-    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_4__DOT___io_CP4_T;
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_4__DOT___io_CP4_T = 0;
-    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_5__DOT___io_CP4_T;
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_5__DOT___io_CP4_T = 0;
-    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_6__DOT___io_CP4_T;
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_6__DOT___io_CP4_T = 0;
-    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_7__DOT___io_CP4_T;
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_7__DOT___io_CP4_T = 0;
-    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_8__DOT___io_CP4_T;
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_8__DOT___io_CP4_T = 0;
-    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_9__DOT___io_CP4_T;
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_9__DOT___io_CP4_T = 0;
-    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_10__DOT___io_CP4_T;
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_10__DOT___io_CP4_T = 0;
-    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_11__DOT___io_CP4_T;
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_11__DOT___io_CP4_T = 0;
-    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_12__DOT___io_CP4_T;
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_12__DOT___io_CP4_T = 0;
-    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_13__DOT___io_CP4_T;
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_13__DOT___io_CP4_T = 0;
-    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_14__DOT___io_CP4_T;
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_14__DOT___io_CP4_T = 0;
-    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_15__DOT___io_CP4_T;
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_15__DOT___io_CP4_T = 0;
-    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_17__DOT___io_CP4_T;
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_17__DOT___io_CP4_T = 0;
-    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_18__DOT___io_CP4_T;
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_18__DOT___io_CP4_T = 0;
-    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_19__DOT___io_CP4_T;
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_19__DOT___io_CP4_T = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_3__DOT___io_CP4_T;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_3__DOT___io_CP4_T = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_4__DOT___io_CP4_T;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_4__DOT___io_CP4_T = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_5__DOT___io_CP4_T;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_5__DOT___io_CP4_T = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_6__DOT___io_CP4_T;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_6__DOT___io_CP4_T = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_7__DOT___io_CP4_T;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_7__DOT___io_CP4_T = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_8__DOT___io_CP4_T;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_8__DOT___io_CP4_T = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_9__DOT___io_CP4_T;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_9__DOT___io_CP4_T = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_10__DOT___io_CP4_T;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_10__DOT___io_CP4_T = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_11__DOT___io_CP4_T;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_11__DOT___io_CP4_T = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_12__DOT___io_CP4_T;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_12__DOT___io_CP4_T = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_13__DOT___io_CP4_T;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_13__DOT___io_CP4_T = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_14__DOT___io_CP4_T;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_14__DOT___io_CP4_T = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_15__DOT___io_CP4_T;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_15__DOT___io_CP4_T = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_17__DOT___io_CP4_T;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_17__DOT___io_CP4_T = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_18__DOT___io_CP4_T;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_18__DOT___io_CP4_T = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_19__DOT___io_CP4_T;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_19__DOT___io_CP4_T = 0;
     IData/*31:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__lsu__DOT__lsExecUnit__DOT___GEN;
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__lsu__DOT__lsExecUnit__DOT___GEN = 0;
     IData/*23:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__lsu__DOT__lsExecUnit__DOT___GEN_0;
@@ -6336,7 +6336,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         = vlSelf->SimTop__DOT__core__DOT__frontend__DOT__ifu__DOT__bpu__DOT__cpht_ext__DOT__Memory
         [(0x1ffU & (IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                             >> 2U)))];
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_19__DOT___io_CP4_T 
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_19__DOT___io_CP4_T 
         = (IData)((0x300000000000000ULL == (0x300000000000000ULL 
                                             & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc)));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_1__DOT___FullAdder_60_io_CG 
@@ -6363,17 +6363,17 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         = (IData)(((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                     | vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_data_imm) 
                    >> 0x3fU));
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_18__DOT___io_CP4_T 
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_18__DOT___io_CP4_T 
         = (IData)((0x30000000000000ULL == (0x30000000000000ULL 
                                            & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc)));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_1__DOT___FullAdder_60_io_CP 
         = (1U & ((IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                           >> 0x3cU)) | (IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_data_imm 
                                                 >> 0x3cU))));
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_17__DOT___io_CP4_T 
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_17__DOT___io_CP4_T 
         = (IData)((0x3000000000000ULL == (0x3000000000000ULL 
                                           & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc)));
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_15__DOT___io_CP4_T 
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_15__DOT___io_CP4_T 
         = (IData)((0x300000000000ULL == (0x300000000000ULL 
                                          & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc)));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_1__DOT___FullAdder_57_io_CG 
@@ -6388,17 +6388,17 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         = (1U & ((IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                           >> 0x3bU)) & (IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_data_imm 
                                                 >> 0x3bU))));
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_14__DOT___io_CP4_T 
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_14__DOT___io_CP4_T 
         = (IData)((0x30000000000ULL == (0x30000000000ULL 
                                         & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc)));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_1__DOT___FullAdder_56_io_CG 
         = (1U & ((IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                           >> 0x38U)) & (IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_data_imm 
                                                 >> 0x38U))));
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_13__DOT___io_CP4_T 
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_13__DOT___io_CP4_T 
         = (IData)((0x3000000000ULL == (0x3000000000ULL 
                                        & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc)));
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_12__DOT___io_CP4_T 
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_12__DOT___io_CP4_T 
         = (IData)((0x300000000ULL == (0x300000000ULL 
                                       & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc)));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_1__DOT___FullAdder_56_io_CP 
@@ -6421,16 +6421,16 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         = (1U & ((IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                           >> 0x3aU)) | (IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_data_imm 
                                                 >> 0x3aU))));
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_10__DOT___io_CP4_T 
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_10__DOT___io_CP4_T 
         = (IData)((0x30000000ULL == (0x30000000ULL 
                                      & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc)));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_1__DOT___FullAdder_52_io_CG 
         = (1U & ((IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                           >> 0x34U)) & (IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_data_imm 
                                                 >> 0x34U))));
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_9__DOT___io_CP4_T 
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_9__DOT___io_CP4_T 
         = (IData)((0x3000000ULL == (0x3000000ULL & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc)));
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_8__DOT___io_CP4_T 
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_8__DOT___io_CP4_T 
         = (IData)((0x300000ULL == (0x300000ULL & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc)));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_1__DOT___FullAdder_52_io_CP 
         = (1U & ((IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
@@ -6456,15 +6456,15 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         = (1U & ((IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                           >> 0x3bU)) | (IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_data_imm 
                                                 >> 0x3bU))));
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_7__DOT___io_CP4_T 
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_7__DOT___io_CP4_T 
         = (IData)((0x30000ULL == (0x30000ULL & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc)));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_1__DOT___FullAdder_48_io_CG 
         = (1U & ((IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                           >> 0x30U)) & (IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_data_imm 
                                                 >> 0x30U))));
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_5__DOT___io_CP4_T 
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_5__DOT___io_CP4_T 
         = (IData)((0x3000ULL == (0x3000ULL & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc)));
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_4__DOT___io_CP4_T 
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_4__DOT___io_CP4_T 
         = (IData)((0x300ULL == (0x300ULL & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc)));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_1__DOT___FullAdder_48_io_CP 
         = (1U & ((IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
@@ -6486,7 +6486,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         = (1U & ((IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                           >> 0x36U)) | (IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_data_imm 
                                                 >> 0x36U))));
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_3__DOT___io_CP4_T 
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_3__DOT___io_CP4_T 
         = (IData)((0x30ULL == (0x30ULL & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc)));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_2_io_CG4 
         = (IData)((0xcULL == (0xcULL & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc)));
@@ -7119,35 +7119,35 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                ? (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__readBeatCnt_value)
                                                : (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__s3__DOT__writeBeatCnt_value)))));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_19_io_CP4 
-        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_19__DOT___io_CP4_T) 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_19__DOT___io_CP4_T) 
            & (IData)((0xc00000000000000ULL == (0xc00000000000000ULL 
                                                & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc))));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_18_io_CP4 
-        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_18__DOT___io_CP4_T) 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_18__DOT___io_CP4_T) 
            & (IData)((0xc0000000000000ULL == (0xc0000000000000ULL 
                                               & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc))));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_17_io_CP4 
-        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_17__DOT___io_CP4_T) 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_17__DOT___io_CP4_T) 
            & (IData)((0xc000000000000ULL == (0xc000000000000ULL 
                                              & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc))));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_14_io_CP4 
-        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_14__DOT___io_CP4_T) 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_14__DOT___io_CP4_T) 
            & (IData)((0xc0000000000ULL == (0xc0000000000ULL 
                                            & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc))));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_13_io_CP4 
-        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_13__DOT___io_CP4_T) 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_13__DOT___io_CP4_T) 
            & (IData)((0xc000000000ULL == (0xc000000000ULL 
                                           & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc))));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_12_io_CP4 
-        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_12__DOT___io_CP4_T) 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_12__DOT___io_CP4_T) 
            & (IData)((0xc00000000ULL == (0xc00000000ULL 
                                          & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc))));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_9_io_CP4 
-        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_9__DOT___io_CP4_T) 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_9__DOT___io_CP4_T) 
            & (IData)((0xc000000ULL == (0xc000000ULL 
                                        & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc))));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_8_io_CP4 
-        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_8__DOT___io_CP4_T) 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_8__DOT___io_CP4_T) 
            & (IData)((0xc00000ULL == (0xc00000ULL & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc))));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_1__DOT__CPG_19__DOT____VdfgTmp_h85ad7c28__0 
         = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_1__DOT___FullAdder_56_io_CG) 
@@ -7159,13 +7159,13 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_1__DOT___FullAdder_58_io_CP) 
            & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_1__DOT___FullAdder_59_io_CP));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_7_io_CP4 
-        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_7__DOT___io_CP4_T) 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_7__DOT___io_CP4_T) 
            & (IData)((0xc0000ULL == (0xc0000ULL & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc))));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_4_io_CP4 
-        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_4__DOT___io_CP4_T) 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_4__DOT___io_CP4_T) 
            & (IData)((0xc00ULL == (0xc00ULL & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc))));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_3_io_CP4 
-        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_3__DOT___io_CP4_T) 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_3__DOT___io_CP4_T) 
            & (IData)((0xc0ULL == (0xc0ULL & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc))));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_3_io_CO_0 
         = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_2_io_CG4) 
@@ -8037,13 +8037,13 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
         SimTop__DOT__core__DOT__io_dmem_cache__DOT__s2__DOT___metaWay_3_T_1_valid 
             = vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__metaArray__DOT__r_3_valid;
     }
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_11__DOT___io_CP4_T 
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_11__DOT___io_CP4_T 
         = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_12_io_CP4) 
            & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_13_io_CP4));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_1__DOT___CPG_19_io_CP4 
         = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_1__DOT__CPG_19__DOT___io_CP4_T) 
            & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_1__DOT__CPG_19__DOT___io_CG4_T_5));
-    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_6__DOT___io_CP4_T 
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_6__DOT___io_CP4_T 
         = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_7_io_CP4) 
            & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_8_io_CP4));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_1_io_CO_2 
@@ -8412,15 +8412,15 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                  >> 9U)) 
                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__io_dmem_cache__DOT__valid))))));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_11_io_CP4 
-        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_11__DOT___io_CP4_T) 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_11__DOT___io_CP4_T) 
            & ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_14_io_CP4) 
-              & ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_15__DOT___io_CP4_T) 
+              & ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_15__DOT___io_CP4_T) 
                  & (IData)((0xc00000000000ULL == (0xc00000000000ULL 
                                                   & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc))))));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_6_io_CP4 
-        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_6__DOT___io_CP4_T) 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_6__DOT___io_CP4_T) 
            & ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_9_io_CP4) 
-              & ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_10__DOT___io_CP4_T) 
+              & ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_10__DOT___io_CP4_T) 
                  & (IData)((0xc0000000ULL == (0xc0000000ULL 
                                               & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc))))));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_5_io_CO_0 
@@ -8433,7 +8433,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                       >> 8U)));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_1_io_CG4 
         = (((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_4_io_CP4) 
-            & ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_5__DOT___io_CP4_T) 
+            & ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_5__DOT___io_CP4_T) 
                & (IData)((0xc000ULL == (0xc000ULL & vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc))))) 
            & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_1_io_CO_1));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_1__DOT__CPG_3__DOT____VdfgTmp_he7fdd953__0 
@@ -8633,7 +8633,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
            & (IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                       >> 0x10U)));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_6_io_CO_1 
-        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_6__DOT___io_CP4_T) 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_6__DOT___io_CP4_T) 
            & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_1_io_CG4));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_6_io_CO_0 
         = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_1_io_CG4) 
@@ -8778,7 +8778,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
            & (IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                       >> 0x20U)));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_11_io_CO_1 
-        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_11__DOT___io_CP4_T) 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_11__DOT___io_CP4_T) 
            & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_io_CO_1));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_11_io_CO_0 
         = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_io_CO_1) 
@@ -9148,7 +9148,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
            | ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG__DOT____VdfgTmp_h85ad7c28__0) 
               | ((~ ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl) 
                      >> 6U)) & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG__DOT___io_CP4_T))));
-    vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT___AdderGen_2_io_S 
+    vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT___AdderGen_3_io_S 
         = (((QData)((IData)((1U & ((IData)((vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                                             >> 0x3fU)) 
                                    ^ ((IData)((0x6000000000000000ULL 
@@ -9198,7 +9198,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                                            (vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                                                                             >> 0x3aU)) 
                                                                    ^ 
-                                                                   ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_19__DOT___io_CP4_T) 
+                                                                   ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_19__DOT___io_CP4_T) 
                                                                     & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_16_io_CO_1)))))) 
                                                << 0x3aU) 
                                               | (((QData)((IData)(
@@ -9234,7 +9234,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                                                 (vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                                                                                 >> 0x36U)) 
                                                                                ^ 
-                                                                               ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_18__DOT___io_CP4_T) 
+                                                                               ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_18__DOT___io_CP4_T) 
                                                                                 & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_16_io_CO_0)))))) 
                                                            << 0x36U) 
                                                           | (((QData)((IData)(
@@ -9270,7 +9270,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                                                 (vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                                                                                 >> 0x32U)) 
                                                                                 ^ 
-                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_17__DOT___io_CP4_T) 
+                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_17__DOT___io_CP4_T) 
                                                                                 & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_io_CO_2)))))) 
                                                                        << 0x32U) 
                                                                       | (((QData)((IData)(
@@ -9306,7 +9306,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                                                 (vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                                                                                 >> 0x2eU)) 
                                                                                 ^ 
-                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_15__DOT___io_CP4_T) 
+                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_15__DOT___io_CP4_T) 
                                                                                 & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_11_io_CO_2)))))) 
                                                                                 << 0x2eU) 
                                                                                 | (((QData)((IData)(
@@ -9342,7 +9342,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                                                 (vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                                                                                 >> 0x2aU)) 
                                                                                 ^ 
-                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_14__DOT___io_CP4_T) 
+                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_14__DOT___io_CP4_T) 
                                                                                 & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_11_io_CO_1)))))) 
                                                                                 << 0x2aU) 
                                                                                 | (((QData)((IData)(
@@ -9378,7 +9378,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                                                 (vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                                                                                 >> 0x26U)) 
                                                                                 ^ 
-                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_13__DOT___io_CP4_T) 
+                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_13__DOT___io_CP4_T) 
                                                                                 & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_11_io_CO_0)))))) 
                                                                                 << 0x26U) 
                                                                                 | (((QData)((IData)(
@@ -9414,7 +9414,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                                                 (vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                                                                                 >> 0x22U)) 
                                                                                 ^ 
-                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_12__DOT___io_CP4_T) 
+                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_12__DOT___io_CP4_T) 
                                                                                 & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_io_CO_1)))))) 
                                                                                 << 0x22U) 
                                                                                 | (((QData)((IData)(
@@ -9448,7 +9448,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                                                 (vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                                                                                 >> 0x1eU)) 
                                                                                 ^ 
-                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_10__DOT___io_CP4_T) 
+                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_10__DOT___io_CP4_T) 
                                                                                 & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_6_io_CO_2))) 
                                                                                 << 0x1eU)) 
                                                                                 | ((0x20000000U 
@@ -9480,7 +9480,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                                                 (vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                                                                                 >> 0x1aU)) 
                                                                                 ^ 
-                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_9__DOT___io_CP4_T) 
+                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_9__DOT___io_CP4_T) 
                                                                                 & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_6_io_CO_1))) 
                                                                                 << 0x1aU)) 
                                                                                 | ((0x2000000U 
@@ -9512,7 +9512,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                                                 (vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                                                                                 >> 0x16U)) 
                                                                                 ^ 
-                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_8__DOT___io_CP4_T) 
+                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_8__DOT___io_CP4_T) 
                                                                                 & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_6_io_CO_0))) 
                                                                                 << 0x16U)) 
                                                                                 | ((0x200000U 
@@ -9544,7 +9544,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                                                 (vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                                                                                 >> 0x12U)) 
                                                                                 ^ 
-                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_7__DOT___io_CP4_T) 
+                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_7__DOT___io_CP4_T) 
                                                                                 & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_1_io_CG4))) 
                                                                                 << 0x12U)) 
                                                                                 | ((0x20000U 
@@ -9576,7 +9576,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                                                 (vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                                                                                 >> 0xeU)) 
                                                                                 ^ 
-                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_5__DOT___io_CP4_T) 
+                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_5__DOT___io_CP4_T) 
                                                                                 & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_1_io_CO_2))) 
                                                                                 << 0xeU)) 
                                                                                 | ((0x2000U 
@@ -9608,7 +9608,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                                                 (vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                                                                                 >> 0xaU)) 
                                                                                 ^ 
-                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_4__DOT___io_CP4_T) 
+                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_4__DOT___io_CP4_T) 
                                                                                 & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_1_io_CO_1))) 
                                                                                 << 0xaU)) 
                                                                                 | ((0x200U 
@@ -9640,7 +9640,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__0(VSimTop___024root* vl
                                                                                 (vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc 
                                                                                 >> 6U)) 
                                                                                 ^ 
-                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT__CPG_3__DOT___io_CP4_T) 
+                                                                                ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_3__DOT__CPG_3__DOT___io_CP4_T) 
                                                                                 & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen_2__DOT___CPG_2_io_CG4))) 
                                                                                 << 6U)) 
                                                                                 | ((0x20U 
