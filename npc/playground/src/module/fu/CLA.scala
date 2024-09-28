@@ -109,6 +109,13 @@ class AdderGen(n:Int) extends Module {
     val (s, cg, cp) = CLAdder16(io.A, io.B, io.CI)
     io.S := s
     io.CO := cg | (cp & io.CI)
+  } else if (n == 32) {
+    // TODO: Test this
+    val (sL, cgL, cpL) = CLAdder16(io.A(15,0) , io.B(15,0) , io.CI)
+    val ciH = cgL | (cpL & io.CI)
+    val (sH, cgH, cpH) = CLAdder16(io.A(31,16), io.B(31,16), ciH)
+    io.S := Cat(sH, sL)
+    io.CO := cg | (cp & ciH)
   } else if (n == 64) {
     val (s, cg, cp) = CLAdder64(io.A, io.B, io.CI)
     io.S := s

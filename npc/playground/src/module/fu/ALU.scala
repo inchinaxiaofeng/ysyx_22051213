@@ -81,13 +81,14 @@ class ALU extends MarCoreModule {
 
 	val isAddrSub	= !ALUCtrl.isAdd(ctrl)
   val (adderRes, adderCarry) =
-    if (64 == XLEN && Settings.get("ImplBetterAdder")) {
+    if ((64==XLEN || 32==XLEN) && Settings.get("ImplBetterAdder")) {
       AdderGen(XLEN, srcA, (srcB ^ Fill(XLEN,isAddrSub)), isAddrSub)
-    } else if (32 == XLEN && Settings.get("ImplBetterAdder")) {
-      val newSrcB = srcB^Fill(XLEN,isAddrSub)
-      val (adderRes16L, adderCarry16L) = AdderGen(16, srcA(15,0), newSrcB(15,0), isAddrSub)
-      val (adderRes16H, adderCarry16H) = AdderGen(16, srcA(XLEN-1,16), newSrcB(XLEN-1,16), adderCarry16L)
-      (Cat(adderRes16H, adderRes16L), adderCarry16H)
+//    }
+//    else if (32 == XLEN && Settings.get("ImplBetterAdder")) {
+//      val newSrcB = srcB^Fill(XLEN,isAddrSub)
+//      val (adderRes16L, adderCarry16L) = AdderGen(16, srcA(15,0), newSrcB(15,0), isAddrSub)
+//      val (adderRes16H, adderCarry16H) = AdderGen(16, srcA(XLEN-1,16), newSrcB(XLEN-1,16), adderCarry16L)
+//      (Cat(adderRes16H, adderRes16L), adderCarry16H)
     } else {
       if (!Settings.get("ImplBetterAdder")) println(prompt+blink+redBG+"ERROR@ALU, XLEN wrong"+resetColor)
       val newAdderRes	= ((srcA +& (srcB ^ Fill(XLEN, isAddrSub))) + isAddrSub)
@@ -128,19 +129,18 @@ class ALU extends MarCoreModule {
 		ALUCtrl.getBranchType(ALUCtrl.bltu)	-> sltu
 	)
 
-  val (jumpTarget, jumpTargetCarry) =
-    if (64 == XLEN && Settings.get("ImplBetterAdder")) {
+  val (jumpTarget, jumpTargetC) =
+    if ((64==XLEN || 32==XLEN) && Settings.get("ImplBetterAdder")) {
       AdderGen(XLEN, io.cfIn.pc, io.offset, 0.U)
-    } else if (32 == XLEN && Settings.get("ImplBetterAdder")) {
-      val (target16L, tCarryL) = AdderGen(16, io.cfIn.pc(15,0), io.offset(15,0), 0.U)
-      val (target16H, tCarryH) = AdderGen(16, io.cfIn.pc(XLEN-1, 16), io.offset(XLEN-1, 16), tCarryL)
-      (Cat(target16H, target16L), tCarryH)
+//    } else if (32 == XLEN && Settings.get("ImplBetterAdder")) {
+///      val (target16L, tCarryL) = AdderGen(16, io.cfIn.pc(15,0), io.offset(15,0), 0.U)
+///      val (target16H, tCarryH) = AdderGen(16, io.cfIn.pc(XLEN-1, 16), io.offset(XLEN-1, 16), tCarryL)
+///      (Cat(target16H, target16L), tCarryH)
     } else {
       if (!Settings.get("ImplBetterAdder")) println(prompt+blink+redBG+"ERROR@ALU, XLEN wrong"+resetColor)
       val newTarget = io.cfIn.pc + io.offset
       (newTarget(XLEN-1, 0), 0.U)
     }
-
 	val isBranch = ALUCtrl.isBranch(ctrl)
 	val isBru = ALUCtrl.isBru(ctrl)
 	val taken = LookupTree(ALUCtrl.getBranchType(ctrl), branchOpTable) ^ ALUCtrl.isBranchInvert(ctrl)
@@ -148,19 +148,36 @@ class ALU extends MarCoreModule {
 //	val predictWrong = Mux(!taken && isBranch, io.cfIn.brIdx(0), !io.cfIn.brIdx(0) || (io.redirect.target =/= io.cfIn.pnpc))
 	val predictWrong = Mux(isBru, io.redirect.target =/= io.cfIn.pnpc, false.B)
 
-	val isRVC = (io.cfIn.instr(1, 0) =/= "b11".U)
-	assert(io.cfIn.instr(1, 0) === "b11".U || isRVC || !valid)
-	if (Settings.get("TraceALU")) Debug(valid && (io.cfIn.instr(1, 0) === "b11".U) =/= !isRVC, "[ERROR] pc %x inst %x rvc %x\n", io.cfIn.pc, io.cfIn.instr, isRVC)
-	io.redirect.target := Mux(!taken && isBranch, Mux(isRVC, io.cfIn.pc + 2.U, io.cfIn.pc + 4.U), target)
+  val (starget, stargetC) =
+    if ((64==XLEN || 32==XLEN) && Settings.get("ImplBetterAdder")) {
+      AdderGen(XLEN, io.cfIn.pc, 4.U, 0.U)
+//    } else if (32==XLEN && Settings.get("ImplBetterAdder")) {
+//      val (starget16L, stargetCL) = AdderGen(16, io.cfIn.pc(15,0), 4.U, 0.U)
+//      val (starget16H, stargetCH) = AdderGen(16, io.cfIn.pc(XLEN-1, 16), 0.U, stargetCL)
+//      (Cat(starget16H, starget16L), stargetCH)
+    } else {
+      if (!Settings.get("ImplBetterAdder")) println(prompt+blink+redBG+"ERROR@ALU, XLEN wrong"+resetColor)
+      ((io.cfIn.pc + 4.U)(XLEN-1,0), 0.U)
+    }
+	if (Settings.get("TraceALU")) Debug(valid, "[ERROR] pc %x inst %x\n", io.cfIn.pc, io.cfIn.instr)
+	io.redirect.target := Mux(!taken && isBranch, starget, target)
 	// with branch predictor, this is actually to fix the wrong prediction
 	io.redirect.valid := valid && isBru && predictWrong
 
+  val (stargetSign, stargetSignC) =
+    if (64==XLEN && Settings.get("ImplBetterAdder")) {
+      AdderGen
+    } else if (32==XLEN && Settings.get("ImplBetterAdder")) {
+
+    } else {
+
+    }
 	val redirectRtype = if (EnableOutOfOrderExec) 1.U else 0.U
 	io.redirect.rtype := redirectRtype
 	// mark redirect type as speculative exec fix
 	// may be can be moved to ISU to calculate pc + 4
 	// this is actually for jal and jalr to write pc + 4/2 to rd
-	io.out.bits := Mux(isBru, Mux(!isRVC, SignExt(io.cfIn.pc, AddrBits) + 4.U, SignExt(io.cfIn.pc, AddrBits) + 2.U), aluRes)
+	io.out.bits := Mux(isBru, SignExt(io.cfIn.pc, AddrBits) + 4.U, aluRes)
 
 	io.in.ready := io.out.ready
 	io.out.valid := valid
