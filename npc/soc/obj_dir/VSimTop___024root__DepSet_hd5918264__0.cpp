@@ -155,9 +155,606 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
     VSimTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VSimTop___024root___nba_sequent__TOP__1\n"); );
     // Init
+    QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT___AdderGen_io_S;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT___AdderGen_io_S = 0;
     QData/*63:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__res;
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__res = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_16_io_CO_0;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_16_io_CO_0 = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_16_io_CO_2;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_16_io_CO_2 = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_11_io_CO_0;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_11_io_CO_0 = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_11_io_CO_2;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_11_io_CO_2 = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_6_io_CO_0;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_6_io_CO_0 = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_6_io_CO_2;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_6_io_CO_2 = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_8__DOT____VdfgTmp_he7fdd953__0;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_8__DOT____VdfgTmp_he7fdd953__0 = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_9__DOT____VdfgTmp_he7fdd953__0;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_9__DOT____VdfgTmp_he7fdd953__0 = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_10__DOT____VdfgTmp_he7fdd953__0;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_10__DOT____VdfgTmp_he7fdd953__0 = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_13__DOT____VdfgTmp_he7fdd953__0;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_13__DOT____VdfgTmp_he7fdd953__0 = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_14__DOT____VdfgTmp_he7fdd953__0;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_14__DOT____VdfgTmp_he7fdd953__0 = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_15__DOT____VdfgTmp_he7fdd953__0;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_15__DOT____VdfgTmp_he7fdd953__0 = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_18__DOT____VdfgTmp_he7fdd953__0;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_18__DOT____VdfgTmp_he7fdd953__0 = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_19__DOT____VdfgTmp_he7fdd953__0;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_19__DOT____VdfgTmp_he7fdd953__0 = 0;
+    CData/*0:0*/ SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_20__DOT____VdfgTmp_he7fdd953__0;
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_20__DOT____VdfgTmp_he7fdd953__0 = 0;
     // Body
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_9__DOT____VdfgTmp_he7fdd953__0 
+        = ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_6_io_CO_1) 
+           & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_24_io_CP));
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_6_io_CO_0 
+        = ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_7_io_CG4) 
+           | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_6__DOT____VdfgTmp_he7fdd953__0));
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_6_io_CO_2 
+        = ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_9_io_CG4) 
+           | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_8_io_CG4) 
+               & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_9_io_CP4)) 
+              | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_8_io_CP4) 
+                  & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_9_io_CP4)) 
+                 & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_7_io_CG4) 
+                    | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_6__DOT____VdfgTmp_he7fdd953__0)))));
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_19__DOT____VdfgTmp_he7fdd953__0 
+        = ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_16_io_CO_1) 
+           & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_56_io_CP));
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_16_io_CO_0 
+        = ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_17_io_CG4) 
+           | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_16__DOT____VdfgTmp_he7fdd953__0));
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_16_io_CO_2 
+        = ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_19_io_CG4) 
+           | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_18_io_CG4) 
+               & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_19_io_CP4)) 
+              | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_18_io_CP4) 
+                  & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_19_io_CP4)) 
+                 & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_17_io_CG4) 
+                    | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_16__DOT____VdfgTmp_he7fdd953__0)))));
+    vlSelf->SimTop__DOT__core__DOT___backend_io_bpuUpdate_actualTaken 
+        = (1U & (((IData)(((0U == (6U & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl))) 
+                           & (0ULL == vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__xorRes))) 
+                  | ((IData)(((4U == (6U & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl))) 
+                              & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__slt))) 
+                     | ((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT___AdderGen_io_CO)) 
+                        & (6U == (6U & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl)))))) 
+                 ^ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl)));
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_14__DOT____VdfgTmp_he7fdd953__0 
+        = ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_11_io_CO_1) 
+           & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_40_io_CP));
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_11_io_CO_0 
+        = ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_12_io_CG4) 
+           | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_11__DOT____VdfgTmp_he7fdd953__0));
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_11_io_CO_2 
+        = ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_14_io_CG4) 
+           | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_13_io_CG4) 
+               & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_14_io_CP4)) 
+              | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_13_io_CP4) 
+                  & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_14_io_CP4)) 
+                 & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_12_io_CG4) 
+                    | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_11__DOT____VdfgTmp_he7fdd953__0)))));
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_8__DOT____VdfgTmp_he7fdd953__0 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_6_io_CO_0) 
+           & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_20_io_CP));
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_10__DOT____VdfgTmp_he7fdd953__0 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_6_io_CO_2) 
+           & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_28_io_CP));
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_18__DOT____VdfgTmp_he7fdd953__0 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_16_io_CO_0) 
+           & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_52_io_CP));
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_20__DOT____VdfgTmp_he7fdd953__0 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_16_io_CO_2) 
+           & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_60_io_CP));
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_13__DOT____VdfgTmp_he7fdd953__0 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_11_io_CO_0) 
+           & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_36_io_CP));
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_15__DOT____VdfgTmp_he7fdd953__0 
+        = ((IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_11_io_CO_2) 
+           & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_44_io_CP));
+    SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT___AdderGen_io_S 
+        = (((QData)((IData)((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_63_io_CG)) 
+                              & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_63_io_CP)) 
+                             ^ ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_62_io_CG) 
+                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_61_io_CG) 
+                                    & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_62_io_CP)) 
+                                   | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_61_io_CP) 
+                                       & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_62_io_CP)) 
+                                      & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_60_io_CG) 
+                                         | (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_20__DOT____VdfgTmp_he7fdd953__0)))))))) 
+            << 0x3fU) | (((QData)((IData)((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_62_io_CG)) 
+                                            & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_62_io_CP)) 
+                                           ^ ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_61_io_CG) 
+                                              | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_20__DOT____VdfgTmp_h85ad7c28__0) 
+                                                 | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_20__DOT___io_CP4_T) 
+                                                    & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_16_io_CO_2))))))) 
+                          << 0x3eU) | (((QData)((IData)(
+                                                        (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_61_io_CG)) 
+                                                          & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_61_io_CP)) 
+                                                         ^ 
+                                                         ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_60_io_CG) 
+                                                          | (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_20__DOT____VdfgTmp_he7fdd953__0))))) 
+                                        << 0x3dU) | 
+                                       (((QData)((IData)(
+                                                         (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_60_io_CG)) 
+                                                           & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_60_io_CP)) 
+                                                          ^ (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_16_io_CO_2)))) 
+                                         << 0x3cU) 
+                                        | (((QData)((IData)(
+                                                            (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_59_io_CG)) 
+                                                              & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_59_io_CP)) 
+                                                             ^ 
+                                                             ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_58_io_CG) 
+                                                              | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_57_io_CG) 
+                                                                  & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_58_io_CP)) 
+                                                                 | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_57_io_CP) 
+                                                                     & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_58_io_CP)) 
+                                                                    & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_56_io_CG) 
+                                                                       | (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_19__DOT____VdfgTmp_he7fdd953__0)))))))) 
+                                            << 0x3bU) 
+                                           | (((QData)((IData)(
+                                                               (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_58_io_CG)) 
+                                                                 & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_58_io_CP)) 
+                                                                ^ 
+                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_57_io_CG) 
+                                                                 | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_19__DOT____VdfgTmp_h85ad7c28__0) 
+                                                                    | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_19__DOT___io_CP4_T) 
+                                                                       & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_16_io_CO_1))))))) 
+                                               << 0x3aU) 
+                                              | (((QData)((IData)(
+                                                                  (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_57_io_CG)) 
+                                                                    & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_57_io_CP)) 
+                                                                   ^ 
+                                                                   ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_56_io_CG) 
+                                                                    | (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_19__DOT____VdfgTmp_he7fdd953__0))))) 
+                                                  << 0x39U) 
+                                                 | (((QData)((IData)(
+                                                                     (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_56_io_CG)) 
+                                                                       & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_56_io_CP)) 
+                                                                      ^ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_16_io_CO_1)))) 
+                                                     << 0x38U) 
+                                                    | (((QData)((IData)(
+                                                                        (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_55_io_CG)) 
+                                                                          & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_55_io_CP)) 
+                                                                         ^ 
+                                                                         ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_54_io_CG) 
+                                                                          | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_53_io_CG) 
+                                                                              & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_54_io_CP)) 
+                                                                             | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_53_io_CP) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_54_io_CP)) 
+                                                                                & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_52_io_CG) 
+                                                                                | (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_18__DOT____VdfgTmp_he7fdd953__0)))))))) 
+                                                        << 0x37U) 
+                                                       | (((QData)((IData)(
+                                                                           (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_54_io_CG)) 
+                                                                             & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_54_io_CP)) 
+                                                                            ^ 
+                                                                            ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_53_io_CG) 
+                                                                             | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_18__DOT____VdfgTmp_h85ad7c28__0) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_18__DOT___io_CP4_T) 
+                                                                                & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_16_io_CO_0))))))) 
+                                                           << 0x36U) 
+                                                          | (((QData)((IData)(
+                                                                              (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_53_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_53_io_CP)) 
+                                                                               ^ 
+                                                                               ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_52_io_CG) 
+                                                                                | (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_18__DOT____VdfgTmp_he7fdd953__0))))) 
+                                                              << 0x35U) 
+                                                             | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_52_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_52_io_CP)) 
+                                                                                ^ (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_16_io_CO_0)))) 
+                                                                 << 0x34U) 
+                                                                | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_51_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_51_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_50_io_CG) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_49_io_CG) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_50_io_CP)) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_49_io_CP) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_50_io_CP)) 
+                                                                                & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_48_io_CG) 
+                                                                                | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_17__DOT____VdfgTmp_he7fdd953__0)))))))) 
+                                                                    << 0x33U) 
+                                                                   | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_50_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_50_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_49_io_CG) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_17__DOT____VdfgTmp_h85ad7c28__0) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_17__DOT___io_CP4_T) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_io_CO_2))))))) 
+                                                                       << 0x32U) 
+                                                                      | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_49_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_49_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_48_io_CG) 
+                                                                                | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_17__DOT____VdfgTmp_he7fdd953__0))))) 
+                                                                          << 0x31U) 
+                                                                         | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_48_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_48_io_CP)) 
+                                                                                ^ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_io_CO_2)))) 
+                                                                             << 0x30U) 
+                                                                            | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_47_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_47_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_46_io_CG) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_45_io_CG) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_46_io_CP)) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_45_io_CP) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_46_io_CP)) 
+                                                                                & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_44_io_CG) 
+                                                                                | (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_15__DOT____VdfgTmp_he7fdd953__0)))))))) 
+                                                                                << 0x2fU) 
+                                                                               | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_46_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_46_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_45_io_CG) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_15__DOT____VdfgTmp_h85ad7c28__0) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_15__DOT___io_CP4_T) 
+                                                                                & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_11_io_CO_2))))))) 
+                                                                                << 0x2eU) 
+                                                                                | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_45_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_45_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_44_io_CG) 
+                                                                                | (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_15__DOT____VdfgTmp_he7fdd953__0))))) 
+                                                                                << 0x2dU) 
+                                                                                | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_44_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_44_io_CP)) 
+                                                                                ^ (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_11_io_CO_2)))) 
+                                                                                << 0x2cU) 
+                                                                                | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_43_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_43_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_42_io_CG) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_41_io_CG) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_42_io_CP)) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_41_io_CP) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_42_io_CP)) 
+                                                                                & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_40_io_CG) 
+                                                                                | (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_14__DOT____VdfgTmp_he7fdd953__0)))))))) 
+                                                                                << 0x2bU) 
+                                                                                | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_42_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_42_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_41_io_CG) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_14__DOT____VdfgTmp_h85ad7c28__0) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_14__DOT___io_CP4_T) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_11_io_CO_1))))))) 
+                                                                                << 0x2aU) 
+                                                                                | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_41_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_41_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_40_io_CG) 
+                                                                                | (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_14__DOT____VdfgTmp_he7fdd953__0))))) 
+                                                                                << 0x29U) 
+                                                                                | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_40_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_40_io_CP)) 
+                                                                                ^ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_11_io_CO_1)))) 
+                                                                                << 0x28U) 
+                                                                                | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_39_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_39_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_38_io_CG) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_37_io_CG) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_38_io_CP)) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_37_io_CP) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_38_io_CP)) 
+                                                                                & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_36_io_CG) 
+                                                                                | (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_13__DOT____VdfgTmp_he7fdd953__0)))))))) 
+                                                                                << 0x27U) 
+                                                                                | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_38_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_38_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_37_io_CG) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_13__DOT____VdfgTmp_h85ad7c28__0) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_13__DOT___io_CP4_T) 
+                                                                                & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_11_io_CO_0))))))) 
+                                                                                << 0x26U) 
+                                                                                | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_37_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_37_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_36_io_CG) 
+                                                                                | (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_13__DOT____VdfgTmp_he7fdd953__0))))) 
+                                                                                << 0x25U) 
+                                                                                | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_36_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_36_io_CP)) 
+                                                                                ^ (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_11_io_CO_0)))) 
+                                                                                << 0x24U) 
+                                                                                | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_35_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_35_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_34_io_CG) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_33_io_CG) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_34_io_CP)) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_33_io_CP) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_34_io_CP)) 
+                                                                                & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_32_io_CG) 
+                                                                                | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_12__DOT____VdfgTmp_he7fdd953__0)))))))) 
+                                                                                << 0x23U) 
+                                                                                | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_34_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_34_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_33_io_CG) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_12__DOT____VdfgTmp_h85ad7c28__0) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_12__DOT___io_CP4_T) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_io_CO_1))))))) 
+                                                                                << 0x22U) 
+                                                                                | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_33_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_33_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_32_io_CG) 
+                                                                                | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_12__DOT____VdfgTmp_he7fdd953__0))))) 
+                                                                                << 0x21U) 
+                                                                                | (((QData)((IData)(
+                                                                                (((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_32_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_32_io_CP)) 
+                                                                                ^ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_io_CO_1)))) 
+                                                                                << 0x20U) 
+                                                                                | (QData)((IData)(
+                                                                                (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_31_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_31_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_30_io_CG) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_29_io_CG) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_30_io_CP)) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_29_io_CP) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_30_io_CP)) 
+                                                                                & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_28_io_CG) 
+                                                                                | (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_10__DOT____VdfgTmp_he7fdd953__0)))))) 
+                                                                                << 0x1fU) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_30_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_30_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_29_io_CG) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_10__DOT____VdfgTmp_h85ad7c28__0) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_10__DOT___io_CP4_T) 
+                                                                                & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_6_io_CO_2))))) 
+                                                                                << 0x1eU) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_29_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_29_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_28_io_CG) 
+                                                                                | (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_10__DOT____VdfgTmp_he7fdd953__0))) 
+                                                                                << 0x1dU) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_28_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_28_io_CP)) 
+                                                                                ^ (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_6_io_CO_2)) 
+                                                                                << 0x1cU) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_27_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_27_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_26_io_CG) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_25_io_CG) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_26_io_CP)) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_25_io_CP) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_26_io_CP)) 
+                                                                                & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_24_io_CG) 
+                                                                                | (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_9__DOT____VdfgTmp_he7fdd953__0)))))) 
+                                                                                << 0x1bU) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_26_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_26_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_25_io_CG) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_9__DOT____VdfgTmp_h85ad7c28__0) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_9__DOT___io_CP4_T) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_6_io_CO_1))))) 
+                                                                                << 0x1aU) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_25_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_25_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_24_io_CG) 
+                                                                                | (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_9__DOT____VdfgTmp_he7fdd953__0))) 
+                                                                                << 0x19U) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_24_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_24_io_CP)) 
+                                                                                ^ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_6_io_CO_1)) 
+                                                                                << 0x18U) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_23_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_23_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_22_io_CG) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_21_io_CG) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_22_io_CP)) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_21_io_CP) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_22_io_CP)) 
+                                                                                & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_20_io_CG) 
+                                                                                | (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_8__DOT____VdfgTmp_he7fdd953__0)))))) 
+                                                                                << 0x17U) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_22_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_22_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_21_io_CG) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_8__DOT____VdfgTmp_h85ad7c28__0) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_8__DOT___io_CP4_T) 
+                                                                                & (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_6_io_CO_0))))) 
+                                                                                << 0x16U) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_21_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_21_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_20_io_CG) 
+                                                                                | (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_8__DOT____VdfgTmp_he7fdd953__0))) 
+                                                                                << 0x15U) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_20_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_20_io_CP)) 
+                                                                                ^ (IData)(SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_6_io_CO_0)) 
+                                                                                << 0x14U) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_19_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_19_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_18_io_CG) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_17_io_CG) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_18_io_CP)) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_17_io_CP) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_18_io_CP)) 
+                                                                                & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_16_io_CG) 
+                                                                                | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_7__DOT____VdfgTmp_he7fdd953__0)))))) 
+                                                                                << 0x13U) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_18_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_18_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_17_io_CG) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_7__DOT____VdfgTmp_h85ad7c28__0) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_7__DOT___io_CP4_T) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_io_CO_0))))) 
+                                                                                << 0x12U) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_17_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_17_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_16_io_CG) 
+                                                                                | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_7__DOT____VdfgTmp_he7fdd953__0))) 
+                                                                                << 0x11U) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_16_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_16_io_CP)) 
+                                                                                ^ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_io_CO_0)) 
+                                                                                << 0x10U) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_15_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_15_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_14_io_CG) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_13_io_CG) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_14_io_CP)) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_13_io_CP) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_14_io_CP)) 
+                                                                                & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_12_io_CG) 
+                                                                                | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_5__DOT____VdfgTmp_he7fdd953__0)))))) 
+                                                                                << 0xfU) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_14_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_14_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_13_io_CG) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_5__DOT____VdfgTmp_h85ad7c28__0) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_5__DOT___io_CP4_T) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_1_io_CO_2))))) 
+                                                                                << 0xeU) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_13_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_13_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_12_io_CG) 
+                                                                                | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_5__DOT____VdfgTmp_he7fdd953__0))) 
+                                                                                << 0xdU) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_12_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_12_io_CP)) 
+                                                                                ^ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_1_io_CO_2)) 
+                                                                                << 0xcU) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_11_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_11_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_10_io_CG) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_9_io_CG) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_10_io_CP)) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_9_io_CP) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_10_io_CP)) 
+                                                                                & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_8_io_CG) 
+                                                                                | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_4__DOT____VdfgTmp_he7fdd953__0)))))) 
+                                                                                << 0xbU) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_10_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_10_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_9_io_CG) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_4__DOT____VdfgTmp_h85ad7c28__0) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_4__DOT___io_CP4_T) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_1_io_CO_1))))) 
+                                                                                << 0xaU) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_9_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_9_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_8_io_CG) 
+                                                                                | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_4__DOT____VdfgTmp_he7fdd953__0))) 
+                                                                                << 9U) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_8_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_8_io_CP)) 
+                                                                                ^ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_1_io_CO_1)) 
+                                                                                << 8U) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_7_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_7_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_6_io_CG) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_5_io_CG) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_6_io_CP)) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_5_io_CP) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_6_io_CP)) 
+                                                                                & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_4_io_CG) 
+                                                                                | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_3__DOT____VdfgTmp_he7fdd953__0)))))) 
+                                                                                << 7U) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_6_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_6_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_5_io_CG) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_3__DOT____VdfgTmp_h85ad7c28__0) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_3__DOT___io_CP4_T) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_1_io_CO_0))))) 
+                                                                                << 6U) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_5_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_5_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_4_io_CG) 
+                                                                                | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_3__DOT____VdfgTmp_he7fdd953__0))) 
+                                                                                << 5U) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_4_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_4_io_CP)) 
+                                                                                ^ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___CPG_1_io_CO_0)) 
+                                                                                << 4U) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_3_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_3_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_2_io_CG) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_1_io_CG) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_2_io_CP)) 
+                                                                                | (((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_1_io_CP) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_2_io_CP)) 
+                                                                                & ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_io_CG) 
+                                                                                | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_2__DOT____VdfgTmp_he7fdd953__0)))))) 
+                                                                                << 3U) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_2_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_2_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_1_io_CG) 
+                                                                                | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_2__DOT____VdfgTmp_h85ad7c28__0) 
+                                                                                | ((~ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl) 
+                                                                                >> 6U)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_2__DOT___io_CP4_T))))) 
+                                                                                << 2U) 
+                                                                                | (((((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_1_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_1_io_CP)) 
+                                                                                ^ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_io_CG) 
+                                                                                | (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT__CPG_2__DOT____VdfgTmp_he7fdd953__0))) 
+                                                                                << 1U) 
+                                                                                | (1U 
+                                                                                & ((~ 
+                                                                                ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl) 
+                                                                                >> 6U)) 
+                                                                                ^ 
+                                                                                ((~ (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_io_CG)) 
+                                                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__AdderGen__DOT___FullAdder_io_CP)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
     SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__res 
         = ((0xdU == (0xfU & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl)))
             ? VL_SHIFTRS_QQI(64,64,6, vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__shsrcA, (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__shamt))
@@ -181,14 +778,14 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
                                                & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl)))
                                         ? (vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__shsrcA 
                                            << (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT__shamt))
-                                        : vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT___AdderGen_io_S))))))));
+                                        : SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT___AdderGen_io_S))))))));
     vlSelf->SimTop__DOT__core__DOT___backend_io_bpuUpdate_actualTarget 
         = ((8U & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl))
-            ? vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT___AdderGen_io_S
+            ? SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT___AdderGen_io_S
             : vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT___AdderGen_1_io_S);
     vlSelf->SimTop__DOT__core__DOT__backend__DOT___exu_io_out_bits_commits_0 
         = ((0x10U & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl))
-            ? vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT____VdfgTmp_ha1970278__0
+            ? (4ULL + vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_cf_pc)
             : ((0x20U & (IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl))
                 ? (((QData)((IData)((- (IData)((1U 
                                                 & (IData)(
@@ -200,7 +797,7 @@ VL_INLINE_OPT void VSimTop___024root___nba_sequent__TOP__1(VSimTop___024root* vl
         = ((1U & ((IData)(vlSelf->SimTop__DOT__core__DOT___backend_io_bpuUpdate_actualTaken) 
                   | ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu_io_in_bits_r_ctrl_fuCtrl) 
                      >> 3U))) ? vlSelf->SimTop__DOT__core__DOT___backend_io_bpuUpdate_actualTarget
-            : vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT____VdfgTmp_ha1970278__0);
+            : vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT__alu__DOT___AdderGen_2_io_S);
     vlSelf->SimTop__DOT__core__DOT__backend__DOT___exu_io_forward_wb_rfData 
         = ((IData)(vlSelf->SimTop__DOT__core__DOT__backend__DOT__exu__DOT___alu_io_out_valid)
             ? vlSelf->SimTop__DOT__core__DOT__backend__DOT___exu_io_out_bits_commits_0

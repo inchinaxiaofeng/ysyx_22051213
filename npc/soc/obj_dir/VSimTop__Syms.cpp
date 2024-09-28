@@ -24,7 +24,6 @@ VSimTop__Syms::VSimTop__Syms(VerilatedContext* contextp, const char* namep, VSim
     // Setup each module's pointer back to symbol table (for public functions)
     TOP.__Vconfigure(true);
     // Setup scopes
-    __Vscope_SimTop__core__backend__exu__alu.configure(this, name(), "SimTop.core.backend.exu.alu", "alu", -12, VerilatedScope::SCOPE_OTHER);
     __Vscope_SimTop__core__backend__exu__alu__statistic_bp.configure(this, name(), "SimTop.core.backend.exu.alu.statistic_bp", "statistic_bp", -12, VerilatedScope::SCOPE_OTHER);
     __Vscope_SimTop__core__backend__statistic_back_hunger.configure(this, name(), "SimTop.core.backend.statistic_back_hunger", "statistic_back_hunger", -12, VerilatedScope::SCOPE_OTHER);
     __Vscope_SimTop__core__frontend__ifu__bpu__statistic_pred_choice.configure(this, name(), "SimTop.core.frontend.ifu.bpu.statistic_pred_choice", "statistic_pred_choice", -12, VerilatedScope::SCOPE_OTHER);

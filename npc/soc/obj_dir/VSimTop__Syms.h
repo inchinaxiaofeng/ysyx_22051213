@@ -30,7 +30,6 @@ class VSimTop__Syms final : public VerilatedSyms {
     VSimTop___024root              TOP;
 
     // SCOPE NAMES
-    VerilatedScope __Vscope_SimTop__core__backend__exu__alu;
     VerilatedScope __Vscope_SimTop__core__backend__exu__alu__statistic_bp;
     VerilatedScope __Vscope_SimTop__core__backend__statistic_back_hunger;
     VerilatedScope __Vscope_SimTop__core__frontend__ifu__bpu__statistic_pred_choice;
