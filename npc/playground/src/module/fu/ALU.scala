@@ -144,13 +144,13 @@ class ALU extends MarCoreModule {
 
   val stargetSign =
     if (Settings.get("ImplBetterAdder")) AdderGen(XLEN, SignExt(io.cfIn.pc, AddrBits), 4.U, 0.U)._1
-    else SignExt(io.cfIn.pc, AddrBits) + 4.U
+    else (SignExt(io.cfIn.pc,AddrBits) + 4.U)(XLEN-1,0)
 	val redirectRtype = if (EnableOutOfOrderExec) 1.U else 0.U
 	io.redirect.rtype := redirectRtype
 	// mark redirect type as speculative exec fix
 	// may be can be moved to ISU to calculate pc + 4
 	// this is actually for jal and jalr to write pc + 4/2 to rd
-	io.out.bits := Mux(isBru, SignExt(io.cfIn.pc, AddrBits) + 4.U, aluRes)
+	io.out.bits := Mux(isBru, stargetSign, aluRes)
 
 	io.in.ready := io.out.ready
 	io.out.valid := valid
