@@ -12,7 +12,7 @@ VM_TIMING = 0
 # Coverage output mode?  0/1 (from --coverage)
 VM_COVERAGE = 0
 # Parallel builds?  0/1 (from --output-split)
-VM_PARALLEL_BUILDS = 0
+VM_PARALLEL_BUILDS = 1
 # Tracing output mode?  0/1 (from --trace/--trace-fst)
 VM_TRACE = 0
 # Tracing output mode in VCD format?  0/1 (from --trace)
@@ -25,6 +25,7 @@ VM_TRACE_FST = 0
 VM_CLASSES_FAST += \
 	VSimTop \
 	VSimTop___024root__DepSet_h278d43d2__0 \
+	VSimTop___024root__DepSet_h278d43d2__1 \
 	VSimTop___024root__DepSet_hd5918264__0 \
 
 # Generated module classes, non-fast-path, compile with low/medium optimization
