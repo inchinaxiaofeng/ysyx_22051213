@@ -143,7 +143,7 @@ class ALU extends MarCoreModule {
 	io.redirect.valid := valid && isBru && predictWrong
 
   val stargetSign =
-    if (Settings.get("ImplBetterAdder")) AdderGen(XLEN, SignExt(io.cfIn.pc, AddrBits), 4.U, 0.U)._1
+    if (Settings.get("ImplBetterAdder")) AdderGen(XLEN, SignExt(io.cfIn.pc, AddrBits), 4.U, 0.U)
     else SignExt(io.cfIn.pc, AddrBits) + 4.U
 	val redirectRtype = if (EnableOutOfOrderExec) 1.U else 0.U
 	io.redirect.rtype := redirectRtype
