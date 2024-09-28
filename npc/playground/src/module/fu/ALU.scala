@@ -80,27 +80,25 @@ class ALU extends MarCoreModule {
 	}
 
 	val isAddrSub	= !ALUCtrl.isAdd(ctrl)
-//	val adderRes	= (srcA +& (srcB ^ Fill(XLEN, isAddrSub))) + isAddrSub
   val (adderRes, adderCarry) =
     if (Settings.get("ImplAdderForSim")) {
       val newAdderRes	= ((srcA +& (srcB ^ Fill(XLEN, isAddrSub))) + isAddrSub)
       (newAdderRes(XLEN-1, 0), newAdderRes(XLEN))
     } else if (64 == XLEN) {
-      println(prompt+blink+redBG+"ERROR@ALU, XLEN wrong"+resetColor) // FIXME:
       AdderGen(XLEN, srcA, (srcB ^ Fill(XLEN,isAddrSub)), isAddrSub)
     } else if (32 == XLEN) {
       // TODO: not test yet
       val newSrcB = srcB^Fill(XLEN,isAddrSub)
-      val (adderRes16L, adderCarry16L) = AdderGen(XLEN, srcA(15,0), newSrcB(15,0), isAddrSub)
-      val (adderRes16H, adderCarry16H) = AdderGen(XLEN, srcA(XLEN-1,16), newSrcB(XLEN-1,16), adderCarry16L)
+      val (adderRes16L, adderCarry16L) = AdderGen(16, srcA(15,0), newSrcB(15,0), isAddrSub)
+      val (adderRes16H, adderCarry16H) = AdderGen(16, srcA(XLEN-1,16), newSrcB(XLEN-1,16), adderCarry16L)
       (Cat(adderRes16H, adderRes16L), adderCarry16H)
     } else {
-      println(prompt+redBG+"ERROR@ALU, XLEN wrong")
+      println(prompt+blink+redBG+"ERROR@ALU, XLEN wrong"+resetColor)
       val newAdderRes	= ((srcA +& (srcB ^ Fill(XLEN, isAddrSub))) + isAddrSub)
       (newAdderRes(XLEN-1, 0), newAdderRes(XLEN))
     }
 	val xorRes		= srcA ^ srcB
-	val sltu		= !adderCarry//!adderRes(XLEN)
+	val sltu		= !adderCarry
 	val slt			= xorRes(XLEN-1) ^ sltu
 
 	val shsrcA = MuxLookup (
@@ -134,10 +132,21 @@ class ALU extends MarCoreModule {
 		ALUCtrl.getBranchType(ALUCtrl.bltu)	-> sltu
 	)
 
+  val jumpTarget = if (XLEN == 64) {
+    AdderGen(XLEN, io.cfIn.pc, io.offset, 0.U)
+  } else if (XLEN == 32) {
+    val target16L = AdderGen(16, io.cfIn.pc(15,0), io.offset(15,0), 0.U)
+    val target16H = AdderGen(16, io.cfIn.pc(XLEN-1, 16), io.offset(XLEN-1, 16), 0.U)
+    Cat(target16H, target16L)
+  } else {
+    println(prompt+blink+redBG+"ERROR@ALU, XLEN wrong"+resetColor)
+    io.cfIn.pc + io.offset
+  }
+
 	val isBranch = ALUCtrl.isBranch(ctrl)
 	val isBru = ALUCtrl.isBru(ctrl)
 	val taken = LookupTree(ALUCtrl.getBranchType(ctrl), branchOpTable) ^ ALUCtrl.isBranchInvert(ctrl)
-	val target = Mux(isBranch, /*jumpTarget*/io.cfIn.pc + io.offset, adderRes)(VAddrBits-1, 0)
+	val target = Mux(isBranch, jumpTarget, adderRes)(VAddrBits-1, 0)
 //	val predictWrong = Mux(!taken && isBranch, io.cfIn.brIdx(0), !io.cfIn.brIdx(0) || (io.redirect.target =/= io.cfIn.pnpc))
 	val predictWrong = Mux(isBru, io.redirect.target =/= io.cfIn.pnpc, false.B)
 
