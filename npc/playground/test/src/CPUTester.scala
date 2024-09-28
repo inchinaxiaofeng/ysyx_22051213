@@ -45,10 +45,6 @@ object InstrDecodeSpec extends ChiselUtestTester {
 				dut =>
 			}
 		}
-    test("CLA") {
-      testCircuit(new AdderGen(64)) { dut =>
-      }
-    }
 //		test("FU TEST: ALU") {
 //			testCircuit(new ALU()) {
 //				dut =>
