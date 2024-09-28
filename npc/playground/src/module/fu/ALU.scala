@@ -134,7 +134,7 @@ class ALU extends MarCoreModule {
 	val predictWrong = Mux(isBru, io.redirect.target =/= io.cfIn.pnpc, false.B)
 
   val starget =
-    if (Settings.get("ImplBetterAdder")) AdderGen(XLEN, io.cfIn.pc, 4.U, 0.U)._1
+    if (Settings.get("ImplBetterAdder")) AdderGen(XLEN, io.cfIn.pc, 4.U, 0.U)
     else (io.cfIn.pc + 4.U)(XLEN-1,0)
 
 	if (Settings.get("TraceALU")) Debug(valid, "[ERROR] pc %x inst %x\n", io.cfIn.pc, io.cfIn.instr)
@@ -143,7 +143,7 @@ class ALU extends MarCoreModule {
 	io.redirect.valid := valid && isBru && predictWrong
 
   val stargetSign =
-    if (Settings.get("ImplBetterAdder")) AdderGen(XLEN, SignExt(io.cfIn.pc, AddrBits), 4.U, 0.U)
+    if (Settings.get("ImplBetterAdder")) AdderGen(XLEN, SignExt(io.cfIn.pc, AddrBits), 4.U, 0.U)._1
     else SignExt(io.cfIn.pc, AddrBits) + 4.U
 	val redirectRtype = if (EnableOutOfOrderExec) 1.U else 0.U
 	io.redirect.rtype := redirectRtype
