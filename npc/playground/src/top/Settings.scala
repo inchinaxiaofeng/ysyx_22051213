@@ -76,6 +76,9 @@ object DefaultSettings {
 		"EnableTrace"				      -> true,
 		"EnableRVC"					      -> false,
 
+    /* Log Settings */
+		"IsChiselLogColorful"			-> true,
+
     /* Impl Settings 
      * NOTE:
      * All Impl Settings are suggested as "False"
@@ -86,7 +89,6 @@ object DefaultSettings {
 
 		/* Simualtion Settings */
 		// If not set true when Elaborating, firtool will fail and exit with code 134
-		"IsChiselTest"				    -> false,
 		// BasicInfo
 		"TraceBasicInfo"			    -> true,
 		// Trace Func Unit
