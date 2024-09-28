@@ -7,8 +7,8 @@ import defs._
 import utils._
 
 // 全加器迭代单元
-class FullAdder extends Module {
-  val io = IO(new Bundle {
+class FullAdder extends MarModule {
+  val io = IO(new Bundle Mar{
     val A = Input(UInt(1.W))
     val B = Input(UInt(1.W))
     val C = Input(UInt(1.W))
@@ -23,7 +23,7 @@ class FullAdder extends Module {
 
 // 超前进位逻辑模块
 // 使用Vec(4,UInt(1.W))，必须逐个赋值
-class CPG extends Module {
+class CPG extends MarModule {
   val io = IO(new Bundle {
     val CI = Input(UInt(1.W))
     val CG = Input(Vec(4, UInt(1.W)))
@@ -55,7 +55,7 @@ object CPG {
   }
 }
 
-class AdderGen(n:Int) extends Module {
+class AdderGen(n:Int) extends MarModule {
   require(n == 4 || n == 16 || n == 64)
   val io = IO(new Bundle {
     val A = Input(UInt(n.W))
