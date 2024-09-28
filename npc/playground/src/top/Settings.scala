@@ -4,17 +4,17 @@ import scala.annotation.meta.field
 import top._
 import top.sta._
 
-case class ElabMode(name:String, module:chisel3.RawModule)
+//case class ElabMode(name:String, module:chisel3.RawModule)
 case class VGAMode(mode:String,
 	hsync:Int, hback:Int, hleft:Int, hvalid:Int, hright:Int, hfront:Int, htotal:Int,
 	vsync:Int, vback:Int, vtop:Int, vvalid:Int, vbottom:Int, vfront:Int, vtotal:Int)
 case class RGBMode(mode:String, r:Int, g:Int, b:Int)
 
-object ElabMode extends Enumeration {
-  val SimCore   = ElabMode("SimTop", new SimTop())
-  val STACore   = ElabMode("Core", new STA_Core())
-  val FPGALoong = ElabMode("SoC_LoongLabBox", new SoC_LoongLabBox())
-}
+//object ElabMode extends Enumeration {
+//  val SimCore   = ElabMode("SimTop", new SimTop())
+//  val STACore   = ElabMode("Core", new STA_Core())
+//  val FPGALoong = ElabMode("SoC_LoongLabBox", new SoC_LoongLabBox())
+//}
 
 object VGAMode extends Enumeration {
 	val _640x480at60	= VGAMode("640x480@60",
@@ -75,6 +75,9 @@ object DefaultSettings {
 		"EnableDisplay"				    -> false, // 在终端打印调试信息
 		"EnableTrace"				      -> true,
 		"EnableRVC"					      -> false,
+
+    /* Impl Settings */
+    "ImplCLA"                 -> true, // False is normal adder
 
 		/* Simualtion Settings */
 		// If not set true when Elaborating, firtool will fail and exit with code 134
