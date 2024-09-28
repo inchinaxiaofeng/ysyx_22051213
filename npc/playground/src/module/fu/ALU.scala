@@ -164,14 +164,14 @@ class ALU extends MarCoreModule {
 	// with branch predictor, this is actually to fix the wrong prediction
 	io.redirect.valid := valid && isBru && predictWrong
 
-  val (stargetSign, stargetSignC) =
-    if (64==XLEN && Settings.get("ImplBetterAdder")) {
-      AdderGen
-    } else if (32==XLEN && Settings.get("ImplBetterAdder")) {
-
-    } else {
-
-    }
+//  val (stargetSign, stargetSignC) =
+//    if (64==XLEN && Settings.get("ImplBetterAdder")) {
+//      AdderGen
+//    } else if (32==XLEN && Settings.get("ImplBetterAdder")) {
+//
+//    } else {
+//
+//    }
 	val redirectRtype = if (EnableOutOfOrderExec) 1.U else 0.U
 	io.redirect.rtype := redirectRtype
 	// mark redirect type as speculative exec fix
