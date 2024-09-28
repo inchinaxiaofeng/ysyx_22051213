@@ -134,7 +134,7 @@ class ALU extends MarCoreModule {
 	val predictWrong = Mux(isBru, io.redirect.target =/= io.cfIn.pnpc, false.B)
 
   val starget =
-    if (Settings.get("ImplBetterAdder")) AdderGen(XLEN, io.cfIn.pc, 4.U, 0.U)._0
+    if (Settings.get("ImplBetterAdder")) AdderGen(XLEN, io.cfIn.pc, 4.U, 0.U)._1
     else (io.cfIn.pc + 4.U)(XLEN-1,0)
 
 	if (Settings.get("TraceALU")) Debug(valid, "[ERROR] pc %x inst %x\n", io.cfIn.pc, io.cfIn.instr)
