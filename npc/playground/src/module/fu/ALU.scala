@@ -137,6 +137,7 @@ class ALU extends MarCoreModule {
   val starget =
     if (Settings.get("ImplBetterAdder")) AdderGen(XLEN, io.cfIn.pc, 4.U, 0.U)._1
     else (io.cfIn.pc + 4.U)(XLEN-1,0)
+
 	if (Settings.get("TraceALU")) Debug(valid, "[ERROR] pc %x inst %x\n", io.cfIn.pc, io.cfIn.instr)
 	io.redirect.target := Mux(!taken && isBranch, starget, target)
 	// with branch predictor, this is actually to fix the wrong prediction
