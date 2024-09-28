@@ -83,7 +83,18 @@ class ALU extends MarCoreModule {
 //	val adderRes	= (srcA +& (srcB ^ Fill(XLEN, isAddrSub))) + isAddrSub
 // TODO: Support 32 bits
   require(XLEN == 64)
-  val (adderRes, adderCarry) = AdderGen(XLEN, srcA, (srcB ^ Fill(XLEN,isAddrSub)), isAddrSub)
+  val (adderRes, adderCarry) =
+    if (64 == XLEN) {
+      AdderGen(XLEN, srcA, (srcB ^ Fill(XLEN,isAddrSub)), isAddrSub)
+    } else if (32 == XLEN) {
+      // TODO: not test yet
+      val newSrcB = srcB^Fill(XLEN,isAddrSub)
+      val (adderRes16L, adderCarry16L) = AdderGen(XLEN, srcA(15,0), newSrcB(15,0), isAddrSub)
+      val (adderRes16H, adderCarry16H) = AdderGen(XLEN, srcA(XLEN-1,16), newSrcB(XLEN-1,16), adderCarry16L)
+      (Cat(adderRes16H, adderRes16L), adderCarry16H)
+    } else {
+      println("error")
+    }
 	val xorRes		= srcA ^ srcB
 	val sltu		= !adderCarry//!adderRes(XLEN)
 	val slt			= xorRes(XLEN-1) ^ sltu
