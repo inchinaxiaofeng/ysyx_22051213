@@ -74,7 +74,7 @@ class AdderGen(n:Int) extends Module {
   }
 
   // AdderX，类似模板函数，是CLA中某一级的数据通路，根据传入的Adder函数，生成不同的函数
-  def AdderX(A:UInt,B:UInt,CI:UInt,Adder:(UInt,UInt,UInt)=>(UInt,UInt,UInt),n:Int)={
+  def AdderX(A: UInt, B: UInt, CI: UInt, Adder: (UInt,UInt,UInt) => (UInt,UInt,UInt), n: Int) = {
     val k = n/4 // 三级嵌套结构中，每一个迭代单元的输入和输出都有16位;2级有4位;1级有1位
 
     val S_Vec = Wire(Vec(4, UInt(k.W))) // 每一级里都由4个迭代单元和一个CPG组成，所以都切成4段
@@ -115,5 +115,15 @@ class AdderGen(n:Int) extends Module {
     io.CO := cg | (cp & io.CI)
   } else {
     println("error")
+  }
+}
+
+object AdderGen {
+  def apply(n: Int, A:UInt, B:UInt, CI: UInt) = {
+    val m = Module(new AdderGen(n)).io
+    m.A := A
+    m.B := B
+    m.CI := CI
+    (m.S, m.CO)
   }
 }
