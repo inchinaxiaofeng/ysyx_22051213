@@ -27,7 +27,7 @@ class CPG extends Module {
   val io = IO(new Bundle {
     val CI = Input(UInt(1.W))
     val CG = Input(Vec(4, UInt(1.W)))
-    val CP = Input(Vec(4, Uint(1.W)))
+    val CP = Input(Vec(4, UInt(1.W)))
 
     val CO = Output(Vec(3, UInt(1.W)))
     val CP4 = Output(UInt(1.W))
