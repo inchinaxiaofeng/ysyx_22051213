@@ -107,7 +107,7 @@ class CSRIO extends FuCtrlIO {
 //	val imemMMU = Flipped(new MMUIO)
 //	val dmemMMU = Flipped(new MMUIO)
 	val wenFix = Output(Bool())
-	val csr = new RegsDiffIO(num = 4)
+	val csr = if (Settings.get("EnableDifftest") && Settings.get("DiffTestCSR")) Some(new RegsDiffIO(num = 4)) else None
 }
 
 class CSR (implicit val p: MarCoreConfig) extends MarCoreModule with HasCSRConst {
@@ -325,10 +325,10 @@ class CSR (implicit val p: MarCoreConfig) extends MarCoreModule with HasCSRConst
 	io.in.ready := true.B
 	io.out.valid := valid
 
-	if (!Settings.get("IsChiselTest")) {
-		io.csr.regs(0) := mstatus
-		io.csr.regs(1) := mtvec
-		io.csr.regs(2) := mepc
-		io.csr.regs(3) := mcause
+	if (Settings.get("EnableDifftest") && Settings.get("DiffTestCSR")) {
+		io.csr.get.regs(0) := mstatus
+		io.csr.get.regs(1) := mtvec
+		io.csr.get.regs(2) := mepc
+		io.csr.get.regs(3) := mcause
 	}
 }
