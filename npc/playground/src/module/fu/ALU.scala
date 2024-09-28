@@ -127,7 +127,6 @@ class ALU extends MarCoreModule {
     if ((64==XLEN || 32==XLEN) && Settings.get("ImplBetterAdder")) {
       AdderGen(XLEN, io.cfIn.pc, io.offset, 0.U)._1
     } else {
-      if (!Settings.get("ImplBetterAdder")) println(prompt+blink+redBG+"ERROR@ALU, XLEN wrong"+resetColor)
       (io.cfIn.pc + io.offset)(XLEN-1,0)
     }
 	val isBranch = ALUCtrl.isBranch(ctrl)

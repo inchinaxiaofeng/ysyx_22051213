@@ -121,7 +121,7 @@ class AdderGen(n:Int) extends Module {
     io.S := s
     io.CO := cg | (cp & io.CI)
   } else {
-    println("error")
+    println(prompt+blink+redBG+"ERROR@CLA"+resetColor)
   }
 }
 
