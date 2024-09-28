@@ -81,10 +81,9 @@ class ALU extends MarCoreModule {
 
 	val isAddrSub	= !ALUCtrl.isAdd(ctrl)
   val (adderRes, adderCarry) =
-    if ((64==XLEN || 32==XLEN) && Settings.get("ImplBetterAdder")) {
+    if (Settings.get("ImplBetterAdder")) {
       AdderGen(XLEN, srcA, (srcB ^ Fill(XLEN,isAddrSub)), isAddrSub)
     } else {
-      if (!Settings.get("ImplBetterAdder")) println(prompt+blink+redBG+"ERROR@ALU, XLEN wrong"+resetColor)
       val newAdderRes	= ((srcA +& (srcB ^ Fill(XLEN, isAddrSub))) + isAddrSub)
       (newAdderRes(XLEN-1, 0), newAdderRes(XLEN))
     }
@@ -144,7 +143,7 @@ class ALU extends MarCoreModule {
 	io.redirect.valid := valid && isBru && predictWrong
 
   val stargetSign =
-    if (Settings.get("ImplBetterAdder")) AdderGen(XLEN, SignExt(io.cfIn.pc, AddrBits), 4.U, 0.U)
+    if (Settings.get("ImplBetterAdder")) AdderGen(XLEN, SignExt(io.cfIn.pc, AddrBits), 4.U, 0.U)._1
     else SignExt(io.cfIn.pc, AddrBits) + 4.U
 	val redirectRtype = if (EnableOutOfOrderExec) 1.U else 0.U
 	io.redirect.rtype := redirectRtype
