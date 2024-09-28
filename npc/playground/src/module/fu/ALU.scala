@@ -116,13 +116,6 @@ class ALU extends MarCoreModule {
 		ALUCtrl.getBranchType(ALUCtrl.bltu)	-> sltu
 	)
 
-//	val jumpTarget = MuxLookup(
-//		ALUCtrl.getBranchType(ctrl), io.cfIn.pc + io.offset, Seq (
-//			ALUCtrl.getBranchType(ALUCtrl.jal)	-> (io.cfIn.pc + io.offset),
-//			ALUCtrl.getBranchType(ALUCtrl.jalr)	-> (srcA + io.offset)
-//		)
-//	)
-
 	val isBranch = ALUCtrl.isBranch(ctrl)
 	val isBru = ALUCtrl.isBru(ctrl)
 	val taken = LookupTree(ALUCtrl.getBranchType(ctrl), branchOpTable) ^ ALUCtrl.isBranchInvert(ctrl)
@@ -144,13 +137,6 @@ class ALU extends MarCoreModule {
 	// this is actually for jal and jalr to write pc + 4/2 to rd
 	io.out.bits := Mux(isBru, Mux(!isRVC, SignExt(io.cfIn.pc, AddrBits) + 4.U, SignExt(io.cfIn.pc, AddrBits) + 2.U), aluRes)
 
-	if (Settings.get("TraceALU")) {
-		Debug(valid && isBru, "tgt %x valid %d npc %x pdwrong %x\n", io.redirect.target, io.redirect.valid, io.cfIn.pnpc, predictWrong)
-		Debug(valid && isBru, "taken %d addrRes %x srcA %x srcB %x ctrl %x\n", taken, adderRes, srcA, srcB, ctrl)
-		Debug(valid && isBru, "[BPW] pc %x tgt %x npc %x pdWrong %x type %x%x%x%x\n", io.cfIn.pc, io.redirect.target, io.cfIn.pnpc, predictWrong, isBranch, (ctrl === ALUCtrl.jal || ctrl === ALUCtrl.call), ctrl === ALUCtrl.jalr, ctrl === ALUCtrl.ret)
-		Debug("valid %d isBru %d isBranch %d\n", valid, isBru, isBranch)
-	}
-
 	io.in.ready := io.out.ready
 	io.out.valid := valid
 
@@ -161,6 +147,7 @@ class ALU extends MarCoreModule {
 	io.bpuUpdate.actualTaken := taken
 	io.bpuUpdate.fuCtrl := ctrl
 	io.bpuUpdate.btbType := LookupTree(ctrl, RV32I_BRUInstr.bruCtrl2BtbTypeTable)
+
   if (Settings.get("Statistic")) {
 	  val statistic_bp = Module(new STATISTIC_BP)
 	  statistic_bp.io.clk := clock
@@ -168,4 +155,10 @@ class ALU extends MarCoreModule {
 	  statistic_bp.io.predictValid := isBru
 	  statistic_bp.io.predictRight := !predictWrong
   }
+	if (Settings.get("TraceALU")) {
+		Debug(valid && isBru, "tgt %x valid %d npc %x pdwrong %x\n", io.redirect.target, io.redirect.valid, io.cfIn.pnpc, predictWrong)
+		Debug(valid && isBru, "taken %d addrRes %x srcA %x srcB %x ctrl %x\n", taken, adderRes, srcA, srcB, ctrl)
+		Debug(valid && isBru, "[BPW] pc %x tgt %x npc %x pdWrong %x type %x%x%x%x\n", io.cfIn.pc, io.redirect.target, io.cfIn.pnpc, predictWrong, isBranch, (ctrl === ALUCtrl.jal || ctrl === ALUCtrl.call), ctrl === ALUCtrl.jalr, ctrl === ALUCtrl.ret)
+		Debug("valid %d isBru %d isBranch %d\n", valid, isBru, isBranch)
+	}
 }
