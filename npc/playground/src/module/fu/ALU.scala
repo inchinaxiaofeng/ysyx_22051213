@@ -132,12 +132,12 @@ class ALU extends MarCoreModule {
 		ALUCtrl.getBranchType(ALUCtrl.bltu)	-> sltu
 	)
 
-  val jumpTarget = if (XLEN == 64) {
+  val (jumpTarget, jumpTargetCarry) = if (XLEN == 64) {
     AdderGen(XLEN, io.cfIn.pc, io.offset, 0.U)
   } else if (XLEN == 32) {
-    val target16L = AdderGen(16, io.cfIn.pc(15,0), io.offset(15,0), 0.U)
-    val target16H = AdderGen(16, io.cfIn.pc(XLEN-1, 16), io.offset(XLEN-1, 16), 0.U)
-    Cat(target16H, target16L)
+    val (target16L, tCarryL) = AdderGen(16, io.cfIn.pc(15,0), io.offset(15,0), 0.U)
+    val (target16H, tCarryH) = AdderGen(16, io.cfIn.pc(XLEN-1, 16), io.offset(XLEN-1, 16), tCarryL)
+    (Cat(target16H, target16L), tCarryH)
   } else {
     println(prompt+blink+redBG+"ERROR@ALU, XLEN wrong"+resetColor)
     io.cfIn.pc + io.offset
