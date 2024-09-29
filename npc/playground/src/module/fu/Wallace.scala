@@ -23,14 +23,14 @@ class BoothCore(n: Int) extends MarCoreModule {
   gen.io.Y := io.Y
   io.C := gen.io.X(0) | gen.io.X(2)
 
-  val transX = Wire(Vec(n, UInt(2.W)))
+  val transX = Wire(Vec(n+1, UInt(2.W)))
 
   for (i <- 0 to n) {
     val sel = new BoothSel()
     sel.io.S := gen.S
     io.P(i) := sel.io.P
-    sel.io.Xi := if (i == 0) 0.U else io.transX(i-1)
-    io.transX(i) := sel.io.Xo
+    sel.io.Xi := io.transX(i)
+    io.transX(i+1) := sel.io.Xo
   }
 }
 
