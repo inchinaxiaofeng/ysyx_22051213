@@ -13,7 +13,7 @@ import module.fu._
 
 // Booth核心计算单元，负责某一压缩
 class BoothCore(n: Int) extends MarCoreModule {
-  val io = IO(new Bunlde {
+  val io = IO(new Bundle {
     val P = Output(UInt(n.W))
     val X = Input(UInt(n.W))
     val C = Output(UInt(1.W))
@@ -35,7 +35,7 @@ class BoothCore(n: Int) extends MarCoreModule {
 }
 
 class WallaceTree(n: Int) extends MarCoreModule {
-  val io = IO(new Bunlde {
+  val io = IO(new Bundle {
     val N = Input(UInt(n.W))
     val Cin = Input(UInt((n-2).W))
     val Cout = Output(UInt((n-2).W))
@@ -51,7 +51,7 @@ class WallaceTree(n: Int) extends MarCoreModule {
 
 // Booth编码阶段
 class BoothStage(n: Int) extends MarCoreModule {
-  val io = IO(new Bunlde {
+  val io = IO(new Bundle {
     val X = Input(UInt(n.W))
     val Y = Input(UInt(n.W))
     val S = Output(UInt((2*n).W))
@@ -59,7 +59,7 @@ class BoothStage(n: Int) extends MarCoreModule {
 }
 
 class WallaceMulti(n: Int) extends MarCoreModule {
-  val io = IO(new Bunlde {
+  val io = IO(new Bundle {
     val X = Input(UInt(n.W))
     val Y = Input()
   })
