@@ -5,6 +5,7 @@ import chisel3.util._
 
 import defs._
 import utils._
+import top._
 
 // Booth两位乘-选择信号生成逻辑
 class BoothGen extends MarCoreModule {
@@ -45,7 +46,7 @@ class BoothSel extends MarCoreModule {
     (io.S(1)&  io.X ) |
     (io.S(2)&  io.Xi(0)) |
     (io.S(3)&  io.Xi(1))
-  ).B
+  )
   io.Xo(0) := ~io.X
   io.Xo(1) := io.X
 }
