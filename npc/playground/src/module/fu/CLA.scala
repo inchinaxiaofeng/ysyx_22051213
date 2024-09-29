@@ -5,21 +5,7 @@ import chisel3.util._
 
 import defs._
 import utils._
-
-// 全加器迭代单元
-class FullAdder extends MarCoreModule {
-  val io = IO(new Bundle {
-    val A = Input(UInt(1.W))
-    val B = Input(UInt(1.W))
-    val C = Input(UInt(1.W))
-    val S = Output(UInt(1.W))
-    val CG = Output(UInt(1.W))
-    val CP = Output(UInt(1.W))
-  })
-  io.CG := io.A & io.B
-  io.CP := io.A | io.B
-  io.S := (io.CP & (~io.CG)) ^ io.C
-}
+import module.fu.basis._
 
 // 超前进位逻辑模块
 // 使用Vec(4,UInt(1.W))，必须逐个赋值
@@ -66,7 +52,7 @@ class AdderGen(n:Int) extends MarCoreModule {
   })
   // 定义一个FullAdder函数，调用最基本的一位全加器迭代单元
   def FullAdder(A: UInt, B: UInt, C: UInt = 0.U): (UInt, UInt, UInt) = {
-    val m = Module(new FullAdder).io
+    val m = Module(new FullAdder_33).io
     m.A := A
     m.B := B
     m.C := C
@@ -105,7 +91,7 @@ class AdderGen(n:Int) extends MarCoreModule {
     val (s, cg, cp) = CLAdder4(io.A, io.B, io.CI)
     io.S := s
     io.CO := cg | (cp & io.CI)
-  } else if (n == 16) {
+  } else if (n == 16) { // NOTE: 10级门级延迟
     val (s, cg, cp) = CLAdder16(io.A, io.B, io.CI)
     io.S := s
     io.CO := cg | (cp & io.CI)
@@ -116,12 +102,12 @@ class AdderGen(n:Int) extends MarCoreModule {
     val (sH, cgH, cpH) = CLAdder16(io.A(31,16), io.B(31,16), ciH)
     io.S := Cat(sH, sL)
     io.CO := cgH | (cpH & ciH)
-  } else if (n == 64) {
+  } else if (n == 64) { // NOTE: 20级门级延迟
     val (s, cg, cp) = CLAdder64(io.A, io.B, io.CI)
     io.S := s
     io.CO := cg | (cp & io.CI)
   } else {
-    println(prompt+blink+redBG+"ERROR@ALU, XLEN wrong"+resetColor)
+    println(prompt+blink+redBG+"ERROR@CLA"+resetColor)
   }
 }
 

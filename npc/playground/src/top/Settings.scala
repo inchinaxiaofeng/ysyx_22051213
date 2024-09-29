@@ -88,6 +88,7 @@ object DefaultSettings {
      * good performance at SIM cuz its simple enough.
      */
     "ImplBetterAdder"         -> true,
+    "ImplBetterLogic"         -> false, // replace AND & OR as NAND & NOR in module.fu.basis
 
 		/* Simualtion Settings */
 		// If not set true when Elaborating, firtool will fail and exit with code 134

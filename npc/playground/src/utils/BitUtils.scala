@@ -31,3 +31,15 @@ object ZeroExt {
 		else Cat(0.U((len - aLen).W), a)
 	}
 }
+
+object NAND {
+  def apply(a: Bool, b: Bool): Bool = {
+    ~(a&b)
+  }
+}
+
+object NOR {
+  def apply(a: Bool, b: Bool): Bool = {
+    ~(a|b)
+  }
+}
