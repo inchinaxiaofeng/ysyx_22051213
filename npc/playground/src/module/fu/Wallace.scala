@@ -58,9 +58,9 @@ class BoothStage(n: Int) extends MarCoreModule {
   })
 }
 
-class WallaceMulti(n: Int) extends MarCoreModule {
-  val io = IO(new Bundle {
-    val X = Input(UInt(n.W))
-    val Y = Input()
-  })
-}
+//class WallaceMulti(n: Int) extends MarCoreModule {
+//  val io = IO(new Bundle {
+//    val X = Input(UInt(n.W))
+//    val Y = Input()
+//  })
+//}
