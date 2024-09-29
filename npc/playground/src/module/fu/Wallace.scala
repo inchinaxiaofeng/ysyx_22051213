@@ -28,10 +28,10 @@ class BoothCore(n: Int) extends MarCoreModule {
 
   for (i <- 0 to n) {
     val sel = new BoothSel()
-    sel.io.S := gen.S
+    sel.io.S := gen.io.S
     io.P(i) := sel.io.P
-    sel.io.Xi := io.transX(i)
-    io.transX(i+1) := sel.io.Xo
+    sel.io.Xi := transX(i)
+    transX(i+1) := sel.io.Xo
   }
 }
 
