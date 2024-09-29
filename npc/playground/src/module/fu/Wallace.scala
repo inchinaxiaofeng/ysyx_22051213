@@ -6,6 +6,7 @@ import chisel3.util._
 import defs._
 import utils._
 import module.fu._
+import module.fu.basis._
 
 //class Wallace extends MarCoreModule {
 //
