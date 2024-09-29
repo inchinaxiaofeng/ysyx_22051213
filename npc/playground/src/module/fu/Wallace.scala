@@ -22,7 +22,7 @@ class BoothCore(n: Int) extends MarCoreModule {
   })
   val gen = new BoothGen()
   gen.io.Y := io.Y
-  io.C := gen.io.X(0) | gen.io.X(2)
+  io.C := gen.io.S(0) | gen.io.S(2)
 
   val transX = Wire(Vec(n+1, UInt(2.W)))
 
