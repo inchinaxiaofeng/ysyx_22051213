@@ -21,13 +21,13 @@ class BoothGen extends MarCoreModule {
     io.S(0) := (
       ((~io.Y(0)) & io.Y(1) & io.Y(2)) |
       (io.Y(0) & (~io.Y(1)) & io.Y(2))
-    ).B
+    )
     io.S(1) := (
       ((~io.Y(0)) & io.Y(1) & (~io.Y(2))) |
       (io.Y(0) & (~io.Y(1)) & (~io.Y(2)))
-    ).B
-    io.S(2) := ((~io.Y(0)) & (~io.Y(1)) & io.Y(2)).B
-    io.S(3) := (io.Y(0) & io.Y(1) & (~io.Y(2))).B
+    )
+    io.S(2) := ((~io.Y(0)) & (~io.Y(1)) & io.Y(2))
+    io.S(3) := (io.Y(0) & io.Y(1) & (~io.Y(2)))
   }
 }
 
