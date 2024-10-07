@@ -12,6 +12,8 @@ class Multiplier(len: Int) extends MarCoreModule {
   require(len == 32 || len == 64)
   val io = IO(new MulDivIO(len))
   val valid_stage1 = io.in.valid
+  val X = io.in.bits(0)
+  val Y = io.in.bits(1)
 
   // STATE1
   // Every BoothCore put len.Bits data, sign expand to 2*len.Bits
@@ -21,9 +23,9 @@ class Multiplier(len: Int) extends MarCoreModule {
     val no_ex_out = Wire(UInt(len.W))
     (no_ex_out, carry(i)) :=
     if (i==0)
-      BoothCore( len, io.in.bits(0), Cat(io.in.bits(1)(2*i+1, 2*i), 0.U(1.W)) )
+      BoothCore(len, X, Cat(Y(2*i+1, 2*i), 0.U(1.W)))
     else
-      BoothCore( len, io.in.bits(0), io.in.bits(1)(2*i+1, 2*i-1) )
+      BoothCore(len, X, Y(2*i+1, 2*i-1))
 
     if (i == 0) switch(i) := SignExt(no_ex_out, len*2)
     else switch(i) := SignExt(Cat(no_ex_out, 0.U((i*2).W)), len*2)
