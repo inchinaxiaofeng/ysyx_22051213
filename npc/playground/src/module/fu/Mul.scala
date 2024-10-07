@@ -19,9 +19,10 @@ class Multiplier(len: Int) extends MarCoreModule {
   val carry_stage1  = Wire(Vec(len/2, UInt(1.W)))
   for (i <- 0 until len/2) {
     val no_ex_out = Wire(UInt(len.W))
-    (no_ex_out(i), carry(i)) :=
-      if (i==0) BoothCore( len, io.in.bits(0), Cat(io.in.bits(1)(2*i+1, 2*i), 0.U(1.W)) )
-      else BoothCore( len, io.in.bits(0), io.in.bits(1)(2*i+1, 2*i-1) )
+    (no_ex_out(i), carry(i)) := if (i==0)
+      BoothCore( len, io.in.bits(0), Cat(io.in.bits(1)(2*i+1, 2*i), 0.U(1.W)) )
+    else
+      BoothCore( len, io.in.bits(0), io.in.bits(1)(2*i+1, 2*i-1) )
 
     if (i == 0) switch(i) := SignExt(no_ex_out, len*2)
     else switch(i) := SignExt(Cat(no_ex_out, 0.U((i*2).W)), len*2)
