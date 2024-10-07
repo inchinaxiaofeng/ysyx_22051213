@@ -40,8 +40,8 @@ class Multiplier(len: Int) extends MarCoreModule {
     RegNext(switchT_stage1, carry_stage1, valid_stage1)
 
   // STATE2
-  val adderS = Wire(UInt(len*2.W))
-  val adderC = Wire(UInt(len*2.W))
+  val adderS = Wire(UInt((len*2).W))
+  val adderC = Wire(UInt((len*2).W))
   for (i <- 0 until len*2) (adderS(i), adderC(i)) :=
       WallaceTree(len/2, switchT_stage2(i), carry_stage2(len/2 -3, 0))
   val (adderS_stage3, adderC_stage3, carryC_stage3, carryIn_stage3, valid_stage3) =
