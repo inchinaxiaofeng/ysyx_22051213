@@ -38,8 +38,8 @@ class Multiplier(len: Int) extends MarCoreModule {
   for (i <- 0 until len*2)
     for (j <- 0 until len/2)
       switchT_stg1(i)(j) := switch_stg1(j)(i)
-  new Bundle(switchT_stg2, carry_stg2, valid_stg2) =
-    RegNext(new Bundle(switchT_stg1, carry_stg1, valid_stg1))
+  val stg2 = new Bundle(switchT_stg2, carry_stg2, valid_stg2)
+  stg2 := RegNext(new Bundle(switchT_stg1, carry_stg1, valid_stg1))
 
   // STATE2
   val adderS = Wire(UInt((len*2).W))
