@@ -20,6 +20,15 @@ class FullAdder_33 extends MarCoreModule {
   io.CP := io.A | io.B
   io.S := (io.CP & (~io.CG)) ^ io.C
 }
+object FullAdder_33 {
+  def apply(A: UInt, B: UInt, C: UInt = 0.U): (UInt, UInt, UInt) = {
+    val m = Module(new FullAdder_33).io
+    m.A := A
+    m.B := B
+    m.C := C
+    (m.S, m.CG, m.CP)
+  }
+}
 
 class FullAdder_32 extends MarCoreModule {
   val io = IO(new Bundle {
@@ -32,6 +41,15 @@ class FullAdder_32 extends MarCoreModule {
   io.S := io.A ^ io.B ^ io.Ci
   io.Co := (io.A&io.B) | (io.A&io.Ci) | (io.B&io.Ci)
 }
+object FullAdder_32 {
+  def apply(A: UInt, B: UInt, Ci: UInt = 0.U): (UInt, UInt) = {
+    val m = Module(new FullAdder_32).io
+    m.A := A
+    m.B := B
+    m.Ci := Ci
+    (m.S, m.Co)
+  }
+}
 
 class HalfAdder extends MarCoreModule {
   val io = IO(new Bundle {
@@ -43,3 +61,12 @@ class HalfAdder extends MarCoreModule {
   io.S := io.A ^ io.B
   io.C := io.A & io.B
 }
+object HalfAdder {
+  def apply(A: UInt, B: UInt): (UInt, UInt) = {
+    val m = Module(new HalfAdder).io
+    m.A := A
+    m.B := B
+    (m.S, m.C)
+  }
+}
+

@@ -51,13 +51,13 @@ class AdderGen(n:Int) extends MarCoreModule {
     val CO = Output(UInt(1.W))
   })
   // 定义一个FullAdder函数，调用最基本的一位全加器迭代单元
-  def FullAdder(A: UInt, B: UInt, C: UInt = 0.U): (UInt, UInt, UInt) = {
-    val m = Module(new FullAdder_33).io
-    m.A := A
-    m.B := B
-    m.C := C
-    (m.S, m.CG, m.CP)
-  }
+//  def FullAdder(A: UInt, B: UInt, C: UInt = 0.U): (UInt, UInt, UInt) = {
+//    val m = Module(new FullAdder_33).io
+//    m.A := A
+//    m.B := B
+//    m.C := C
+//    (m.S, m.CG, m.CP)
+//  }
 
   // AdderX，类似模板函数，是CLA中某一级的数据通路，根据传入的Adder函数，生成不同的函数
   def AdderX(A: UInt, B: UInt, CI: UInt, Adder: (UInt,UInt,UInt) => (UInt,UInt,UInt), n: Int) = {
@@ -82,7 +82,7 @@ class AdderGen(n:Int) extends MarCoreModule {
   }
 
   // 利用scala特性——部分应用函数，将AdderX例化为具体的函数
-  val CLAdder4  = AdderX(_:UInt, _:UInt, _:UInt, FullAdder, 4 )
+  val CLAdder4  = AdderX(_:UInt, _:UInt, _:UInt, FullAdder_33, 4 )
   val CLAdder16 = AdderX(_:UInt, _:UInt, _:UInt, CLAdder4 , 16)
   val CLAdder64 = AdderX(_:UInt, _:UInt, _:UInt, CLAdder16, 64)
 
