@@ -8,7 +8,7 @@ import utils._
 import module.fu._
 import module.fu.basis._
 
-Wallace8 extends MarCoreModule {
+class Wallace8 extends MarCoreModule {
   val io = IO(new Bundle {
     val N = Input(UInt(8.W))
     val Cin = Input(UInt(6.W))
@@ -50,7 +50,7 @@ Wallace8 extends MarCoreModule {
   io.Cout(5) := l1_FA0_C
 }
 
-Wallace16 extends MarCoreModule {
+class Wallace16 extends MarCoreModule {
   val io = IO(new Bundle {
     val N = Input(UInt(16.W))
     val Cin = Input(UInt(14.W))
@@ -100,7 +100,7 @@ Wallace16 extends MarCoreModule {
   io.Cout(13, 8) := wallace8.io.Cout
 }
 
-Wallace24 extends MarCoreModule {
+class Wallace24 extends MarCoreModule {
   val io = IO(new Bundle {
     val N = Input(UInt(24.W))
     val Cin = Input(UInt(22.W))
