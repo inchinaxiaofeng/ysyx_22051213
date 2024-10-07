@@ -45,7 +45,7 @@ class Multiplier(len: Int) extends MarCoreModule {
     RegNext(adderS, adderC, carry_stage2(len/2 -1), carry_stage2(len/2 -2), valid_stage2)
 
   // STATE3
-  val (S, C) = AdderGen(len*2,
+  val (S, C) := AdderGen(len*2,
     adderS_stage3, Cat(adderC_stage3(len*2 -2,0), carryC_stage3), carryIn_stage3)
   io.out.bits := S
   io.out.valid := valid_stage3
