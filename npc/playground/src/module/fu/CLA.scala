@@ -50,7 +50,6 @@ class AdderGen(n:Int) extends MarCoreModule {
     val S = Output(UInt(n.W))
     val CO = Output(UInt(1.W))
   })
-  // 定义一个FullAdder函数，调用最基本的一位全加器迭代单元
 //  def FullAdder(A: UInt, B: UInt, C: UInt = 0.U): (UInt, UInt, UInt) = {
 //    val m = Module(new FullAdder_33).io
 //    m.A := A
