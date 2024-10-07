@@ -27,7 +27,7 @@ class Multiplier(len: Int) extends MarCoreModule {
     else
       BoothCore(len, X, Y(2*i+1, 2*i-1))
 
-    if (i == 0) switch(i) := SignExt(no_ex_out, len*2)
+    if (i==0) switch(i) := SignExt(no_ex_out, len*2)
     else switch(i) := SignExt(Cat(no_ex_out, 0.U((i*2).W)), len*2)
   }
 
@@ -42,9 +42,8 @@ class Multiplier(len: Int) extends MarCoreModule {
   // STATE2
   val adderS = Wire(UInt(len*2.W))
   val adderC = Wire(UInt(len*2.W))
-  for (i <- 0 until len*2) {
-    (adderS(i), adderC(i)) := WallaceTree(len/2, switchT_stage2(i), carry_stage2(len/2 -3, 0))
-  }
+  for (i <- 0 until len*2) (adderS(i), adderC(i)) :=
+      WallaceTree(len/2, switchT_stage2(i), carry_stage2(len/2 -3, 0))
   val (adderS_stage3, adderC_stage3, carryC_stage3, carryIn_stage3, valid_stage3) =
     RegNext(adderS, adderC, carry_stage2(len/2 -1), carry_stage2(len/2 -2), valid_stage2)
 
