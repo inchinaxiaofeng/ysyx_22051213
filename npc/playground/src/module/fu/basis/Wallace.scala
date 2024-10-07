@@ -83,7 +83,7 @@ class Wallace16 extends MarCoreModule {
     FullAdder_32(io.Cin(0), io.Cin(1), io.Cin(2))
   )
   val wallace8 = new Wallace8()
-  (io.S, io.C) = (wallace8.io.S, wallace8.io.C)
+  (io.S, io.C) := (wallace8.io.S, wallace8.io.C)
   wallace8.io.N(0) := l4_FA0_S
   wallace8.io.N(1) := l4_FA1_S
   wallace8.io.N(2) := l4_FA2_S
