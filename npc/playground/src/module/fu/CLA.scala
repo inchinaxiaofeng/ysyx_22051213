@@ -81,7 +81,7 @@ class AdderGen(n:Int) extends MarCoreModule {
   }
 
   // 利用scala特性——部分应用函数，将AdderX例化为具体的函数
-  val CLAdder4  = AdderX(_:UInt, _:UInt, _:UInt, FullAdder_33_, 4 )
+  val CLAdder4  = AdderX(_:UInt, _:UInt, _:UInt, FullAdder_33, 4 )
   val CLAdder16 = AdderX(_:UInt, _:UInt, _:UInt, CLAdder4 , 16)
   val CLAdder64 = AdderX(_:UInt, _:UInt, _:UInt, CLAdder16, 64)
 

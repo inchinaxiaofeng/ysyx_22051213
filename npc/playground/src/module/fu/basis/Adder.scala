@@ -21,8 +21,8 @@ class FullAdder_33 extends MarCoreModule {
   io.S := (io.CP & (~io.CG)) ^ io.C
 }
 // 定义一个FullAdder函数，调用最基本的一位全加器迭代单元
-object FullAdder_33_ {
-  def apply(A: UInt, B: UInt, C: UInt = 0.U): (UInt, UInt, UInt) = {
+object FullAdder_33 {
+  def apply(A:UInt, B:UInt, C:UInt=0.U): (UInt, UInt, UInt) = {
     val m = Module(new FullAdder_33).io
     m.A := A
     m.B := B
