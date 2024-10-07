@@ -22,7 +22,7 @@ class Multiplier(len: Int) extends MarCoreModule {
   for (i <- 0 until len/2) {
 //    val no_ex_out = Wire(UInt(len.W))
 //    val no_ex_carry = Wire(UInt(1.W))
-    val (no_ex_out, no_ex_carry) := BoothCore(len, X, Cat(Y(2*i+1, 2*i), 0.U(1.W)))
+    val (no_ex_out, no_ex_carry) = BoothCore(len, X, Cat(Y(2*i+1, 2*i), 0.U(1.W)))
 //    if (i==0)
 //      BoothCore(len, X, Cat(Y(2*i+1, 2*i), 0.U(1.W)))
 //    else
