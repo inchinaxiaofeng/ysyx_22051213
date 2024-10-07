@@ -34,7 +34,7 @@ class Multiplier(len: Int) extends MarCoreModule {
   // 经过翻转后的矩阵
   val switchT_stage1 = Wire(Vec(len*2, UInt((len/2).W)))
   for (i <- 0 until len*2)
-    for (j <- 0 until n/2)
+    for (j <- 0 until len/2)
       switchT_stage1(i)(j) := switch_stage1(j)(i)
   val (switchT_stage2, carry_stage2, valid_stage2) =
     RegNext(switchT_stage1, carry_stage1, valid_stage1)
