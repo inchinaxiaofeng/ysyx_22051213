@@ -20,9 +20,13 @@ class Multiplier_Test(len: Int) extends MarCoreModule {
   val switch_stg1 = Wire(Vec(len/2, UInt((2*len).W)))
   val carry_stg1  = Wire(Vec(len/2, UInt(1.W)))
   for (i <- 0 until len/2) {
-    val (_out, _carry) = BoothCore(len, X, 
-      if(i==0) Cat(Y(2*i+1, 2*i), 0.U(1.W))
-      else Y(2*i+1, 2*i-1))
+    val (_out, _carry) = if(i==0)
+      BoothCore(len, X, Cat(Y(2*i+1, 2*i), 0.U(1.W)))
+    else
+      BoothCore(len, X, Y(2*i+1, 2*i-1))
+//      = BoothCore(len, X, 
+//      if(i==0) Cat(Y(2*i+1, 2*i), 0.U(1.W))
+//      else Y(2*i+1, 2*i-1))
 
     carry_stg1(i) := _carry
     if (i==0) switch_stg1(i) := SignExt(_out, len*2)
