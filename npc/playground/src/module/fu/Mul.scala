@@ -66,7 +66,7 @@ class Multiplier_Test(len: Int) extends MarCoreModule {
 
   // STATE3
   val (S, C) = AdderGen(len*2, adderS_stg3.asUInt,
-    Cat(adderC_stg3(len*2-2,0).asUInt, carryC_stg3), carryIn_stg3
+    Cat(adderC_stg3.asUInt(len*2-2,0), carryC_stg3), carryIn_stg3
   )
   io.out.bits := S
   io.out.valid := valid_stg3
