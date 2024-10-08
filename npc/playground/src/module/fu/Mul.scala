@@ -60,7 +60,7 @@ class Multiplier_Test(len: Int) extends MarCoreModule {
   }
   val (adderS_stg3, adderC_stg3, carryC_stg3, carryIn_stg3, valid_stg3) = (
     RegNext(adderS), RegNext(adderC), RegNext(carry_stg2(len/2-1)),
-    RegNext(carry_stg2(len/2-2)), RegNext(valid_stg2))
+    RegNext(carry_stg2(len/2-2)), RegNext(valid_stg2)
   )
 
   // STATE3
