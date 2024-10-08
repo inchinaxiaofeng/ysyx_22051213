@@ -27,7 +27,7 @@ class Multiplier_Test(len: Int) extends MarCoreModule {
         Cat(Y(2*i+1, 2*i), 0.U(1.W))
       } else {
         Y(2*i+1, 2*i-1)
-      }
+      })
 //    if (i==0)
 //      BoothCore(len, X, Cat(Y(2*i+1, 2*i), 0.U(1.W)))
 //    else
