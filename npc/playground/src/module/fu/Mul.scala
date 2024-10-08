@@ -20,18 +20,12 @@ class Multiplier_Test(len: Int) extends MarCoreModule {
   val switch_stg1 = Wire(Vec(len/2, UInt((2*len).W)))
   val carry_stg1  = Wire(Vec(len/2, UInt(1.W)))
   for (i <- 0 until len/2) {
-    val (_out, _carry) =
-    if(i==0)
-      BoothCore(len, X, Cat(Y(2*i+1, 2*i), 0.U(1.W)))
-    else
-      BoothCore(len, X, Y(2*i+1, 2*i-1))
-//      = BoothCore(len, X, 
-//      if(i==0) Cat(Y(2*i+1, 2*i), 0.U(1.W))
-//      else Y(2*i+1, 2*i-1))
-
+    val (_out, _carry) = BoothCore(len, X, 
+      if(i==0) Cat(Y(2*i+1, 2*i), 0.U(1.W))
+      else     Y(2*i+1, 2*i-1))
     carry_stg1(i) := _carry
-    if (i==0) switch_stg1(i) := SignExt(_out, len*2)
-    else switch_stg1(i) := SignExt(Cat(_out, 0.U((i*2).W)), len*2)
+    if(i==0) switch_stg1(i) := SignExt(_out, len*2)
+    else     switch_stg1(i) := SignExt(Cat(_out, 0.U((i*2).W)), len*2)
   }
 
   // 经过翻转后的矩阵
@@ -53,16 +47,9 @@ class Multiplier_Test(len: Int) extends MarCoreModule {
       if(i==0) c_booth(len/2-3, 0)
       else adderCout(i-1)
     )
-//    (adderS(i), adderC(i), adderCout(i)) := (_S, _C, _Cout)
     adderS(i) := _S
     adderC(i) := _C
     adderCout(i) := _Cout
-
-//    if (i==0) {
-//      WallaceTree(len/2, switchT_stg2(i), carry_stg2(len/2-3, 0))
-//    } else {
-//      WallaceTree(len/2, switchT_stg2(i), adderCout(i-1))
-//    }
   }
   val (adderS_stg3, adderC_stg3, carryC_stg3, carryIn_stg3, valid_stg3) = (
     RegNext(adderS), RegNext(adderC), RegNext(carry_stg2(len/2-1)),
