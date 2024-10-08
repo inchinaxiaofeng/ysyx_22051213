@@ -48,7 +48,7 @@ class Multiplier_Test(len: Int) extends MarCoreModule {
       if(i==0) c_booth(len/2-3, 0)
       else adderCout(i-1)
     )
-    (adderS(i), adderC(i), adderCout(i)) := (_S, _C, _Cout)
+//    (adderS(i), adderC(i), adderCout(i)) := (_S, _C, _Cout)
     adderS(i) := _S
     adderC(i) := _C
     adderCout(i) := _Cout
