@@ -244,6 +244,6 @@ object WallaceTree {
     val m = Module(new WallaceTree(n)).io
     m.N := N
     m.Cin := Cin
-    (S, C, Cout)
+    (m.S, m.C, m.Cout)
   }
 }
