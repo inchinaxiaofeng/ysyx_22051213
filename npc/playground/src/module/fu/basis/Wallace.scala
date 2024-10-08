@@ -85,7 +85,7 @@ class Wallace16 extends MarCoreModule {
     FullAdder_32(io.Cin(0), io.Cin(1), io.Cin(2))
   )
   val wallace8 = new Wallace8()
-  val (_S, _C) := (wallace8.io.S, wallace8.io.C)
+  val (_S, _C) = (wallace8.io.S, wallace8.io.C)
   io.S := _S
   io.C := _C
   wallace8.io.N(0) := l4_FA0_S
@@ -133,7 +133,7 @@ class Wallace24 extends MarCoreModule {
     FullAdder_32(io.N(21), io.N(22), io.N(23)),
   )
   val wallace16 = new Wallace16()
-  val (_S, _C) := (wallace16.io.S, wallace16.io.C)
+  val (_S, _C) = (wallace16.io.S, wallace16.io.C)
   io.S := _S
   io.C := _C
   wallace16.io.N(0) := l6_FA0_S
@@ -186,7 +186,7 @@ class Wallace32 extends MarCoreModule {
     FullAdder_32(io.N(21), io.N(22), io.N(23))
   )
   val wallace24 = new Wallace24()
-  val (_S, _C) := (wallace24.io.S, wallace24.io.C)
+  val (_S, _C) = (wallace24.io.S, wallace24.io.C)
   io.S := _S
   io.C := _C
   wallace24.io.N(0) := l7_FA0_S
