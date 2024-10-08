@@ -42,7 +42,8 @@ class Wallace8 extends MarCoreModule {
   )
   // Level 0 of 8 Bits Wallace Tree
   val (_S, _C) = FullAdder_32(l1_FA0_S, io.Cin(4), io.Cin(5))
-  (io.S, io.C) := (_S, _C)
+  io.S := _S
+  io.C := _C
   io.Cout(0) := l3_FA0_C
   io.Cout(1) := l3_FA1_C
   io.Cout(2) := l3_HA2_C
