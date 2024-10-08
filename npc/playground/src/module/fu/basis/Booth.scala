@@ -102,6 +102,6 @@ object BoothCore {
     val m = Module(new BoothCore(n)).io
     m.X := X
     m.Y := Y
-    (io.P, io.C)
+    (m.P, m.C)
   }
 }
