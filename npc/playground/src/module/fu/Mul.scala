@@ -65,10 +65,10 @@ class Multiplier_Test(len: Int) extends MarCoreModule {
   )
 
   // STATE3
-  val (S, C) = AdderGen(len*2, adderS_stg3.asUInt,
+  val (outS, outC) = AdderGen(len*2, adderS_stg3.asUInt,
     Cat(adderC_stg3.asUInt(len*2-2,0), carryC_stg3), carryIn_stg3
   )
-  io.out.bits := S
+  io.out.bits := outS
   io.out.valid := valid_stg3
   io.in.ready := !(valid_stg1 || valid_stg2 || valid_stg3)
 }
