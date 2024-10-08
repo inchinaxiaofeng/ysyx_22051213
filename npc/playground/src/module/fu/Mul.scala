@@ -45,10 +45,10 @@ class Multiplier_Test(len: Int) extends MarCoreModule {
   val adderC = Wire(Vec(len*2, UInt(1.W)))
   val adderCout = Wire(Vec(len*2, UInt((len/2-3).W)))
   for (i <- 0 until len*2) {
-    val carry = carry_stg2.asUInt
+    val c_booth = carry_stg2.asUInt
     val (S, C, Cout) = WallaceTree(len/2, switchT_stg2(i),
       if(i==0) carry(len/2-3, 0)
-      else adderCout(i-1, 0)
+      else adderCout(i-1)
     )
     (adderS(i), adderC(i), adderCout(i)) := (S, C, Cout)
 
