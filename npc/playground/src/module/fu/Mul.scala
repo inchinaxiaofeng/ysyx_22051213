@@ -49,6 +49,9 @@ class Multiplier_Test(len: Int) extends MarCoreModule {
       else adderCout(i-1)
     )
     (adderS(i), adderC(i), adderCout(i)) := (_S, _C, _Cout)
+    adderS(i) := _S
+    adderC(i) := _C
+    adderCout(i) := _Cout
 
 //    if (i==0) {
 //      WallaceTree(len/2, switchT_stg2(i), carry_stg2(len/2-3, 0))
