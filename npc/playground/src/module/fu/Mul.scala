@@ -58,8 +58,10 @@ class Multiplier_Test(len: Int) extends MarCoreModule {
 //      WallaceTree(len/2, switchT_stg2(i), adderCout(i-1))
 //    }
   }
-  val (adderS_stg3, adderC_stg3, carryC_stg3, carryIn_stg3, valid_stg3) =
-    RegNext(adderS, adderC, carry_stg2(len/2-1), carry_stg2(len/2-2), valid_stg2)
+  val (adderS_stg3, adderC_stg3, carryC_stg3, carryIn_stg3, valid_stg3) = ()
+    RegNext(adderS), RegNext(adderC), RegNext(carry_stg2(len/2-1)),
+    RegNext(carry_stg2(len/2-2)), RegNext(valid_stg2))
+  )
 
   // STATE3
   val (S, C) = AdderGen(len*2, adderS_stg3,

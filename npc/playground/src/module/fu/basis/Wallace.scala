@@ -240,7 +240,7 @@ class WallaceTree(n: Int) extends MarCoreModule {
   }
 }
 object WallaceTree {
-  def apply(n: Int, N: UInt, Cin: UInt) = {
+  def apply(n: Int, N: UInt, Cin: UInt): (UInt, UInt, UInt) = {
     val m = Module(new WallaceTree(n)).io
     m.N := N
     m.Cin := Cin
