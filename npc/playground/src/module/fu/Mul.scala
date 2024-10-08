@@ -43,11 +43,16 @@ class Multiplier_Test(len: Int) extends MarCoreModule {
     (RegNext(switchT_stg1), RegNext(carry_stg1), RegNext(valid_stg1))
 
   // STATE2
-  val adderS = Wire(UInt((len*2).W))
-  val adderC = Wire(UInt((len*2).W))
-  val adderCout = Wire(UInt((len*2).W))
-  for (i <- 0 until len*2) (adderS(i), adderC(i), adderCout(i)) :=
+  val adderS = Wire(Vec(len*2, UInt(1.W)))
+  val adderC = Wire(Vec(len*2, UInt(1.W)))
+  val adderCout = Wire(Vec(len*2, UInt((len/2-3).W)))
+  for (i <- 0 until len*2) {
+    (adderS(i), adderC(i), adderCout(i)) := if (i==0) {
       WallaceTree(len/2, switchT_stg2(i), carry_stg2(len/2-3, 0))
+    } else {
+      WallaceTree(len/2, switchT_stg2(i), adderCout(i-1))
+    }
+  }
   val (adderS_stg3, adderC_stg3, carryC_stg3, carryIn_stg3, valid_stg3) =
     RegNext(adderS, adderC, carry_stg2(len/2-1), carry_stg2(len/2-2), valid_stg2)
 
