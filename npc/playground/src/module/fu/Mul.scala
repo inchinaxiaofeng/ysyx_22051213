@@ -8,7 +8,7 @@ import utils._
 import module.fu._
 import module.fu.basis._
 
-class Multiplier(len: Int) extends MarCoreModule {
+class Multiplier_Test(len: Int) extends MarCoreModule {
   require(len == 32 || len == 64)
   val io = IO(new MulDivIO(len))
   val valid_stg1 = io.in.valid
