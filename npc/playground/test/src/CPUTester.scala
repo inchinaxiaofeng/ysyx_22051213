@@ -30,34 +30,24 @@ object InstrDecodeSpec extends ChiselUtestTester {
 	lazy val cacheConfig = CacheConfig()
 	val tests = Tests {
     test("Multiplier") {
-      testCircuit(new Multiplier_Test(64)) { dut =>
+      testCircuit(new Multiplier(64)) { dut =>
         for (i <- 0 until 2^64) {
           for (j <- 0 until 2^64) {
             dut.io.in.bits(0).poke(i.U)
             dut.io.in.bits(1).poke(j.U)
-            dut.io.out.bits.expect(i*j)
+            dut.io.out.bits.expect((i*j).U)
+          }
+        }
+      }
+      testCircuit(new Multiplier(32)) { dut =>
+        for (i <- 0 until 2^32) {
+          for (j <- 0 until 2^32) {
+            dut.io.in.bits(0).poke(i.U)
+            dut.io.in.bits(1).poke(j.U)
+            dut.io.out.bits.expect((i*j).U)
           }
         }
       }
     }
-//		test("FU TEST: ALU") {
-//			testCircuit(new ALU()) {
-//				dut =>
-////					dut.io.cfIn.instr.poke("x00e6d663".U)
-////					dut.io.offset.poke("x10000000".U)
-////					dut.io.cfIn.pc.poke("x80000058".U)
-////					dut.io.in.valid.poke(true.B)
-////					dut.io.in.bits.srcA.poke("x0000000000000024".U)
-////					dut.io.in.bits.srcB.poke("x0000000000000015".U)
-////					dut.io.in.bits.ctrl.poke(ALUCtrl.bge) 
-////					println(dut.io.out.peek())
-////					println(dut.io.redirect.peek())
-//					dut.io.in.valid.poke(true.B)
-//					dut.io.in.bits.srcA.poke("x1".U)
-//					dut.io.in.bits.srcB.poke("x2".U)
-//					dut.io.in.bits.ctrl.poke(ALUCtrl.add)
-//					println(dut.io.out.peek())
-//			}
-//		}
 	}
 }

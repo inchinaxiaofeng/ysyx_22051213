@@ -5,12 +5,19 @@ import chisel3.util._
 
 import defs._
 import utils._
+import top._
 import module.fu._
 import module.fu.basis._
 
-class Multiplier_Test(len: Int) extends MarCoreModule {
+class Multiplier(len: Int) extends MarCoreModule {
   require(len == 32 || len == 64)
+  implicit val moduleName: String = this.name
   val io = IO(new MulDivIO(len))
+//  if(Settings.get("ImplBetterMultiplier")) {
+//
+//  } else {
+//
+//  }
   val valid_stg1 = io.in.valid
   val X = io.in.bits(0)
   val Y = io.in.bits(1)
