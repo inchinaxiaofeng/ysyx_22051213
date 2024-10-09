@@ -9,6 +9,7 @@ import top._
 
 // Booth两位乘-选择信号生成逻辑
 class BoothGen extends MarCoreModule {
+  implicit val module: String = this.name
   val io = IO(new Bundle {
     val Y = Input(UInt(3.W))
     val S = Output(UInt(4.W)) // (pos2, neg2, pos1, neg1)
@@ -46,6 +47,7 @@ class BoothGen extends MarCoreModule {
 
 // Booth两位乘结果选择逻辑
 class BoothSel extends MarCoreModule {
+  implicit val module: String = this.name
   val io = IO(new Bundle {
     val P  = Output(UInt(1.W))
     val X = Input(UInt(1.W))
@@ -76,6 +78,7 @@ class BoothSel extends MarCoreModule {
 
 // Booth核心计算单元，负责某一压缩
 class BoothCore(n: Int) extends MarCoreModule {
+  implicit val module: String = this.name
   val io = IO(new Bundle {
     val P = Output(UInt(n.W))
     val X = Input(UInt(n.W))
