@@ -5,9 +5,9 @@ import chisel3.util._
 
 import defs._
 import utils._
-import top._
 import module.fu._
 import module.fu.basis._
+import top._
 
 class Multiplier(len: Int) extends MarCoreModule {
   require(len == 32 || len == 64)
