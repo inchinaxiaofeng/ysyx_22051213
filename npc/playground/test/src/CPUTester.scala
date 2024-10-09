@@ -30,14 +30,14 @@ object InstrDecodeSpec extends ChiselUtestTester {
 	lazy val cacheConfig = CacheConfig()
 	val tests = Tests {
     test("Multiplier") {
-      testCircuit(new Multiplier(64)) { dut =>
-//        for (i <- 0 until 2^64) {
-//          for (j <- 0 until 2^64) {
-//            dut.io.in.bits(0).poke(i.U)
-//            dut.io.in.bits(1).poke(j.U)
-//            dut.io.out.bits.expect(i*j)
-//          }
-//        }
+      testCircuit(new Multiplier_Test(64)) { dut =>
+        for (i <- 0 until 2^64) {
+          for (j <- 0 until 2^64) {
+            dut.io.in.bits(0).poke(i.U)
+            dut.io.in.bits(1).poke(j.U)
+            dut.io.out.bits.expect(i*j)
+          }
+        }
       }
     }
 //		test("FU TEST: ALU") {
