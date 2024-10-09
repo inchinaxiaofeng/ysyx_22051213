@@ -50,13 +50,6 @@ class AdderGen(n:Int) extends MarCoreModule {
     val S = Output(UInt(n.W))
     val CO = Output(UInt(1.W))
   })
-//  def FullAdder(A: UInt, B: UInt, C: UInt = 0.U): (UInt, UInt, UInt) = {
-//    val m = Module(new FullAdder_33).io
-//    m.A := A
-//    m.B := B
-//    m.C := C
-//    (m.S, m.CG, m.CP)
-//  }
 
   // AdderX，类似模板函数，是CLA中某一级的数据通路，根据传入的Adder函数，生成不同的函数
   def AdderX(A: UInt, B: UInt, CI: UInt, Adder: (UInt,UInt,UInt) => (UInt,UInt,UInt), n: Int) = {

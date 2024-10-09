@@ -88,6 +88,7 @@ object DefaultSettings {
      * good performance at SIM cuz its simple enough.
      */
     "ImplBetterAdder"         -> true,
+    "ImplBetterMultiplier"    -> true,
     "ImplBetterLogic"         -> false, // replace AND & OR as NAND & NOR in module.fu.basis
 
 		/* Simualtion Settings */

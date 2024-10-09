@@ -42,16 +42,16 @@ class MulDivIO(val len: Int) extends Bundle {
 	val out = DecoupledIO(Output(UInt((len * 2).W)))
 }
 
-class Multiplier(len: Int) extends MarCoreModule {
-	implicit val moduleName: String = this.name
-	val io = IO(new MulDivIO(len))
-//	val latency = 1
-
-	val mulRes = (io.in.bits(0).asSInt * io.in.bits(1).asSInt).asSInt
-	io.out.bits := mulRes.asUInt
-	io.out.valid := true.B
-	io.in.ready := io.in.valid
-}
+//class Multiplier(len: Int) extends MarCoreModule {
+//	implicit val moduleName: String = this.name
+//	val io = IO(new MulDivIO(len))
+////	val latency = 1
+//
+//	val mulRes = (io.in.bits(0).asSInt * io.in.bits(1).asSInt).asSInt
+//	io.out.bits := mulRes.asUInt
+//	io.out.valid := true.B
+//	io.in.ready := io.in.valid
+//}
 
 class Divider(len: Int) extends MarCoreModule {
 	implicit val moduleName: String = this.name
