@@ -99,7 +99,7 @@ class BoothCore(n: Int) extends MarCoreModule {
 }
 object BoothCore {
   def apply(n: Int, X: UInt, Y: UInt): (UInt, UInt) = {
-    val m = MarCoreModule(new BoothCore(n)).io
+    val m = Module(new BoothCore(n)).io
     m.X := X
     m.Y := Y
     (m.P, m.C)
