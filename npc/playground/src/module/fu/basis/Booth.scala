@@ -82,7 +82,7 @@ class BoothCore(n: Int) extends MarCoreModule {
     val C = Output(UInt(1.W))
     val Y = Input(UInt(3.W)) // (y_i+1, y_i, y_i-1)
   })
-  val gen = new BoothGen()
+  val gen = Module(new BoothGen())
   gen.io.Y := io.Y
   io.C := gen.io.S(0) | gen.io.S(2)
 
@@ -90,7 +90,7 @@ class BoothCore(n: Int) extends MarCoreModule {
   transX(0) := 0.U
 
   for (i <- 0 until n) {
-    val sel = new BoothSel()
+    val sel = Module(new BoothSel())
     sel.io.S := gen.io.S
     io.P(i) := sel.io.P
     sel.io.Xi := transX(i)
