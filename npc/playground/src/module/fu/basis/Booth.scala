@@ -16,33 +16,35 @@ class BoothGen extends MarCoreModule {
   })
   val y = io.Y
   val ny = ~io.Y
+  val S_Vec = Wire(Vec(4, UInt(1.W)))
   if (Settings.get("ImplBetterLogic")) {
-    io.S(0) := ~(
+    S_Vec(0) := ~(
       ~( ny(0) & y(1) & y(2) ) &
       ~( y(0) & ny(1) & y(2) )
     )
-    io.S(1) := ~(
+    S_Vec(1) := ~(
       ~( ny(0) & y(1) & ny(2) ) &
       ~( y(0) & ny(1) & ny(2) )
     )
-    io.S(2) := ~(
+    S_Vec(2) := ~(
       ~( ny(0) & ny(1) & y(2) )
     )
-    io.S(3) := ~(
+    S_Vec(3) := ~(
       ~( y(0) & y(1) & ny(2) )
     )
   } else {
-    io.S(0) := (
+    S_Vec(0) := (
       ( ny(0) & y(1) & y(2) ) |
       ( y(0) & ny(1) & y(2) )
     )
-    io.S(1) := (
+    S_Vec(1) := (
       ( ny(0) & y(1) & ny(2) ) |
       ( y(0) & ny(1) & ny(2) )
     )
-    io.S(2) := ( ny(0) & ny(1) & y(2) )
-    io.S(3) := ( y(0) & y(1) & ny(2) )
+    S_Vec(2) := ( ny(0) & ny(1) & y(2) )
+    S_Vec(3) := ( y(0) & y(1) & ny(2) )
   }
+  io.S := S_Vec.asUInt
 }
 
 // Booth两位乘结果选择逻辑
@@ -57,8 +59,10 @@ class BoothSel extends MarCoreModule {
   })
   val x = io.X
   val nx = ~io.X
-  io.Xo(0) := nx
-  io.Xo(1) := x
+  val Xo_Vec = Wire(Vec(2, UInt(1.W)))
+  Xo_Vec(0) := nx
+  Xo_Vec(1) := x
+  io.Xo := Xo_Vec.asUInt
   if (Settings.get("ImplBetterLogic")) {
     io.P := ~(
       ~( io.S(0) & nx ) &
@@ -85,20 +89,22 @@ class BoothCore(n: Int) extends MarCoreModule {
     val C = Output(UInt(1.W))
     val Y = Input(UInt(3.W)) // (y_i+1, y_i, y_i-1)
   })
-  val gen = new BoothGen()
+  val gen = Module(new BoothGen())
   gen.io.Y := io.Y
   io.C := gen.io.S(0) | gen.io.S(2)
 
-  val transX = Wire(Vec(n, UInt(2.W)))
-  transX(0) := 0.U
-
+  val sels = Array.tabulate(n)(i => Module(new BoothSel()))
+  val P_Vec = Wire(Vec(n, UInt(1.W)))
   for (i <- 0 until n) {
-    val sel = new BoothSel()
-    sel.io.S := gen.io.S
-    io.P(i) := sel.io.P
-    sel.io.Xi := transX(i)
-    transX(i+1) := sel.io.Xo
+    sels(i).io.S := gen.io.S
+    sels(i).io.X := io.X(i)
+    P_Vec(i) := sels(i).io.P
+    val xi = 
+      if (i==0) 0.U
+      else sels(i-1).io.Xo
+    sels(i).io.Xi := xi
   }
+  io.P := P_Vec.asUInt
 }
 object BoothCore {
   def apply(n: Int, X: UInt, Y: UInt): (UInt, UInt) = {

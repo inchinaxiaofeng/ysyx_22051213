@@ -77,6 +77,7 @@ object DefaultSettings {
 		"EnableRVC"					      -> false,
 
     /* Log Settings */
+    "IsChiselRuntimeLog"      -> true,
 		"IsChiselLogColorful"			-> true,
 
     /* Impl Settings 

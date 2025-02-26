@@ -7,7 +7,6 @@ import chisel3.util.experimental.BoringUtils
 import defs._
 import utils._
 import top.Settings
-import module.fu._
 
 object MDUCtrl {
 /* [4]: None.
@@ -43,16 +42,16 @@ class MulDivIO(val len: Int) extends Bundle {
 	val out = DecoupledIO(Output(UInt((len * 2).W)))
 }
 
-//class Multiplier(len: Int) extends MarCoreModule {
-//	implicit val moduleName: String = this.name
-//	val io = IO(new MulDivIO(len))
-////	val latency = 1
-//
-//	val mulRes = (io.in.bits(0).asSInt * io.in.bits(1).asSInt).asSInt
-//	io.out.bits := mulRes.asUInt
-//	io.out.valid := true.B
-//	io.in.ready := io.in.valid
-//}
+class Multiplier(len: Int) extends MarCoreModule {
+	implicit val moduleName: String = this.name
+	val io = IO(new MulDivIO(len))
+//	val latency = 1
+
+	val mulRes = (io.in.bits(0).asSInt * io.in.bits(1).asSInt).asSInt
+	io.out.bits := mulRes.asUInt
+	io.out.valid := true.B
+	io.in.ready := io.in.valid
+}
 
 class Divider(len: Int) extends MarCoreModule {
 	implicit val moduleName: String = this.name
@@ -89,18 +88,15 @@ class MDU extends MarCoreModule {
 	val isDivSign = MDUCtrl.isDivSign(ctrl)
 	val isW = MDUCtrl.isW(ctrl)
 
-//	val mul = Module(new Multiplier(XLEN + 1))
-	val mul = Module(new Multiplier(XLEN))
+	val mul = Module(new Multiplier(XLEN + 1))
 	val div = Module(new Divider(XLEN))
 	List(mul.io, div.io).map { case x =>
 		x.sign := isDivSign
 		x.out.ready := io.out.ready
 	}
 
-//	val signext = SignExt(_: UInt, XLEN + 1)
-//	val zeroext = ZeroExt(_: UInt, XLEN + 1)
-	val signext = SignExt(_: UInt, XLEN)
-	val zeroext = ZeroExt(_: UInt, XLEN)
+	val signext = SignExt(_: UInt, XLEN + 1)
+	val zeroext = ZeroExt(_: UInt, XLEN + 1)
 	val mulInputFuncTable = List(
 		MDUCtrl.mul		-> (zeroext, zeroext),
 		MDUCtrl.mulh	-> (signext, signext),

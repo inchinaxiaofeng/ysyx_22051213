@@ -42,7 +42,7 @@ object CPG {
 }
 
 class AdderGen(n:Int) extends MarCoreModule {
-  require(n == 4 || n == 16 || n == 64)
+  require(n == 4 || n == 16 || n == 32 || n == 64 || n == 128)
   val io = IO(new Bundle {
     val A = Input(UInt(n.W))
     val B = Input(UInt(n.W))
@@ -88,7 +88,6 @@ class AdderGen(n:Int) extends MarCoreModule {
     io.S := s
     io.CO := cg | (cp & io.CI)
   } else if (n == 32) {
-    // TODO: Test this
     val (sL, cgL, cpL) = CLAdder16(io.A(15,0) , io.B(15,0) , io.CI)
     val ciH = cgL | (cpL & io.CI)
     val (sH, cgH, cpH) = CLAdder16(io.A(31,16), io.B(31,16), ciH)
@@ -98,6 +97,13 @@ class AdderGen(n:Int) extends MarCoreModule {
     val (s, cg, cp) = CLAdder64(io.A, io.B, io.CI)
     io.S := s
     io.CO := cg | (cp & io.CI)
+  } else if (n == 128) {
+    // TODO: TEST
+    val (sL, cgL, cpL) = CLAdder64(io.A(63, 0), io.B(63, 0), io.CI)
+    val ciH = cgL | (cpL & io.CI)
+    val (sH, cgH, cpH) = CLAdder64(io.A(127, 64), io.B(127, 64), ciH)
+    io.S := Cat(sH, sL)
+    io.CO := cgH | (cpH & io.CI)
   } else {
     println(prompt+blink+redBG+"ERROR@CLA"+resetColor)
   }
