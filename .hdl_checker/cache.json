@@ -20,25 +20,6 @@
   "design_units": [
    {
     "owner": {
-     "name": "/home/marinatoo/ysyx-workbench/npc/soc/vsrc/Core.sv",
-     "__class__": "Path"
-    },
-    "type_": "entity",
-    "name": {
-     "name": "Core",
-     "case_sensitive": true,
-     "__class__": "VerilogIdentifier"
-    },
-    "locations": [
-     [
-      58,
-      7
-     ]
-    ],
-    "__class__": "VerilogDesignUnit"
-   },
-   {
-    "owner": {
      "name": "/home/marinatoo/ysyx-workbench/npc/soc/vsrc/STA_Core.sv",
      "__class__": "Path"
     },
@@ -64,6 +45,44 @@
     "type_": "entity",
     "name": {
      "name": "sign_oppo",
+     "case_sensitive": true,
+     "__class__": "VerilogIdentifier"
+    },
+    "locations": [
+     [
+      0,
+      6
+     ]
+    ],
+    "__class__": "VerilogDesignUnit"
+   },
+   {
+    "owner": {
+     "name": "/home/marinatoo/ysyx-workbench/npc/soc/vsrc/Core.sv",
+     "__class__": "Path"
+    },
+    "type_": "entity",
+    "name": {
+     "name": "Core",
+     "case_sensitive": true,
+     "__class__": "VerilogIdentifier"
+    },
+    "locations": [
+     [
+      58,
+      7
+     ]
+    ],
+    "__class__": "VerilogDesignUnit"
+   },
+   {
+    "owner": {
+     "name": "/home/marinatoo/ysyx-workbench/npc/playground/resources/MEM.sv",
+     "__class__": "Path"
+    },
+    "type_": "entity",
+    "name": {
+     "name": "MEM",
      "case_sensitive": true,
      "__class__": "VerilogIdentifier"
     },

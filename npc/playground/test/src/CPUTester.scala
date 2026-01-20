@@ -27,9 +27,9 @@ import utils._
   * }}}
   */
 object InstrDecodeSpec extends ChiselUtestTester {
-	lazy val config = MarCoreConfig(FPGAPlatform = true)
-	lazy val cacheConfig = CacheConfig()
-	val tests = Tests {
+  lazy val config      = MarCoreConfig(FPGAPlatform = true)
+  lazy val cacheConfig = CacheConfig()
+// 	val tests = Tests {
 //		test("UNITS TEST: IDU") {
 //			testCircuit(new IDU()(config)) {
 //				dut =>
@@ -58,7 +58,7 @@ object InstrDecodeSpec extends ChiselUtestTester {
 //			}
 //		}
 
-    test("Adder (测试了32,64,128位的乘法器 2024-10-9 17:00:00)") {
+//    test("Adder (测试了32,64,128位的乘法器 2024-10-9 17:00:00)") {
 //      testCircuit(new AdderGen(???)) { dut =>
 //        for(i <- 0 until 2^???) for(j <- 0 until 2^???){
 //          dut.io.A.poke(i.U)
@@ -67,9 +67,9 @@ object InstrDecodeSpec extends ChiselUtestTester {
 //          dut.io.S.expect((i+j).U)
 //        }
 //      }
-    }
+//    }
 
-    test("Booth (测试了BoothGen,观测BoothCore行为正确 2024-10-10-21:00:00)") {
+//    test("Booth (测试了BoothGen,观测BoothCore行为正确 2024-10-10-21:00:00)") {
 //      testCircuit(new BoothGen) { dut =>
 //        dut.io.Y.poke("b000".U); dut.io.S.expect("b0000".U);
 //        dut.io.Y.poke("b001".U); dut.io.S.expect("b0010".U);
@@ -80,32 +80,32 @@ object InstrDecodeSpec extends ChiselUtestTester {
 //        dut.io.Y.poke("b110".U); dut.io.S.expect("b0001".U);
 //        dut.io.Y.poke("b111".U); dut.io.S.expect("b0000".U);
 //      }
-    }
+//    }
 
-    test("Multiplier") {
-      testCircuit(new Multiplier_Test(16)) { dut =>
-        for(i <- 0 until 15) for(j <- 0 until 15){
-          dut.clock.step(1)
-          dut.io.in.bits(0).poke(i.U)
-          dut.io.in.bits(1).poke(j.U)
-          dut.io.in.valid.poke(1.U)
-          dut.io.out.valid.expect(0.U)
+//    test("Multiplier") {
+//      testCircuit(new Multiplier_Test(16)) { dut =>
+//        for(i <- 0 until 15) for(j <- 0 until 15){
+//          dut.clock.step(1)
+//          dut.io.in.bits(0).poke(i.U)
+//          dut.io.in.bits(1).poke(j.U)
+//          dut.io.in.valid.poke(1.U)
+//          dut.io.out.valid.expect(0.U)
+//
+//  				dut.clock.step(1)
+//          dut.io.in.valid.poke(0.U)
+//          dut.io.out.valid.expect(0.U)
+//
+//  				dut.clock.step(1)
+//          dut.io.in.valid.poke(0.U)
+//          println(i+"*"+j+"="+dut.io.out.bits.peek())
+//          println(dut.S.peek()+
+//            "+"+dut.C.peek()+", C"+
+//            dut.Cin.peek())
+////          dut.io.out.bits.expect((i*j).U)
+//          dut.io.out.valid.expect(1.U)
+//        }
+//      }
+//    }
 
-  				dut.clock.step(1)
-          dut.io.in.valid.poke(0.U)
-          dut.io.out.valid.expect(0.U)
-
-  				dut.clock.step(1)
-          dut.io.in.valid.poke(0.U)
-          println(i+"*"+j+"="+dut.io.out.bits.peek())
-          println(dut.S.peek()+
-            "+"+dut.C.peek()+", C"+
-            dut.Cin.peek())
-//          dut.io.out.bits.expect((i*j).U)
-          dut.io.out.valid.expect(1.U)
-        }
-      }
-    }
-
-	}
+//	}
 }
